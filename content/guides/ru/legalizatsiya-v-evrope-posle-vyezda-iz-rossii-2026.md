@@ -1,8 +1,8 @@
 ---
 slug: legalizatsiya-v-evrope-posle-vyezda-iz-rossii-2026
 title: "Как легализоваться в Европе после выезда из РФ: от безвиза к ВНЖ"
-seo_title: "Легализация в Европе после выезда из РФ — ВНЖ 2027"
-seo_description: "Шенген ≠ ВНЖ: 90/180 не продлевается «на месте». Виза D, D7/D8, nómada. No lucrativa — консульство, не турист. Overstay ломает следующую визу."
+seo_title: "Легализация после выезда из РФ 2026 — Шенген ≠ ВНЖ, виза D"
+seo_description: "После выезда из РФ: Шенген ≠ ВНЖ, 90/180 не продлить «на месте». Виза D / D7·D8 / nómada; ES no lucrativa — консульство. Overstay ломает следующую визу."
 excerpt: "Пошаговый план для тех, кто уже выехал из России и хочет остаться в Европе законно: какие маршруты возможны, где нельзя продлить статус и как не испортить историю."
 quick_answer: |-
   После выезда из РФ легализация в Европе обычно требует не продления туристического пребывания, а перехода в конкретную категорию: работа, учёба, digital nomad, пассивный доход, семья или защита.
@@ -29,7 +29,7 @@ official_sources:
     label: Make it in Germany
 estimated_minutes: 16
 date_published: 2026-06-25
-date_modified: 2026-09-19
+date_modified: 2026-11-30
 ---
 
 ## С чего начать: не продлевать туризм, а выбрать категорию
@@ -40,7 +40,7 @@ date_modified: 2026-09-19
 
 Подобрать программу: [Emigro wizard](/ru/wizard). Сравнение стран: [куда переехать из России в Европу](/ru/guides/kuda-pereehat-iz-rossii-2026-evropa-vnj).
 
-> **Nota Emigro (fact-check, сентябрь 2026).** **OK:** краткосрочное пребывание — **90 дней в любые 180** по всей зоне Шенген, не «по 90 в каждой стране» ([Комиссия, visa policy](https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa_en); [калькулятор 90/180](https://home-affairs.ec.europa.eu/policies/schengen/border-crossing/short-stay-calculator_en)). Дни по **визе D и ВНЖ** в этот лимит не входят. **OK / Fixed:** начальная **no lucrativa** в Испании подаётся **из страны происхождения / консульства**, не с туристического статуса внутри Испании ([hoja 6 Migraciones](https://ciudadaniaexterior.inclusion.gob.es/web/migraciones/w/autorizacion-inicial-de-residencia-temporal-no-lucrativa)). **Soft:** часть digital nomad и высококвалифицированных процедур допускает подачу изнутри при законном въезде; для Испании nómada смотрите UGE и/или консульство, не «любую extranjería». Португальские D7/D8 традиционно начинаются с консульства. Юрисдикция конкретного поста — практика, сверяйте сайт на дату записи.
+> **Nota Emigro (fact-check, 30.11.2026).** **OK:** краткосрочное пребывание — **90 дней в любые 180** по всей зоне Шенген, не «по 90 в каждой стране» ([Комиссия, visa policy](https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa_en); [калькулятор 90/180](https://home-affairs.ec.europa.eu/policies/schengen/border-crossing/short-stay-calculator_en)). Дни по **визе D и ВНЖ** в этот лимит не входят. **OK / Fixed:** начальная **no lucrativa** в Испании подаётся **из страны происхождения / консульства**, не с туристического статуса внутри Испании ([hoja 6 Migraciones](https://ciudadaniaexterior.inclusion.gob.es/web/migraciones/w/autorizacion-inicial-de-residencia-temporal-no-lucrativa)). **Soft:** часть digital nomad и высококвалифицированных процедур допускает подачу изнутри при законном въезде; для Испании nómada смотрите UGE и/или консульство, не «любую extranjería». Португальские D7/D8 традиционно начинаются с консульства. Юрисдикция конкретного поста — практика, сверяйте сайт на дату записи.
 
 ---
 
@@ -198,6 +198,13 @@ date_modified: 2026-09-19
 
 ---
 
+
+## Коротко для проверки маршрута
+
+- Турист / 90/180 ≠ ВНЖ. Дни по визе D и residence не входят в 90/180.
+- Начальная ES no lucrativa — **консульство**, не «из туриста». PT D7/D8 — обычно консульство; ES nómada — UGE и/или консульство.
+- Следующий шаг: [/ru/wizard](/ru/wizard) · pillar [/ru/guides/kuda-pereehat-iz-rossii-2026-evropa-vnj](/ru/guides/kuda-pereehat-iz-rossii-2026-evropa-vnj).
+
 ## Короткий маршрут: что делать по порядку
 
 - Легализация после выезда из РФ требует конкретной категории: D-виза, residence permit, учёба, работа, семья или защита.
@@ -210,4 +217,4 @@ date_modified: 2026-09-19
 
 ## Дисклеймер
 
-Актуально на **19 сентября 2026**. При overstay, отказах, риске преследования или сложной семейной ситуации обращайтесь к профильному юристу. Emigro не юридический консультант. Не юридическая консультация.
+Актуально на **30 ноября 2026**. При overstay, отказах, риске преследования или сложной семейной ситуации обращайтесь к профильному юристу. Emigro не юридический консультант. Не юридическая консультация.
