@@ -114,6 +114,24 @@ export default function EnInvestCountryPage({ params }: { params: { country: str
           <GoldenVisaFactTable row={row} locale="en" />
         </div>
 
+        {slug === "malta" ? (
+          <section className="mt-8 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+            <h2 className="text-xl font-bold text-slate-950">Malta MPRP — quick answer</h2>
+            <p className="mt-3 text-sm leading-relaxed text-slate-700">
+              The <strong>Malta Permanent Residence Programme (MPRP)</strong> grants permanent residence after qualifying
+              assets, property or lease, government contribution and fees published by{" "}
+              <a
+                href="https://residencymalta.gov.mt/legal-framework-mprp-2/"
+                className="font-medium text-corridor-700 underline"
+                rel="noopener noreferrer"
+              >
+                Residency Malta Agency
+              </a>
+              . It is not a passport route; Russian and Belarusian nationals are currently not eligible.
+            </p>
+          </section>
+        ) : null}
+
         {slug === "spain" ? (
           <div className="mt-8">
             <SpainAlternatives locale="en" />

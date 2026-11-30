@@ -426,13 +426,14 @@ export const INVEST_EN_COUNTRY: Record<InvestCountrySlug, InvestEnCountryCopy> =
     ruGuidePath: "/ru/hungary/programs/hungary-guest-investor",
   },
   malta: {
-    title: "Malta Permanent Residence (MPRP) 2027",
-    description: "Malta MPRP: property, contribution and timeline explained. Free route match.",
+    title: "Malta MPRP 2026: requirements & fees",
+    description:
+      "Malta Permanent Residence Programme (MPRP): assets, property or lease, contribution — Residency Malta Agency. RU/BY currently not eligible.",
     h1: "Malta Permanent Residence Programme (MPRP)",
     intro:
-      "Malta's MPRP gives permanent residence straight away for a package of assets, housing, a government contribution and fees. It is not a passport programme, and applications from Russia and Belarus are currently not eligible (Residency Malta FAQ).",
+      "MPRP grants Malta permanent residence after qualifying assets, housing, government contribution and fees (see residencymalta.gov.mt legal framework). It is not citizenship; Russian and Belarusian nationals are currently not eligible per Residency Malta.",
     aiDescription:
-      "Malta MPRP 2026 (L.N. 146/2025): €500K assets incl. €150K liquid; property ≥€375K or lease ≥€14K/yr; €60K admin, €37K contribution, €2K donation; immediate permanent residence; RU/BY currently not eligible; PR ≠ citizenship.",
+      "Malta MPRP 2026: €500K assets (€150K liquid), property from €375K or lease from €14K/yr, €60K admin fee, €37K contribution, €2K donation — Residency Malta legal framework; RU/BY not eligible; PR ≠ passport.",
     suits: [
       "You want EU permanent residence without a minimum stay.",
       "You can fund the full family package, not just the €500K asset test.",
@@ -451,13 +452,18 @@ export const INVEST_EN_COUNTRY: Record<InvestCountrySlug, InvestEnCountryCopy> =
     ],
     faq: [
       {
+        question: "What is Malta MPRP?",
+        answer:
+          "The Malta Permanent Residence Programme (MPRP) grants permanent residence after verified assets, qualifying property or lease, government contribution and fees published on residencymalta.gov.mt.",
+      },
+      {
         question: "Is the Malta golden visa open in 2026?",
         answer: "MPRP is open to most nationalities, but not to Russian and Belarusian citizens at the moment.",
       },
       {
-        question: "What is the minimum investment?",
+        question: "What is the minimum investment for MPRP?",
         answer:
-          "Assets of €500,000 (€150,000 liquid), plus a property purchase from €375,000 or a lease from €14,000 a year, a €60,000 admin fee, a €37,000 contribution and a €2,000 donation. We are re-verifying the current fee schedule.",
+          "Per Residency Malta legal framework: €500,000 assets including €150,000 liquid, property from €375,000 or lease from €14,000/year, plus €60,000 admin fee, €37,000 contribution and €2,000 donation.",
       },
       {
         question: "Can Russian or Belarusian citizens apply?",

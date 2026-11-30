@@ -130,6 +130,13 @@ export function digestPagePath(topic: NewsTopicConfig): string {
 }
 
 export function buildProgramQuickAnswer(program: ProgramDetail, topic: NewsTopicConfig): string {
+  if (program.slug === "cyprus-family-reunification") {
+    return [
+      "Воссоединение семьи на Кипре (Migration Department): присоединение к супругу, ребёнку или другому иждивенцу, когда спонсор уже имеет легальный residence permit. Подача в CRMD (Никосия); нужны документы о родстве, страховка, подтверждение жилья и содержания спонсора.",
+      "Кипрский ВНЖ не равен безвизовому Шенгену — для поездок по ЕС нужна отдельная шенгенская виза.",
+      "Подробный чек-лист и ссылки — в блоке «Воссоединение семьи» на этой странице; сверяйте gov.cy/mip-md.",
+    ].join(" ");
+  }
   if (program.slug === "norway-family-reunification") {
     return [
       "Воссоединение семьи в Норвегии (UDI family immigration): присоединение к супругу, партнёру, ребёнку или другому родственнику, который уже легально живёт в Норвегии. Категория заявителя и страна паспорта определяют, нужен residence permit или схема регистрации.",
@@ -220,6 +227,32 @@ export function buildProgramFaq(program: ProgramDetail, topic: NewsTopicConfig):
         "Fast-track — схема SIRI для работодателей, сертифицированных SIRI: заявление обычно подаёт работодатель. Pay limit track требует годовую зарплату не ниже DKK 552 000 (уровень 2026), как в Pay Limit Scheme; supplementary pay limit track — от DKK 446 000. Обычное рассмотрение pay limit track — 1 месяц, до 2 месяцев при запросе дополнительных сведений; supplementary track — обычно 2 месяца, до 4. Сбор DKK 6 810. Отдельная карточка Fast-track на Emigro.",
     };
     return [fastTrack, ...items].slice(0, 7);
+  }
+
+  if (program.slug === "cyprus-family-reunification") {
+    const cyprusFamily: FaqItem[] = [
+      {
+        question: "Кто может подать на воссоединение семьи на Кипре?",
+        answer:
+          "Иждивенцы (супруг, дети и другие категории по правилам CRMD), когда спонсор легально проживает на Кипре. Точные категории родства — на портале Migration Department (gov.cy/mip-md).",
+      },
+      {
+        question: "Какие документы нужны для воссоединения семьи на Кипре?",
+        answer:
+          "Паспорт, документ о родстве, справка о несудимости, медстраховка, подтверждение легального статуса спонсора и жилья. Списки различаются по категории — сверяйте CRMD до подачи.",
+      },
+      {
+        question: "Это тот же маршрут, что Digital Nomad или Category F?",
+        answer:
+          "Нет. Family reunification — отдельная программа для иждивенцев резидента. Digital Nomad и Category F оформляют самого заявителя, а не присоединение к уже живущему родственнику.",
+      },
+      {
+        question: "Даёт ли кипрский ВНЖ через семью право ездить в Шенген?",
+        answer:
+          "Нет. Кипрский residence permit не заменяет шенгенскую визу — для поездок по Шенгену нужна отдельная виза, если это требуется вашему паспорту.",
+      },
+    ];
+    return [...cyprusFamily, ...items].slice(0, 8);
   }
 
   if (program.slug === "norway-family-reunification") {

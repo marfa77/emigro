@@ -25,12 +25,13 @@ import { previewHubNotes, SATELLITE_HUB_FEED_PREVIEW_LIMIT, SATELLITE_HUB_GUIDE_
 
 export const revalidate = 300;
 
+const HUB_TITLE = "Милан 2026: Carta Blu UE, permesso, практика";
 const HUB_DESCRIPTION =
-  "Практические заметки для русскоязычных релокантов в Италии (Milano и север, включая Como): codice fiscale, permesso / Questura, аренда, SSN, банки. Короткие ответы, FAQ и официальные ссылки — не юридическая консультация.";
+  "Milano 2026: Carta Blu UE e asseverazione, permesso di soggiorno, codice fiscale, банки и транспорт ATM. Гайды Emigro для релокантов RU/BY/UA/KZ — не юридическая консультация.";
 
 export const metadata: Metadata = withSatelliteAiMetadata(
   {
-    title: ITALY_SATELLITE.title,
+    title: HUB_TITLE,
     description: fitMetaDescription(HUB_DESCRIPTION),
     keywords: [
       "Италия",
@@ -45,7 +46,7 @@ export const metadata: Metadata = withSatelliteAiMetadata(
       languages: { "ru-RU": italySatelliteUrl("/"), ru: italySatelliteUrl("/"), "x-default": italySatelliteUrl("/") },
     },
     openGraph: {
-      title: ITALY_SATELLITE.title,
+      title: HUB_TITLE,
       description: fitMetaDescription(HUB_DESCRIPTION),
       url: italySatelliteUrl("/"),
       siteName: "Emigro Italy",
@@ -55,7 +56,7 @@ export const metadata: Metadata = withSatelliteAiMetadata(
     },
     twitter: {
       card: "summary_large_image",
-      title: ITALY_SATELLITE.title,
+      title: HUB_TITLE,
       description: fitMetaDescription(HUB_DESCRIPTION),
       images: [socialImageMetadata(DEFAULT_OG_IMAGE, ITALY_SATELLITE.title).url],
     },
@@ -122,6 +123,46 @@ export default async function ItalySatelliteHomePage() {
       </section>
       <h1 className={`${heroTitle} leading-tight text-slate-900`}>{ITALY_SATELLITE.title}</h1>
       <p className="mt-4 text-lg leading-relaxed text-slate-700">{ITALY_SATELLITE.tagline}</p>
+
+      <section className="mt-8 rounded-2xl border border-indigo-200 bg-indigo-50/50 p-6">
+        <h2 className="text-xl font-semibold text-slate-950">Carta Blu UE a Milano e permesso</h2>
+        <p className="mt-3 text-sm leading-relaxed text-slate-800">
+          La <strong>Carta Blu UE</strong> è un permesso di soggiorno per lavoratori extracomunitari
+          altamente qualificati (<strong>art. 27-quater TUI</strong>), con nulla osta e{" "}
+          <strong>Sportello Unico Immigrazione (SUI)</strong> — non va confusa col permesso UE di lungo
+          periodo (codice Poste 09). Dopo il visto D: kit postale Poste, stato pratica su{" "}
+          <a
+            href="https://portaleimmigrazione.it/"
+            className="font-medium text-corridor-800 underline"
+            rel="noopener noreferrer"
+          >
+            portaleimmigrazione.it
+          </a>
+          , convocazione Questura Milano.
+        </p>
+        <ul className="mt-4 list-disc space-y-1 pl-5 text-sm text-slate-800">
+          <li>
+            Sintesi ufficiale:{" "}
+            <a
+              href="https://integrazionemigranti.gov.it/it-it/Ricerca-news/Dettaglio-news/id/1978/Cose-e-come-si-richiede-la-carta-blue-Ue"
+              className="text-corridor-800 underline"
+              rel="noopener noreferrer"
+            >
+              Cos’è la Carta Blu UE
+            </a>
+          </li>
+          <li>
+            <Link href="/notes/permesso-questura-milano-2026" className="font-medium text-corridor-800 underline">
+              Permesso e Questura Milano — гайд Emigro
+            </Link>
+          </li>
+          <li>
+            <Link href="/notes/portale-immigrazione-digitale-milano-2026" className="font-medium text-corridor-800 underline">
+              Portale Immigrazione: kit e stato pratica
+            </Link>
+          </li>
+        </ul>
+      </section>
 
       <SatelliteHubDepth
         countryKey="italy"

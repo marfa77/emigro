@@ -84,6 +84,19 @@ const bodySections: NoteBodySection[] = [
     ],
   },
   {
+    heading: "Zone ATM Milano: Mi1–Mi9 e tariffe (STIBM)",
+    section_kind: "official",
+    paragraphs: [
+      "Il sistema **STIBM** divide l’area metropolitana in **zone Mi1–Mi9**. L’**abbonamento urbano** copre di solito **Mi1–Mi3** (Milano e comuni limitrofi della prima corona). Verso **Monza, Como, Rho, Assago** servono zone aggiuntive o titoli Trenord — verificare prima di partire.",
+      "Tariffe aggiornate: pagina **Tipologie abbonamenti** su [atm.it](https://www.atm.it/it/ViaggiaConNoi/Abbonamenti/Pagine/Tipologie.aspx) e [PDF TARIFFE ATM](https://www.atm.it/it/ViaggiaConNoi/Documents/TARIFFE%20ATM.pdf). L’**abbonamento integrato Trenord–ATM** vale quando il percorso resta entro le zone acquistate.",
+      "**Milano a zone** nel senso pratico: abitare in **Mi1–Mi3** permette metro + tram + bus ATM senza integrazione; spostarsi oltre Mi3 almeno una volta al giorno richiede calcolo zone o abbonamento esteso.",
+    ],
+    bullets: [
+      "Calcolatore tariffa: [atm.it — Calcolatore](https://www.atm.it/it/ViaggiaConNoi/Tariffe/Pagine/CalcolatoreTariffa.aspx).",
+      "App ATM Milano per titoli digitali: [atmmilano.it](https://www.atmmilano.it/it).",
+    ],
+  },
+  {
     heading: "Официально: метро, трамвай и автобус ATM в первые два месяца",
     section_kind: "official",
     paragraphs: [
@@ -248,6 +261,14 @@ const keyTakeaways = [
 
 const faq: CommunityNoteFaq[] = [
   {
+    q: "Quali sono le zone ATM Milano (Mi1–Mi9)?",
+    a: "Mi1–Mi3 coprono Milano e comuni vicini (abbonamento urbano). Mi4–Mi9 estendono STIBM verso comuni della cintura e FNM/Trenord. Prima di un viaggio a Como o Monza aprite il calcolatore tariffe su atm.it.",
+  },
+  {
+    q: "Dove trovo atm milano tariffe 2026?",
+    a: "Sulle pagine ufficiali atm.it: Tipologie abbonamenti e PDF TARIFFE ATM. Le cifre cambiano — questa guida non fissa euro al giorno della lettura.",
+  },
+  {
     q: "Можно ли жить в Милане без машины?",
     a: "По правилам сеть ATM и тариф STIBM покрывают город и ближайшую зону метро. На практике большинство приезжих первые один–два месяца ездят на метро, трамвае и Trenord. Машина становится вариантом ближе к 4–6-му месяцу.",
   },
@@ -276,9 +297,9 @@ export const TRANSPORT_MILANO_GUIDE = {
   title: "Транспорт Милана в 2026: метро ATM, Trenord до Комо и права",
   excerpt:
     "Метро и трамвай ATM в Милане в 2026 году: зоны STIBM Mi1–Mi3, приложение, аэропорты Мальпенса и Линате, поезд Trenord в Комо и Монцу. Сначала без машины. Дальше права через MIT, зона центра и прокат. Вилка тарифа и ссылка на atm.it.",
-  seo_title: "Транспорт Милана 2026: ATM, Trenord, Комо",
+  seo_title: "ATM Milano 2026: zone Mi1–Mi9 e tariffe",
   seo_description:
-    "Метро ATM и Trenord в Милане, 2026: зоны Mi1–Mi3, Мальпенса, Линате, Комо и Монца. Сначала без машины. Права MIT и зона центра к 4–6 месяцу. Тариф на atm.it.",
+    "Zone ATM Milano Mi1–Mi9, abbonamento Mi1–Mi3, Trenord Malpensa e tariffe su atm.it. Guida Emigro per la metro.",
   quick_answer:
     "В Италии, в Милане, первые один–два месяца можно жить без машины: метро M1–M5, трамвай и автобус везёт ATM, городской проездной покрывает зоны STIBM Mi1–Mi3, а цену смотрите на сайте ATM (мягкая вилка около €35–42 в месяц, точную цифру на 2026 год эта заметка не фиксирует). Из Мальпенсы едут Malpensa Express и дальше на метро, из Линате — автобус или трамвай, а Trenord везёт в Монцу и Комо: городской билет пригород не всегда покрывает, зоны считают в калькуляторе ATM. К 4–6-му месяцу часть людей берёт машину, и тогда нужны права через министерство MIT, страховка и учёт зоны Area C, а тарифы Лиссабона и Порту сюда не переносятся.",
   body_sections: bodySections,

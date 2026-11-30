@@ -134,9 +134,9 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
       "digital nomad виза европа 2026 доход налоги пмж",
       "какие digital nomad визы ведут к пмж",
     ],
-    seoTitle: "Digital Nomad виза Европы 2027: доход, налоги, ПМЖ",
+    seoTitle: "DN Европа 2026: налоги Италии, визы, ФЛП IT",
     seoDescription:
-      "11 DN виз Европы 2026: PT D8 €3 680, ES ≈ €2.442/мес (200% SMI), IT, HR 0% на зарубежный доход. Семья, ПМЖ, RU/BY/UA/KZ.",
+      "Digital nomad Европа 2026: налоги Италии, регистрация ФЛП IT, PT D8 vs ES teletrabajo. Сравнение порогов — RU/BY/UA/KZ.",
   },
   // —— Germany ——
   {
@@ -663,9 +663,9 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
       "внж кипр для супруга спонсор 2 года",
       "кипр внж не шенген семья",
     ],
-    seoTitle: "Воссоединение семьи Кипр 2027 — FR / MD",
+    seoTitle: "Воссоединение семьи Кипр 2026 — документы",
     seoDescription:
-      "Кипр FR 2026: спонсор обычно ≥2 года ВНЖ, супруг 21+, брак ≥1 год; подача Migration Department (Никосия). ВНЖ CY ≠ Шенген. Emigro + gov.cy.",
+      "Воссоединение семьи на Кипре: спонсор с ВНЖ, документы CRMD, подача Migration Department. ВНЖ Кипра ≠ Шенген. Emigro + gov.cy.",
   },
   {
     path: "/ru/guides/vnj-kipr-2026-digital-nomad-fip-non-dom",
@@ -1050,9 +1050,9 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
       "BLS Bogotá visa nacional España",
       "hub Colombia Emigro España",
     ],
-    seoTitle: "Colombia → España 2027",
+    seoTitle: "Visado España para colombianos 2026",
     seoDescription:
-      "Hub Colombia→España: nómada, no lucrativa, BLS/consulado, nacionalidad ~2 años.",
+      "¿Colombianos necesitan visado Schengen? Turismo 90/180 vs visado nacional: nómada, NL y BLS Bogotá. Fuentes oficiales UE y consulado.",
   },
   {
     path: "/es/chile",

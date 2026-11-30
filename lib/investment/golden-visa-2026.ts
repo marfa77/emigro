@@ -4,7 +4,7 @@
  * `verify: true` = not yet checked by a human against the official text → «уточняется» badge.
  */
 
-export const GOLDEN_VISA_LAST_CHECKED = "2026-10-14";
+export const GOLDEN_VISA_LAST_CHECKED = "2026-11-30";
 
 export const INVEST_COUNTRY_SLUGS = [
   "portugal",
@@ -259,8 +259,7 @@ export const GOLDEN_VISA_ROWS: readonly GoldenVisaRow[] = [
     },
     routes: {
       ru: "Покупка жилья от €375 тыс. или аренда от €14 тыс./год + admin €60 тыс. + contribution €37 тыс. + donation €2 тыс. (L.N. 146/2025)",
-      en: "Property purchase from €375K or lease from €14K/yr + €60K admin + €37K contribution + €2K donation (L.N. 146/2025)",
-      verify: true,
+      en: "Property purchase from €375K or lease from €14K/yr + €60K admin + €37K contribution + €2K donation (Residency Malta legal framework)",
     },
     citizenship: {
       ru: "ПМЖ ≠ паспорт: натурализация требует реального проживания",
