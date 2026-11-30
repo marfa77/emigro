@@ -27,6 +27,11 @@ export const NEWS_SEO_OVERRIDES: Partial<
     seo_description:
       "BrainRocket сворачивает офисы в Лимассоле: сотрудникам предложили релокацию за границу, а не возврат на Кипр. Что это значит для tech-рынка острова.",
   },
+  "austria-story-2026-10-30-1u0tsy": {
+    seo_title: "Соцжильё в Австрии 2026: кто может подать",
+    seo_description:
+      "Муниципальное соцжильё (Sozialwohnung) в Австрии: кто претендует, как считают доход и чем отличаются регионы. Не частная аренда — проверьте местное Bauamt.",
+  },
 };
 
 export function applyNewsSeoOverrides<T extends Pick<NewsDigest, "slug" | "seo_title" | "seo_description">>(

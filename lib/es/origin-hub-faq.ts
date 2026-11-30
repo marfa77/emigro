@@ -57,10 +57,24 @@ const ORIGIN: Record<EsOriginIso, OriginFaqCopy> = {
 /** Visible FAQ for LATAM origin hubs — must stay ≥5 Qs for FAQPage. */
 export function buildEsOriginHubFaq(iso: EsOriginIso): FaqItem[] {
   const o = ORIGIN[iso];
-  return [
+  const shortStayQ =
+    iso === "CO"
+      ? "¿Los colombianos necesitan visado para viajar a España?"
+      : `¿Puedo vivir en España como turista con pasaporte de ${o.country}?`;
+  const shortStayA =
+    iso === "CO"
+      ? `${o.shortStay} Para turismo corto en Schengen suele bastar el pasaporte (90/180). Residencia exige visado nacional: nómada, no lucrativa, trabajo o reagrupación — no turista→padrón.`
+      : `${o.shortStay} Residencia exige nómada digital, no lucrativa, trabajo, estudios o reagrupación. Emigro no es un atajo Schengen→padrón.`;
+  const visaNationalQ =
+    iso === "CO" ? "¿Qué visado necesitan los colombianos para residir en España?" : null;
+  const visaNationalA =
+    iso === "CO"
+      ? "Visado nacional (tipo D): teletrabajo / nómada digital, no lucrativa, trabajo, estudios o reagrupación. Trámite en consulado / BLS en Bogotá para el caso inicial de no lucrativa — confirme lista en exteriores.gob.es."
+      : null;
+  const items: FaqItem[] = [
     {
-      question: `¿Puedo vivir en España como turista con pasaporte de ${o.country}?`,
-      answer: `${o.shortStay} Residencia exige nómada digital, no lucrativa, trabajo, estudios o reagrupación. Emigro no es un atajo Schengen→padrón.`,
+      question: shortStayQ,
+      answer: shortStayA,
     },
     {
       question: "¿Cuánto hay que ingresar para nómada digital en 2026?",
@@ -82,4 +96,8 @@ export function buildEsOriginHubFaq(iso: EsOriginIso): FaqItem[] {
         "No. Emigro es navegador y evaluador. Cruce umbrales y citas con BOE, Inclusión, el consulado y un profesional colegiado. Siguiente paso: /es/wizard o Assist.",
     },
   ];
+  if (visaNationalQ && visaNationalA) {
+    items.splice(1, 0, { question: visaNationalQ, answer: visaNationalA });
+  }
+  return items;
 }
