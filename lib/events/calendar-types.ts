@@ -7,6 +7,8 @@ export type CalendarEvent = {
   end_at: string | null;
   location: string;
   address: string | null;
+  lat?: number | null;
+  lng?: number | null;
   maps_url: string | null;
   price_label: string | null;
   source_url: string;

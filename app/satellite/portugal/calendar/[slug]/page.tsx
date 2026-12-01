@@ -58,6 +58,32 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   );
 }
 
+/** Keyless Google Maps embed: coordinates when the source gave them, otherwise the address. */
+function EventMap({ event }: { event: { lat?: number | null; lng?: number | null; address: string | null; location: string; maps_url: string | null } }) {
+  const query = event.lat && event.lng ? `${event.lat},${event.lng}` : event.address || event.location;
+  if (!query || /^porto$/i.test(query.trim())) return null;
+  const src = `https://www.google.com/maps?q=${encodeURIComponent(query)}&hl=ru&z=15&output=embed`;
+  return (
+    <section className="min-w-0 lg:col-start-1" aria-label="Карта">
+      <div className="overflow-hidden rounded-3xl border border-granite-100 bg-granite-50">
+        <iframe
+          src={src}
+          title={`Карта: ${event.location}`}
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+          className="block aspect-[16/10] w-full sm:aspect-[16/8]"
+        />
+      </div>
+      <a
+        href={event.maps_url || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`}
+        className="mt-2 inline-flex min-h-[40px] items-center text-sm font-medium text-azulejo-600 hover:text-azulejo-700"
+      >
+        Открыть маршрут в Google Maps
+      </a>
+    </section>
+  );
+}
+
 export default async function PortugalEventPage({ params }: Params) {
   const event = await getPortugalEvent(params.slug);
   if (!event) notFound();
@@ -128,7 +154,7 @@ export default async function PortugalEventPage({ params }: Params) {
           {blurb ? <p className="mt-6 max-w-2xl text-[17px] leading-[1.7] text-granite-700">{blurb}</p> : null}
         </article>
 
-        <aside className="rounded-3xl border border-granite-100 bg-white p-6 lg:sticky lg:top-6">
+        <aside className="rounded-3xl border border-granite-100 bg-white p-6 lg:sticky lg:top-6 lg:col-start-2 lg:row-span-2 lg:row-start-1">
           <div className="flex items-end gap-4">
             <span className="font-cal-display text-6xl font-bold leading-none text-azulejo-600">{dayNumber}</span>
             <span className="pb-1">
@@ -190,6 +216,7 @@ export default async function PortugalEventPage({ params }: Params) {
             ) : null}
           </div>
         </aside>
+        <EventMap event={event} />
       </div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
     </main>

@@ -51,6 +51,8 @@ export type CalendarEvent = {
   end_at: string | null;
   location: string;
   address: string | null;
+  lat?: number | null;
+  lng?: number | null;
   maps_url: string | null;
   price_label: string | null;
   source_url: string;
@@ -64,7 +66,7 @@ export type CalendarEvent = {
 };
 
 const COLUMNS =
-  "slug,title,theme,city,tags,start_at,end_at,location,address,maps_url,price_label,source_url,image_url,cover_url,source_id,organizer,telegram_message_id,description";
+  "slug,title,theme,city,tags,start_at,end_at,location,address,lat,lng,maps_url,price_label,source_url,image_url,cover_url,source_id,organizer,telegram_message_id,description";
 
 function client() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
