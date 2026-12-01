@@ -1,11 +1,11 @@
 ---
 slug: grazhdanstvo-germaniya-polsha-2026
 title: "Гражданство Германии и Польши 2027: StAG, Karta Polaka, сроки и двойной паспорт"
-seo_title: "Гражданство Германии и Польши 2027 — StAG, Karta Polaka, B1"
-seo_description: "Гражданство DE/PL 2027: StAG 5 лет + dual DE; PL 1 год на ПМЖ по Karcie Polaka, 3 года на ПМЖ (ст. 30), 10 лет стандарт, B1."
-excerpt: "StAG: 5 лет + dual со стороны DE. Польша: 3 года на уже полученном ПМЖ (ст. 30), не «3 года с прилёта»; Karta Polaka — отдельный трек."
+seo_title: "Гражданство DE/PL 2026 — StAG 5 лет, без turbo 3 года; Karta Polaka"
+seo_description: "DE: StAG 5 лет + B1 + dual (turbo 3 года при C1 отменено с 30.10.2025). PL: 1 год на ПМЖ по Karcie Polaka; ст. 30 — 3 года на ПМЖ; 10 лет стандарт."
+excerpt: "StAG: 5 лет + dual со стороны DE; ускорение до 3 лет при C1 снято с 30.10.2025. Польша: 3 года на уже полученном ПМЖ (ст. 30); Karta Polaka — отдельный трек."
 quick_answer: |-
-  Германия после реформы StAG 2024: 5 лет легального проживания, немецкий B1 и тест на гражданство. Ускорение до 3 лет возможно при C1 и интеграции. Двойное гражданство с РФ со стороны Германии разрешено.
+  Германия после реформы StAG 2024: 5 лет легального проживания, немецкий B1 и тест на гражданство. Ускорение до 3 лет при C1/«особых достижениях» (§ 10 Abs. 3) отменено с 30.10.2025 (BGBl. 2025 I Nr. 256). Двойное гражданство с РФ со стороны Германии разрешено. Брак с гражданином DE — отдельный трек § 9 (часто 3 года).
 
   Польша: 1 год на ПМЖ по Карте поляка; 3 года на ПМЖ — общее упрощённое без карты; стандарт — 10 лет. Брак с гражданином Польши — 3+ года брака и 2 года на ПМЖ. Нужен польский B1. Польша обычно не требует отказа от другого паспорта.
 corridor_slugs: [ru-speaking-to-germany, ru-speaking-to-poland]
@@ -25,9 +25,11 @@ official_sources:
     label: gov.pl — гражданство PL
   - url: https://www.gov.pl/web/diplomacy/karta-polaka
     label: gov.pl — Karta Polaka
+  - url: https://www.recht.bund.de/bgbl/1/2025/256/regelungstext.pdf?__blob=publicationFile
+    label: BGBl. 2025 I Nr. 256 — Streichung § 10 Abs. 3 StAG
 estimated_minutes: 18
 date_published: 2026-07-01
-date_modified: 2026-09-19
+date_modified: 2026-11-30
 ---
 
 ## Зачем отдельный гайд по гражданству DE + PL
@@ -38,7 +40,7 @@ Pillar-гайды Emigro фокусируются на **ВНЖ**. Но запр
 
 Подробнее по ВНЖ: [Германия 2026](/ru/guides/vnj-germaniya-2026) · [Польша 2026](/ru/guides/vnj-polsha-2026) · [PT vs ES гражданство](/ru/guides/grazhdanstvo-portugaliya-ispaniya-2026).
 
-> **Nota Emigro (fact-check, сентябрь 2026).** **OK:** StAG с **27.06.2024** — **5 лет** + dual со стороны DE; ускорение **3 года** при C1/интеграции — не автомат. Einbürgerungstest **33 из 310**. PL: стандарт **10 лет**; ст. 30 — **3 года уже на pobyt stały** (часто ~5 до ПМЖ + 3, не «3 года с прилёта»); Karta Polaka — **1 год на ПМЖ**, отдельный трек. Dual PL обычно допускается; РФ dual не признаёт. **Soft:** «РФ — нет» в таблице = право РФ, не отказ Польши. Prep: [Leben in Deutschland на UniPrep2Go](https://uniprep2go.study/mock-exams/leben-in-deutschland-readiness-check?utm_source=emigro&utm_medium=guide&utm_campaign=citizenship_de_pl) · [DTZ B1 на Prep2Go](https://www.prep2go.study/dtz-b1-mock-test?utm_source=emigro&utm_medium=guide&utm_campaign=citizenship_de_pl).
+> **Nota Emigro (fact-check, 30.11.2026).** **Fixed:** ускорение **3 года** при C1/«особых интеграционных достижениях» (§ 10 Abs. 3 StAG) **отменено с 30.10.2025** — [BGBl. 2025 I Nr. 256](https://www.recht.bund.de/bgbl/1/2025/256/regelungstext.pdf?__blob=publicationFile); Anspruchseinbürgerung снова минимум **5 лет** ([§ 10 Abs. 1](https://www.gesetze-im-internet.de/stag/__10.html)). **OK:** dual со стороны DE с **27.06.2024**; Einbürgerungstest **33 из 310**; брак с гражданином DE — отдельный § 9 (часто **3 года**). PL: стандарт **10 лет**; ст. 30 — **3 года уже на pobyt stały** (часто ~5 до ПМЖ + 3, не «3 года с прилёта»); Karta Polaka — **1 год на ПМЖ**, отдельный трек. Dual PL обычно допускается; РФ dual не признаёт. **Soft:** «РФ — нет» в таблице = право РФ, не отказ Польши. Prep: [Leben in Deutschland на UniPrep2Go](https://uniprep2go.study/mock-exams/leben-in-deutschland-readiness-check?utm_source=emigro&utm_medium=guide&utm_campaign=citizenship_de_pl) · [DTZ B1 на Prep2Go](https://www.prep2go.study/dtz-b1-mock-test?utm_source=emigro&utm_medium=guide&utm_campaign=citizenship_de_pl).
 
 ---
 
@@ -46,8 +48,8 @@ Pillar-гайды Emigro фокусируются на **ВНЖ**. Но запр
 
 | Критерий | Германия | Польша |
 |----------|----------|--------|
-| **Стандартный срок** | **5 лет** legal residence (StAG 2024) | **10 лет** legal stay + ПМЖ (основной путь) |
-| **Ускорение / упрощение** | **3 года** при C1 + интеграции | **Karta Polaka** — **1 год** на ПМЖ; **ст. 30** — **3 года** на ПМЖ **без** Karty Polaka |
+| **Стандартный срок** | **5 лет** legal residence (StAG 2024; turbo 3y отменён 30.10.2025) | **10 лет** legal stay + ПМЖ (основной путь) |
+| **Ускорение / упрощение** | Только отдельные треки (напр. брак § 9); **не** C1→3 года | **Karta Polaka** — **1 год** на ПМЖ; **ст. 30** — **3 года** на ПМЖ **без** Karty Polaka |
 | **ПМЖ до подачи** | Не обязателен (но часто есть) | ПМЖ (pobyt stały) — один из путей |
 | **Язык** | **B1** немецкий (+ Einbürgerungstest) | **B1** польский (państwowy) |
 | **Двойное гражданство с РФ** | **Да** (с 2024) | **Да** (PL разрешает; РФ — нет) |
@@ -62,13 +64,13 @@ Pillar-гайды Emigro фокусируются на **ВНЖ**. Но запр
 
 ### Что изменилось
 
-| Было | Стало (2024+) |
-|------|---------------|
-| 8 лет проживания | **5 лет** |
-| Отказ от иностранного гражданства | **Dual citizenship разрешён** |
-| Ускорение 6–8 лет | **3 года** при «особых интеграционных достижениях» |
+| Было | Стало |
+|------|--------|
+| 8 лет проживания | **5 лет** (с **27.06.2024**) |
+| Отказ от иностранного гражданства | **Dual citizenship разрешён** (с 2024) |
+| Ускорение 6–8 лет → кратко **3 года** при C1/интеграции (2024–2025) | **§ 10 Abs. 3 отменён с 30.10.2025** — снова единый минимум **5 лет** для Anspruchseinbürgerung |
 
-*Источник: [StAG](https://www.gesetze-im-internet.de/stag/), [BAMF](https://www.bamf.de/).*
+*Источник: [StAG § 10](https://www.gesetze-im-internet.de/stag/__10.html), [BGBl. 2025 I Nr. 256](https://www.recht.bund.de/bgbl/1/2025/256/regelungstext.pdf?__blob=publicationFile), [BAMF](https://www.bamf.de/).*
 
 ### Кто может подать (стандартный маршрут)
 
@@ -83,15 +85,11 @@ Pillar-гайды Emigro фокусируются на **ВНЖ**. Но запр
 
 Практика civics: [Leben in Deutschland mock на UniPrep2Go](https://uniprep2go.study/mock-exams/leben-in-deutschland-readiness-check?utm_source=emigro&utm_medium=guide&utm_campaign=citizenship_de_pl) · [German A2 Anki (RU)](https://uniprep2go.study/decks/german-a2-for-russian-speakers-anki-deck?utm_source=emigro&utm_medium=guide&utm_campaign=citizenship_de_pl) · [DTZ B1 mock на Prep2Go](https://www.prep2go.study/dtz-b1-mock-test?utm_source=emigro&utm_medium=guide&utm_campaign=citizenship_de_pl).
 
-### Ускоренная натурализация: 3 года
+### Бывшее ускорение до 3 лет (отменено)
 
-Доступна при **особых интеграционных достижениях**, например:
-- **C1** немецкий (вместо B1)
-- Волонтёрство / общественная деятельность
-- Профессиональные достижения (признание, STEM)
-- Семья с детьми в немецкой школе
+С **27.06.2024** по **29.10.2025** § 10 Abs. 3 StAG позволял Anspruchseinbürgerung уже после **3 лет** при «особых интеграционных достижениях» (часто C1 + волонтёрство/школа/карьера). Закон от **27.10.2025** ([BGBl. 2025 I Nr. 256](https://www.recht.bund.de/bgbl/1/2025/256/regelungstext.pdf?__blob=publicationFile)) **стрихнул** этот абзац: с **30.10.2025** для обычной Anspruchseinbürgerung снова минимум **5 лет**.
 
-Критерии **субъективны** — Einbürgerungsbehörde оценивает кейс индивидуально. Не гарантия, а возможность.
+C1 и сильная интеграция по-прежнему помогают на практике (язык, трудоустройство, Ermessen в сложных кейсах), но **не дают** общего права подать на 3-м году по отменённому § 10 Abs. 3. Отдельный трек супруга/партнёра гражданина DE (§ 9) — не путать с turbo.
 
 ### Документы на подачу (типовой пакет DE)
 
@@ -188,7 +186,7 @@ Pillar-гайды Emigro фокусируются на **ВНЖ**. Но запр
 Год 5–6: рассмотрение 8–24 мес.
 ```
 
-**Ускорение:** при C1 + волонтёрстве — подача на **3-м году**.
+**Не планируйте «turbo 3 года»:** с 30.10.2025 стандартная Anspruchseinbürgerung — с **5-го года** (плюс язык/тест/доход).
 
 ### Польша (work permit, приезд 2026)
 
@@ -234,9 +232,9 @@ Pillar-гайды Emigro фокусируются на **ВНЖ**. Но запр
 
 ## FAQ
 
-### Можно ли «ускорить» до 3 лет в Германии без C1?
+### Можно ли «ускорить» до 3 лет в Германии при C1?
 
-Нет — **C1 или эквivalent «особых достижений»** обязателен для 3-летнего маршрута. Стандарт — **5 лет + B1**.
+**Нет** для обычной Anspruchseinbürgerung: § 10 Abs. 3 (turbo 3 года) **отменён с 30.10.2025**. Стандарт — **5 лет + B1** (+ тест, самообеспечение). Брак с гражданином DE — отдельный § 9.
 
 ### Karta Polaka — могу ли получить без польских корней?
 
@@ -273,6 +271,12 @@ Pillar-гайды Emigro фокусируются на **ВНЖ**. Но запр
 - **[Karta Polaka](https://www.gov.pl/web/diplomacy/karta-polaka)** — карта поляка
 
 ---
+
+## Коротко для проверки маршрута
+
+- DE: **5 лет** legal residence + **B1** + Einbürgerungstest; dual со стороны DE с 2024; **turbo 3 года при C1 отменено** с 30.10.2025.
+- PL: Karta Polaka → **1 год на ПМЖ**; ст. 30 без карты → **3 года уже на ПМЖ**; стандарт **10 лет** + B1.
+- Wizard: [/ru/wizard](/ru/wizard) · коридоры [/ru/germany](/ru/germany) · [/ru/poland](/ru/poland).
 
 ## Emigro wizard
 

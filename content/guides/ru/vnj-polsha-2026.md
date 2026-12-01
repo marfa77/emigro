@@ -2,7 +2,7 @@
 slug: vnj-polsha-2026
 title: "ВНЖ Польша 2027: work permit, Blue Card и B2B для RU/UA/BY/KZ"
 seo_title: "ВНЖ Польша 2027 — work permit, Blue Card, сроки"
-seo_description: "ВНЖ Польша 2026 для RU/UA/BY/KZ: Type A от PLN 4 806, Blue Card PLN 13 355,34/мес, B2B IT. Сроки по этапам: консульство, карта pobytu, Варшава."
+seo_description: "ВНЖ Польша 2026 для RU/UA/BY/KZ: Type A от PLN 4 806, Blue Card PLN 13 355,34/мес, MOS online. Виза D 3–6 мес., карта 6–18 (Варшава 12–18+)."
 excerpt: "Польша — главный коридор для русскоязычных в Центральную Европу: work permit, Blue Card, B2B IT, учёба и воссоединение семьи — с порогами и сроками 2026."
 quick_answer: |-
   Основные маршруты: work permit Type A плюс карта временного пребывания от PLN 4 806 брутто в месяц; EU Blue Card PLN 13 355,34 брутто (150% средней GUS 2025, около €3 110); B2B или zlecenie в IT — ориентир около €2 500, это не закон; учёба от PLN 1 010 в месяц на одного плюс жильё и дорога; семья.
@@ -31,7 +31,7 @@ official_sources:
     label: Ustawa o obywatelstwie polskim — art. 30
 estimated_minutes: 18
 date_published: 2026-06-29
-date_modified: 2026-11-14
+date_modified: 2026-11-30
 ---
 
 ## Кому подходит этот гайд
@@ -40,7 +40,7 @@ date_modified: 2026-11-14
 
 > **Nota Emigro (fact-check, сентябрь 2026).** **OK:** Type A от **PLN 4 806** брутто/мес (мин. зарплата 2026). Blue Card **PLN 13 355,34**/мес = 150% средней GUS 2025 (~€3 110) ([gov.pl](https://www.gov.pl/web/udsc-en/eu-blue-card)). Учёба: **PLN 1 010**/мес на одного + жильё/дорога. B2B «~€2 500» — **рынок, не закон**. Гражданство uznanie: Карта поляка — **1 год на ПМЖ**; 3 года уже на ПМЖ (часто ~**8 лет** от въезда) или **10 лет** легального пребывания + ПМЖ ([Ustawa](https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20230001989)). Dual со стороны PL обычно **не** требует отказа. **Soft:** виза D **3–6 мес**, карта **6–18** (Варшава **12–18+**) — поле.
 
-> **Nota Emigro (обновление, ноябрь 2026).** **Fixed:** с **27.04.2026** заявления на временный ВНЖ, ПМЖ и резидента ЕС подаются **только онлайн через портал MOS**. Сборы: **PLN 340** — временный ВНЖ без работы, **PLN 440** — единое разрешение на проживание и работу, **PLN 100** — выдача карты после положительного решения ([MOS — сборы](https://www.mos.cudzoziemcy.gov.pl/artyku-y/informacje-o-oplatach-oplacie-skarbowej-za-udzielenie-zezwolenia-na-pobyt-oraz-oplacie-za-wydanie-karty-pobytu/)). Прежняя строка «PLN 340 за карту» исправлена.
+> **Nota Emigro (fact-check, 30.11.2026).** **OK:** Type A **PLN 4 806** (Dz.U. 2025 poz. 1242); Blue Card **PLN 13 355,34**/мес / **PLN 160 264,08**/год для заявок 2026 (MOS; 1,5× GUS 2025). **OK / Fixed (ноябрь):** с **27.04.2026** заявления на временный ВНЖ, ПМЖ и резидента ЕС подаются **только онлайн через портал MOS**. Сборы: **PLN 340** — временный ВНЖ без работы, **PLN 440** — единое разрешение на проживание и работу, **PLN 100** — выдача карты после положительного решения ([MOS — сборы](https://www.mos.cudzoziemcy.gov.pl/artyku-y/informacje-o-oplatach-oplacie-skarbowej-za-udzielenie-zezwolenia-na-pobyt-oraz-oplacie-za-wydanie-karty-pobytu/)). Прежняя строка «PLN 340 за карту» исправлена.
 
 Этот гайд — для граждан **России, Украины, Беларуси, Казахстана** и других стран вне EU/EEA, которые рассматривают **легальный pobyt (ВНЖ) в Польше** в 2026 году.
 
@@ -319,6 +319,13 @@ PL — быстрее через work/B2B при оффере; PT D8 — есл�
 - **[Family reunification](https://www.gov.pl/web/udsc-en/temporary-residence-permit-for-family-reunification)** — воссоединение
 
 ---
+
+
+## Коротко для проверки маршрута
+
+- Work Type A: от **PLN 4 806**/мес брутто; Blue Card: **PLN 13 355,34**/мес (≥ **PLN 160 264,08**/год) для заявок 2026.
+- Виза D **3–6 мес.** → карта pobytu **6–18** (Варшава **12–18+**); с 27.04.2026 подача pobytu — **MOS online**.
+- Wizard: [/ru/poland/wizard](/ru/poland/wizard) · хаб [/ru/poland](/ru/poland).
 
 ## Emigro wizard: как использовать гайд
 

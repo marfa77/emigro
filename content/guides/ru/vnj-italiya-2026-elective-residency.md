@@ -5,7 +5,7 @@ seo_title: "ВНЖ Италия 2027 — Elective €31k, Flussi; инвесто
 seo_description: "Elective Residency ~€31k/год без работы в IT. Decreto Flussi — квоты. Investor Visa для РФ/РБ приостановлена (14.07.2023). ПМЖ 5 лет, гражданство 10."
 excerpt: "Два рабочих маршрута для русскоязычных: пассив — Elective, оффер — Decreto Flussi. Investor Visa для паспортов РФ и РБ не вход. Цифры и бюрократия 2026."
 quick_answer: |-
-  Elective Residency — для финансово независимых с пассивным доходом от примерно €31 000 в год (ориентир консульств; официальная формула от assegno sociale — около €30 540+), без права работать в Италии. Digital nomad — формула ~€24 789, консульская практика часто €28–28,5k.
+  Elective Residency — для финансово независимых с пассивным доходом от примерно €31 000 в год (ориентир консульств; официальная формула от assegno sociale — около €30 540+), без права работать в Италии. Digital nomad — формула ~€24 789, консульская практика часто €25,5–28,5k.
 
   Decreto Flussi — ежегодные квоты на рабочие визы. Investor Visa: €250k / €500k / €1M / €2M — **для паспортов РФ и РБ программа приостановлена** (14.07.2023; dual RU/BY — 20.03.2024).
 
@@ -14,8 +14,8 @@ corridor_slugs: [ru-speaking-to-italy]
 topic_keys: [italy, visa, investment]
 tags: [Италия, Elective Residency, Decreto Flussi, ВНЖ, 2026]
 primary_intent: informational
-cta_primary: /ru/wizard
-cta_secondary: /ru/italy
+cta_primary: /ru/italy/wizard
+cta_secondary: /ru/wizard
 official_sources:
   - url: https://vistoperitalia.esteri.it/
     label: Visto per Italia — официальные визы
@@ -27,14 +27,14 @@ official_sources:
     label: Министерство внутренних дел Италии
 estimated_minutes: 19
 date_published: 2026-06-25
-date_modified: 2026-09-19
+date_modified: 2026-11-30
 ---
 
 ## Италия в 2026: три маршрута для русскоязычных
 
 Италия — страна с одной из самых сложных иммиграционных бюрократий в ЕС. Если у вас **пассивный доход** — Elective Residency. Если **оффер** — Decreto Flussi. Если **удалёнка** — отдельный гайд по Digital Nomad, не «ERV с ноутбуком». Investor Visa для паспортов РФ/РБ **не рабочий трек**.
 
-> **Nota Emigro (fact-check, сентябрь 2026).** **OK:** ERV ориентир **€31k**/год (консульства; формула assegno sociale ~**€30 540+**), **без локальной работы**. DN: 3× esenzione ~**€24 789**, практика часто **€28k+**. ПМЖ **5 лет**, гражданство **10 лет**. **Fixed:** Italy Investor Visa **suspended for RU/BY** с **14.07.2023**, dual RU/BY — **20.03.2024** (MAECI) — абзац «для россиян инвестиции возможны» ниже **не актуален**. Суммы программы (€250k/€500k/€1M/€2M) оставляем как справочник, не как оффер. **Soft:** консульства в РФ ограничены; подача через третьи страны — поле. CELI B1 к паспорту: [Prep2Go CELI 2](https://www.prep2go.study/celi-2-mock-test?utm_source=emigro&utm_medium=guide&utm_campaign=prep2go_italy&utm_content=vnj-italiya-2026-elective-residency).
+> **Nota Emigro (fact-check, 30.11.2026).** **OK:** ERV ориентир **€31 000**/год на заявителя (консульские PDF 2026; формула assegno sociale ~**€30 540+**), **без локальной работы**. DN: 3× esenzione ~**€24 789**, консульская практика часто **€25,5–28,5k**. ПМЖ **5 лет**, гражданство **10 лет**. **Fixed:** Italy Investor Visa **suspended for RU/BY** с **14.07.2023**, dual RU/BY — **20.03.2024** (MAECI) — абзац «для россиян инвестиции возможны» ниже **не актуален**. Суммы программы (€250k/€500k/€1M/€2M) оставляем как справочник, не как оффер. **Soft:** консульства в РФ ограничены; подача через третьи страны — поле. CELI B1 к паспорту: [Prep2Go CELI 2](https://www.prep2go.study/celi-2-mock-test?utm_source=emigro&utm_medium=guide&utm_campaign=prep2go_italy&utm_content=vnj-italiya-2026-elective-residency).
 
 Для граждан РФ дополнительный нюанс: консульства Италии в России работают в ограниченном режиме после 2022 года. Подавать удобнее через консульства в Армении, Грузии, Сербии или ОАЭ.
 
@@ -254,4 +254,10 @@ IT — «несезонная» категория с отдельной неб�
 - **Капитал €250 000+ и паспорт не РФ/РБ** → Investor Visa (стартап-трек); **паспорт РФ/РБ — программа приостановлена**
 - **Удалёнщик** → [Digital Nomad Италия](/ru/guides/vnj-italiya-2026-digital-nomad) (~€28k+/год практ.; [integrazionemigranti.gov.it](https://www.integrazionemigranti.gov.it/en-gb/Ricerca-news/Dettaglio-news/id/3835/Who-are-the-digital-nomads-How-can-they-enter-Italy-))
 
-Перейдите к [мастеру Emigro](/ru/wizard), чтобы сравнить итальянский маршрут с другими под ваш профиль, или изучите [страницу коридора Италия](/ru/italy). После прилёта: [первые 30 дней в Италии](/ru/guides/pervye-30-dnej-v-italii-2026).
+## Коротко для проверки маршрута
+
+- Elective: пассив **~€31 000**/год на заявителя, без работы в IT; буфер на счёте — практика консульств.
+- Flussi — квоты + оффер; Investor Visa для паспортов **РФ/РБ приостановлена** (14.07.2023).
+- Wizard: [/ru/italy/wizard](/ru/italy/wizard) · DN: [/ru/guides/vnj-italiya-2026-digital-nomad](/ru/guides/vnj-italiya-2026-digital-nomad) · первые 30 дней: [/ru/guides/pervye-30-dnej-v-italii-2026](/ru/guides/pervye-30-dnej-v-italii-2026).
+
+Перейдите к [мастеру Emigro по Италии](/ru/italy/wizard), чтобы сравнить маршрут с другими под ваш профиль, или к [общему wizard](/ru/wizard). После прилёта: [первые 30 дней в Италии](/ru/guides/pervye-30-dnej-v-italii-2026).
