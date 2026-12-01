@@ -6,10 +6,12 @@ import { EventTypeIcon } from "@/components/satellite/EventTypeIcon";
 import { withSatelliteAiMetadata } from "@/lib/community-notes/seo-page";
 import { displayTags, eventKind, eventMeta, formatClock, formatEventWhen, tagLabel, venueName } from "@/lib/events/calendar-types";
 import { mainSiteUrl, portugalCalendarPath } from "@/lib/satellite/paths";
-import { getPortugalEvent, themeChip } from "@/lib/events/portugal-calendar";
+import { EventPicture } from "@/components/satellite/AzulejoArt";
+import { GoingBlock } from "@/components/satellite/GoingBlock";
+import { calFontClass } from "@/lib/ui/calendar-fonts";
+import { getPortugalEvent } from "@/lib/events/portugal-calendar";
 import { fitMetaDescription, fitSeoTitlePart, socialImageMetadata } from "@/lib/seo";
 import { portugalSatelliteUrl } from "@/lib/site-url";
-import { satelliteMain } from "@/lib/ui/mobile";
 
 export const revalidate = 300;
 
@@ -59,7 +61,6 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 export default async function PortugalEventPage({ params }: Params) {
   const event = await getPortugalEvent(params.slug);
   if (!event) notFound();
-  const when = formatEventWhen(event.start_at, event.end_at);
   const clock = formatClock(event.start_at, event.end_at);
   const blurb =
     event.description && event.description.length > 120 && event.description.trim() !== event.location.trim()
@@ -94,79 +95,107 @@ export default async function PortugalEventPage({ params }: Params) {
       : undefined,
   };
 
+  const kind = eventKind(event);
+  const date = new Date(event.start_at);
+  const fmt = (options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("ru-RU", { timeZone: "Europe/Lisbon", ...options }).format(date);
+  const dayNumber = fmt({ day: "numeric" });
+  const monthName = fmt({ day: "numeric", month: "long" }).replace(/^\d+\s*/, "");
+  const weekdayName = fmt({ weekday: "long" });
+  const free = !!event.price_label && /бесплатно|free|grátis|gratuito/i.test(event.price_label);
+
   return (
-    <main className={`${satelliteMain} overflow-x-clip`}>
-      <p className="text-sm">
-        <Link href={portugalCalendarPath()} className="text-teal-800 underline">
-          К выходным
-        </Link>
-      </p>
-      <p className="mt-4 flex flex-wrap gap-2">
-        {displayTags(event).map((tag) => (
-          <Link
-            key={tag}
-            href={`${portugalCalendarPath()}?tag=${tag}`}
-            className={`rounded-full px-2 py-0.5 text-xs ${themeChip(tag)}`}
-          >
-            {tagLabel(tag)}
-          </Link>
-        ))}
-      </p>
-      <div className="mt-3 flex items-start gap-3">
-        <EventTypeIcon type={eventKind(event)} />
-        <h1 className="break-words text-3xl font-bold tracking-tight">{event.title}</h1>
-      </div>
-      <p className="mt-2 break-words text-lg text-slate-800">{eventMeta(event)}</p>
-      <dl className="mt-4 space-y-2 text-slate-800">
-        <div>
-          <dt className="text-sm text-slate-500">Когда</dt>
-          <dd>{when}{clock ? "" : ". Точный час — на странице билета"}</dd>
-        </div>
-        <div>
-          <dt className="text-sm text-slate-500">Где</dt>
-          <dd>{event.location}</dd>
-        </div>
-        <div>
-          <dt className="text-sm text-slate-500">Цена</dt>
-          <dd>{event.price_label || "На странице организатора"}</dd>
-        </div>
-        {event.organizer && event.organizer !== venueName(event) ? (
-          <div>
-            <dt className="text-sm text-slate-500">Кто ведёт</dt>
-            <dd>{event.organizer}</dd>
+    <main className={`${calFontClass} satellite-main mx-auto min-w-0 max-w-5xl overflow-x-clip px-4 pb-16 pt-6 text-granite-900 sm:pt-10`}>
+      <Link href={portugalCalendarPath()} className="inline-flex min-h-[40px] items-center gap-1 text-sm font-medium text-azulejo-600 hover:text-azulejo-700">
+        <span aria-hidden>‹</span> Все события
+      </Link>
+      <div className="mt-4 grid gap-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
+        <article className="min-w-0">
+          <EventPicture
+            src={event.image_url}
+            seed={event.slug}
+            kind={kind}
+            span={320}
+            className="aspect-[16/10] w-full overflow-hidden rounded-3xl bg-granite-50"
+          />
+          <p className="mt-6 flex flex-wrap gap-2">
+            {displayTags(event).map((tag) => (
+              <Link
+                key={tag}
+                href={`${portugalCalendarPath()}?when=all&tag=${tag}`}
+                className="inline-flex min-h-[32px] items-center rounded-full border border-granite-100 bg-white px-3 text-sm text-granite-700 hover:border-azulejo-200 hover:text-azulejo-700"
+              >
+                <EventTypeIcon type={tag} size="inline" />
+                {tagLabel(tag)}
+              </Link>
+            ))}
+          </p>
+          <h1 className="mt-4 break-words font-cal-display text-3xl font-bold leading-[1.1] tracking-tight sm:text-[44px]">{event.title}</h1>
+          <p className="mt-3 text-lg text-granite-500">{venueName(event)}</p>
+          {blurb ? <p className="mt-6 max-w-2xl text-[17px] leading-[1.7] text-granite-700">{blurb}</p> : null}
+        </article>
+
+        <aside className="rounded-3xl border border-granite-100 bg-white p-6 lg:sticky lg:top-6">
+          <div className="flex items-end gap-4">
+            <span className="font-cal-display text-6xl font-bold leading-none text-azulejo-600">{dayNumber}</span>
+            <span className="pb-1">
+              <span className="block font-semibold">{monthName}</span>
+              <span className="block capitalize text-granite-500">{weekdayName}</span>
+            </span>
           </div>
-        ) : null}
-      </dl>
-      {blurb ? <p className="mt-4 text-slate-700">{blurb}</p> : null}
-      {event.image_url ? (
-        // Organizer photos come from many hosts; the card does not go through the image optimizer.
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={event.image_url} alt="" className="mt-6 aspect-[4/3] w-full rounded-2xl object-cover" />
-      ) : null}
-      <div className="mt-4 flex flex-wrap items-center gap-2">
-        <EventSaveButton slug={event.slug} />
-        <a
-          href={`${portugalCalendarPath(event.slug)}/ics`}
-          className="inline-flex min-h-[44px] items-center rounded-full border border-slate-300 px-3 text-sm text-slate-700"
-        >
-          В календарь телефона
-        </a>
-        {event.maps_url ? (
-          <a href={event.maps_url} className="inline-flex min-h-[44px] items-center rounded-full border border-slate-300 px-3 text-sm text-slate-700">
-            Карта
-          </a>
-        ) : null}
-        <a href={event.source_url} className="inline-flex min-h-[44px] items-center rounded-full bg-slate-900 px-3 text-sm text-white">
-          Страница организатора
-        </a>
-        {event.telegram_message_id ? (
+          <dl className="mt-6 space-y-4 text-[15px]">
+            <div>
+              <dt className="text-sm text-granite-500">Время</dt>
+              <dd className="mt-0.5 font-medium tabular-nums">{clock || "Точный час на странице организатора"}</dd>
+            </div>
+            <div>
+              <dt className="text-sm text-granite-500">Место</dt>
+              <dd className="mt-0.5 font-medium">{event.location}</dd>
+              {event.address && event.address !== event.location ? <dd className="text-granite-500">{event.address}</dd> : null}
+            </div>
+            <div>
+              <dt className="text-sm text-granite-500">Цена</dt>
+              <dd className="mt-0.5">
+                <span className={free ? "rounded-full bg-azulejo-50 px-2.5 py-0.5 font-medium text-azulejo-700" : "font-medium"}>
+                  {event.price_label || "На странице организатора"}
+                </span>
+              </dd>
+            </div>
+            {event.organizer && event.organizer !== venueName(event) ? (
+              <div>
+                <dt className="text-sm text-granite-500">Организатор</dt>
+                <dd className="mt-0.5 font-medium">{event.organizer}</dd>
+              </div>
+            ) : null}
+          </dl>
           <a
-            href={`https://t.me/emigro_portugal/${event.telegram_message_id}`}
-            className="inline-flex min-h-[44px] items-center rounded-full border border-slate-300 px-3 text-sm text-slate-700"
+            href={event.source_url}
+            className="mt-6 flex min-h-[48px] items-center justify-center rounded-full bg-azulejo-600 px-5 font-semibold text-white hover:bg-azulejo-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-azulejo-600"
           >
-            Пост в канале
+            Записаться у организатора
           </a>
-        ) : null}
+          <div className="mt-3 grid grid-cols-2 gap-2">
+            <a
+              href={`${portugalCalendarPath(event.slug)}/ics`}
+              className="flex min-h-[44px] items-center justify-center rounded-full bg-granite-50 px-3 text-sm font-medium text-granite-700 hover:bg-granite-100"
+            >
+              В календарь
+            </a>
+            {event.maps_url ? (
+              <a href={event.maps_url} className="flex min-h-[44px] items-center justify-center rounded-full bg-granite-50 px-3 text-sm font-medium text-granite-700 hover:bg-granite-100">
+                Карта
+              </a>
+            ) : null}
+          </div>
+          <GoingBlock slug={event.slug} />
+          <div className="mt-4 flex items-center justify-between gap-2">
+            <EventSaveButton slug={event.slug} />
+            {event.telegram_message_id ? (
+              <a href={`https://t.me/emigro_portugal/${event.telegram_message_id}`} className="text-sm text-azulejo-600 underline underline-offset-2">
+                Пост в канале
+              </a>
+            ) : null}
+          </div>
+        </aside>
       </div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
     </main>

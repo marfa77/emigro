@@ -10,7 +10,15 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        "cal-display": ["var(--font-cal-display)", "system-ui", "sans-serif"],
+        "cal-body": ["var(--font-cal-body)", "system-ui", "sans-serif"],
+      },
       colors: {
+        /** Porto calendar: cobalt of the tiles, granite of the streets, tram yellow for today. */
+        azulejo: { 50: "#EEF3FB", 100: "#DCE6F6", 200: "#B5C9EC", 500: "#2F63B8", 600: "#1D4E9E", 700: "#173F82", 900: "#0F2A57" },
+        granite: { 50: "#F4F5F7", 100: "#E8EAEE", 300: "#C3C8D0", 500: "#6B7380", 700: "#3B424C", 900: "#1C2026" },
+        eletrico: { 300: "#F8D77A", 400: "#F5C542", 600: "#B88A0B" },
         corridor: {
           50: "#f0f7ff",
           100: "#e0effe",

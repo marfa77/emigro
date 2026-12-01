@@ -130,6 +130,8 @@ export async function listUpcomingOutdoorEvents(): Promise<OutdoorEvent[]> {
       .gte("start_at", from)
       .lte("start_at", until)
       .not("image_url", "is", null)
+      // Hand-picked and aggregator rows are for the site calendar, not the channel.
+      .not("source_id", "in", "(manual,luma,meetup,eventbrite,gancio)")
       .order("start_at", { ascending: true })
       .limit(400);
     if (error || !data) {
