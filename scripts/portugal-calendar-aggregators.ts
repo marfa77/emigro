@@ -9,8 +9,8 @@
  *
  * SYNC (sync-meetup.app) has no public feed: its data sits in a private backend. Skipped.
  *
- * Rows go in without image_url unless --images is passed. The VPS Telegram channel posts
- * any upcoming row with a photo; until it skips aggregator sources, photos stay off.
+ * Photos go to cover_url, which only the site reads. image_url (read by the Telegram channel)
+ * stays empty unless --images is passed, so these rows are never auto-posted.
  *
  *   npx tsx scripts/portugal-calendar-aggregators.ts --dry-run
  *   npx tsx scripts/portugal-calendar-aggregators.ts
@@ -196,15 +196,42 @@ function lisbonToIso(date: string, time: string): string {
   return new Date(guess.getTime() - hours * 3600_000).toISOString();
 }
 
+function serverData(html: string): unknown {
+  const start = html.indexOf("window.__SERVER_DATA__ = ");
+  if (start < 0) return null;
+  const from = start + "window.__SERVER_DATA__ = ".length;
+  // The object is followed by more script on the same tag; walk braces to find where it ends.
+  let depth = 0;
+  let inString = false;
+  for (let i = from; i < html.length; i++) {
+    const ch = html[i];
+    if (inString) {
+      if (ch === "\\") i++;
+      else if (ch === '"') inString = false;
+      continue;
+    }
+    if (ch === '"') inString = true;
+    else if (ch === "{") depth++;
+    else if (ch === "}" && --depth === 0) return JSON.parse(html.slice(from, i + 1));
+  }
+  return null;
+}
+
+/** Eventbrite category pages that carry meetups, nomads and business talks, not tourist shows. */
+const EVENTBRITE_PATHS = ["networking", "digital-nomad", "business--events", "science-and-tech--events"];
+
 async function eventbrite(): Promise<Item[]> {
   const out: Item[] = [];
-  for (let page = 1; page <= 3; page++) {
-    const html = await get(`https://www.eventbrite.com/d/portugal--porto/networking/?page=${page}`);
-    const match = html.match(/window\.__SERVER_DATA__ = ([\s\S]*?);\s*<\/script>/);
-    if (!match) break;
-    const results = (JSON.parse(match[1]!).search_data?.events?.results || []) as EbEvent[];
+  const seen = new Set<string>();
+  for (const path of EVENTBRITE_PATHS) for (let page = 1; page <= 3; page++) {
+    const data = serverData(await get(`https://www.eventbrite.com/d/portugal--porto/${path}/?page=${page}`)) as {
+      search_data?: { events?: { results?: EbEvent[]; pagination?: { page_count?: number } } };
+    } | null;
+    const results = data?.search_data?.events?.results || [];
     if (!results.length) break;
     for (const ev of results) {
+      if (seen.has(ev.eventbrite_event_id)) continue;
+      seen.add(ev.eventbrite_event_id);
       if (ev.is_online_event || ev.is_cancelled) continue;
       const venue = ev.primary_venue;
       out.push({
@@ -224,7 +251,8 @@ async function eventbrite(): Promise<Item[]> {
         organizer: ev.primary_organizer?.name || null,
       });
     }
-    await sleep(1500);
+    await sleep(1200);
+    if (page >= (data?.search_data?.events?.pagination?.page_count ?? 1)) break;
   }
   return out;
 }
@@ -266,6 +294,54 @@ async function gancio(): Promise<Item[]> {
     }));
 }
 
+/* ---------- Russian titles and descriptions ---------- */
+
+const CYRILLIC = /[а-яё]/i;
+
+type Ru = { title: string; description: string | null };
+
+/**
+ * Gemini, the model the project already uses. Titles become natural Russian, names of
+ * venues, brands and series stay in Latin. One request per 20 events.
+ */
+async function translateToRussian(items: Array<{ key: string; title: string; description: string | null }>): Promise<Map<string, Ru>> {
+  const out = new Map<string, Ru>();
+  const key = process.env.GEMINI_API_KEY?.trim();
+  if (!key || !items.length) return out;
+  for (let i = 0; i < items.length; i += 20) {
+    const chunk = items.slice(i, i + 20).map((item) => ({ id: item.key, title: item.title, description: (item.description || "").slice(0, 900) }));
+    const prompt = `Переведи анонсы событий в Порту на русский для русскоязычных жителей города.
+Правила:
+- title: короткий естественный русский заголовок без эмодзи и КАПСА. Названия площадок, брендов, серий и сообществ оставь латиницей, но заголовок обязательно содержит русские слова: если исходник состоит из одного бренда, добавь через двоеточие, что это за событие (например "Mundo Lingo Porto: языковой обмен в баре", "Coworking MeetUp #72: день коворкинга с Digital Nomads Porto", "Cyber Drinks: встреча кибербез-сообщества").
+- description: 1–3 предложения по-русски о том, что будет и для кого. Без рекламных восклицаний, без эмодзи, без выдумок: только то, что есть в исходнике. Если описания нет, верни пустую строку.
+Верни только JSON-массив объектов {"id","title","description"} в том же порядке.
+
+${JSON.stringify(chunk)}`;
+    try {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${key}`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          contents: [{ role: "user", parts: [{ text: prompt }] }],
+          generationConfig: { temperature: 0.2, responseMimeType: "application/json" },
+        }),
+      });
+      if (!res.ok) throw new Error(`gemini ${res.status}`);
+      const data = (await res.json()) as { candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }> };
+      const text = data.candidates?.[0]?.content?.parts?.map((part) => part.text || "").join("") || "[]";
+      for (const row of JSON.parse(text) as Array<{ id: string; title: string; description: string }>) {
+        if (row?.id && typeof row.title === "string" && CYRILLIC.test(row.title)) {
+          out.set(row.id, { title: row.title.trim(), description: row.description?.trim() || null });
+        }
+      }
+    } catch (err) {
+      console.warn("[aggregators] translate failed:", err instanceof Error ? err.message : err);
+    }
+    await sleep(800);
+  }
+  return out;
+}
+
 /* ---------- classify, dedup, store ---------- */
 
 const TALK = /palestra|confer[eê]ncia|semin[aá]rio|col[oó]quio|mesa[- ]redonda|\btalks?\b|lecture|debate|aula aberta|panel|keynote|fireside|meetup #|demo day|pitch/i;
@@ -275,7 +351,7 @@ const FOOD = /dinner|jantar|brunch|lunch|almo[çc]o|wine|vinho|tasting|degusta|f
 const HIKE = /hike|hiking|trail|trilho|caminhada|walk\b|walking|run club|running/i;
 const MUSIC = /concert|concerto|jam session|live music|m[úu]sica/i;
 const CLOSED = /residents only|members only|invite only|invitation only|apenas residentes|só para membros/i;
-const TOURIST = /fado show|escape room|escape game|walking tour|port wine tour|tuk ?tuk|boat tour|sightseeing|cruise/i;
+const TOURIST = /elevating your potential|scavenger hunt|city trail|pub crawl|nightlife|fado|escape room|escape game|walking tour|port wine tour|tuk ?tuk|boat tour|sightseeing|cruise/i;
 
 function classify(item: Item): { theme: string; tags: string[] } | null {
   const text = `${item.title}\n${item.description || ""}\n${item.organizer || ""}`;
@@ -344,10 +420,11 @@ async function main() {
   });
   const { data: existing, error: existingError } = await db
     .from("outdoor_events")
-    .select("source_key,source_url,title,start_at")
+    .select("source_key,source_url,title,description,start_at")
     .gte("start_at", new Date(now - 86400_000).toISOString());
   if (existingError) throw new Error(existingError.message);
   const ours = new Set<string>();
+  const known = new Map<string, Ru>();
   const seenUrl = new Set<string>();
   const seenTitle = new Set<string>();
   const byStart = new Map<string, string[]>();
@@ -356,7 +433,10 @@ async function main() {
       const at = new Date(row.start_at).toISOString().slice(0, 16);
       byStart.set(at, [...(byStart.get(at) ?? []), norm(row.title)]);
     }
-    if (String(row.source_key).startsWith("agg-")) ours.add(row.source_key);
+    if (String(row.source_key).startsWith("agg-")) {
+      ours.add(row.source_key);
+      if (CYRILLIC.test(row.title)) known.set(row.source_key, { title: row.title, description: row.description });
+    }
     else {
       seenUrl.add(String(row.source_url).replace(/\/$/, ""));
       seenTitle.add(`${norm(row.title)}|${lisbonDay(row.start_at)}`);
@@ -373,6 +453,8 @@ async function main() {
     const words = norm(item.title).split(" ").filter((word) => word.length >= 4);
     const sameStart = byStart.get(new Date(item.start).toISOString().slice(0, 16)) ?? [];
     if (sameStart.some((title) => words.some((word) => title.includes(word)))) continue;
+    // Gancio rows without any description translate to nothing useful ("X: событие").
+    if (item.source === "gancio" && !item.description) continue;
     // Gancio lists weekly canteens and classes as separate rows; one is enough.
     if (item.source === "gancio" && batch.has(`gancio|${norm(item.title)}`)) continue;
     batch.add(`gancio|${norm(item.title)}`);
@@ -406,11 +488,25 @@ async function main() {
       price_label: item.price,
       source_url: item.url,
       image_url: withImages ? item.image : null,
+      cover_url: item.image,
       source_id: item.source,
       organizer: item.organizer,
       updated_at: new Date().toISOString(),
     });
   }
+
+  // Classification ran on the original text; only now swap in Russian.
+  const todo = rows.filter((row) => !known.has(row.source_key)).map((row) => ({ key: row.source_key, title: row.title, description: row.description }));
+  const fresh = dryRun ? new Map<string, Ru>() : await translateToRussian(todo);
+  let untranslated = 0;
+  for (const row of rows) {
+    const ru = known.get(row.source_key) || fresh.get(row.source_key);
+    if (ru) {
+      row.title = ru.title;
+      row.description = ru.description;
+    } else if (!CYRILLIC.test(row.title)) untranslated++;
+  }
+  console.log(`[aggregators] translated ${fresh.size}, reused ${rows.length - todo.length}, still English ${untranslated}`);
 
   for (const row of rows) {
     console.log(`${row.start_at.slice(0, 16)}  ${row.source_id.padEnd(10)} ${row.tags.filter((t) => t !== "porto").join(",").padEnd(22)} ${row.title.slice(0, 80)}`);

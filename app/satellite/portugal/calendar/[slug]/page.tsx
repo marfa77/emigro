@@ -6,7 +6,7 @@ import { EventTypeIcon } from "@/components/satellite/EventTypeIcon";
 import { withSatelliteAiMetadata } from "@/lib/community-notes/seo-page";
 import { displayTags, eventKind, eventMeta, formatClock, formatEventWhen, tagLabel, venueName } from "@/lib/events/calendar-types";
 import { mainSiteUrl, portugalCalendarPath } from "@/lib/satellite/paths";
-import { EventPicture } from "@/components/satellite/AzulejoArt";
+import { EventPicture, eventPhoto } from "@/components/satellite/EventPicture";
 import { GoingBlock } from "@/components/satellite/GoingBlock";
 import { calFontClass } from "@/lib/ui/calendar-fonts";
 import { getPortugalEvent } from "@/lib/events/portugal-calendar";
@@ -49,7 +49,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
         type: "article",
         // Football fixtures and some listings carry no image; fall back to the Portugal card so shares never go blank.
         images: [
-          socialImageMetadata(event.image_url || mainSiteUrl("/images/og/corridor-portugal.jpg"), event.title),
+          socialImageMetadata(eventPhoto(event) || mainSiteUrl("/images/og/corridor-portugal.jpg"), event.title),
         ],
       },
     },
@@ -76,7 +76,7 @@ export default async function PortugalEventPage({ params }: Params) {
     endDate: event.end_at || undefined,
     eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-    image: event.image_url || undefined,
+    image: eventPhoto(event) || undefined,
     url: pageUrl,
     location: {
       "@type": "Place",
@@ -110,14 +110,8 @@ export default async function PortugalEventPage({ params }: Params) {
       </Link>
       <div className="mt-4 grid gap-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
         <article className="min-w-0">
-          <EventPicture
-            src={event.image_url}
-            seed={event.slug}
-            kind={kind}
-            span={320}
-            className="aspect-[16/10] w-full overflow-hidden rounded-3xl bg-granite-50"
-          />
-          <p className="mt-6 flex flex-wrap gap-2">
+          <EventPicture src={eventPhoto(event)} className="mb-6 aspect-[16/10] w-full overflow-hidden rounded-3xl bg-granite-50" />
+          <p className="flex flex-wrap gap-2">
             {displayTags(event).map((tag) => (
               <Link
                 key={tag}

@@ -211,6 +211,14 @@ const NOLA = "Rua do Bolhão 124, 4000-226 Porto";
 
 const BUSINESS_MEETUPS: Manual[] = [
   meetup(
+    "manual-digital-nomads-porto-coworking-71-2026-12-02",
+    ["social"],
+    "Coworking MeetUp #71: день коворкинга с Digital Nomads Porto",
+    "Еженедельный бесплатный коворкинг сообщества цифровых кочевников Порту: работаете рядом с другими удалёнщиками и фрилансерами, обедаете вместе, знакомитесь. Каждую среду в новом коворкинге, в этот раз JAM Porto. На английском, бесплатно.",
+    "2026-12-02T10:00:00Z", "2026-12-02T18:00:00Z",
+    "JAM Porto", "Rua de Frei Heitor Pinto 70, 4300-252 Porto", "бесплатно", "https://oazis.app/en/event/coworking-meetup-71-digital-nomads-porto-2", "Digital Nomads Porto",
+  ),
+  meetup(
     "manual-porto-ai-builders-zero-to-1000-2026-11-27",
     ["social", "talk"],
     "From Zero to 1000 Users: основатели о первых пользователях",

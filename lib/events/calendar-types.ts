@@ -11,6 +11,7 @@ export type CalendarEvent = {
   price_label: string | null;
   source_url: string;
   image_url: string | null;
+  cover_url?: string | null;
   source_id: string;
   organizer: string | null;
   telegram_message_id: number | null;

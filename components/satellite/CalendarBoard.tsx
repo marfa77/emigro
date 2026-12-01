@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { EventPicture } from "@/components/satellite/AzulejoArt";
+import { EventPicture, eventPhoto } from "@/components/satellite/EventPicture";
 import { EventSaveButton, savedEventSlugs } from "@/components/satellite/EventSaveButton";
 import { EventTypeIcon } from "@/components/satellite/EventTypeIcon";
 import {
@@ -147,12 +147,7 @@ export function EventRow({ event, href }: { event: CalendarEvent; href: string }
           <span className="block text-sm leading-tight text-granite-500">весь день</span>
         )}
       </div>
-      <EventPicture
-        src={event.image_url}
-        seed={event.slug}
-        kind={kind}
-        className="hidden h-[72px] w-24 shrink-0 overflow-hidden rounded-xl bg-granite-50 sm:block"
-      />
+      <EventPicture src={eventPhoto(event)} className="hidden h-[72px] w-24 shrink-0 overflow-hidden rounded-xl bg-granite-50 sm:block" />
       <div className="min-w-0 flex-1">
         <Link
           href={href}

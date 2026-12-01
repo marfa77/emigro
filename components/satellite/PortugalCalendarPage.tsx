@@ -26,7 +26,7 @@ import { cityChatDeepLink } from "@/lib/telegram/deep-link";
 import { fitMetaDescription, fitSeoTitlePart, socialImageMetadata, DEFAULT_OG_IMAGE } from "@/lib/seo";
 import { portugalSatelliteUrl } from "@/lib/site-url";
 import { calFontClass } from "@/lib/ui/calendar-fonts";
-import { EventPicture } from "@/components/satellite/AzulejoArt";
+import { EventPicture, eventPhoto } from "@/components/satellite/EventPicture";
 
 export type CalendarPlace = "porto" | "lisboa";
 
@@ -362,8 +362,8 @@ export async function PortugalCalendarPage({
 }
 
 function featuredPicks(events: CalendarEvent[]): CalendarEvent[] {
-  const timed = events.filter((event) => formatClock(event.start_at, event.end_at));
-  const ranked = [...timed].sort((a, b) => Number(!!b.image_url) - Number(!!a.image_url) || byStart(a, b));
+  // Only events with a real photo; a card without one is not worth featuring.
+  const ranked = events.filter((event) => formatClock(event.start_at, event.end_at) && eventPhoto(event)).sort(byStart);
   const picked: CalendarEvent[] = [];
   const kinds = new Set<string>();
   for (const event of ranked) {
@@ -454,7 +454,7 @@ function FeaturedCard({ event, href }: { event: CalendarEvent; href: string }) {
   const clock = formatClock(event.start_at, event.end_at)?.split("–")[0];
   return (
     <li className="relative w-[78%] shrink-0 snap-start sm:w-auto">
-      <EventPicture src={event.image_url} seed={event.slug} kind={kind} className="aspect-[4/3] w-full overflow-hidden rounded-2xl bg-granite-50" />
+      <EventPicture src={eventPhoto(event)} className="aspect-[4/3] w-full overflow-hidden rounded-2xl bg-granite-50" />
       <p className="mt-3 text-sm text-granite-500">
         <span className="font-semibold text-azulejo-600">{when}</span>
         {clock ? <span className="tabular-nums">, {clock}</span> : null}
