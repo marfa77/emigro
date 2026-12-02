@@ -11,7 +11,6 @@ import { HubDestinationsSectionSuspense } from "@/components/hub/HubDestinations
 import { WizardPulseSectionSuspense } from "@/components/wizard/WizardPulseSectionSuspense";
 import { WizardNudgeBlock, WizardNudgeFloating } from "@/components/wizard/WizardNudge";
 import { HeroShell } from "@/components/visuals/HeroShell";
-import { HubHeroVisual } from "@/components/visuals/HubHeroVisual";
 import { HUB_WIZARD_PATH } from "@/lib/corridor/paths";
 import { guidePath } from "@/lib/guides/paths";
 import { listPillarGuides } from "@/lib/guides/pillar-guides";
@@ -71,7 +70,7 @@ export default async function RuHubPage() {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }} />
       )}
       <main className="mx-auto max-w-5xl px-4 py-10">
-        <HeroShell visual={<HubHeroVisual />}>
+        <HeroShell>
           <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-sm text-corridor-100">
             <Globe2 className="h-4 w-4" />
             {destinationCount} направлений

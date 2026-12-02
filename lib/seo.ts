@@ -37,7 +37,7 @@ const SOCIAL_IMAGE_SIZES: Record<string, SocialImageSize> = {
   "/images/og/guide-vnj-bez-raboty-passivnyy-dohod-sberezheniya-2026.jpg": { width: 1200, height: 630 },
   "/images/og/guide-vnj-portugaliya-d8-d7-grazhdanstvo-2026.jpg": { width: 1200, height: 630 },
   "/images/og/guide-vossoedinenie-semi-evropa-2026.jpg": { width: 1200, height: 630 },
-  "/images/emigro-main-hero.webp": { width: 1600, height: 1000 },
+  "/images/emigro-main-hero.webp": { width: 1200, height: 800 },
   "/images/emigro-news-digest-portugal.webp": { width: 1200, height: 800 },
 };
 

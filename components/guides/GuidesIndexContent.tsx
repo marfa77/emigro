@@ -227,23 +227,6 @@ function GuidesIndexBody({ allGuides, pillarGuides, corridors }: Props) {
     <main className="bg-[radial-gradient(circle_at_top_left,rgba(37,99,235,0.12),transparent_34rem)]">
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 2xl:max-w-[1360px]">
         <HeroShell
-          visual={
-            <div className="relative aspect-[16/10] w-full max-w-[380px] overflow-hidden rounded-[2rem] border border-white/30 bg-white shadow-2xl ring-1 ring-white/20" aria-hidden>
-              <Image
-                src="/images/emigro-main-hero.webp"
-                alt=""
-                fill
-                sizes="360px"
-                priority
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/45 via-transparent to-transparent" />
-              <div className="absolute bottom-4 left-4 right-4 rounded-2xl border border-white/20 bg-slate-950/55 p-4 text-white backdrop-blur">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-corridor-100">{guideCountLabel(guides.length)}</p>
-                <p className="mt-1 text-lg font-bold">Маршруты, деньги, семья, отказы</p>
-              </div>
-            </div>
-          }
           className="from-slate-950 via-corridor-800 to-sky-800"
         >
           <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-sm text-corridor-50">

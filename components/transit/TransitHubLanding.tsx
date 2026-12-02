@@ -8,7 +8,6 @@ import { SatelliteCityChatCta } from "@/components/satellite/SatelliteCityChatCt
 import { UaePropertyLeadCta } from "@/components/investment/UaePropertyLeadCta";
 import { ThailandFeaturedNotes } from "@/components/thailand/ThailandFeaturedNotes";
 import { HeroShell } from "@/components/visuals/HeroShell";
-import { HubHeroVisual } from "@/components/visuals/HubHeroVisual";
 import { EmigroScoreFace } from "@/components/emigro-score/EmigroScoreFace";
 import {
   EMIGRO_SCORE_PATH,
@@ -137,7 +136,7 @@ export function TransitHubLanding({ hub }: Props) {
           <span>{hub.countryRu}</span>
         </nav>
 
-        <HeroShell visual={<HubHeroVisual />}>
+        <HeroShell>
           <p className="text-sm uppercase tracking-wide text-corridor-100">{eyebrow}</p>
           <h1 className="mt-2 text-3xl font-bold sm:text-4xl">
             {hub.flag} {heroTitle}

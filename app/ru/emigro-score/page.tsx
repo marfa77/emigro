@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ArrowRight, BookOpen, Scale, ShieldAlert } from "lucide-react";
 import { SiteFooter, SiteHeader } from "@/components/SiteLayout";
 import { HeroShell } from "@/components/visuals/HeroShell";
-import { HubHeroVisual } from "@/components/visuals/HubHeroVisual";
 import {
   EMIGRO_SCORE_AS_OF,
   EMIGRO_SCORE_AXIS_DOCS,
@@ -80,7 +79,7 @@ export default function EmigroScoreMethodologyPage() {
           <span>Emigro Score</span>
         </nav>
 
-        <HeroShell visual={<HubHeroVisual />}>
+        <HeroShell>
           <p className="text-sm uppercase tracking-wide text-corridor-100">Методология · /100 · паспорт РФ</p>
           <h1 className="mt-2 text-3xl font-bold sm:text-4xl">Emigro Score</h1>
           <p className="mt-4 max-w-2xl text-lg text-corridor-100">

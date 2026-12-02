@@ -4,7 +4,6 @@ import { ArrowRight, Compass, Globe2, MapPin } from "lucide-react";
 import { SiteFooter, SiteHeader } from "@/components/SiteLayout";
 import { EmigroDepthStrip } from "@/components/EmigroDepthStrip";
 import { HeroShell } from "@/components/visuals/HeroShell";
-import { HubHeroVisual } from "@/components/visuals/HubHeroVisual";
 import {
   FR_ACTIVE_CORRIDORS,
   FR_PATHS,
@@ -108,7 +107,7 @@ export default function FrHubPage() {
         Emigro Assist on /fr/assist. Prep2Go/UniPrep for language exams when naturalisation intent. Not legal advice.
       </div>
       <main className="mx-auto max-w-5xl px-4 py-10">
-        <HeroShell visual={<HubHeroVisual />}>
+        <HeroShell>
           <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-sm text-corridor-100">
             <Globe2 className="h-4 w-4" />
             Afrique francophone → France
