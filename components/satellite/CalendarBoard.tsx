@@ -5,6 +5,8 @@ import { useEffect, useState } from "react";
 import { EventPicture, eventPhoto } from "@/components/satellite/EventPicture";
 import { EventSaveButton, savedEventSlugs } from "@/components/satellite/EventSaveButton";
 import { EventTypeIcon } from "@/components/satellite/EventTypeIcon";
+import { Languages } from "lucide-react";
+import { langLabel } from "@/lib/events/lang";
 import {
   eventKind,
   formatClock,
@@ -170,6 +172,12 @@ export function EventRow({ event, href }: { event: CalendarEvent; href: string }
               }
             >
               {event.price_label}
+            </span>
+          ) : null}
+          {langLabel(event.lang) ? (
+            <span className="inline-flex items-center gap-1 text-granite-700">
+              <Languages size={13} aria-hidden className="text-granite-500" />
+              {langLabel(event.lang)}
             </span>
           ) : null}
         </p>

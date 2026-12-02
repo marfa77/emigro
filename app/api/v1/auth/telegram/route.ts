@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { rememberSiteUser } from "@/lib/events/members";
 import { validateTelegramLogin } from "@/lib/telegram/validate-login";
 import { SITE_SESSION_COOKIE, SITE_SESSION_MAX_AGE, sessionCookieDomain, signSiteUser } from "@/lib/telegram/site-session";
 
@@ -24,13 +25,15 @@ export async function POST(request: Request) {
   if (!validateTelegramLogin(payload)) {
     return NextResponse.json({ error: "Invalid Telegram login" }, { status: 400 });
   }
-  const token = signSiteUser({
+  const user = {
     id: Number(body.id),
     first_name: typeof body.first_name === "string" ? body.first_name : undefined,
     username: typeof body.username === "string" ? body.username : undefined,
     photo_url: typeof body.photo_url === "string" ? body.photo_url : undefined,
-  });
+  };
+  const token = signSiteUser(user);
   if (!token) return NextResponse.json({ error: "Login is not configured" }, { status: 503 });
+  await rememberSiteUser(user);
   const response = NextResponse.json({ ok: true });
   response.cookies.set(SITE_SESSION_COOKIE, token, {
     httpOnly: true,

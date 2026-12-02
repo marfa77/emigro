@@ -16,6 +16,7 @@
  *   npx tsx scripts/portugal-calendar-aggregators.ts --dry-run
  */
 import { createClient } from "@supabase/supabase-js";
+import { detectEventLang, type EventLang } from "@/lib/events/lang";
 
 const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131 Safari/537.36";
 const HORIZON_DAYS = 45;
@@ -490,6 +491,7 @@ export async function runAggregatorImport(options: { dryRun?: boolean; withImage
       source_url: item.url,
       image_url: withImages ? item.image : null,
       cover_url: item.image,
+      lang: (detectEventLang(`${item.title}\n${item.description || ""}`) ?? (item.source === "luma" || item.source === "meetup" ? "en" : null)) as EventLang | null,
       source_id: item.source,
       organizer: item.organizer,
       updated_at: new Date().toISOString(),

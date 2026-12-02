@@ -11,7 +11,7 @@ export default function TelegramLoginPage({ searchParams }: { searchParams?: { n
     <main className="mx-auto max-w-md px-4 py-16">
       <h1 className="text-2xl font-bold text-slate-900">Вход через Telegram</h1>
       <p className="mt-3 leading-relaxed text-slate-700">
-        Войдите, чтобы отметить «Я иду» на событиях календаря Порту. Другие участники увидят ваше имя и аватар из Telegram,
+        Войдите, чтобы отметить «Я иду» на событиях календаря Порту. Ваше имя и аватар из Telegram появятся в списке участников календаря и у событий, куда вы идёте,
         больше мы ничего не берём и не пишем вам без спроса.
       </p>
       <div className="mt-6">

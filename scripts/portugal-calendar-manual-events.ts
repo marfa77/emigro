@@ -11,6 +11,7 @@
  */
 import { config } from "dotenv";
 import { createClient } from "@supabase/supabase-js";
+import { langFromRussianDescription } from "../lib/events/lang";
 
 config({ path: ".env.local" });
 
@@ -631,6 +632,7 @@ async function main() {
     address: ev.address,
     maps_url: mapsUrl(ev.address),
     price_label: ev.price,
+    lang: langFromRussianDescription(`${ev.title} ${ev.description}`),
     source_url: ev.url,
     image_url: null,
     source_id: "manual",

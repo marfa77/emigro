@@ -20,6 +20,8 @@ import {
   type CalendarEvent,
 } from "@/lib/events/calendar-types";
 import { listPortugalEvents } from "@/lib/events/portugal-calendar";
+import { listCalendarMembers } from "@/lib/events/members";
+import { CalendarMembers } from "@/components/satellite/CalendarMembers";
 import { portugalCalendarPath, portugalNotePath, mainSiteUrl } from "@/lib/satellite/paths";
 import { cityChatForCountry } from "@/lib/satellite/city-chats";
 import { cityChatDeepLink } from "@/lib/telegram/deep-link";
@@ -224,10 +226,12 @@ export async function PortugalCalendarPage({
   searchParams?: { when?: string; tag?: string; theme?: string; city?: string; place?: string };
   place?: CalendarPlace;
 }) {
-  const events = eventsForPlace(await listPortugalEvents(), place);
+  const [allEvents, members] = await Promise.all([listPortugalEvents(), listCalendarMembers(20)]);
+  const events = eventsForPlace(allEvents, place);
   const plan = planDays();
   const copy = COPY[place || "all"];
-  const when = searchParams?.when === "all" ? "all" : "weekend";
+  // All dates by default: weekday meetups matter as much as weekends.
+  const when = searchParams?.when === "weekend" ? "weekend" : "all";
   const rawTag = searchParams?.tag || searchParams?.theme || "";
   const rawCity = searchParams?.city || searchParams?.place || "";
   const type = (TYPE_TAGS as readonly string[]).includes(rawTag) ? rawTag : undefined;
@@ -279,13 +283,18 @@ export async function PortugalCalendarPage({
       </nav>
       <h1 className="mt-5 max-w-3xl font-cal-display text-[40px] font-bold leading-[1.05] tracking-tight sm:text-6xl">{copy.h1}</h1>
       <p className="mt-4 max-w-2xl text-lg leading-relaxed text-granite-700">{copy.lede}</p>
+      <CalendarMembers
+        count={members.count}
+        people={members.people}
+        joinHref={mainSiteUrl(`/ru/tg-login?next=${encodeURIComponent(portugalSatelliteUrl(copy.path))}`)}
+      />
 
       <DateRail days={railDays} path={path} today={plan.today} />
 
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <div role="group" aria-label="Даты" className="inline-flex rounded-full bg-granite-50 p-1">
-          <Segment href={linkTo(path, { tag: type, city })} active={when === "weekend"} label="Эти выходные" />
-          <Segment href={linkTo(path, { when: "all", tag: type, city })} active={when === "all"} label="Все даты" />
+          <Segment href={linkTo(path, { tag: type, city })} active={when === "all"} label="Все даты" />
+          <Segment href={linkTo(path, { when: "weekend", tag: type, city })} active={when === "weekend"} label="Эти выходные" />
         </div>
         {PLACE_TAGS.filter((item) => item !== "porto" && item !== "lisboa").map((item) =>
           cityCounts[item] ? (
@@ -427,7 +436,7 @@ function DateRail({ days, path, today }: { days: RailDay[]; path: string; today:
               ) : null}
               {day.count ? (
                 <a
-                  href={`${path}?when=all#d-${day.iso}`}
+                  href={`${path}#d-${day.iso}`}
                   aria-label={`${day.iso}: ${day.count}`}
                   className={`${base} focus-visible:outline focus-visible:outline-2 focus-visible:outline-azulejo-600 ${
                     isToday ? "bg-eletrico-400 text-granite-900" : weekend ? "bg-azulejo-50 text-granite-900 hover:bg-azulejo-100" : "bg-granite-50 text-granite-900 hover:bg-granite-100"
@@ -546,7 +555,7 @@ function buildSections(
 
 function linkTo(path: string, params: { when?: string; tag?: string; city?: string }): string {
   const query = new URLSearchParams();
-  if (params.when === "all") query.set("when", "all");
+  if (params.when === "weekend") query.set("when", "weekend");
   if (params.tag) query.set("tag", params.tag);
   if (params.city) query.set("city", params.city);
   const text = query.toString();

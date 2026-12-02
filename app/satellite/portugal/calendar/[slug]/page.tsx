@@ -8,6 +8,7 @@ import { displayTags, eventKind, eventMeta, formatClock, formatEventWhen, tagLab
 import { mainSiteUrl, portugalCalendarPath } from "@/lib/satellite/paths";
 import { EventPicture, eventPhoto } from "@/components/satellite/EventPicture";
 import { GoingBlock } from "@/components/satellite/GoingBlock";
+import { langName } from "@/lib/events/lang";
 import { calFontClass } from "@/lib/ui/calendar-fonts";
 import { getPortugalEvent } from "@/lib/events/portugal-calendar";
 import { fitMetaDescription, fitSeoTitlePart, socialImageMetadata } from "@/lib/seo";
@@ -173,6 +174,10 @@ export default async function PortugalEventPage({ params }: Params) {
               {event.address && event.address !== event.location ? <dd className="text-granite-500">{event.address}</dd> : null}
             </div>
             <div>
+              <dt className="text-sm text-granite-500">Язык</dt>
+              <dd className="mt-0.5 font-medium">{langName(event.lang) || "не указан"}</dd>
+            </div>
+            <div>
               <dt className="text-sm text-granite-500">Цена</dt>
               <dd className="mt-0.5">
                 <span className={free ? "rounded-full bg-azulejo-50 px-2.5 py-0.5 font-medium text-azulejo-700" : "font-medium"}>
@@ -207,6 +212,19 @@ export default async function PortugalEventPage({ params }: Params) {
             ) : null}
           </div>
           <GoingBlock slug={event.slug} />
+          <a
+            href={`https://t.me/share/url?url=${encodeURIComponent(pageUrl)}&text=${encodeURIComponent(
+              `Пойдём вместе? ${event.title}, ${weekdayName} ${dayNumber} ${monthName}${clock ? ` в ${clock.split("–")[0]}` : ""}`
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#229ED9] px-5 text-sm font-semibold text-white hover:bg-[#1c8cc2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-azulejo-600"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+              <path d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1-1 .2-1.5L20.6 2.7c.9-.3 1.6.2 1.3 1.6z" />
+            </svg>
+            Позвать друга в Telegram
+          </a>
           <div className="mt-4 flex items-center justify-between gap-2">
             <EventSaveButton slug={event.slug} />
             {event.telegram_message_id ? (
