@@ -37,7 +37,7 @@ export const PORTUGAL_SATELLITE = {
 export const PORTUGAL_HUB_PINNED_GUIDE_SLUGS = [
   "nif-porto-kak-poluchit-2026",
   "aima-agora-zapis-2026",
-  "aima-residence-card-sent-abroad-2026",
+  "polet-bez-karty-vnzh-aima-portugalia",
   "kak-otkryt-bankovskiy-schet-portugalia-2026",
   "arenda-dolgosrok-porto-braga-2026",
   "arenda-kvartiry-lisbon-pervyi-mesyac-2026",

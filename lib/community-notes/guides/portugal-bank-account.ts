@@ -4,6 +4,7 @@
  * + field KYC (Millennium: criminal record RF/UAE + apostille).
  */
 import { flattenBodySections } from "@/lib/community-notes/editorial-quality";
+import { mergedDuplicateFaq, mergedDuplicateSections, withMergedDuplicateLinks } from "@/lib/community-notes/guides/merged-duplicates";
 import { glossaryForSlug } from "@/lib/community-notes/editorial-glossaries";
 import { buildGlossarySection } from "@/lib/community-notes/glossary";
 import { buildNoteHashtags } from "@/lib/community-notes/hashtags";
@@ -277,18 +278,18 @@ export const PORTUGAL_BANK_ACCOUNT_GUIDE = {
     "Открыть счёт в Португалии 2026: NIF, Millennium, ActivoBank, CGD, Revolut MB Way, KYC и справка о несудимости. Как получить кредитную карту.",
   quick_answer:
     "Без NIF нет conta; без PT IBAN спотыкаются аренда, EPAL и часть виз. В 2026 с RU-паспортом без ВНЖ классический банк почти закрыт — ActivoBank/Millennium после статуса и Revolut с PT IBAN + MB Way как мост. Millennium может запросить criminal record из РФ и ОАЭ с апостилем; кредитку просите через 3–6 месяцев PT-дохода, не в день открытия.",
-  body_sections: bodySections,
-  body_paragraphs: flattenBodySections(bodySections),
+  body_sections: [...bodySections, ...mergedDuplicateSections(PORTUGAL_BANK_ACCOUNT_SLUG)],
+  body_paragraphs: flattenBodySections([...bodySections, ...mergedDuplicateSections(PORTUGAL_BANK_ACCOUNT_SLUG)]),
   key_takeaways: keyTakeaways,
-  faq,
-  official_links: [
+  faq: [...faq, ...mergedDuplicateFaq(PORTUGAL_BANK_ACCOUNT_SLUG)],
+  official_links: withMergedDuplicateLinks(PORTUGAL_BANK_ACCOUNT_SLUG, [
     { title: "Banco de Portugal — Cliente Bancário", url: "https://clientebancario.bportugal.pt/" },
     { title: "Banco de Portugal", url: "https://www.bportugal.pt/" },
     { title: "Portal das Finanças", url: "https://www.portaldasfinancas.gov.pt/" },
     { title: "ActivoBank", url: "https://www.activobank.pt/" },
     { title: "Millennium BCP", url: "https://www.millenniumbcp.pt/" },
     { title: "AIMA", url: "https://aima.gov.pt/" },
-  ],
+  ]),
   topic_tags: ["bank", "portugal"],
   hashtags: buildNoteHashtags({
     topicTags: ["bank", "portugal"],

@@ -4,6 +4,7 @@
  * User draft Sep 2026 kept full; law/portal claims soft-verified in Nota Emigro.
  */
 import { flattenBodySections } from "@/lib/community-notes/editorial-quality";
+import { mergedDuplicateFaq, mergedDuplicateSections, withMergedDuplicateLinks } from "@/lib/community-notes/guides/merged-duplicates";
 import { glossaryForSlug } from "@/lib/community-notes/editorial-glossaries";
 import { buildGlossarySection } from "@/lib/community-notes/glossary";
 import { buildNoteHashtags } from "@/lib/community-notes/hashtags";
@@ -312,18 +313,18 @@ export const AIMA_AGORA_GUIDE = {
     "AIMA Португалия 2026: Agora ≠ portal-renovacoes, слот Porto/Lisboa, Chave Móvel, balcão, taxas ≈€247 по DUC. Практика Emigro — не юрконсультация.",
   quick_answer:
     "В Португалии в 2026 типовая renovação часто стартует на portal-renovacoes.aima.gov.pt; Agora — когда нужен личный приём (слоты Porto/Lisboa конкурентны). Ведите лог окон, подготовьте NIF, Chave Móvel, совпадающий адрес и PDF; без ботов. Taxas temporary renovação с 01.03.2026 = €133 + €114,30 = €247,30 (онлайн €185,60) — платите по DUC. Карта «уехала за границу» — отдельный гайд про адрес доставки; CIPLE — не Agora.",
-  body_sections: bodySections,
-  body_paragraphs: flattenBodySections(bodySections),
+  body_sections: [...bodySections, ...mergedDuplicateSections(AIMA_AGORA_GUIDE_SLUG)],
+  body_paragraphs: flattenBodySections([...bodySections, ...mergedDuplicateSections(AIMA_AGORA_GUIDE_SLUG)]),
   key_takeaways: keyTakeaways,
-  faq,
-  official_links: [
+  faq: [...faq, ...mergedDuplicateFaq(AIMA_AGORA_GUIDE_SLUG)],
+  official_links: withMergedDuplicateLinks(AIMA_AGORA_GUIDE_SLUG, [
     { title: "AIMA", url: "https://aima.gov.pt/" },
     { title: "Portal das Renovações", url: "https://portal-renovacoes.aima.gov.pt/" },
     { title: "Agora (запись)", url: "https://agora.imigrante.pt/" },
     { title: "Autenticação Gov / Chave Móvel", url: "https://www.autenticacao.gov.pt/" },
     { title: "Portal das Finanças", url: "https://www.portaldasfinancas.gov.pt/" },
     { title: "Ordem dos Advogados", url: "https://www.oa.pt/" },
-  ],
+  ]),
   topic_tags: ["aima", "portugal"],
   hashtags: buildNoteHashtags({
     topicTags: ["aima", "portugal"],

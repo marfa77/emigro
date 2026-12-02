@@ -3,6 +3,7 @@
  * Grok Remarque pass: damp morning flat, bolor behind wardrobe, summer heat as lived scenes.
  */
 import { flattenBodySections } from "@/lib/community-notes/editorial-quality";
+import { mergedDuplicateFaq, mergedDuplicateSections, withMergedDuplicateLinks } from "@/lib/community-notes/guides/merged-duplicates";
 import { glossaryForSlug } from "@/lib/community-notes/editorial-glossaries";
 import { buildGlossarySection } from "@/lib/community-notes/glossary";
 import { buildNoteHashtags } from "@/lib/community-notes/hashtags";
@@ -201,18 +202,18 @@ export const NORTE_CLIMATE_COMFORT_GUIDE = {
     "Гайд по климату Norte Португалии 2026: лето до 40 °C в Braga, humidade и bolor в Porto, зима без central heating. Сертифицированный AC, desumidificador, IPMA и DGEG.",
   quick_answer:
     "Первое утро в Porto: на термометре +14 °C, а внутри квартиры — сырость и запах старой штукатурки. Вы открываете janela и понимаете, что это не «прохладный север из брошюры»: humidade здесь живёт в стенах раньше, чем жара на улице. Лето в Norte уже до +40 °C, зимой в старой квартире бывает +12 °C без отопления; ar condicionado и desumidificador — не роскошь, а план. Сплит ставит только técnico certificado (DGEG).",
-  body_sections: bodySections,
-  body_paragraphs: flattenBodySections(bodySections),
+  body_sections: [...bodySections, ...mergedDuplicateSections(NORTE_CLIMATE_COMFORT_SLUG)],
+  body_paragraphs: flattenBodySections([...bodySections, ...mergedDuplicateSections(NORTE_CLIMATE_COMFORT_SLUG)]),
   key_takeaways: keyTakeaways,
-  faq,
-  official_links: [
+  faq: [...faq, ...mergedDuplicateFaq(NORTE_CLIMATE_COMFORT_SLUG)],
+  official_links: withMergedDuplicateLinks(NORTE_CLIMATE_COMFORT_SLUG, [
     { title: "IPMA — Instituto Português do Mar e da Atmosfera", url: "https://www.ipma.pt/" },
     { title: "DGEG — Energia e instalação HVAC", url: "https://www.dgeg.gov.pt/" },
     { title: "ADENE — Eficiência energética", url: "https://www.adene.pt/" },
     { title: "DGS — Saúde e humidade/bolor", url: "https://www.dgs.pt/" },
     { title: "SNS24", url: "https://www.sns24.gov.pt/" },
     { title: "Portal da Construção — certificação energética", url: "https://www.portaldaenergia.pt/" },
-  ],
+  ]),
   topic_tags: ["arenda", "portugal"],
   hashtags: buildNoteHashtags({
     topicTags: ["arenda", "portugal"],

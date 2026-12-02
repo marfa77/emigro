@@ -56,6 +56,18 @@ const PORTUGAL_ARCHIVED_NOTE_REDIRECTS = {
   "aima-centro-aristides-de-sousa-mendes-porto-2026": "aima-agora-zapis-2026",
   "festivali-portugalii-2026-muzyka-porto-norte": "turizm-vnutri-portugalii-norte-2026",
   "short-term-space-rental-braga-porto": "poisk-mestnyh-uslug-portugaliya-2026",
+  // Week-3 merge (Dec 2026): donor text lives in the canon now.
+  "arenda-kvartiry-braga-porto-guide": "arenda-dolgosrok-porto-braga-2026",
+  "how-to-rent-apartment-north-portugal-2026": "arenda-dolgosrok-porto-braga-2026",
+  "arenda-braga-sever-portugalii": "arenda-dolgosrok-porto-braga-2026",
+  "arenda-studenty-braga-guimaraes-2026": "arenda-dolgosrok-porto-braga-2026",
+  "utente-sns-permanente-guia-norte": "sns-utente-family-doctor-portugal",
+  "aima-reschedule-portugal-2026": "aima-agora-zapis-2026",
+  "aima-residence-card-sent-abroad-2026": "polet-bez-karty-vnzh-aima-portugalia",
+  "kak-otkryt-schet-v-banke-portugalia": "kak-otkryt-bankovskiy-schet-portugalia-2026",
+  "sim-card-portugal-norte-guide-2026": "sim-card-portugal-guide-2026",
+  "beauty-services-braga-porto-2026": "poisk-mestnyh-uslug-portugaliya-2026",
+  "arenda-portugal-shum-i-kholod-2026": "shum-remont-sosedi-portugal-2026",
   "portuguese-passport-ranking-2026":
     "https://www.emigro.online/ru/guides/vnj-portugaliya-d8-d7-grazhdanstvo-2026",
   // Same topic as the www pillar — one URL per intent.

@@ -141,6 +141,18 @@ export const ARCHIVE_SLUGS = new Set([
   "festivali-portugalii-2026-muzyka-porto-norte",
   // One-off request for event space, not a guide — Dec 2026
   "short-term-space-rental-braga-porto",
+  // Week-3 merge (Dec 2026): text moved whole into the canon — scripts/portugal-merge-duplicates-2026-12.ts
+  "arenda-kvartiry-braga-porto-guide",
+  "how-to-rent-apartment-north-portugal-2026",
+  "arenda-braga-sever-portugalii",
+  "arenda-studenty-braga-guimaraes-2026",
+  "utente-sns-permanente-guia-norte",
+  "aima-reschedule-portugal-2026",
+  "aima-residence-card-sent-abroad-2026",
+  "kak-otkryt-schet-v-banke-portugalia",
+  "sim-card-portugal-norte-guide-2026",
+  "beauty-services-braga-porto-2026",
+  "arenda-portugal-shum-i-kholod-2026",
   // Same intent as www /ru/guides/prodlenie-vnzh-portugaliya-aima-2026
   "prodlenie-vnzh-portugaliya-aima-2026",
 ]);

@@ -4,6 +4,7 @@
  * User draft Sep 2026 kept full; law/market claims soft-verified in Nota Emigro.
  */
 import { flattenBodySections } from "@/lib/community-notes/editorial-quality";
+import { mergedDuplicateFaq, mergedDuplicateSections, withMergedDuplicateLinks } from "@/lib/community-notes/guides/merged-duplicates";
 import { glossaryForSlug } from "@/lib/community-notes/editorial-glossaries";
 import { buildGlossarySection } from "@/lib/community-notes/glossary";
 import { buildNoteHashtags } from "@/lib/community-notes/hashtags";
@@ -17,6 +18,27 @@ import { NORTE_CLIMATE_COMFORT_SLUG } from "@/lib/community-notes/guides/norte-c
 import type { CommunityNoteFaq, ContentKind, NoteBodySection } from "@/lib/community-notes/types";
 
 export const PORTO_BRAGA_LONG_TERM_RENT_SLUG = "arenda-dolgosrok-porto-braga-2026";
+
+const CC_1076 = "https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?artigo_id=775A1076&nid=775&tabela=leis";
+const DECO_RENT_2027 = "https://www.deco.proteste.pt/dinheiro/arrendamento/noticias/rendas-aumentam-2-56-por-cento-2027";
+
+/** Pre-Dec-2026 wording, kept so the DB patch can find and replace it. */
+export const RENT_NOTA_OLD_CAUCAO_BULLET =
+  "OK / soft: caução для habitação часто ограничивают **двумя месяцами renda** — распространённая формулировка юристов и DECO-обзоров; exact article сверяйте перед спором.";
+
+export const RENT_NOTA_NEW_CAUCAO_BULLET =
+  `OK: лимиты в законе, не только «в обзорах». [Art. 1076.º Código Civil](${CC_1076}) в редакции Lei 24-D/2022: **antecipação de rendas — не больше 2 месяцев** и только по письменному соглашению; **caução — не больше 2 рент**. Проверено 02.12.2026.`;
+
+export const RENT_NOTA_BULLETS_2026_12 = [
+  "Fixed: в разделах, перенесённых из старых заметок про аренду в Порту и Браге, было «предоплата по закону до 3 месяцев». Это редакция до 2023 года; сейчас лимит 2 месяца. Запросы «4–12 рент вперёд» из чатов превышают лимит art. 1076.º: это повод торговаться (fiador, caução bancária), а не норма.",
+  "Soft: обсуждаемая реформа аренды с предоплатой до 3 рент на 02.12.2026 не вступила в силу. Пока изменение не опубликовано в Diário da República, действует лимит 2 + 2.",
+  `OK (press): коэффициент обновления ренты на 2027 год — **1,0256** (+2,56%), на 2026 был 1,0224 ([DECO](${DECO_RENT_2027})). Aviso INE в Diário da República сверяйте перед письмом senhorio.`,
+];
+
+export const RENT_FAQ_FIX_2026_12 = {
+  find: "По закону, предоплата (rendas adiantadas) не может превышать 3 месяца, а депозит (caução) — 2 месяца.",
+  with: "По закону (art. 1076.º Código Civil) предоплата (antecipação de rendas) — не больше 2 месяцев по письменному соглашению, а caução — не больше 2 рент.",
+};
 
 const RENT_GLOSSARY_INTRO =
   "Термины из contrato, переписки с senhorio и квитанций — чтобы на просмотре и при подписи понимать, о чём речь, а не кивать на каждое португальское слово.";
@@ -33,7 +55,8 @@ const bodySections: NoteBodySection[] = [
     ],
     bullets: [
       "Fixed: «Decreto-Lei 13/2019» → речь о **Lei n.º 13/2019** (изменения NRAU / Código Civil), не отдельный «закон про договор». Письменная форма и сроки — в Código Civil / NRAU; сверяйте актуальную редакцию.",
-      "OK / soft: caução для habitação часто ограничивают **двумя месяцами renda** — распространённая формулировка юристов и DECO-обзоров; exact article сверяйте перед спором.",
+      RENT_NOTA_NEW_CAUCAO_BULLET,
+      ...RENT_NOTA_BULLETS_2026_12,
       "Fixed: «6–12 месяцев ренты upfront как норма» → на рынке так просят, но **antecipação de rendas** в типовой рамке тоже ограничена (часто ориентир до **2 месяцев**). Большие предоплаты — красный флаг: торгуйтесь caução bancária / fiador и сверяйте с advogado.",
       "Fixed: «арендатор чинит всё до €300/год» → **фиксированного порога €300 в законе нет**. По умолчанию conservação (art. 1074.º CC и след.) — на senhorio, salvo estipulação; мелкий износ от нормального использования — на inquilino.",
       "Fixed: «выйти можно с уведомлением за 120 дней» → сроки **denúncia** зависят от стороны и длительности contrato. Не копируйте «120 дней» как универсальный совет.",
@@ -337,17 +360,17 @@ export const PORTO_BRAGA_LONG_TERM_RENT_GUIDE = {
     "Долгосрок Porto/Braga 2026: NIF, IBAN, caução до 2 мес, fiador/гарантия, Idealista-ориентиры, registo Finanças, Porto vs Braga. Для D7/D8 — не юрконсультация.",
   quick_answer:
     "Для долгосрочной аренды в Porto/Braga соберите NIF, PT IBAN и пакет платёжеспособности до просмотров. Caução и предоплата в типовой рамке часто до двух месяцев каждая; большие «upfront» из чатов сверяйте с законом. Платите senhorio и condomínio на разные IBAN, требуйте recibo и проверьте registo в Finanças. Цены Idealista — ориентир: T2 в спальных Porto часто около €1 000–1 300, в Braga заметно ниже.",
-  body_sections: bodySections,
-  body_paragraphs: flattenBodySections(bodySections),
+  body_sections: [...bodySections, ...mergedDuplicateSections(PORTO_BRAGA_LONG_TERM_RENT_SLUG)],
+  body_paragraphs: flattenBodySections([...bodySections, ...mergedDuplicateSections(PORTO_BRAGA_LONG_TERM_RENT_SLUG)]),
   key_takeaways: keyTakeaways,
-  faq,
-  official_links: [
+  faq: [...faq, ...mergedDuplicateFaq(PORTO_BRAGA_LONG_TERM_RENT_SLUG)],
+  official_links: withMergedDuplicateLinks(PORTO_BRAGA_LONG_TERM_RENT_SLUG, [
     { title: "Portal das Finanças", url: "https://www.portaldasfinancas.gov.pt/" },
     { title: "Idealista — arrendar", url: "https://www.idealista.pt/arrendar-casas/" },
     { title: "Imovirtual", url: "https://www.imovirtual.com/" },
     { title: "DECO", url: "https://www.deco.pt/" },
     { title: "AIMA", url: "https://aima.gov.pt/" },
-  ],
+  ]),
   topic_tags: ["arenda", "portugal"],
   hashtags: buildNoteHashtags({
     topicTags: ["arenda", "portugal"],
