@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PropertyReadAlso } from "@/components/satellite/PropertyReadAlso";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ParqueMap } from "@/components/properties/ParqueMap";
@@ -297,6 +298,7 @@ export default function QuarterPage({ params }: Params) {
         <SatelliteAssistIntake countryKey="portugal" />
       </div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <PropertyReadAlso />
     </main>
   );
 }

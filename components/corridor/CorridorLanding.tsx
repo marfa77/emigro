@@ -5,6 +5,7 @@ import { CorridorHubShell } from "@/components/corridor/hub/CorridorHubShell";
 import { CorridorLandingSeoSections } from "@/components/corridor/CorridorLandingSeoSections";
 import { CorridorRouteCompare } from "@/components/corridor/CorridorRouteCompare";
 import { PortugalFeaturedNotes } from "@/components/portugal/PortugalFeaturedNotes";
+import { PortugalPillarGuides } from "@/components/portugal/PortugalPillarGuides";
 import { SpainFeaturedNotes } from "@/components/spain/SpainFeaturedNotes";
 import { ItalyFeaturedNotes } from "@/components/italy/ItalyFeaturedNotes";
 import { isPortugalHubTopic } from "@/lib/portugal/hub";
@@ -132,6 +133,7 @@ export async function CorridorLanding({ country }: { country: string }) {
           </div>
         </section>
 
+        {isPortugalHubTopic(topic) && <PortugalPillarGuides />}
         {isPortugalHubTopic(topic) && <PortugalFeaturedNotes />}
         {isSpainHubTopic(topic) && <SpainFeaturedNotes />}
         {isItalyHubTopic(topic) && <ItalyFeaturedNotes />}

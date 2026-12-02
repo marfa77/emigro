@@ -47,7 +47,7 @@ export function SatelliteValueProp({
           <a href={hubHref} className="font-medium text-amber-900 underline hover:text-amber-950">
             emigro.online/ru/spain
           </a>
-          . Pillar-гид:{" "}
+          . Подробный гид по ВНЖ:{" "}
           <a href={pillarHref} className="font-medium text-amber-900 underline hover:text-amber-950">
             Digital nomad Испания 2026
           </a>
@@ -70,7 +70,7 @@ export function SatelliteValueProp({
           <a href={hubHref} className="font-medium text-emerald-900 underline hover:text-emerald-950">
             emigro.online/ru/italy
           </a>
-          . Pillar-гид:{" "}
+          . Подробный гид по ВНЖ:{" "}
           <a href={pillarHref} className="font-medium text-emerald-900 underline hover:text-emerald-950">
             Digital nomad Италия 2026
           </a>
@@ -92,7 +92,7 @@ export function SatelliteValueProp({
           <a href={hubHref} className="font-medium text-indigo-900 underline hover:text-indigo-950">
             emigro.online/ru/thailand
           </a>
-          . Pillar-гид:{" "}
+          . Подробный гид по ВНЖ:{" "}
           <a href={pillarHref} className="font-medium text-indigo-900 underline hover:text-indigo-950">
             Таиланд для россиян 2026
           </a>
@@ -113,7 +113,7 @@ export function SatelliteValueProp({
         <a href={hubHref} className="font-medium text-teal-700 underline hover:text-teal-900">
           emigro.online/ru/portugal
         </a>
-        . Pillar-гид:{" "}
+        . Подробный гид по ВНЖ:{" "}
         <a href={pillarHref} className="font-medium text-teal-700 underline hover:text-teal-900">
           D8 и D7 Португалия 2026
         </a>

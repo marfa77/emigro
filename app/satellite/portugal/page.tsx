@@ -60,6 +60,14 @@ const JOURNEYS = [
     slugs: ["ciple-guide-2026", "pervyj-mesyac-portugaliya-checklist"],
     accent: "border-emerald-200 bg-emerald-50/70",
   },
+  {
+    number: "06",
+    eyebrow: "Машина и дороги",
+    title: "Покупаете машину или меняете права",
+    description: "Покупка, импорт и IUC, обмен прав в IMT, платные дороги и штрафы.",
+    slugs: ["mashina-portugaliya-kupit-arenda-import-2026", "zamena-voditelskih-prav-portugaliya-2026", "platnye-dorogi-shtrafy-avariya-portugaliya-norte-2026", "elektromobil-tesla-v-portugalii-2026"],
+    accent: "border-rose-200 bg-rose-50/70",
+  },
 ] as const;
 
 function selectBySlugs(notes: CommunityNote[], slugs: readonly string[]): CommunityNote[] {

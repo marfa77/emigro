@@ -274,3 +274,43 @@
 **Лимит:** `.limit(80)` убран, кэш-ключ списка обновлён.
 
 **Поправка к аудиту (2026-12-02).** Субагенты считали «живыми» все строки БД со `status=published`, но около 30 из них уже стоят в `ARCHIVE_SLUGS` (`lib/community-notes/editorial-filter.ts`) и отдают 308 через `PORTUGAL_ARCHIVED_NOTE_REDIRECTS` (`next.config.mjs`). Из P0 это `portuguese-passport-ranking-2026` (п. 1), `free-museums-portugal-changes-2026` (п. 4), `aima-centro-aristides-de-sousa-mendes-porto-2026` (часть п. 7), `abono-prenatal-automatico-portugal-2026` (п. 8), `car-child-safety-rules-portugal-2026` (п. 9) и `sns-registration-changes-2026` (п. 10). Правки в них безвредны, но читатель их не увидит: редирект уводит на канон. Живые и видимые правки недели 1: pillar ВНЖ, `pervyj-mesyac-portugaliya-checklist`, `lgoty-s-vnj-kulturnye-mesta-2026`, `sns-utente-family-doctor-portugal`, `kak-otkryt-schet-v-banke-portugalia`, а также hand-guide TS. Кластеры дублей из §2 перед слиянием сверяются с `ARCHIVE_SLUGS`: уже архивные не трогаем.
+
+## 8. Недели 2–4 — выполнено (2026-12-02)
+
+Одобрено Павлом: «Неделя 2: страница «Все гайды» и вернуть «2026» в заголовки. Неделя 3: слить дубли. Неделя 4: связать сателлит с опорными гайдами». Каждая неделя — отдельный push после зелёного `deploy:check`.
+
+**Неделя 2** (d87c748e)
+- `porto.emigro.online/guides`: все живые заметки по 12 темам (`lib/satellite/portugal-guide-groups.ts`, группировка по slug). Ссылки из шапки, тела хаба и sitemap.
+- Хаб и «Следующий полезный шаг» больше не ведут на архивные slug (308). `festivali` и `prodlenie` убраны из `EDITORIAL_PATHS`; в маршруте AIMA вместо `prodlenie` — `polet-bez-karty`.
+- «Все сообщества Emigro» на сателлите ведёт сразу на www, без 301.
+- 7 www-гайдов: `portugal.emigro.online` → `porto.emigro.online`.
+- «2027» → «2026» в title, seo_title и seo_description у 34 живых заметок (`npm run portugal:titles-year-2026`, dry-run → write → повторный dry-run = 0).
+- `short-term-space-rental-braga-porto` (разовый запрос площадки) → архив, 308.
+
+**Неделя 3** (015fa33e)
+- 11 доноров влиты целиком в 9 канонов (`npm run portugal:merge-duplicates-2026-12`, бэкап всех 100 строк PT до записи). Каждый донор даёт канону вводный раздел со своим заголовком (quick_answer + key_takeaways), затем все свои разделы, новые FAQ и ссылки. Пропущены только шаблонные вступления словарей, когда у канона уже есть словарь: термины всё равно рисуются из словаря.
+  - Аренда: `arenda-kvartiry-braga-porto-guide`, `how-to-rent-apartment-north-portugal-2026`, `arenda-braga-sever-portugalii`, `arenda-studenty-braga-guimaraes-2026` → `arenda-dolgosrok-porto-braga-2026`.
+  - `utente-sns-permanente-guia-norte` → `sns-utente-family-doctor-portugal`.
+  - `aima-reschedule-portugal-2026` → `aima-agora-zapis-2026`.
+  - `aima-residence-card-sent-abroad-2026` → `polet-bez-karty-vnzh-aima-portugalia` (заметка про карту).
+  - `kak-otkryt-schet-v-banke-portugalia` → `kak-otkryt-bankovskiy-schet-portugalia-2026`.
+  - `sim-card-portugal-norte-guide-2026` → `sim-card-portugal-guide-2026`.
+  - `beauty-services-braga-porto-2026` → `poisk-mestnyh-uslug-portugaliya-2026`.
+  - `arenda-portugal-shum-i-kholod-2026` разделён: шум → `shum-remont-sosedi-portugal-2026`, тёплая квартира → `klimat-norte-…`.
+- Влитый текст сохранён в `lib/community-notes/guides/merged-duplicates-2026-12.json`. TS hand-guide каноны (аренда, AIMA, банк, климат) его подмешивают, поэтому републикация не сотрёт слияние.
+- Аренда, Nota: **art. 1076.º Código Civil открыт** (ред. Lei 24-D/2022): antecipação ≤ 2 месяца по письменному соглашению, caução ≤ 2 рент. Реформа «до 3 рент» не в силе (Soft). Коэффициент 2027 = 1,0256 (press). Исправлен влитый FAQ «предоплата по закону до 3 месяцев».
+
+**Неделя 4**
+- Блок «Опорные гайды по Португалии» на `/ru/portugal`: все 9 pillar (`lib/portugal/pillar-guides.ts`).
+- На заметках сателлита блок «Подробнее по теме»: AIMA → продление; CIPLE, паспорт, льготы → 3 гайда о гражданстве; NIF, жёлтые страницы, банк → регистрация компании; первый месяц → первые 30 дней. Жилищные заметки ведут на `/novostroyki` и `/doma`.
+- `/novostroyki`, `/doma` и их детальные страницы: «Читайте также» → 6 жилищных гайдов.
+- Анкор «Pillar-гид ВНЖ 2026» → «Подробный гид по ВНЖ».
+- Хаб: маршрут 06 «Машина и дороги» — 4 заметки авто-кластера в 1 клике.
+- Теги: алиасы кириллица → латиница (аренда, школа, жильё, машина, новостройка). Тег без живых заметок → 404. Prebuild только тегов с 2+ заметками. На заметке до 5 чипов и только на такие теги. Архивные заметки на страницах тегов не показываются.
+- «2027» → «2026» в title, seo_title и seo_description 8 pillar-гайдов (только frontmatter, тело не тронуто). `grazhdanstvo-portugalii-golden-visa-ari-…` оставлен: «в 2027» там может быть реальной датой для когорт.
+
+**Не сделано / дальше**
+- Пункты 9 и 10 P0 — по-прежнему без первоисточника (заметки и так в архиве).
+- Календарь (§3 п. 10) — не трогали, это зона другой сессии.
+- `estonia-russia-border-closure-impact-2026`, Termo-оговорка, «Беременность и роды», «Документы для РФ», Porta 65 Jovem — новые evergreen-страницы под заморозкой фич не делались.
+- Январский проход 2027: RMMG, IAS, коэффициент аренды, «2027» обратно в title только вместе с цифрами.

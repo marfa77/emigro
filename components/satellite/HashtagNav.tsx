@@ -107,14 +107,22 @@ export function HashtagNav({
 }
 
 export function NoteHashtags({
-  tags,
+  tags: rawTags,
   className = "",
   countryKey = "portugal",
+  allowed,
+  limit,
 }: {
   tags: string[];
   className?: string;
   countryKey?: SatelliteCountryKey;
+  /** Only link tags whose page lists more than this note (normalized keys). */
+  allowed?: ReadonlySet<string>;
+  limit?: number;
 }) {
+  const unique = Array.from(new Set(rawTags.map(normalizeHashtag)));
+  const filtered = allowed ? unique.filter((tag) => allowed.has(tag)) : unique;
+  const tags = limit ? filtered.slice(0, limit) : filtered;
   if (!tags.length) return null;
   const accent = accentClasses(countryKey);
   return (

@@ -225,7 +225,7 @@ export function SatelliteFunnelCta({
             onClick={() => trackCorridor("pillar", pillarHref)}
             className={`font-medium underline ${a.link}`}
           >
-            Pillar-гид ВНЖ 2026
+            Подробный гид по ВНЖ
           </a>
         </li>
         {!isInvestmentContent && <li>

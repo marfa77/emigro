@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PropertyReadAlso } from "@/components/satellite/PropertyReadAlso";
 import Link from "next/link";
 import { ParqueMap } from "@/components/properties/ParqueMap";
 import { QuarterCover } from "@/components/properties/QuarterCover";
@@ -222,6 +223,7 @@ export default function DomaPage() {
         <SatelliteAssistIntake countryKey="portugal" />
       </div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <PropertyReadAlso />
     </main>
   );
 }

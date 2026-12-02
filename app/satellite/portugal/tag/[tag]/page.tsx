@@ -1,9 +1,11 @@
 import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ARCHIVE_SLUGS } from "@/lib/community-notes/editorial-filter";
 import type { Metadata } from "next";
 import { HashtagNav } from "@/components/satellite/HashtagNav";
 import { NoteCard } from "@/components/satellite/NoteCard";
 import { SatelliteCityChatCta } from "@/components/satellite/SatelliteCityChatCta";
-import { hashtagLabel, normalizeHashtag, resolveTagParam } from "@/lib/community-notes/hashtags";
+import { collectHashtagCounts, hashtagLabel, normalizeHashtag, resolveTagParam } from "@/lib/community-notes/hashtags";
 import { getPublishedCommunityNotes } from "@/lib/community-notes/queries";
 import { fitMetaDescription } from "@/lib/seo";
 import { DEFAULT_OG_IMAGE, socialImageMetadata } from "@/lib/seo";
@@ -16,18 +18,21 @@ import { heroTitle, satelliteMain } from "@/lib/ui/mobile";
 
 export const revalidate = 300;
 
+/** Live notes only — archived slugs 308 elsewhere and must not fill tag pages. */
+async function liveNotes() {
+  return (await getPublishedCommunityNotes("portugal")).filter((n) => !ARCHIVE_SLUGS.has(n.slug));
+}
+
 export async function generateStaticParams() {
-  const notes = await getPublishedCommunityNotes("portugal");
-  const tags = new Set<string>();
-  for (const n of notes) {
-    for (const t of n.hashtags) tags.add(normalizeHashtag(t));
-  }
-  return Array.from(tags).map((tag) => ({ tag }));
+  // Prebuild only tags that list 2+ notes; 1-note tags render on demand (noindex).
+  return Array.from(collectHashtagCounts(await liveNotes()).entries())
+    .filter(([, count]) => count >= 2)
+    .map(([tag]) => ({ tag }));
 }
 
 export async function generateMetadata({ params }: { params: { tag: string } }): Promise<Metadata> {
   const tag = resolveTagParam(params.tag);
-  const allNotes = await getPublishedCommunityNotes("portugal");
+  const allNotes = await liveNotes();
   const notes = allNotes.filter((n) => n.hashtags.some((h) => normalizeHashtag(h) === tag));
   const label = hashtagLabel(tag);
   const url = portugalSatelliteUrl(`/tag/${encodeURIComponent(tag)}`);
@@ -71,8 +76,10 @@ export async function generateMetadata({ params }: { params: { tag: string } }):
 
 export default async function PortugalTagPage({ params }: { params: { tag: string } }) {
   const tag = resolveTagParam(params.tag);
-  const allNotes = await getPublishedCommunityNotes("portugal");
+  const allNotes = await liveNotes();
   const notes = allNotes.filter((n) => n.hashtags.some((h) => normalizeHashtag(h) === tag));
+  // Unknown or emptied tag → 404, not an empty 200 page.
+  if (notes.length === 0) notFound();
   const url = portugalSatelliteUrl(`/tag/${encodeURIComponent(tag)}`);
   const label = hashtagLabel(tag);
 

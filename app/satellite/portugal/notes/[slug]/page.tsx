@@ -10,6 +10,7 @@ import { NoteFaq } from "@/components/satellite/NoteFaq";
 import { NoteReadingProgress } from "@/components/satellite/NoteReadingProgress";
 import { NoteToc } from "@/components/satellite/NoteToc";
 import { RelatedNotes } from "@/components/satellite/RelatedNotes";
+import { PortugalNoteCrossLinks } from "@/components/satellite/PortugalNoteCrossLinks";
 import { SatelliteFunnelCta } from "@/components/satellite/SatelliteFunnelCta";
 import { Prep2GoPromo } from "@/components/satellite/Prep2GoPromo";
 import { PixIDPromo } from "@/components/satellite/PixIDPromo";
@@ -22,6 +23,8 @@ import {
 } from "@/lib/community-notes/seo-page";
 import { getPublishedCommunityNoteBySlug, getPublishedCommunityNotes } from "@/lib/community-notes/queries";
 import { getRelatedNotes } from "@/lib/community-notes/repair-note";
+import { ARCHIVE_SLUGS } from "@/lib/community-notes/editorial-filter";
+import { collectHashtagCounts } from "@/lib/community-notes/hashtags";
 import { shouldShowPixIdPromo, shouldShowPrep2GoPromo } from "@/lib/community-notes/sponsor-promo";
 import { revolutPromoProps } from "@/lib/partners/revolut-referral-store";
 import { wisePromoProps } from "@/lib/partners/wise-referral-store";
@@ -94,6 +97,12 @@ export default async function PortugalNotePage({ params }: { params: { slug: str
   if (!note) notFound();
 
   const related = getRelatedNotes(note, allNotes, 6);
+  // Chips only to tag pages that list at least one other live note.
+  const linkableTags = new Set(
+    Array.from(collectHashtagCounts(allNotes.filter((n) => !ARCHIVE_SLUGS.has(n.slug))).entries())
+      .filter(([, count]) => count >= 2)
+      .map(([tag]) => tag),
+  );
   const showPrep2Go = shouldShowPrep2GoPromo(note);
   const showPixId = shouldShowPixIdPromo(note);
 
@@ -195,7 +204,7 @@ export default async function PortugalNotePage({ params }: { params: { slug: str
 
       <SatelliteEarlyCta countryKey="portugal" noteSlug={note.slug} />
 
-      <NoteHashtags tags={note.hashtags} className="mt-6" />
+      <NoteHashtags tags={note.hashtags} className="mt-6" allowed={linkableTags} limit={5} />
 
       {showToc && <NoteToc sections={note.body_sections} hasFaq={note.faq.length > 0} />}
 
@@ -207,6 +216,8 @@ export default async function PortugalNotePage({ params }: { params: { slug: str
       </ReferralInlineRoot>
 
       <RelatedNotes notes={related} />
+
+      <PortugalNoteCrossLinks slug={note.slug} />
 
       <PortoChatCta source="portugal_satellite_note" noteSlug={note.slug} />
 

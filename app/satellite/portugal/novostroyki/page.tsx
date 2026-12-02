@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PropertyReadAlso } from "@/components/satellite/PropertyReadAlso";
 import Link from "next/link";
 import { CatalogExplorer } from "@/components/properties/CatalogExplorer";
 import { ProjectCover } from "@/components/properties/ProjectCover";
@@ -185,6 +186,7 @@ export default function NovostroykiPage() {
         <SatelliteAssistIntake countryKey="portugal" />
       </div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <PropertyReadAlso />
     </main>
   );
 }

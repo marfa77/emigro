@@ -146,8 +146,19 @@ export const HASHTAG_LABELS: Record<string, string> = {
   медицина: "Медицина",
 };
 
+/** Cyrillic duplicates of Latin tags → one tag page each (audit Dec 2026). */
+const TAG_ALIASES: Record<string, string> = {
+  аренда: "arenda",
+  школа: "school",
+  жильё: "zhile",
+  жилье: "zhile",
+  машина: "auto",
+  новостройка: "novostrojka",
+};
+
 export function normalizeHashtag(raw: string): string {
-  return raw.replace(/^#/, "").trim().toLowerCase().replace(/\s+/g, "-");
+  const key = raw.replace(/^#/, "").trim().toLowerCase().replace(/\s+/g, "-");
+  return TAG_ALIASES[key] ?? key;
 }
 
 /**
