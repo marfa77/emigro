@@ -77,7 +77,7 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
       "activobank португалия счёт для иностранца",
       "aima биометрия после прилёта",
     ],
-    seoTitle: "NIF Португалия 2027 — 30 дней для RU/BY",
+    seoTitle: "NIF Португалия 2026 — 30 дней для RU/BY",
     seoDescription:
       "NIF за 7 дней, банк, SIM, SNS и AIMA после прилёта: пошаговый чек-лист для граждан RU/BY/UA/KZ с D7 или D8 в 2026 году.",
   },
@@ -212,7 +212,7 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
       "d7 или digital nomad португалия",
       "d7 vs digital nomad visa сравнение",
     ],
-    seoTitle: "D7 vs D8 Португалия 2027 — что выбрать",
+    seoTitle: "D7 vs D8 Португалия 2026 — что выбрать",
     seoDescription:
       "D7 (~€920/мес) или D8 (~€3 680/мес): чем отличаются, кому подходит каждый маршрут. Налоги, право на работу — для граждан РФ, BY, KZ в 2026.",
   },
@@ -225,7 +225,7 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
       "куда переехать португалия или испания 2026",
       "d8 vs digital nomad испания",
     ],
-    seoTitle: "Португалия vs Испания ВНЖ 2027 — RU/BY",
+    seoTitle: "Португалия vs Испания ВНЖ 2026 — RU/BY",
     seoDescription:
       "Сравнение ВНЖ Португалии и Испании 2026: D8 €3 680 vs DNV ≈ €2.442/мес (200% SMI), налоги, сроки, гражданство. Для граждан РФ, BY, UA, KZ.",
   },
@@ -350,7 +350,7 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
       "agora imigrante renovação",
       "как проверить срок оплаты DUC AIMA",
     ],
-    seoTitle: "Продление ВНЖ Португалия 2027 — AIMA",
+    seoTitle: "Продление ВНЖ Португалия 2026 — AIMA",
     seoDescription:
       "Как продлить ВНЖ в Португалии через Portal das Renovações AIMA: проверить категорию, собрать документы, оплатить DUC в срок и пройти биометрию при вызове.",
   },
@@ -852,7 +852,7 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
       "натурализация после внж pt es",
       "язык a2 ciple португалия",
     ],
-    seoTitle: "Гражданство PT/ES 2027 — 10 лет, CIPLE, DELE+CCSE",
+    seoTitle: "Гражданство PT/ES 2026 — 10 лет, CIPLE, DELE+CCSE",
     seoDescription:
       "Португалия: 10 лет, CIPLE A2 и знание культуры и устройства государства (с 19.05.2026), двойное гражданство — да. Испания: 10 лет, DELE A2 + CCSE, отказ от РФ.",
   },
