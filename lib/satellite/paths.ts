@@ -116,6 +116,11 @@ export function portugalNovostroykiPath(slug?: string): string {
   return onPortugalSatelliteHost() ? path : portugalSatellitePublicUrl(path);
 }
 
+/** «Все гайды» index grouped by topic — short path on porto.*, absolute from www. */
+export function portugalGuidesPath(): string {
+  return onPortugalSatelliteHost() ? "/guides" : portugalSatellitePublicUrl("/guides");
+}
+
 /** House quarters (no neighbours above or below) — short path on porto.*, absolute from www. */
 export function portugalDomaPath(slug?: string): string {
   const path = slug ? `/doma/${slug}` : "/doma";

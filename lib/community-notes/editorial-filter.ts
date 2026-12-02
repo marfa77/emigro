@@ -139,6 +139,8 @@ export const ARCHIVE_SLUGS = new Set([
   "aima-centro-aristides-de-sousa-mendes-porto-2026",
   "social-security-contributions-portugal-risk-2026",
   "festivali-portugalii-2026-muzyka-porto-norte",
+  // One-off request for event space, not a guide — Dec 2026
+  "short-term-space-rental-braga-porto",
   // Same intent as www /ru/guides/prodlenie-vnzh-portugaliya-aima-2026
   "prodlenie-vnzh-portugaliya-aima-2026",
 ]);

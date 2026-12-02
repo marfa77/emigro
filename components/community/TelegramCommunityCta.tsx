@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { TelegramIcon } from "@/components/news/ShareIcons";
 import { trackEvent } from "@/lib/analytics/client";
-import { COMMUNITY_PATH } from "@/lib/community";
+import { COMMUNITY_PAGE_URL } from "@/lib/community";
 import {
   isPublicTelegramCommunityCountry,
   publicTelegramCountryLabel,
@@ -69,9 +69,9 @@ export function TelegramCommunityCta({
             ))}
           </ul>
           {showDirectoryLink ? (
-            <Link href={COMMUNITY_PATH} className="mt-3 inline-block text-xs text-sky-700 hover:underline">
+            <a href={COMMUNITY_PAGE_URL} className="mt-3 inline-block text-xs text-sky-700 hover:underline">
               Все сообщества Emigro
-            </Link>
+            </a>
           ) : null}
         </div>
       </div>

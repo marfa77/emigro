@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { PORTUGAL_SATELLITE } from "@/lib/satellite/portugal";
-import { mainSiteUrl, portugalCalendarPath, portugalDomaPath, portugalHubPath, portugalNovostroykiPath } from "@/lib/satellite/paths";
+import { mainSiteUrl, portugalCalendarPath, portugalDomaPath, portugalGuidesPath, portugalHubPath, portugalNovostroykiPath } from "@/lib/satellite/paths";
 import { spainHubPaths } from "@/lib/spain/hub";
 import { PortugalHubShell } from "@/components/portugal/PortugalHubShell";
 import { portugalHubPaths } from "@/lib/portugal/hub";
@@ -23,7 +23,10 @@ export function PortugalSatelliteHeader() {
               {PORTUGAL_SATELLITE.title}
             </Link>
           </div>
-          <div className="flex min-w-0 items-center gap-3">
+          <div className="flex min-w-0 flex-wrap items-center gap-3">
+            <Link href={portugalGuidesPath()} className="shrink-0 text-sm font-medium text-teal-800 hover:underline">
+              Все гайды
+            </Link>
             <Link href={portugalCalendarPath()} className="shrink-0 text-sm font-medium text-teal-800 hover:underline">
               Календарь
             </Link>

@@ -78,6 +78,16 @@ export async function buildSatelliteSitemapEntries(
       changeFrequency: "daily",
       priority: country === "portugal" ? 1 : 0.9,
     },
+    ...(country === "portugal"
+      ? [
+          {
+            url: publicUrl(country, "/guides"),
+            ...(newestNoteDate ? { lastModified: newestNoteDate } : {}),
+            changeFrequency: "daily" as const,
+            priority: 0.95,
+          },
+        ]
+      : []),
   ];
 
   return [

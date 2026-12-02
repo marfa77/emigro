@@ -4,12 +4,13 @@ import Link from "next/link";
 import { CiplePrepTile } from "@/components/satellite/CiplePrepTile";
 import { TelegramCommunityCta } from "@/components/community/TelegramCommunityCta";
 import { requirePublishedCommunityNotes } from "@/lib/community-notes/queries";
+import { ARCHIVE_SLUGS } from "@/lib/community-notes/editorial-filter";
 import type { CommunityNote } from "@/lib/community-notes/types";
 import { PORTUGAL_SATELLITE } from "@/lib/satellite/portugal";
 import { buildSatelliteHubPlace, withSatelliteAiMetadata } from "@/lib/community-notes/seo-page";
 import { fitMetaDescription } from "@/lib/seo";
 import { DEFAULT_OG_IMAGE, socialImageMetadata } from "@/lib/seo";
-import { portugalCalendarPath, portugalNotePath } from "@/lib/satellite/paths";
+import { portugalCalendarPath, portugalGuidesPath, portugalNotePath } from "@/lib/satellite/paths";
 import { portugalSatelliteHubPublicUrl, portugalSatelliteUrl } from "@/lib/site-url";
 import { heroTitle, satelliteMain } from "@/lib/ui/mobile";
 
@@ -40,7 +41,7 @@ const JOURNEYS = [
     eyebrow: "ВНЖ и процедуры",
     title: "Разбираетесь с AIMA",
     description: "Сначала определите нужный канал: запись на приём и продление — разные задачи.",
-    slugs: ["aima-agora-zapis-2026", "prodlenie-vnzh-portugaliya-aima-2026"],
+    slugs: ["aima-agora-zapis-2026", "polet-bez-karty-vnzh-aima-portugalia"],
     accent: "border-violet-200 bg-violet-50/70",
   },
   {
@@ -65,7 +66,7 @@ function selectBySlugs(notes: CommunityNote[], slugs: readonly string[]): Commun
   const bySlug = new Map(notes.map((note) => [note.slug, note]));
   return slugs.flatMap((slug) => {
     const note = bySlug.get(slug);
-    return note ? [note] : [];
+    return note && !ARCHIVE_SLUGS.has(slug) ? [note] : [];
   });
 }
 
@@ -198,6 +199,16 @@ export default async function PortugalSatelliteHomePage() {
             </section>
           ))}
         </div>
+      </section>
+
+      <section className="mt-6 flex flex-col gap-3 rounded-2xl border border-slate-200 px-5 py-5 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h2 className="text-lg font-semibold text-slate-950">Не нашли свою тему?</h2>
+          <p className="mt-1 text-sm leading-relaxed text-slate-600">Все руководства по Португалии на одной странице, по темам: от ВНЖ и NIF до машины, школ и быта.</p>
+        </div>
+        <Link href={portugalGuidesPath()} className="inline-flex shrink-0 items-center rounded-lg bg-teal-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-teal-900">
+          Все гайды <span className="ml-2" aria-hidden="true">→</span>
+        </Link>
       </section>
 
       <CiplePrepTile placement="satellite_hub" />

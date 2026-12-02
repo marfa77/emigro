@@ -88,6 +88,7 @@
     "portugal:repair": "tsx scripts/portugal-repair-notes.ts",
     "portugal:clean-offtopic-practice": "tsx scripts/portugal-clean-offtopic-practice.ts",
     "portugal:factcheck-notas-2026-12": "tsx scripts/portugal-factcheck-notas-2026-12.ts",
+    "portugal:titles-year-2026": "tsx scripts/portugal-titles-year-2026.ts",
     "portugal:publish-license-guide": "tsx scripts/portugal-publish-driving-license-guide.ts",
     "portugal:publish-schools-guide": "tsx scripts/portugal-publish-international-schools-guide.ts",
     "portugal:publish-car-guide": "tsx scripts/portugal-publish-car-guide.ts",

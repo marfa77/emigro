@@ -32,7 +32,7 @@ date_modified: 2026-09-19
 
 **Чек-лист, бюджет и ловушки первого месяца для D7 / D8 / D2 / Golden Visa**
 
-> **Fact-check Emigro (июль 2026):** пороги D7/D8 привязаны к **RMMG €920** ([Decreto-Lei 139/2025](https://diariodarepublica.pt/dr/detalhe/decreto-lei/139-2025-992879809)): D8 ≈ **4×** (~€3 680/мес), D7 ≈ **1×** + сбережения. **NHR** закрыт для новых с 2024 (IFICI — узкий режим, не «20% для любого IT»). Гражданство: Lei Orgânica n.º 1/2026 с **19.05.2026** — для большинства **10 лет** (EU/CPLP — **7**), не «8 лет». AIMA: запись на биометрию **8–24 мес.** (Lisboa **15–24**); карта после биометрии часто **3–6 мес.** Цены аренды / сборы / NIF-rep — ориентиры рынка. Практика: [portugal.emigro.online](https://portugal.emigro.online).
+> **Fact-check Emigro (июль 2026):** пороги D7/D8 привязаны к **RMMG €920** ([Decreto-Lei 139/2025](https://diariodarepublica.pt/dr/detalhe/decreto-lei/139-2025-992879809)): D8 ≈ **4×** (~€3 680/мес), D7 ≈ **1×** + сбережения. **NHR** закрыт для новых с 2024 (IFICI — узкий режим, не «20% для любого IT»). Гражданство: Lei Orgânica n.º 1/2026 с **19.05.2026** — для большинства **10 лет** (EU/CPLP — **7**), не «8 лет». AIMA: запись на биометрию **8–24 мес.** (Lisboa **15–24**); карта после биометрии часто **3–6 мес.** Цены аренды / сборы / NIF-rep — ориентиры рынка. Практика: [porto.emigro.online](https://porto.emigro.online).
 
 Pillar по визам: [D8 и D7 Португалия 2026](/ru/guides/vnj-portugaliya-d8-d7-grazhdanstvo-2026) · wizard [/ru/portugal/wizard](/ru/portugal/wizard).
 
@@ -165,7 +165,7 @@ Pillar по визам: [D8 и D7 Португалия 2026](/ru/guides/vnj-port
 
 ### День 15–21: AIMA — Título de Residência
 
-Для визы D: в разумный срок после въезда (практический ориентир — **в течение ~4 месяцев**) подайте на residence permit через [aima.gov.pt](https://www.aima.gov.pt/) / региональный balcão. Охота за слотом Agora vs portal-renovacoes — [гайд AIMA Agora 2026](https://portugal.emigro.online/notes/aima-agora-zapis-2026). Если título уехал на старый адрес за границей — [проверка morada / доставка карты](https://portugal.emigro.online/notes/aima-residence-card-sent-abroad-2026). Аренда Lisboa в первый месяц — [гайд Idealista / fiador](https://portugal.emigro.online/notes/arenda-kvartiry-lisbon-pervyi-mesyac-2026).
+Для визы D: в разумный срок после въезда (практический ориентир — **в течение ~4 месяцев**) подайте на residence permit через [aima.gov.pt](https://www.aima.gov.pt/) / региональный balcão. Охота за слотом Agora vs portal-renovacoes — [гайд AIMA Agora 2026](https://porto.emigro.online/notes/aima-agora-zapis-2026). Если título уехал на старый адрес за границей — [проверка morada / доставка карты](https://porto.emigro.online/notes/aima-residence-card-sent-abroad-2026). Аренда Lisboa в первый месяц — [гайд Idealista / fiador](https://porto.emigro.online/notes/arenda-kvartiry-lisbon-pervyi-mesyac-2026).
 
 **Пакет (типично):** паспорт + копии, виза D, несудимость, страховка, доход, жильё, NIF, фото, сбор (ориентир **€85–170** — сверяйте на дату).
 
@@ -202,7 +202,7 @@ Co-payment GP/специалист — небольшие суммы; экстр
 
 #### Дети
 
-Jardim de infância / escola pública — португальский язык, очереди. International schools Lisboa/Porto — тысячи евро в год; детали и школы — [релокация с детьми](/ru/guides/relokatsiya-s-detmi-evropa-shkoly-vnj-2026) и практика на portugal.emigro.online.
+Jardim de infância / escola pública — португальский язык, очереди. International schools Lisboa/Porto — тысячи евро в год; детали и школы — [релокация с детьми](/ru/guides/relokatsiya-s-detmi-evropa-shkoly-vnj-2026) и практика на porto.emigro.online.
 
 ---
 
@@ -305,7 +305,7 @@ Proof of investment по действующему маршруту. Очеред
 - [D7/D8 и гражданство](/ru/guides/vnj-portugaliya-d8-d7-grazhdanstvo-2026)
 - [Продление ВНЖ AIMA](/ru/guides/prodlenie-vnzh-portugaliya-aima-2026)
 - [Португалия vs Испания](/ru/guides/portugaliya-vs-ispaniya-vnj-2026)
-- [Коридор Португалия](/ru/portugal) · [wizard](/ru/portugal/wizard) · [практика](https://portugal.emigro.online)
+- [Коридор Португалия](/ru/portugal) · [wizard](/ru/portugal/wizard) · [практика](https://porto.emigro.online)
 
 *Не юридическая и не налоговая консультация. Сроки AIMA, пороги RMMG и правила AT меняются — сверяйте [aima.gov.pt](https://www.aima.gov.pt/), [portaldasfinancas.gov.pt](https://www.portaldasfinancas.gov.pt/), [sns.gov.pt](https://www.sns.gov.pt/) и с юристом/TOC.*
 
@@ -329,4 +329,4 @@ D7 ~**€920**/мес + сбережения; D8 ~**€3 680**/мес (4× RMMG,
 
 ### Это юридическая консультация?
 
-Нет. Практика: [portugal.emigro.online](https://portugal.emigro.online).
+Нет. Практика: [porto.emigro.online](https://porto.emigro.online).

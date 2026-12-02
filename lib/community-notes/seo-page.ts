@@ -416,7 +416,7 @@ export function buildCommunityNoteLlmDescription(note: CommunityNote): string {
 export async function buildPortugalLlmsTxt(notes: CommunityNote[]): Promise<string> {
   const hub = portugalSatellitePublicUrl("/");
   const lines = [
-    "# portugal.emigro.online — практика для релокантов",
+    "# porto.emigro.online — практика для релокантов",
     "",
     `> ${PORTUGAL_SATELLITE.tagline}`,
     `> Аудитория: ${GEO.audience}. Не юридическая консультация.`,

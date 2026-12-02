@@ -188,7 +188,7 @@ export const EMBASSY_APPOINTMENT_GUIDE = {
     { title: "embrussia.ru — сайт представительства", url: "http://www.consul.embrussia.ru/" },
     {
       title: "Emigro — замена загранпаспорта в Португалии",
-      url: "https://portugal.emigro.online/notes/zamena-zagranpasporta-portugaliya-2026",
+      url: "https://porto.emigro.online/notes/zamena-zagranpasporta-portugaliya-2026",
     },
   ],
   topic_tags: ["documents", "portugal"],

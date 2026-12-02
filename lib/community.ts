@@ -42,3 +42,5 @@ export const DISCUSSION_GROUP_LABEL = "Обсуждения при канале 
 export const RELOCATOR_CHAT_LABEL = DISCUSSION_GROUP_LABEL;
 
 export const COMMUNITY_PATH = "/ru/community";
+/** Absolute www URL — satellite hosts 301 `/ru/*` to www, so link there directly. */
+export const COMMUNITY_PAGE_URL = `https://www.emigro.online${COMMUNITY_PATH}`;
