@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SatelliteContainer } from "@/components/satellite/SatelliteContainer";
 import { PORTUGAL_SATELLITE } from "@/lib/satellite/portugal";
 import { mainSiteUrl, portugalCalendarPath, portugalDomaPath, portugalGuidesPath, portugalHubPath, portugalNovostroykiPath } from "@/lib/satellite/paths";
 import { spainHubPaths } from "@/lib/spain/hub";
@@ -15,7 +16,7 @@ export function PortugalSatelliteHeader() {
       className="border-b border-slate-200 bg-white"
       style={safeAreaTopStyle}
     >
-      <div className="mx-auto max-w-3xl space-y-4 px-4 py-4">
+      <SatelliteContainer className="space-y-4 px-4 py-4">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0 flex-1">
             <p className="text-xs font-medium uppercase tracking-wide text-teal-700">Emigro · {PORTUGAL_SATELLITE.countryRu}</p>
@@ -44,7 +45,7 @@ export function PortugalSatelliteHeader() {
         <div className={layoutContain}>
           <PortugalHubShell active="practice" variant="satellite" className="mt-0 border-0 bg-transparent p-0" />
         </div>
-      </div>
+      </SatelliteContainer>
     </header>
   );
 }
@@ -52,7 +53,7 @@ export function PortugalSatelliteHeader() {
 export function PortugalSatelliteFooter() {
   return (
     <footer className="mt-16 border-t border-slate-200 bg-slate-50">
-      <div className="mx-auto max-w-3xl space-y-4 px-4 py-8 text-sm text-slate-600">
+      <SatelliteContainer className="space-y-4 px-4 py-8 text-sm text-slate-600">
         <div className={layoutContain}>
           <PortugalHubShell active="practice" variant="satellite" className="border-0 bg-transparent p-0" />
         </div>
@@ -83,7 +84,7 @@ export function PortugalSatelliteFooter() {
             Испания
           </a>
         </p>
-      </div>
+      </SatelliteContainer>
     </footer>
   );
 }
