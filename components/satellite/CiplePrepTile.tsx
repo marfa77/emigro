@@ -4,6 +4,7 @@ import { BookOpen, ExternalLink, FlaskConical } from "lucide-react";
 import { trackEvent } from "@/lib/analytics/client";
 import { externalLinkRel, PARTNER_LINK_REL } from "@/lib/partners/link";
 import { tapTarget } from "@/lib/ui/mobile";
+import { Prep2GoBuddyLine } from "@/components/sponsors/UniPrep2GoPromo";
 import {
   CIPLE_A2_RU_GUMROAD_URL,
   withPrep2GoUtm,
@@ -91,6 +92,7 @@ export function CiplePrepTile({
             <ExternalLink className="h-3.5 w-3.5 opacity-80" aria-hidden="true" />
           </a>
         </div>
+        <Prep2GoBuddyLine topicKey="portugal" placement={placement} contentId={content} />
         <p className="mt-3 text-xs leading-relaxed text-slate-500">
           gumroad.com/l/ciple-a2-for-russian-speakers-anki-deck · prep2go.study mock · не официальная запись на CAPLE
         </p>

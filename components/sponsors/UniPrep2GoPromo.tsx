@@ -1,10 +1,11 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { BookOpen, ExternalLink, FlaskConical } from "lucide-react";
+import { BookOpen, ExternalLink, FlaskConical, MessageCircle } from "lucide-react";
 import { trackEvent } from "@/lib/analytics/client";
 import { tapTarget } from "@/lib/ui/mobile";
 import { externalLinkRel, PARTNER_LINK_REL } from "@/lib/partners/link";
+import { hasPrep2GoBuddy, PREP2GO_BUDDY_HANDLE, prep2GoBuddyUrl } from "@/lib/prep2go-buddy";
 import {
   type UniPrepLocale,
   type UniPrepOffer,
@@ -89,6 +90,62 @@ function CtaLink({
       {children}
       <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
     </a>
+  );
+}
+
+/** One quiet line: Prep2Go Buddy Telegram bot for the same language/exam. */
+export function Prep2GoBuddyLine({
+  topicKey,
+  placement,
+  contentId,
+  locale = "ru",
+  className = "",
+}: {
+  topicKey: string;
+  placement: string;
+  contentId?: string;
+  locale?: UniPrepLocale;
+  className?: string;
+}) {
+  if (!hasPrep2GoBuddy(topicKey)) return null;
+  const href = prep2GoBuddyUrl(topicKey);
+  const lead =
+    locale === "es"
+      ? "Practicar desde el móvil: bot de Telegram"
+      : locale === "fr"
+        ? "S'entraîner sur mobile : bot Telegram"
+        : "Тренироваться с телефона: Telegram-бот";
+  const tail =
+    locale === "es"
+      ? "— idioma y preparación del examen."
+      : locale === "fr"
+        ? "— langue et préparation à l'examen."
+        : "— язык и подготовка к экзамену.";
+  return (
+    <p className={`mt-3 flex items-start gap-1.5 text-sm text-slate-600 ${className}`}>
+      <MessageCircle className="mt-0.5 h-4 w-4 shrink-0 text-teal-700" aria-hidden="true" />
+      <span>
+        {lead}{" "}
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener"
+          onClick={() =>
+            trackEvent("provider_click", {
+              provider_id: "prep2go_buddy",
+              placement,
+              topic_key: topicKey,
+              product: "telegram_bot",
+              content_id: contentId,
+            })
+          }
+          className="font-semibold text-teal-800 underline underline-offset-2 hover:text-teal-900"
+        >
+          {PREP2GO_BUDDY_HANDLE}
+        </a>{" "}
+        {tail}
+      </span>
+    </p>
   );
 }
 
@@ -372,6 +429,7 @@ export function UniPrep2GoPromo({
           </CtaLink>
         )}
       </div>
+      <Prep2GoBuddyLine topicKey={offer.topicKey} placement={placement} contentId={content} locale={locale} />
       <p className="mt-3 text-xs text-slate-500">
         {deckOnGumroad
           ? isEs
