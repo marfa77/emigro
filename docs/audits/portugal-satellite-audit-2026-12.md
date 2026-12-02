@@ -30,7 +30,7 @@
 | # | Страница | Что не так | Как правильно | Статус |
 |---|---|---|---|---|
 | 1 | `/notes/portuguese-passport-ranking-2026` | «Через 5 лет. Это правило не изменилось.» | Lei Orgânica 1/2026 опубликована 18.05.2026, действует с 19.05.2026. Натурализация: 10 лет для большинства, 7 для CPLP/ЕС. Старый срок остаётся только для заявлений, поданных до вступления закона в силу. [DR](https://diariodarepublica.pt/dr/detalhe/lei-organica/1-2026-1123539996) | V |
-| 2 | Pillar `/ru/guides/vnj-portugaliya-d8-d7-grazhdanstvo-2026` | Продление ≈ «€440,20 (€133 + €307,20)» | В [таблице AIMA](https://aima.gov.pt/documents/tabela-de-taxas-e-demais-encargos-a-cobrar-pelos-procedimentos-administrativos.pdf) concessão/renovação временного AR = €114,30 / €85,80 онлайн. Плюс сбор за приём (€133 по вторичным источникам — U). Сам pillar `prodlenie-vnzh…` предупреждает, что €307,20 — не про продление. Pillar сокращать нельзя: нужна Nota fact-check и сноска | V (таблица AIMA), €133 — V-press |
+| 2 | Pillar `/ru/guides/vnj-portugaliya-d8-d7-grazhdanstvo-2026` | Продление ≈ «€440,20 (€133 + €307,20)» (исправлено 02.12, см. §7) | В [таблице AIMA](https://aima.gov.pt/documents/tabela-de-taxas-e-demais-encargos-a-cobrar-pelos-procedimentos-administrativos.pdf) concessão/renovação временного AR = €114,30 / €85,80 онлайн. Плюс сбор за приём (€133 по вторичным источникам — U). Сам pillar `prodlenie-vnzh…` предупреждает, что €307,20 — не про продление. Pillar сокращать нельзя: нужна Nota fact-check и сноска | V (таблица AIMA), €133 — V-press |
 | 3 | `/notes/aima-agora-zapis-2026` | Та же сумма €133 + €307,20 ≈ €440,20 | Как в п. 2 | V |
 | 4 | `/notes/free-museums-portugal-changes-2026` | Бесплатно «по воскресеньям и праздникам до 14:00» | С 01.08.2024 действует «Acesso 52»: 52 дня в год, в любой день, для резидентов с NIF. ЕК открыла процедуру нарушения, формат может поменяться к середине 2027. [gov.pt](https://www.gov.pt/noticias/museus-monumentos-e-palacios-com-entrada-gratis-52-dias-por-ano) | V |
 | 5 | `/notes/lgoty-s-vnj-kulturnye-mesta-2026` | Бесплатный вход «в любой день по карте ВНЖ» | 52 дня в год, нужен NIF (резидентство фискальное, не карта) | V |
@@ -242,3 +242,33 @@
 - Taxas moderadoras — [Montepio](https://www.montepio.org/?p=73186)
 - CGD — [Mail.ru Finance](https://finance.mail.ru/article/krupnejshij-bank-portugalii-predupredil-rossiyan-o-zakrytii-schetov-69213117/)
 - Эстония — [RBC](https://www.rbc.ru/rbcfreenews/6af9e5338769276e36048781)
+
+---
+
+## 7. Неделя 1 — выполнено (2026-12-02)
+
+Одобрено Павлом («Да, запускай»), передано из сессии календаря.
+
+**Fact-check (Nota Emigro + исправление неверной фразы с пометкой «Fixed» в Nota)** — скрипт `npm run portugal:factcheck-notas-2026-12` (dry-run по умолчанию; бэкап строк до записи сделан):
+
+| P0 | Где | Что сделано |
+|---|---|---|
+| 1 | `portuguese-passport-ranking-2026` (БД) | 10/7 лет по Lei Orgânica 1/2026 вместо «5 лет, не изменилось»; Nota со ссылкой на DR |
+| 2 | Pillar `vnj-portugaliya-d8-d7-grazhdanstvo-2026` | Только Nota и сноска (без сокращений): €133 + €114,30 = €247,30, онлайн €185,60; `date_modified` 2026-12-02 |
+| 3 | `aima-agora-zapis-2026` | Живая версия в БД суммы не содержала. Исправлен hand-guide TS (иначе ошибка вернулась бы при републикации), curated practice в `practice-enrichment.ts` и правило `lib/guides/volatile-factcheck.ts`, которое само предлагало €440,20 |
+| 3a | `pervyj-mesyac-portugaliya-checklist` (БД + TS) | Найдена та же ошибка €440,20 → исправлено, Nota |
+| 4 | `free-museums-portugal-changes-2026` (БД) | Acesso 52 вместо «воскресенья до 14:00»; Nota со ссылкой на gov.pt |
+| 5 | `lgoty-s-vnj-kulturnye-mesta-2026` (БД) | Acesso 52, нужен NIF; Nota |
+| 6 | `meditsina-norte-…` | Живая версия в БД уже верна. Исправлен hand-guide TS (€4,50 → бесплатно, сбор только за urgência без направления) |
+| 7 | `sns-utente-family-doctor-portugal`, `aima-centro-…`, `kak-otkryt-schet-v-banke-portugalia` (БД) | MI отменена DL 37-A/2024; Nota со ссылкой на AIMA |
+| 8 | `abono-prenatal-automatico-portugal-2026` (БД) | Суммы 2026 (190,98 / 161,65 / 132,07 / 88,43 €) и двухшаговая процедура (SNS 24 + Segurança Social Direta); Nota |
+| 9 | `car-child-safety-rules-portugal-2026` | **Не тронуто.** EUR-Lex/Комиссия подтверждают ADDW с 07.07.2026, но ни подтвердить, ни опровергнуть обязательность child presence detection по первичному источнику не удалось |
+| 10 | `sns-registration-changes-2026` | **Не тронуто.** Изменение 2026 в правилах RNU есть (Despacho 3118/2026, про не проживающих граждан PT), но про atestado de residência подтверждения нет |
+
+Статус п. 2–3 повышен до **V**: [таблица AIMA с 01.03.2026](https://aima.gov.pt/documents/tabela-de-taxas-e-demais-encargos-a-cobrar-pelos-procedimentos-administrativos.pdf) открыта: строка 1 a) receção e análise €133,00 / €99,80 (в т.ч. «Renovação de AR Temporária»), 1 c) art. 75.º/1 concessão ou renovação €114,30 / €85,80; €307,20 — 1 b) pedido de dispensa de visto consular.
+
+**Не тронуто сознательно:** банки Threads (`lib/threads/banks/*.json`) тоже содержат €440,20 — это ферма, правится только из farm HQ.
+
+**Мусорные строки «На практике»:** фильтр в `practice-enrichment.ts` больше не считает голый год, число или % «конкретикой» и требует совпадения с темой (slug, title, заголовки разделов). Автоматическая тема-проверка на старых данных слишком грубая (1 211 из 1 959 строк), поэтому чистка шла по ручному разбору: 4 прохода Sonnet предложили 236 строк, Opus прочитал все и оставил 11 по теме. Удалено **225 строк в 33 заметках** (`npm run portugal:clean-offtopic-practice`, сначала dry-run, бэкап всех 100 строк PT до записи).
+
+**Лимит:** `.limit(80)` убран, кэш-ключ списка обновлён.
