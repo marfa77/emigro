@@ -11,7 +11,7 @@ import { GoingBlock } from "@/components/satellite/GoingBlock";
 import { langName } from "@/lib/events/lang";
 import { calFontClass } from "@/lib/ui/calendar-fonts";
 import { getPortugalEvent } from "@/lib/events/portugal-calendar";
-import { fitMetaDescription, fitSeoTitlePart, socialImageMetadata } from "@/lib/seo";
+import { fitMetaDescription, fitSeoTitlePart } from "@/lib/seo";
 import { portugalSatelliteUrl } from "@/lib/site-url";
 
 export const revalidate = 300;
@@ -36,6 +36,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const title = fitSeoTitlePart(`${event.title} — ${when}`);
   const description = fitMetaDescription(fact);
   const url = portugalSatelliteUrl(`/calendar/${event.slug}`);
+  // /api is served on every host; the main domain keeps the URL stable for crawlers.
+  const ogImage = mainSiteUrl(`/api/og/event/${event.slug}`);
   const past = Date.parse(event.start_at) < Date.now() - 6 * 60 * 60 * 1000;
   return withSatelliteAiMetadata(
     {
@@ -48,11 +50,10 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
         description,
         url,
         type: "article",
-        // Football fixtures and some listings carry no image; fall back to the Portugal card so shares never go blank.
-        images: [
-          socialImageMetadata(eventPhoto(event) || mainSiteUrl("/images/og/corridor-portugal.jpg"), event.title),
-        ],
+        // Branded card with date, title and the organiser photo: /api/og/event/[slug].
+        images: [{ url: ogImage, width: 1200, height: 630, alt: event.title }],
       },
+      twitter: { card: "summary_large_image", title, description, images: [ogImage] },
     },
     "portugal",
     fact
