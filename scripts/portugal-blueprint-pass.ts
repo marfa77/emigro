@@ -171,7 +171,7 @@ async function processNote(note: CommunityNote, dryRun: boolean): Promise<PassRe
   if (beforeAudit.status !== "OK" || scoreBefore < BLUEPRINT_PASS_SCORE) {
     const keywords = buildSearchKeywords(note);
     const signals = await searchSignals(note, keywords);
-    const bullets = extractPracticeBullets(signals, 8);
+    const bullets = extractPracticeBullets(signals, 8, keywords);
     if (bullets.length > 0) {
       const enriched = applyPracticeEnrichment(
         { slug: note.slug, body_sections, key_takeaways },

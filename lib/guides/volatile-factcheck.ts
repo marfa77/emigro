@@ -97,9 +97,9 @@ export const FACTCHECK_BACKLOG_PATTERNS: KnownBadPattern[] = [
     test: /(?:renova|продлен\w*\s+внж|taxas?\s+renova|taxa\s+renova)[\s\S]{0,100}?€?\s*99[,.\s]?80|€?\s*99[,.\s]?80[\s\S]{0,80}?(?:renova|за\s+acto|\/acto|продлен)/i,
     unless:
       /не\s+|устаревш|заниж|ошибк|факт-?check|не\s+«?полная|не\s+полный|не\s+ориентир|два\s+платеж|€?\s*133|€?\s*307|440|4210|4[\s ]?210/i,
-    issue: "PT renovação: €99,80 как полная цена (с 01.03.2026 типовой пакет ≈ €440,20)",
+    issue: "PT renovação: €99,80 как полная цена (с 01.03.2026 temporary renovação = €133 + €114,30 = €247,30; онлайн €185,60)",
     suggestedAction:
-      "Указать €133 (receção/análise) + €307,20 (concessão/renovação) ≈ €440,20; ARI renovação ≈ €4 210,30; сверять DUC.",
+      "Указать €133 (receção e análise) + €114,30 (renovação) = €247,30, онлайн €99,80 + €85,80 = €185,60; €307,20 — dispensa de visto consular, не продление; ARI renovação ≈ €4 210,30; сверять DUC.",
   },
 ];
 

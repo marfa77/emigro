@@ -114,7 +114,7 @@ async function enrichOne(note: CommunityNote, dryRun = false, force = false): Pr
   const keywords = buildSearchKeywords(note);
   console.log(`[enrich] ${note.slug} keywords: ${keywords.slice(0, 8).join(", ")}`);
   const signals = await searchSignals(note, keywords);
-  const bullets = extractPracticeBullets(signals, 8);
+  const bullets = extractPracticeBullets(signals, 8, keywords);
 
   if (bullets.length === 0 && !hasCurated) {
     console.log(`[enrich] ${note.slug} — no matching signals (${signals.length} raw)`);

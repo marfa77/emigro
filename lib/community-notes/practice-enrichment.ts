@@ -29,14 +29,20 @@ export type PracticeAuditResult = {
   specificBulletCount: number;
 };
 
+/**
+ * «Concrete» = money, a procedural wait (days/weeks/months/hours) or a named
+ * institution/place. A bare year («в 1912 году»), a bare number or a bare %
+ * is NOT concrete: those let off-topic chat lines (eclipses, games, weather)
+ * through as «На практике» bullets.
+ */
 const SPECIFIC_RE =
-  /€|\d+\s*(€|мес|месяц|дн|дней|нед|час|часов|год|лет|%|гб|gb|mb|мб)|Porto|Порту|Braga|Брага|Matosinhos|Guimarães|Viana|Norte|OPO|LIS|Valencia|Валенс|Barcelona|Madrid|NIE|TIE|extranjer[ií]a|IBAN|CaixaBank|Santander|Idealista|IVAMA|Seguridad Social|gestor[ií]a|€2\s*442|€2\s*849|Millennium|ActivoBank|Caixa|MEO|NOS|Vodafone|Nowo|WTF|Amigo|AIMA|Finanças|SNS|Junta|IMT|CIAB|ANACOM|Agora|Cascais|Sintra|Coimbra|Évora|\d{4}/i;
+  /€|\d+\s*(€|евро|мес|месяц|дн|дней|нед|час|часов|гб|gb|mb|мб)|Porto|Порту|Braga|Брага|Matosinhos|Guimarães|Viana|Norte|OPO|LIS|Valencia|Валенс|Barcelona|Madrid|NIE|TIE|extranjer[ií]a|IBAN|CaixaBank|Santander|Idealista|IVAMA|Seguridad Social|gestor[ií]a|Millennium|ActivoBank|Caixa|MEO|NOS|Vodafone|Nowo|WTF|Amigo|AIMA|Finanças|SNS|Junta|IMT|CIAB|ANACOM|Agora|Cascais|Sintra|Coimbra|Évora/i;
 
 const GENERIC_RE =
   /^(Проверьте|Сравните|Изучите|Уточните|Спросите|Почитайте|Не провер|Не читай|Не сравн|Соглашайтесь|Игнорируйте|Подключайте)/i;
 
 const CHAT_GROUNDED_RE =
-  /€|\d+\s*(€|мес|месяц|дн|дней|нед|час|часов|год|лет|%|гб|gb)|в чате|CIAB|ANACOM|WTF|Amigo|Multicare|Revolut|Idealista|Worten|Fixando|services\.aima|шестую линию|замкнутый круг|Junta de Freguesia|ASSINATURA|rúbrica|утente|SNS24|médico de família|valenforum|spain_granitsa|spainchats|sede\.administraciones|huellas|empadronamiento|fianza|IVAMA|CaixaBank|extranjer[ií]a|cita previa/i;
+  /€|\d+\s*(€|евро|мес|месяц|дн|дней|нед|час|часов|гб|gb)|в чате|CIAB|ANACOM|WTF|Amigo|Multicare|Revolut|Idealista|Worten|Fixando|services\.aima|шестую линию|замкнутый круг|Junta de Freguesia|ASSINATURA|rúbrica|утente|SNS24|médico de família|valenforum|spain_granitsa|spainchats|sede\.administraciones|huellas|empadronamiento|fianza|IVAMA|CaixaBank|extranjer[ií]a|cita previa/i;
 
 const TOPIC_KEYWORDS: Record<string, string[]> = {
   nif: ["nif", "finanças", "financas", "e-fatura", "налог", "financas"],
@@ -139,11 +145,49 @@ export function anonymizeSignalText(text: string): string {
     .trim();
 }
 
-/** Extract concrete practice bullets from channel messages. */
+/**
+ * Words that appear in almost every Portugal note slug/title. They say nothing
+ * about the topic, so a chat line that only shares one of them is off-topic.
+ */
+const TOPIC_STOP_STEMS = [
+  "portu", "португ", "porto", "порту", "norte", "норте", "braga", "брага", "lisbo", "лисса",
+  "guide", "гайд", "reloc", "релок", "novic", "новичк", "chto", "что", "kak", "как", "для",
+  "2026", "2027", "spain", "испан", "italy", "итали", "milan", "милан", "valen", "валенс",
+  "phuke", "пхукет", "polny", "полны", "всё", "все", "where", "где",
+];
+
+function topicStem(keyword: string): string | null {
+  const kw = keyword.toLowerCase().trim();
+  if (kw.length < 3 || /^\d+$/.test(kw)) return null;
+  const stem = kw.includes(" ") ? kw : kw.slice(0, Math.min(kw.length, 5));
+  if (TOPIC_STOP_STEMS.some((s) => stem.startsWith(s) || s.startsWith(stem))) return null;
+  return stem;
+}
+
+/** Topic stems for a note/draft (slug + title + topic tags), stop words removed. */
+export function practiceTopicStems(keywords: string[]): string[] {
+  return Array.from(
+    new Set(keywords.map(topicStem).filter((s): s is string => Boolean(s)))
+  );
+}
+
+/**
+ * A practice line must mention the note's topic, not just contain a number.
+ * Empty stems (unknown topic) → no topic filter.
+ */
+export function isOnTopicPractice(sentence: string, stems: string[]): boolean {
+  if (stems.length === 0) return true;
+  const text = sentence.toLowerCase();
+  return stems.some((stem) => text.includes(stem));
+}
+
+/** Extract concrete, on-topic practice bullets from channel messages. */
 export function extractPracticeBullets(
   signals: Array<Pick<CommunitySignal, "text">>,
-  limit = 8
+  limit = 8,
+  topicKeywords: string[] = []
 ): string[] {
+  const stems = practiceTopicStems(topicKeywords);
   const bullets: string[] = [];
   const seen = new Set<string>();
 
@@ -162,6 +206,7 @@ export function extractPracticeBullets(
         continue;
       if (/MEO Arena|концерт|Megadeth|Iron Maiden|фестивал|праздник|корабл|кокаин|расизм|Uber|FlixBus|библиотек|комикс/i.test(sentence))
         continue;
+      if (!isOnTopicPractice(sentence, stems)) continue;
 
       const normalized = sentence.toLowerCase().slice(0, 80);
       if (seen.has(normalized)) continue;
@@ -199,7 +244,7 @@ export const CURATED_PRACTICE: Record<string, string[]> = {
     }),
     formatPracticeBullet({
       claim:
-        "с 1 марта 2026 AIMA обновила taxas: temporary renovação — €133 (receção/análise) + €307,20 (concessão/renovação) ≈ €440,20; ARI renovação — ориентир €4 210,30",
+        "с 1 марта 2026 AIMA обновила taxas: temporary renovação — €133 (receção e análise) + €114,30 (renovação) = €247,30, онлайн €99,80 + €85,80 = €185,60; строка €307,20 — dispensa de visto consular, не продление; ARI renovação — ориентир €4 210,30",
       forReader: "сверяйте строки в DUC на портале; «€99,80 за всё» — устаревший ориентир, не полный пакет",
     }),
     formatPracticeBullet({
@@ -418,7 +463,16 @@ export function enrichDraftPracticeFromSignals(
     body_paragraphs: flattenBodySections(bootstrapped.body_sections),
   };
 
-  const signalBullets = extractPracticeBullets(filterRelocantSignals(signals), 8);
+  // Slug + title + section headings: wide enough for synonyms, narrow enough
+  // to drop chat lines about eclipses, car sales or EV statistics.
+  const headingWords = (draft.body_sections ?? [])
+    .flatMap((s) => s.heading.toLowerCase().replace(/[^a-zа-яё0-9\s]/gi, " ").split(/\s+/))
+    .filter((w) => w.length > 4);
+  const topicKeywords = [
+    ...buildSearchKeywords({ slug: draft.slug, title: draft.seo_title ?? "", topic_tags: [] }),
+    ...headingWords,
+  ];
+  const signalBullets = extractPracticeBullets(filterRelocantSignals(signals), 8, topicKeywords);
   const enriched = applyPracticeEnrichment(working, signalBullets);
   working = {
     ...working,

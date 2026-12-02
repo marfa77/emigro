@@ -34,7 +34,7 @@ const bodySections: NoteBodySection[] = [
       "Fixed: «продление ВНЖ = только слот Agora» → в 2026 **типовая renovação** часто стартует на **portal-renovacoes.aima.gov.pt** (поэтапно по mês caducidade). Agora / balcão — когда нужен личный приём или биометрия по вызову. Полный lifecycle: [продление ВНЖ](/notes/" +
         VNJ_RENEWAL_NOTE_SLUG +
         ").",
-      "Fixed: такса «€83 renovação» → с **01.03.2026** типовой пакет temporary renovação ориентир **€133 + €307,20 ≈ €440,20** ([Tabela AIMA](https://aima.gov.pt/pt/noticias/atualizacao-da-tabela-de-taxas)). Платите по **своему DUC**, не по цифре из чата.",
+      "Fixed: такса «€83 renovação» → с **01.03.2026** temporary renovação = **€133 receção e análise + €114,30 renovação = €247,30** (онлайн €99,80 + €85,80 = €185,60) ([Tabela AIMA](https://aima.gov.pt/documents/tabela-de-taxas-e-demais-encargos-a-cobrar-pelos-procedimentos-administrativos.pdf)). Строка €307,20 — pedido de dispensa de visto consular, к продлению не относится. Платите по **своему DUC**, не по цифре из чата.",
       "Soft: URL записи — в практике Emigro и старых материалах часто **agora.imigrante.pt**; зеркала/редиректы gov меняются. Открывайте ссылку с aima.gov.pt / актуального письма AIMA.",
       "Soft: «официальное расписание сброса слотов 08:00/18:00» и «боты забирают 70%» — **не официальная статистика**. Официального публичного таймтейбла релиза слотов обычно нет.",
       "Soft: сроки ожидания по регионам (8–14 мес. Lisboa и т.д.) — полевые ориентиры чатов, не SLA AIMA.",
@@ -246,7 +246,7 @@ const bodySections: NoteBodySection[] = [
 
 const keyTakeaways = [
   "Официально: renovação título в 2026 часто начинается на portal-renovacoes.aima.gov.pt; Agora — про balcão/agendamento, когда этот canal нужен. Сверяйте aima.gov.pt.",
-  "Официально: taxas temporary renovação с 01.03.2026 ориентир €133 + €307,20 ≈ €440,20 — платите по DUC; не «€83 из чата».",
+  "Официально: taxas temporary renovação с 01.03.2026 = €133 + €114,30 = €247,30 (онлайн €185,60) — платите по DUC; не «€83 из чата».",
   formatPracticeTakeaway({
     channels: ["por_tugal", "chatlisboa"],
     period: "2025–2026",
@@ -280,7 +280,7 @@ const faq: CommunityNoteFaq[] = [
   },
   {
     q: "Сколько платить за renovação?",
-    a: "С 01.03.2026 типовой ориентир temporary renovação ≈ €440,20 (€133 + €307,20). Сверяйте Tabela AIMA и **свой DUC** — не устаревшее «€83/€99,80».",
+    a: "С 01.03.2026 temporary renovação = €133 receção e análise + €114,30 renovação = €247,30 (онлайн €99,80 + €85,80 = €185,60). Сверяйте Tabela AIMA и **свой DUC** — не устаревшее «€83/€99,80».",
   },
   {
     q: "Нужен ли переводчик на balcão?",
@@ -309,9 +309,9 @@ export const AIMA_AGORA_GUIDE = {
     "Agora ≠ portal-renovacoes: двери AIMA, лог мониторинга слотов Porto/Lisboa, чек-лист до охоты и день приёма, документы на balcão, план B — с Nota Emigro (fact-check).",
   seo_title: "AIMA 2026: Agora vs portal, слот Porto",
   seo_description:
-    "AIMA Португалия 2026: Agora ≠ portal-renovacoes, слот Porto/Lisboa, Chave Móvel, balcão, taxas ≈€440 по DUC. Практика Emigro — не юрконсультация.",
+    "AIMA Португалия 2026: Agora ≠ portal-renovacoes, слот Porto/Lisboa, Chave Móvel, balcão, taxas ≈€247 по DUC. Практика Emigro — не юрконсультация.",
   quick_answer:
-    "В Португалии в 2026 типовая renovação часто стартует на portal-renovacoes.aima.gov.pt; Agora — когда нужен личный приём (слоты Porto/Lisboa конкурентны). Ведите лог окон, подготовьте NIF, Chave Móvel, совпадающий адрес и PDF; без ботов. Taxas temporary renovação с 01.03.2026 ориентир ≈€440 — платите по DUC. Карта «уехала за границу» — отдельный гайд про адрес доставки; CIPLE — не Agora.",
+    "В Португалии в 2026 типовая renovação часто стартует на portal-renovacoes.aima.gov.pt; Agora — когда нужен личный приём (слоты Porto/Lisboa конкурентны). Ведите лог окон, подготовьте NIF, Chave Móvel, совпадающий адрес и PDF; без ботов. Taxas temporary renovação с 01.03.2026 = €133 + €114,30 = €247,30 (онлайн €185,60) — платите по DUC. Карта «уехала за границу» — отдельный гайд про адрес доставки; CIPLE — не Agora.",
   body_sections: bodySections,
   body_paragraphs: flattenBodySections(bodySections),
   key_takeaways: keyTakeaways,

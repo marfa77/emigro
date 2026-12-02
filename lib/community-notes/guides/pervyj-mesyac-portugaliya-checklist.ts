@@ -123,7 +123,7 @@ const bodySections: NoteBodySection[] = [
       "Минимальное пребывание по ARI исторически мягче, чем 183 дня по D7; актуальный минимум уточняйте у адвоката.",
       "Agregado familiar проходит в одном investment-кейсе через Portal ARI с отдельными pedido и taxas.",
       "NIF и comprovativo legal stay часто хватает раньше пластиковой карты.",
-      "Продление ARI стоит около €4 210,30, а temporary renovação D7/D8 — около €440,20.",
+      "Продление ARI стоит около €4 210,30, а temporary renovação D7/D8 — €247,30 (€133 receção e análise + €114,30; онлайн €185,60).",
     ],
   },
   {

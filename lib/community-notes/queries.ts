@@ -115,7 +115,10 @@ async function fetchPublishedCommunityNotesFromDb(countryKey: string): Promise<C
     .eq("country_key", countryKey)
     .eq("status", "published")
     .order("published_at", { ascending: false })
-    .limit(80);
+    .order("id", { ascending: true })
+    // No 80-row cap: older live guides (termo, CIPLE, lgoty…) fell out of hub,
+    // sitemap and related blocks. List columns are light; 1000 = PostgREST max.
+    .limit(1000);
 
   if (error) {
     throw new Error(error.message);
@@ -158,7 +161,7 @@ export async function getPublishedCommunityNotes(countryKey = "portugal"): Promi
   try {
     return await unstable_cache(
       () => fetchPublishedCommunityNotesFromDb(countryKey),
-      ["community-notes-v2026-11-01-clubs-voice", countryKey],
+      ["community-notes-v2026-12-01-no-cap", countryKey],
       {
         revalidate: CACHE_REVALIDATE.communityNotes,
         tags: [CACHE_TAGS.communityNotes, `${CACHE_TAGS.communityNotes}-${countryKey}`],
