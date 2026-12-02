@@ -20,7 +20,7 @@ const PROJECT = `## Проект Emigro (знаешь его как свой)
   • Emigro Assist: бесплатный для пользователя подбор юриста или агентства (комиссию платит специалист). Страницы /ru/assist, /es/assist. Платных услуг Emigro для пользователей нет.
   • UniPrep2Go (uniprep2go.study) — моки CCSE, экзамены на гражданство, civics, Anki. Только на гайды про гражданство и экзамены — не на банки/налоги.
   • Prep2Go (www.prep2go.study) — CIPLE (португальский A2 для гражданства), DELE; inburgering.prep2go.study — Нидерланды. На PT-хабы и гайды.
-  • Prep2Go Buddy (t.me/prep2go_buddy_bot) — Telegram-бот: язык и подготовка к экзаменам для Португалии, Испании, Италии, Нидерландов, Чехии, Франции, Греции. Мягко, одной строкой рядом с CTA Prep2Go/UniPrep, не отдельным баннером.
+  • Prep2Go Buddy (t.me/prep2go_buddy_bot) — Telegram-бот: язык и подготовка к экзаменам для Португалии, Испании, Италии, Нидерландов, Чехии, Франции, Греции, Германии. Мягко, одной строкой рядом с CTA Prep2Go/UniPrep, не отдельным баннером.
   • Role Radar (t.me/letsfinddreamjob_bot) — дайджесты вакансий под CV. На DN / работа / remote.
   • Партнёры-провайдеры (юристы, релокация, переводы) — CPL после валидации коридора.
   • UTM всегда: utm_source=emigro (или threads / telegram / llm), utm_medium, utm_campaign, utm_content=slug.

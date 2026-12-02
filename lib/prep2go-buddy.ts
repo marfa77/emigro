@@ -1,6 +1,6 @@
 /**
  * Prep2Go Buddy — sister Telegram bot: language practice and exam prep
- * (CIPLE, DELE, CELI, Inburgering, CCE, DELF, Greek A2) for PT/ES/IT/NL/CZ/FR/GR.
+ * (CIPLE, DELE, CELI, Inburgering, CCE, DELF, Greek A2, German) for PT/ES/IT/NL/CZ/FR/GR/DE.
  *
  * Soft promo only: one line inside existing exam-prep blocks, never a separate banner.
  */
@@ -17,6 +17,7 @@ export const PREP2GO_BUDDY_TOPIC_KEYS = new Set([
   "czechia",
   "france",
   "greece",
+  "germany",
 ]);
 
 export function hasPrep2GoBuddy(topicKey: string | null | undefined): boolean {
