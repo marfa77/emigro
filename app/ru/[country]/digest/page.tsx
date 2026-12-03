@@ -163,6 +163,17 @@ export default async function CountryDigestPage({ params }: { params: { country:
 
         <div className="mt-12 space-y-6">
           <CorridorIntelLinks topic={topic} />
+          {topic.urlSegment === "portugal" && (
+            <p className="text-center text-sm text-slate-600">
+              <a
+                href="https://porto.emigro.online/calendar"
+                className="font-medium text-teal-800 underline hover:text-teal-950"
+              >
+                афиша Порту
+              </a>
+              — события на выходные в Norte.
+            </p>
+          )}
           {isCorridorFull(topic.status) && topic.sitePaths.wizard && (
             <p className="text-center text-sm text-slate-500">
               <Link href={topic.sitePaths.wizard} className="text-corridor-600 hover:underline">

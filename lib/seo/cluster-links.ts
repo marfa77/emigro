@@ -33,6 +33,11 @@ export const SEO_CLUSTERS: Record<string, SeoCluster> = {
         description: "Pillar-обзор 7 EU-коридоров",
       },
       {
+        href: guidePath("vnj-austria-2026"),
+        label: "ВНЖ Австрия 2026",
+        description: "RWR Card, EU Blue Card €55 678",
+      },
+      {
         href: guidePath("otkaz-v-natsionalnoy-vize-konsulstvo-2026"),
         label: "Отказ в национальной визе",
         description: "Консульство, апелляция, повторная подача",
@@ -87,6 +92,12 @@ export const SEO_CLUSTERS: Record<string, SeoCluster> = {
         external: true,
       },
       {
+        href: "https://porto.emigro.online/calendar",
+        label: "Афиша Порту — выходные",
+        description: "Календарь событий Norte без нового маршрута",
+        external: true,
+      },
+      {
         href: barakhloPromoUrl("cluster_pt", "portugal"),
         label: "Barakhlo · Porto",
         description: "Объявления из русскоязычных чатов",
@@ -118,6 +129,16 @@ export const SEO_CLUSTERS: Record<string, SeoCluster> = {
         href: "/es/guides/residencia-espana-desde-chile-2026",
         label: "Residencia España desde Chile 2026",
         description: "Consulado Santiago, NIE, pasaporte CL",
+      },
+      {
+        href: "/es/ecuador",
+        label: "Residencia España desde Ecuador 2026",
+        description: "Origin hub ecuatorianos → España",
+      },
+      {
+        href: "/es/guides/residencia-espana-desde-ecuador-2026",
+        label: "Pillar Ecuador → España 2026",
+        description: "Consulado Quito, nómada, no lucrativa",
       },
       {
         href: "/es/guides/visa-nomada-digital-espana-latam-2026",
@@ -418,6 +439,10 @@ export const GUIDE_CLUSTER_MAP: Record<string, string> = {
   "vnj-bez-raboty-passivnyy-dohod-sberezheniya-2026": "portugal",
   "vnj-ispaniya-2026": "spain",
   "pervye-30-dnej-v-ispanii-2026": "spain",
+  "residencia-espana-desde-peru-2026": "spain",
+  "residencia-espana-desde-uruguay-2026": "spain",
+  "residencia-espana-desde-ecuador-2026": "spain",
+  "residencia-espana-desde-colombia-2026": "spain",
   "uchebnaya-viza-v-evropu-2026-student-visa": "russia",
   "vnj-frantsiya-2026-passeport-talent": "france",
   "pervye-30-dnej-v-frantsii-2026": "france",

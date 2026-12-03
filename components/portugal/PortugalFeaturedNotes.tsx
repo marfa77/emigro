@@ -22,7 +22,14 @@ export function PortugalFeaturedNotes({ limit, className = "mt-12" }: Props = {}
         <a href={portugalSatelliteHubUrl()} className="font-medium text-teal-800 underline hover:text-teal-950">
           porto.emigro.online
         </a>
-        — NIF, аренда, климат Norte, AIMA и быт.
+        — NIF, аренда, климат Norte, AIMA и быт.{" "}
+        <a
+          href="https://porto.emigro.online/calendar"
+          className="font-medium text-teal-800 underline hover:text-teal-950"
+        >
+          Афиша событий в Порту
+        </a>
+        .
       </p>
       <ul className="mt-5 grid gap-3 sm:grid-cols-2">
         {notes.map((note) => (

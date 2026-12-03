@@ -305,7 +305,7 @@ Proof of investment по действующему маршруту. Очеред
 - [D7/D8 и гражданство](/ru/guides/vnj-portugaliya-d8-d7-grazhdanstvo-2026)
 - [Продление ВНЖ AIMA](/ru/guides/prodlenie-vnzh-portugaliya-aima-2026)
 - [Португалия vs Испания](/ru/guides/portugaliya-vs-ispaniya-vnj-2026)
-- [Коридор Португалия](/ru/portugal) · [wizard](/ru/portugal/wizard) · [практика](https://porto.emigro.online)
+- [Коридор Португалия](/ru/portugal) · [wizard](/ru/portugal/wizard) · [практика](https://porto.emigro.online) · [куда пойти в Порту на выходных](https://porto.emigro.online/calendar)
 
 *Не юридическая и не налоговая консультация. Сроки AIMA, пороги RMMG и правила AT меняются — сверяйте [aima.gov.pt](https://www.aima.gov.pt/), [portaldasfinancas.gov.pt](https://www.portaldasfinancas.gov.pt/), [sns.gov.pt](https://www.sns.gov.pt/) и с юристом/TOC.*
 
