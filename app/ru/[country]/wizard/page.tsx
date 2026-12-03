@@ -28,11 +28,16 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: { country: string } }): Promise<Metadata> {
   const topic = await getTopicByCountrySegment(params.country);
   if (!topic?.sitePaths) return {};
+  const isItaly = topic.urlSegment === "italy";
+  const title = isItaly
+    ? "ВНЖ Италии 2026: подбор — DN, elective, учёба"
+    : `Подбор маршрута ВНЖ — ${topic.countryRu}`;
+  const description = wizardCorridorDescription(topic.urlSegment, topic.countryRu);
   return pageMetadata({
-    title: `Подбор маршрута ВНЖ — ${topic.countryRu}`,
-    description: wizardCorridorDescription(topic.urlSegment, topic.countryRu),
+    title,
+    description,
     path: topic.sitePaths.wizard!,
-    aiDescription: `Emigro corridor wizard ${topic.countryRu}: паспорт RU/BY/UA/KZ → маршруты ВНЖ. ${wizardCorridorDescription(topic.urlSegment, topic.countryRu)} Не юридическая консультация.`,
+    aiDescription: `Emigro corridor wizard ${topic.countryRu}: паспорт RU/BY/UA/KZ → маршруты ВНЖ. ${description} Не юридическая консультация.`,
     aiCategory: "route-evaluator",
     countrySegment: topic.urlSegment,
   });
@@ -73,7 +78,10 @@ export default async function CountryWizardPage({ params }: { params: { country:
   }
 
   const wizardPath = topic.sitePaths.wizard!;
-  const pageTitle = `Подбор маршрута ВНЖ — ${topic.countryRu}`;
+  const isItaly = topic.urlSegment === "italy";
+  const pageTitle = isItaly
+    ? "ВНЖ Италии 2026: подбор — DN, elective, учёба"
+    : `Подбор маршрута ВНЖ — ${topic.countryRu}`;
   const pageDescription = wizardCorridorDescription(topic.urlSegment, topic.countryRu);
   const breadcrumbSchema = buildCorridorBreadcrumbSchema(topic, "Wizard", pageUrl(wizardPath));
   const faqItems = buildWizardPageFaq(topic);

@@ -30,7 +30,7 @@ export const NEWS_SEO_OVERRIDES: Partial<
   "austria-story-2026-10-30-1u0tsy": {
     seo_title: "Соцжильё в Австрии 2026: кто может подать",
     seo_description:
-      "Муниципальное соцжильё (Sozialwohnung) в Австрии: кто претендует, как считают доход и чем отличаются регионы. Не частная аренда — проверьте местное Bauamt.",
+      "Соцжильё (Gemeindewohnung) в Австрии: кто претендует, как считают доход, чем отличаются земли. В Вене — Wohn-Ticket через Wohnberatung Wien.",
   },
 };
 
