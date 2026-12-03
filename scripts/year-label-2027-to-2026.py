@@ -20,7 +20,7 @@ META_KEYS = re.compile(
 
 # Keep 2027 when it is an event / effective date, not a content-year label.
 KEEP_2027_IN_LINE = re.compile(
-    r"(01\.01\.2027|31\.12\.2027|31 августа 2027|Выборы.*2027|01\.01\.2027|с 1 января 2027|HeizkostenV.*2027|01\.01\.2027)",
+    r"(01\.01\.2027|31\.12\.2027|31 августа 2027|Выборы.*2027|01\.01\.2027|с 1 января 2027|HeizkostenV.*2027|01\.01\.2027|27% с 2027|с 2027)",
     re.I,
 )
 
