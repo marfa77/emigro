@@ -202,6 +202,7 @@ type Copy = {
   ticket: string;
   toCalendar: string;
   map: string;
+  openOnMap: string;
   channelPost: string;
   funnelTitle: string;
   funnelBody: string;
@@ -264,6 +265,7 @@ const RU: Copy = {
   ticket: "Билет",
   toCalendar: "В календарь",
   map: "Карта",
+  openOnMap: "Открыть на карте",
   channelPost: "Пост в канале",
   funnelTitle: "Новенькие в Порту собираются в чате",
   funnelBody: "Там зовут на встречи из календаря и отвечают про NIF, аренду и школы. Если карты ВНЖ ещё нет, подбор визы D8 или D7 займёт пару минут.",
@@ -333,6 +335,7 @@ const EN: Copy = {
   ticket: "Ticket",
   toCalendar: "Add to calendar",
   map: "Map",
+  openOnMap: "Open in Maps",
   channelPost: "Channel post",
   funnelTitle: "New in Porto, the chat is where people meet",
   funnelBody: "People post the meetups from this calendar and answer questions about NIF, rent and schools. If you don't have a residence card yet, a D8 or D7 check takes a couple of minutes.",
@@ -402,6 +405,7 @@ const PT: Copy = {
   ticket: "Bilhete",
   toCalendar: "No calendário",
   map: "Mapa",
+  openOnMap: "Abrir no mapa",
   channelPost: "Publicação no canal",
   funnelTitle: "Quem chegou ao Porto junta-se no chat",
   funnelBody: "Lá chamam para os encontros deste calendário e respondem sobre NIF, renda e escolas. Sem cartão de residência, a escolha entre D8 e D7 leva uns minutos.",

@@ -62,15 +62,27 @@ function EventMap({
   event,
   label,
   tappable = false,
+  linkOnly = false,
 }: {
   event: { lat?: number | null; lng?: number | null; address: string | null; location: string; maps_url: string | null };
   label: string;
   tappable?: boolean;
+  linkOnly?: boolean;
 }) {
   const query = event.lat && event.lng ? `${event.lat},${event.lng}` : event.address || event.location;
   if (!query || /^porto$/i.test(query.trim())) return null;
   const src = `https://www.google.com/maps?q=${encodeURIComponent(query)}&hl=ru&z=15&output=embed`;
   const href = event.maps_url || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+  if (linkOnly) {
+    return (
+      <a
+        href={href}
+        className="mt-2 flex min-h-[50px] items-center justify-center rounded-[14px] bg-white px-5 text-[17px] font-semibold text-[#007AFF] shadow-[0_1px_2px_rgba(0,0,0,0.04)] active:opacity-80"
+      >
+        {label}
+      </a>
+    );
+  }
   if (tappable) {
     return (
       <a href={href} aria-label={label} className="block overflow-hidden rounded-[22px] bg-[#E5E5EA]">
@@ -197,7 +209,7 @@ export default async function PortugalEventPage({ params, searchParams }: Params
             <GoingBlock slug={event.slug} pin ticketHref={event.source_url} ticketLabel={ui.ticket} />
           </div>
           <div className="mt-5">
-            <EventMap event={event} label={ui.map} tappable />
+            <EventMap event={event} label={ui.openOnMap} linkOnly />
           </div>
           <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
         </main>

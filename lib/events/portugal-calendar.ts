@@ -69,6 +69,19 @@ export type CalendarEvent = {
 const COLUMNS =
   "slug,title,theme,city,tags,start_at,end_at,location,address,lat,lng,maps_url,price_label,source_url,image_url,cover_url,lang,source_id,organizer,telegram_message_id,description";
 
+/** List / calendar board: skip heavy columns not rendered in the grid. */
+const LIST_COLUMNS =
+  "slug,title,theme,city,tags,start_at,end_at,location,address,lat,lng,maps_url,price_label,image_url,cover_url,lang,source_id,organizer";
+
+function asListEvent(row: Record<string, unknown>): CalendarEvent {
+  return {
+    ...(row as CalendarEvent),
+    source_url: "",
+    description: null,
+    telegram_message_id: null,
+  };
+}
+
 function client() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim();
@@ -189,7 +202,7 @@ export async function listPortugalEvents(filter?: {
   const to = new Date(Date.now() + 45 * 24 * 60 * 60 * 1000).toISOString();
   let query = db
     .from("outdoor_events")
-    .select(COLUMNS)
+    .select(LIST_COLUMNS)
     .gte("start_at", from)
     .lte("start_at", to)
     .order("start_at", { ascending: true })
@@ -201,7 +214,7 @@ export async function listPortugalEvents(filter?: {
     console.warn("[calendar] list failed:", error.message);
     return [];
   }
-  return (data ?? []) as CalendarEvent[];
+  return (data ?? []).map((row) => asListEvent(row as Record<string, unknown>));
 }
 
 export async function getPortugalEvent(slug: string): Promise<CalendarEvent | null> {

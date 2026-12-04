@@ -31,6 +31,25 @@ export function expectedEbotWebhookUrl(): string {
   return `${publicSiteOrigin()}${EXPECTED_WEBHOOK_PATH}`;
 }
 
+const TELEGRAM_FETCH_TIMEOUT_MS = 10_000;
+
+async function telegramBotFetch(
+  url: string,
+  init?: RequestInit,
+): Promise<Response> {
+  const attempt = async () =>
+    fetch(url, { ...init, signal: AbortSignal.timeout(TELEGRAM_FETCH_TIMEOUT_MS) });
+  try {
+    return await attempt();
+  } catch (first) {
+    try {
+      return await attempt();
+    } catch (second) {
+      throw second ?? first;
+    }
+  }
+}
+
 function webhookNeedsReset(info: WebhookInfo, expectedUrl: string): boolean {
   const current = (info.url || "").trim();
   if (current !== expectedUrl) return true;
@@ -53,7 +72,13 @@ export async function ensureEbotWebhook(): Promise<EbotWebhookEnsureResult> {
   const expectedUrl = expectedEbotWebhookUrl();
   const apiBase = `https://api.telegram.org/bot${token}`;
 
-  const infoRes = await fetch(`${apiBase}/getWebhookInfo`);
+  let infoRes: Response;
+  try {
+    infoRes = await telegramBotFetch(`${apiBase}/getWebhookInfo`);
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "getWebhookInfo failed";
+    return { ok: false, error: message };
+  }
   const infoJson = (await infoRes.json().catch(() => ({}))) as {
     ok?: boolean;
     description?: string;
@@ -77,16 +102,22 @@ export async function ensureEbotWebhook(): Promise<EbotWebhookEnsureResult> {
     };
   }
 
-  const setRes = await fetch(`${apiBase}/setWebhook`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      url: expectedUrl,
-      secret_token: secret,
-      allowed_updates: ["message", "callback_query"],
-      drop_pending_updates: false,
-    }),
-  });
+  let setRes: Response;
+  try {
+    setRes = await telegramBotFetch(`${apiBase}/setWebhook`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        url: expectedUrl,
+        secret_token: secret,
+        allowed_updates: ["message", "callback_query"],
+        drop_pending_updates: false,
+      }),
+    });
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "setWebhook failed";
+    return { ok: false, error: message };
+  }
   const setJson = (await setRes.json().catch(() => ({}))) as { ok?: boolean; description?: string };
   if (!setRes.ok || setJson.ok === false) {
     return { ok: false, error: setJson.description || `setWebhook HTTP ${setRes.status}` };

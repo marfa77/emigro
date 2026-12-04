@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useCalendarCopy, useCalendarLang } from "@/components/satellite/CalendarLocale";
 import { EventPicture, eventPhoto } from "@/components/satellite/EventPicture";
 import { EventInviteButton } from "@/components/satellite/EventInviteButton";
@@ -20,18 +20,19 @@ import {
 export type CalendarSection = {
   id: string;
   kicker?: string;
-  events: CalendarEvent[];
+  eventSlugs: string[];
 };
 
 export function CalendarBoard({
   sections,
-  savedPool,
+  catalog,
   pathPrefix,
   today,
   compact = false,
 }: {
   sections: CalendarSection[];
-  savedPool: CalendarEvent[];
+  /** Single event list for rows + saved filter (avoids duplicating payloads in savedPool). */
+  catalog: CalendarEvent[];
   pathPrefix: string;
   today: string;
   compact?: boolean;
@@ -49,7 +50,9 @@ export function CalendarBoard({
     return () => window.removeEventListener("emigro-pt-saves", sync);
   }, []);
 
-  const slugKey = sections.map((section) => section.events.map((event) => event.slug).join(",")).join("|");
+  const bySlug = useMemo(() => new Map(catalog.map((event) => [event.slug, event])), [catalog]);
+
+  const slugKey = sections.map((section) => section.eventSlugs.join(",")).join("|");
   useEffect(() => {
     if (lang !== "en" && lang !== "pt") {
       setTitles({});
@@ -76,11 +79,11 @@ export function CalendarBoard({
     };
   }, [lang, slugKey]);
 
-  const savedEvents = savedPool.filter((event) => saved.includes(event.slug));
+  const savedEvents = catalog.filter((event) => saved.includes(event.slug));
   const visible = onlySaved
-    ? [{ id: "saved", kicker: copy.savedKicker, events: savedEvents }]
-    : sections.filter((section) => section.events.length > 0);
-  const empty = visible.every((section) => section.events.length === 0);
+    ? [{ id: "saved", kicker: copy.savedKicker, eventSlugs: savedEvents.map((event) => event.slug) }]
+    : sections.filter((section) => section.eventSlugs.length > 0);
+  const empty = visible.every((section) => section.eventSlugs.length === 0);
 
   return (
     <div>
@@ -107,7 +110,16 @@ export function CalendarBoard({
         </p>
       ) : null}
       {visible.map((section) => (
-        <DayGroups key={section.id} section={section} pathPrefix={pathPrefix} today={today} titles={titles} compact={compact} langQuery={lang} />
+        <DayGroups
+          key={section.id}
+          section={section}
+          events={section.eventSlugs.map((slug) => bySlug.get(slug)).filter((event): event is CalendarEvent => !!event)}
+          pathPrefix={pathPrefix}
+          today={today}
+          titles={titles}
+          compact={compact}
+          langQuery={lang}
+        />
       ))}
     </div>
   );
@@ -122,6 +134,7 @@ function dayParts(iso: string, locale: string) {
 
 function DayGroups({
   section,
+  events,
   pathPrefix,
   today,
   titles,
@@ -129,6 +142,7 @@ function DayGroups({
   langQuery,
 }: {
   section: CalendarSection;
+  events: CalendarEvent[];
   pathPrefix: string;
   today: string;
   titles: Record<string, string>;
@@ -138,7 +152,7 @@ function DayGroups({
   const lang = useCalendarLang();
   const copy = useCalendarCopy();
   const groups = new Map<string, CalendarEvent[]>();
-  for (const event of section.events) {
+  for (const event of events) {
     const day = lisbonDay(event.start_at);
     groups.set(day, [...(groups.get(day) ?? []), event]);
   }

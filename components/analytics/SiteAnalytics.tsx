@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { initAnalytics, trackEvent } from "@/lib/analytics/client";
+import { shouldSkipMarketingAnalytics } from "@/lib/analytics/skip-in-telegram-webapp";
 import { siteLocaleFromPath } from "@/lib/locale";
 
 export function SiteAnalytics() {
@@ -10,6 +11,7 @@ export function SiteAnalytics() {
   const searchParams = useSearchParams();
 
   useEffect(() => {
+    if (shouldSkipMarketingAnalytics()) return;
     initAnalytics();
 
     const trackPlainAssistLink = (event: MouseEvent) => {
@@ -34,6 +36,7 @@ export function SiteAnalytics() {
   }, []);
 
   useEffect(() => {
+    if (shouldSkipMarketingAnalytics()) return;
     const query = searchParams.toString();
     const pagePath = query ? `${pathname}?${query}` : pathname;
     trackEvent("page_view", {
