@@ -70,6 +70,7 @@
     "guides:review-tiers": "tsx scripts/list-guides-by-review-tier.ts",
     "guides:volatile-factcheck": "tsx scripts/volatile-guides-factcheck.ts",
     "telegram:set-webhook": "tsx scripts/set-telegram-webhook.ts",
+    "telegram:set-ebot-webhook": "tsx scripts/set-ebot-webhook.ts",
     "telegram:set-commands": "tsx scripts/set-telegram-commands.ts",
     "telegram:test-bot-router": "tsx scripts/test-bot-router.ts",
     "test:tax-day-math": "tsx scripts/test-tax-day-math.ts",
