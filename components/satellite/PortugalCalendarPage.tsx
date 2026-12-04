@@ -29,7 +29,6 @@ import { cityChatForCountry } from "@/lib/satellite/city-chats";
 import { cityChatDeepLink } from "@/lib/telegram/deep-link";
 import { fitMetaDescription, fitSeoTitlePart, socialImageMetadata, DEFAULT_OG_IMAGE } from "@/lib/seo";
 import { portugalSatelliteUrl } from "@/lib/site-url";
-import { EventPicture, eventPhoto } from "@/components/satellite/EventPicture";
 
 export type CalendarPlace = "porto" | "lisboa";
 
@@ -270,7 +269,6 @@ export async function PortugalCalendarPage({
     })),
   };
 
-  const featured = featuredPicks(weekendEvents.length >= 2 ? weekendEvents : [...weekendEvents, ...onDays(events, plan.nextWeekend)]);
   const railDays = railFor(events, plan.today);
 
   return (
@@ -332,19 +330,6 @@ export async function PortugalCalendarPage({
         )}
       </div>
 
-      {featured.length && !type ? (
-        <section className="mt-7" aria-labelledby="featured">
-          <h2 id="featured" className="text-[22px] font-bold tracking-tight text-black">
-            {todayIsWeekend ? "Сегодня и завтра" : "Стоит успеть на выходных"}
-          </h2>
-          <ul className="-mx-4 mt-3 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4 [&::-webkit-scrollbar]:hidden">
-            {featured.map((event) => (
-              <FeaturedCard key={event.slug} event={event} href={portugalCalendarPath(event.slug)} />
-            ))}
-          </ul>
-        </section>
-      ) : null}
-
       <div className="mt-7">
         <CalendarBoard sections={sections} savedPool={events} pathPrefix={portugalCalendarPath()} today={plan.today} />
       </div>
@@ -377,21 +362,6 @@ export async function PortugalCalendarPage({
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionLd(copy, weekendEvents)) }} />
     </main>
   );
-}
-
-function featuredPicks(events: CalendarEvent[]): CalendarEvent[] {
-  // Only events with a real photo; a card without one is not worth featuring.
-  const ranked = events.filter((event) => formatClock(event.start_at, event.end_at) && eventPhoto(event)).sort(byStart);
-  const picked: CalendarEvent[] = [];
-  const kinds = new Set<string>();
-  for (const event of ranked) {
-    const kind = eventKind(event);
-    if (kinds.has(kind)) continue;
-    kinds.add(kind);
-    picked.push(event);
-    if (picked.length === 4) break;
-  }
-  return picked.sort(byStart);
 }
 
 type RailDay = { iso: string; count: number; kinds: string[] };
@@ -465,36 +435,6 @@ function DateRail({ days, path, today }: { days: RailDay[]; path: string; today:
         })}
       </ol>
     </nav>
-  );
-}
-
-function FeaturedCard({ event, href }: { event: CalendarEvent; href: string }) {
-  const kind = eventKind(event);
-  const when = new Intl.DateTimeFormat("ru-RU", { timeZone: "Europe/Lisbon", weekday: "short", day: "numeric", month: "short" }).format(
-    new Date(event.start_at)
-  );
-  const clock = formatClock(event.start_at, event.end_at)?.split("–")[0];
-  return (
-    <li className="relative w-[72%] shrink-0 snap-start overflow-hidden rounded-[22px] sm:w-auto">
-      <EventPicture src={eventPhoto(event)} className="aspect-[3/4] w-full overflow-hidden bg-[#E5E5EA]" />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-black/10" />
-      <div className="absolute inset-x-0 bottom-0 p-4 text-white">
-        <p className="text-[13px] font-medium text-white/80">
-          {when}
-          {clock ? <span className="tabular-nums"> · {clock}</span> : null}
-        </p>
-        <Link
-          href={href}
-          className="mt-1 block text-[20px] font-semibold leading-tight tracking-tight after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:rounded-[22px] focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-white"
-        >
-          {event.title}
-        </Link>
-        <p className="mt-1 truncate text-[13px] text-white/75">
-          {venueName(event)}
-          {event.price_label ? ` · ${event.price_label}` : ""}
-        </p>
-      </div>
-    </li>
   );
 }
 
