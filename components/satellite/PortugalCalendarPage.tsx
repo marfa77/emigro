@@ -294,14 +294,14 @@ export async function PortugalCalendarPage({
           <PlaceTab href={appHref(portugalCalendarPath(), inApp, lang)} active={!scoped} label={lang === "pt" ? "Tudo" : lang === "ru" ? "Все" : "All"} />
         </nav>
       )}
-      <h1 className="mt-5 text-[34px] font-bold leading-[1.05] tracking-[-0.02em] text-black">{ui.h1[scoped || "all"]}</h1>
-      <p className="mt-2 line-clamp-2 max-w-2xl text-[15px] leading-snug text-[#8E8E93]">{ui.lede[scoped || "all"]}</p>
-      <CalendarMembers
+      <h1 className={`font-bold leading-[1.05] tracking-[-0.02em] text-black ${inApp ? "mt-2 text-[28px]" : "mt-5 text-[34px]"}`}>{ui.h1[scoped || "all"]}</h1>
+      {inApp ? null : <p className="mt-2 line-clamp-2 max-w-2xl text-[15px] leading-snug text-[#8E8E93]">{ui.lede[scoped || "all"]}</p>}
+      {inApp ? null : <CalendarMembers
         count={members.count}
         people={members.people}
         joinHref={mainSiteUrl(`/ru/tg-login?next=${encodeURIComponent(portugalSatelliteUrl(copy.path))}`)}
         inApp={inApp}
-      />
+      />}
 
       <DateRail days={railDays} path={path} today={plan.today} locale={intlLocale(lang)} />
 
@@ -310,7 +310,7 @@ export async function PortugalCalendarPage({
           <Segment href={linkTo(path, { tag: type, city, app: inApp, lang })} active={when === "all"} label={ui.allDates} />
           <Segment href={linkTo(path, { when: "weekend", tag: type, city, app: inApp, lang })} active={when === "weekend"} label={ui.weekend} />
         </div>
-        <div className="-mx-4 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {inApp ? null : <div className="-mx-4 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {PLACE_TAGS.filter((item) => item !== "porto" && item !== "lisboa").map((item) =>
             cityCounts[item] ? (
               <Filter
@@ -322,7 +322,7 @@ export async function PortugalCalendarPage({
               />
             ) : null
           )}
-        </div>
+        </div>}
       </div>
       <div className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden">
         {TYPE_TAGS.map((item) =>
@@ -340,33 +340,37 @@ export async function PortugalCalendarPage({
       </div>
 
       <div className="mt-7">
-        <CalendarBoard sections={sections} savedPool={events} pathPrefix={portugalCalendarPath()} today={plan.today} />
+        <CalendarBoard sections={sections} savedPool={events} pathPrefix={portugalCalendarPath()} today={plan.today} compact={inApp} />
       </div>
 
-      <CalendarFunnel lang={lang} />
+      {inApp ? null : <CalendarFunnel lang={lang} />}
 
-      <section className="mt-8">
-        <h2 className="px-1 text-[13px] font-semibold uppercase tracking-wide text-[#8E8E93]">{ui.questions}</h2>
-        <div className="mt-2 overflow-hidden rounded-[22px] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
-          {ui.faq.map((item) => (
-            <details key={item.q} className="group border-b border-black/[0.06] last:border-b-0">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-4 py-3.5 text-[17px] font-medium text-black [&::-webkit-details-marker]:hidden">
-                {item.q}
-                <span aria-hidden className="text-[22px] font-light leading-none text-[#C7C7CC] transition-transform group-open:rotate-45">+</span>
-              </summary>
-              <p className="px-4 pb-4 text-[15px] leading-snug text-[#3C3C43]/80">{item.a}</p>
-            </details>
-          ))}
-        </div>
-      </section>
+      {inApp ? null : (
+        <section className="mt-8">
+          <h2 className="px-1 text-[13px] font-semibold uppercase tracking-wide text-[#8E8E93]">{ui.questions}</h2>
+          <div className="mt-2 overflow-hidden rounded-[22px] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+            {ui.faq.map((item) => (
+              <details key={item.q} className="group border-b border-black/[0.06] last:border-b-0">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-4 py-3.5 text-[17px] font-medium text-black [&::-webkit-details-marker]:hidden">
+                  {item.q}
+                  <span aria-hidden className="text-[22px] font-light leading-none text-[#C7C7CC] transition-transform group-open:rotate-45">+</span>
+                </summary>
+                <p className="px-4 pb-4 text-[15px] leading-snug text-[#3C3C43]/80">{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      )}
 
-      <p className="mt-6 px-1 text-[13px] text-[#8E8E93]">
-        {ui.channel}{" "}
-        <a className="text-[#007AFF]" href="https://t.me/emigro_portugal">
-          @emigro_portugal
-        </a>
-        , а полный список здесь.
-      </p>
+      {inApp ? null : (
+        <p className="mt-6 px-1 text-[13px] text-[#8E8E93]">
+          {ui.channel}{" "}
+          <a className="text-[#007AFF]" href="https://t.me/emigro_portugal">
+            @emigro_portugal
+          </a>
+          , а полный список здесь.
+        </p>
+      )}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionLd(copy, weekendEvents)) }} />
     </main>

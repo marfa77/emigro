@@ -28,11 +28,13 @@ export function CalendarBoard({
   savedPool,
   pathPrefix,
   today,
+  compact = false,
 }: {
   sections: CalendarSection[];
   savedPool: CalendarEvent[];
   pathPrefix: string;
   today: string;
+  compact?: boolean;
 }) {
   const lang = useCalendarLang();
   const copy = useCalendarCopy();
@@ -83,9 +85,11 @@ export function CalendarBoard({
   return (
     <div>
       <div className="flex items-center justify-between gap-3">
-        <p className="min-w-0 truncate text-[13px] text-[#8E8E93]">
-          {saved.length ? copy.savedOnDevice(saved.length) : copy.heartHint}
-        </p>
+        {compact ? <span /> : (
+          <p className="min-w-0 truncate text-[13px] text-[#8E8E93]">
+            {saved.length ? copy.savedOnDevice(saved.length) : copy.heartHint}
+          </p>
+        )}
         <button
           type="button"
           aria-pressed={onlySaved}
@@ -103,7 +107,7 @@ export function CalendarBoard({
         </p>
       ) : null}
       {visible.map((section) => (
-        <DayGroups key={section.id} section={section} pathPrefix={pathPrefix} today={today} titles={titles} />
+        <DayGroups key={section.id} section={section} pathPrefix={pathPrefix} today={today} titles={titles} compact={compact} langQuery={lang} />
       ))}
     </div>
   );
@@ -121,11 +125,15 @@ function DayGroups({
   pathPrefix,
   today,
   titles,
+  compact,
+  langQuery,
 }: {
   section: CalendarSection;
   pathPrefix: string;
   today: string;
   titles: Record<string, string>;
+  compact: boolean;
+  langQuery: string;
 }) {
   const lang = useCalendarLang();
   const copy = useCalendarCopy();
@@ -160,7 +168,13 @@ function DayGroups({
             </h3>
             <ul className="overflow-hidden rounded-[20px] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
               {[...timed, ...open].map((event) => (
-                <EventRow key={event.slug} event={event} href={`${pathPrefix}/${event.slug}`} title={titles[event.slug]} />
+                <EventRow
+                  key={event.slug}
+                  event={event}
+                  href={compact ? `${pathPrefix}/${event.slug}?app=1&lang=${langQuery}` : `${pathPrefix}/${event.slug}`}
+                  title={titles[event.slug]}
+                  showInvite={!compact}
+                />
               ))}
             </ul>
           </section>
@@ -174,7 +188,7 @@ function isFree(price: string | null): boolean {
   return !!price && /бесплатно|free|grátis|gratuito/i.test(price);
 }
 
-export function EventRow({ event, href, title }: { event: CalendarEvent; href: string; title?: string }) {
+export function EventRow({ event, href, title, showInvite = true }: { event: CalendarEvent; href: string; title?: string; showInvite?: boolean }) {
   const lang = useCalendarLang();
   const copy = useCalendarCopy();
   const clock = formatClock(event.start_at, event.end_at);
@@ -212,7 +226,7 @@ export function EventRow({ event, href, title }: { event: CalendarEvent; href: s
         </p>
       </div>
       <div className="relative z-10 flex flex-col">
-        <EventInviteButton slug={event.slug} href={href} title={title || event.title} text={eventInviteText(event)} variant="icon" />
+        {showInvite ? <EventInviteButton slug={event.slug} href={href} title={title || event.title} text={eventInviteText(event)} variant="icon" /> : null}
         <EventSaveButton slug={event.slug} variant="icon" />
       </div>
     </li>

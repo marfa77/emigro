@@ -34,7 +34,17 @@ function Avatar({ person }: { person: Person }) {
   );
 }
 
-export function GoingBlock({ slug }: { slug: string }) {
+export function GoingBlock({
+  slug,
+  pin = false,
+  ticketHref,
+  ticketLabel,
+}: {
+  slug: string;
+  pin?: boolean;
+  ticketHref?: string;
+  ticketLabel?: string;
+}) {
   const copy = useCalendarCopy();
   const [state, setState] = useState<State>(EMPTY);
   const [loaded, setLoaded] = useState(false);
@@ -133,41 +143,68 @@ export function GoingBlock({ slug }: { slug: string }) {
   }
 
   const shown = state.people.slice(0, 8);
+  const goingButton = (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={busy || !loaded}
+      aria-pressed={state.me}
+      className={`flex min-h-[50px] ${pin ? "flex-1" : "w-full"} items-center justify-center gap-2 rounded-[14px] px-5 text-[17px] font-semibold transition-opacity focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black active:opacity-80 disabled:opacity-60 ${
+        state.me ? "bg-[#34C759] text-white" : "bg-black text-white"
+      }`}
+    >
+      {state.me ? copy.goingDone : copy.going}
+    </button>
+  );
+  const people = state.count ? (
+    <div className="flex items-center gap-3">
+      <div className="flex -space-x-2">
+        {shown.map((person, index) => (
+          <Avatar key={`${person.username || person.name}-${index}`} person={person} />
+        ))}
+      </div>
+      <p className="text-[15px] text-black">
+        {state.count} {state.count === 1 ? copy.goingOne : copy.goingMany}
+      </p>
+    </div>
+  ) : loaded ? (
+    <p className="text-[13px] text-[#8E8E93]">{copy.nobody}</p>
+  ) : null;
+
+  if (pin) {
+    return (
+      <>
+        {people}
+        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-black/[0.06] bg-[#F2F2F7]/95 px-4 pt-2 backdrop-blur" style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}>
+          <div className="mx-auto flex max-w-lg gap-2">
+            {goingButton}
+            {ticketHref ? (
+              <a href={ticketHref} className="flex min-h-[50px] flex-1 items-center justify-center rounded-[14px] bg-[#E5E5EA] px-4 text-[17px] font-semibold text-black active:opacity-80">
+                {ticketLabel}
+              </a>
+            ) : null}
+          </div>
+          {state.me ? (
+            <button type="button" onClick={() => void send(false)} disabled={busy} className="mx-auto mt-1 block min-h-[32px] text-[15px] font-medium text-[#FF3B30]">
+              {copy.cantGo}
+            </button>
+          ) : null}
+          {error ? <p className="mx-auto mt-1 max-w-lg text-center text-[13px] text-[#FF3B30]">{error}</p> : null}
+        </div>
+      </>
+    );
+  }
+
   return (
     <div className="mt-4 border-t border-black/[0.06] pt-4">
-      <button
-        type="button"
-        onClick={onClick}
-        disabled={busy || !loaded}
-        aria-pressed={state.me}
-        className={`flex min-h-[50px] w-full items-center justify-center gap-2 rounded-[14px] px-5 text-[17px] font-semibold transition-opacity focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black active:opacity-80 disabled:opacity-60 ${
-          state.me ? "bg-[#34C759] text-white" : "bg-black text-white"
-        }`}
-      >
-        {state.me ? copy.goingDone : copy.going}
-      </button>
+      {goingButton}
       {state.me ? (
         <button type="button" onClick={() => void send(false)} disabled={busy} className="mt-2 w-full text-center text-[15px] font-medium text-[#FF3B30]">
           {copy.cantGo}
         </button>
       ) : null}
-      {state.count ? (
-        <div className="mt-4 flex items-center gap-3">
-          <div className="flex -space-x-2">
-            {shown.map((person, index) => (
-              <Avatar key={`${person.username || person.name}-${index}`} person={person} />
-            ))}
-          </div>
-          <p className="text-[15px] text-black">
-            {state.count} {state.count === 1 ? copy.goingOne : copy.goingMany}
-          </p>
-        </div>
-      ) : loaded ? (
-        <p className="mt-3 text-[13px] text-[#8E8E93]">{copy.nobody}</p>
-      ) : null}
-      {!state.user && loaded ? (
-        <p className="mt-2 text-[13px] text-[#8E8E93]">{copy.loginHint}</p>
-      ) : null}
+      {people ? <div className="mt-4">{people}</div> : null}
+      {!state.user && loaded ? <p className="mt-2 text-[13px] text-[#8E8E93]">{copy.loginHint}</p> : null}
       {error ? <p className="mt-2 text-sm text-red-700">{error}</p> : null}
     </div>
   );

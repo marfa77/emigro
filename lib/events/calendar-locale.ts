@@ -199,6 +199,7 @@ type Copy = {
   host: string;
   atOrganizer: string;
   signup: string;
+  ticket: string;
   toCalendar: string;
   map: string;
   channelPost: string;
@@ -260,6 +261,7 @@ const RU: Copy = {
   host: "Кто зовёт",
   atOrganizer: "У организатора",
   signup: "Записаться у организатора",
+  ticket: "Билет",
   toCalendar: "В календарь",
   map: "Карта",
   channelPost: "Пост в канале",
@@ -328,6 +330,7 @@ const EN: Copy = {
   host: "Host",
   atOrganizer: "Ask the organiser",
   signup: "Sign up with the organiser",
+  ticket: "Ticket",
   toCalendar: "Add to calendar",
   map: "Map",
   channelPost: "Channel post",
@@ -396,6 +399,7 @@ const PT: Copy = {
   host: "Quem organiza",
   atOrganizer: "No organizador",
   signup: "Inscrever-se com o organizador",
+  ticket: "Bilhete",
   toCalendar: "No calendário",
   map: "Mapa",
   channelPost: "Publicação no canal",

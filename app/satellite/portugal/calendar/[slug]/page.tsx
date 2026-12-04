@@ -7,7 +7,7 @@ import { EventSaveButton } from "@/components/satellite/EventSaveButton";
 import { EventTypeIcon } from "@/components/satellite/EventTypeIcon";
 import { withSatelliteAiMetadata } from "@/lib/community-notes/seo-page";
 import { displayTags, eventMeta, formatClock, formatEventWhen, venueName } from "@/lib/events/calendar-types";
-import { CAL_COOKIE, calendarCopy, calendarLangForRequest, intlLocale, languageName, tagLabelFor } from "@/lib/events/calendar-locale";
+import { CAL_CITY_COOKIE, CAL_COOKIE, calendarCopy, calendarLangForRequest, intlLocale, languageName, parseCalendarCity, tagLabelFor } from "@/lib/events/calendar-locale";
 import { eventTexts } from "@/lib/events/event-i18n";
 import { mainSiteUrl, portugalCalendarPath } from "@/lib/satellite/paths";
 import { EventPicture, eventPhoto } from "@/components/satellite/EventPicture";
@@ -61,13 +61,29 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 function EventMap({
   event,
   label,
+  tappable = false,
 }: {
   event: { lat?: number | null; lng?: number | null; address: string | null; location: string; maps_url: string | null };
   label: string;
+  tappable?: boolean;
 }) {
   const query = event.lat && event.lng ? `${event.lat},${event.lng}` : event.address || event.location;
   if (!query || /^porto$/i.test(query.trim())) return null;
   const src = `https://www.google.com/maps?q=${encodeURIComponent(query)}&hl=ru&z=15&output=embed`;
+  const href = event.maps_url || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+  if (tappable) {
+    return (
+      <a href={href} aria-label={label} className="block overflow-hidden rounded-[22px] bg-[#E5E5EA]">
+        <iframe
+          src={src}
+          title={`${label}: ${event.location}`}
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+          className="pointer-events-none block aspect-[16/10] w-full"
+        />
+      </a>
+    );
+  }
   return (
     <section className="min-w-0 lg:col-start-1" aria-label={label}>
       <div className="overflow-hidden rounded-[22px] bg-[#E5E5EA]">
@@ -80,7 +96,7 @@ function EventMap({
         />
       </div>
       <a
-        href={event.maps_url || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`}
+        href={href}
         className="mt-2 inline-flex min-h-[40px] items-center text-[17px] font-medium text-[#007AFF]"
       >
         {label}
@@ -142,6 +158,49 @@ export default async function PortugalEventPage({ params, searchParams }: Params
   const monthName = fmt({ day: "numeric", month: "long" }).replace(/^\d+\s*/, "");
   const weekdayName = fmt({ weekday: "long" });
   const free = !!event.price_label && /бесплатно|free|grátis|gratuito/i.test(event.price_label);
+  const city = inApp ? parseCalendarCity(cookies().get(CAL_CITY_COOKIE)?.value) : null;
+  const backHref = inApp ? `${portugalCalendarPath()}${city ? `/${city}` : ""}?app=1&lang=${lang}` : portugalCalendarPath();
+  const fact = [weekdayName, `${dayNumber} ${monthName}`, clock || ui.allDay, free ? ui.free : event.price_label, event.lang ? languageName(event.lang, lang) : null]
+    .filter(Boolean)
+    .join(" · ");
+  const where = event.address && event.address !== event.location ? `${event.location} · ${event.address}` : event.location;
+
+  if (inApp) {
+    return (
+      <CalendarLocaleProvider lang={lang}>
+        <main
+          className="satellite-main font-ios mx-auto min-h-screen min-w-0 max-w-lg overflow-x-clip bg-[#F2F2F7] px-4 pb-36 text-black"
+          style={{ paddingTop: "max(0.75rem, env(safe-area-inset-top))" }}
+        >
+          <IosCalendarFrame />
+          <div className="flex items-center justify-between">
+            <Link href={backHref} className="inline-flex min-h-[44px] items-center gap-1 text-[17px] font-medium text-[#007AFF]">
+              <span aria-hidden>‹</span> {ui.back}
+            </Link>
+            <div className="flex items-center">
+              <EventSaveButton slug={event.slug} variant="icon" />
+              <EventInviteButton slug={event.slug} href={pageUrl} title={title} text={eventInviteText(event)} variant="icon" />
+            </div>
+          </div>
+          <EventPicture src={eventPhoto(event)} className="mt-1 aspect-[16/10] w-full overflow-hidden rounded-[22px] bg-[#E5E5EA]" />
+          <h1 className="mt-3 break-words text-[28px] font-bold leading-[1.12] tracking-[-0.02em]">{title}</h1>
+          <p className="mt-1 text-[15px] leading-snug text-[#8E8E93]">{fact}</p>
+          {blurb ? <p className="mt-4 text-[17px] leading-snug text-[#3C3C43]/90">{blurb}</p> : null}
+          {where ? <p className="mt-4 text-[17px] leading-snug">{where}</p> : null}
+          {event.organizer && event.organizer !== venueName(event) ? (
+            <p className="mt-1 text-[15px] text-[#8E8E93]">{ui.host}: {event.organizer}</p>
+          ) : null}
+          <div className="mt-5">
+            <GoingBlock slug={event.slug} pin ticketHref={event.source_url} ticketLabel={ui.ticket} />
+          </div>
+          <div className="mt-5">
+            <EventMap event={event} label={ui.map} tappable />
+          </div>
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+        </main>
+      </CalendarLocaleProvider>
+    );
+  }
 
   return (
     <CalendarLocaleProvider lang={lang}>
@@ -150,7 +209,7 @@ export default async function PortugalEventPage({ params, searchParams }: Params
       style={{ paddingTop: "max(0.75rem, env(safe-area-inset-top))" }}
     >
       <IosCalendarFrame />
-      <Link href={inApp ? `${portugalCalendarPath()}?app=1&lang=${lang}` : portugalCalendarPath()} className="inline-flex min-h-[44px] items-center gap-1 text-[17px] font-medium text-[#007AFF]">
+      <Link href={backHref} className="inline-flex min-h-[44px] items-center gap-1 text-[17px] font-medium text-[#007AFF]">
         <span aria-hidden>‹</span> {ui.back}
       </Link>
       <div className="mt-1 grid gap-4 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
