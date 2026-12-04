@@ -33,6 +33,44 @@ export function signSiteUser(user: SiteUser): string | null {
   return `${body}.${mac}`;
 }
 
+/** Signed onto the calendar button. A keyboard button does not receive Telegram initData. */
+export function signBotEntry(user: SiteUser): string | null {
+  const secret = key();
+  if (!secret || !Number.isFinite(user.id) || user.id <= 0) return null;
+  const body = Buffer.from(
+    JSON.stringify({
+      id: user.id,
+      first_name: user.first_name,
+      username: user.username,
+      exp: Math.floor(Date.now() / 1000) + SITE_SESSION_MAX_AGE,
+    })
+  ).toString("base64url");
+  const mac = createHmac("sha256", secret).update(`bot-entry:${body}`).digest("base64url");
+  return `${body}.${mac}`;
+}
+
+export function readBotEntry(value: string | null | undefined): SiteUser | null {
+  const secret = key();
+  if (!secret || !value) return null;
+  const trimmed = value.trim();
+  const dot = trimmed.lastIndexOf(".");
+  if (dot <= 0) return null;
+  const body = trimmed.slice(0, dot);
+  const mac = trimmed.slice(dot + 1);
+  const expected = createHmac("sha256", secret).update(`bot-entry:${body}`).digest("base64url");
+  const a = Buffer.from(mac);
+  const b = Buffer.from(expected);
+  if (a.length !== b.length || !timingSafeEqual(a, b)) return null;
+  try {
+    const parsed = JSON.parse(Buffer.from(body, "base64url").toString("utf8")) as SiteUser & { exp?: number };
+    if (!Number.isFinite(parsed.id) || parsed.id <= 0) return null;
+    if (!parsed.exp || parsed.exp < Date.now() / 1000) return null;
+    return { id: parsed.id, first_name: parsed.first_name, username: parsed.username };
+  } catch {
+    return null;
+  }
+}
+
 export function readSiteUser(value: string | undefined | null): SiteUser | null {
   const secret = key();
   if (!secret || !value) return null;

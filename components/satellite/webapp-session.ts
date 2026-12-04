@@ -1,11 +1,40 @@
 "use client";
 
 const INIT_KEY = "emigro-tg-init";
+const AUTH_KEY = "emigro-bot-auth";
 
 function fromHash(): string {
   const hash = window.location.hash.startsWith("#") ? window.location.hash.slice(1) : window.location.hash;
   if (!hash) return "";
-  return new URLSearchParams(hash).get("tgWebAppData") || "";
+  for (const bit of hash.split("&")) {
+    const cut = bit.indexOf("=");
+    if (cut < 0) continue;
+    let key = "";
+    try {
+      key = decodeURIComponent(bit.slice(0, cut));
+    } catch {
+      continue;
+    }
+    if (key !== "tgWebAppData") continue;
+    try {
+      return decodeURIComponent(bit.slice(cut + 1));
+    } catch {
+      return "";
+    }
+  }
+  return "";
+}
+
+/** The bot signs the person into the button. A keyboard launch has no initData. */
+export function botEntry(): string {
+  if (typeof window === "undefined") return "";
+  try {
+    const query = new URLSearchParams(window.location.search).get("auth") || "";
+    if (query) sessionStorage.setItem(AUTH_KEY, query);
+    return sessionStorage.getItem(AUTH_KEY) || "";
+  } catch {
+    return "";
+  }
 }
 
 function remember(initData: string): string {
@@ -67,6 +96,19 @@ function loadTelegramWebApp(): Promise<void> {
 
 /** The person already opened this page from the bot. Store that as the site session. */
 export async function ensureWebAppSession(): Promise<{ name: string } | null> {
+  const auth = botEntry();
+  if (auth) {
+    const signed = await fetch("/api/v1/events/session", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ auth }),
+    });
+    if (signed.ok) {
+      const data = (await signed.json()) as { user?: { name?: string } };
+      return { name: data.user?.name || "Вы" };
+    }
+  }
   let initData = telegramWindow().initData;
   if (!initData && insideTelegramApp()) {
     await loadTelegramWebApp();

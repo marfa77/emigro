@@ -2,6 +2,7 @@ import { createAdminClient } from "@/lib/admin/supabase";
 import { parseCalendarCity, parseCalendarLang, type CalendarCity, type CalendarLang } from "@/lib/events/calendar-locale";
 import { PORTUGAL_HUB_HOST } from "@/lib/satellite/portugal";
 import { ebotToken } from "@/lib/telegram/ebot";
+import { signBotEntry, type SiteUser } from "@/lib/telegram/site-session";
 
 const ASK = `Choose a language for the calendar.
 Выберите язык календаря.
@@ -35,18 +36,39 @@ const BUTTON: Record<CalendarLang, string> = {
   pt: "Calendário",
 };
 
+type Person = { id?: number; first_name?: string; username?: string };
+
 type Update = {
-  message?: { chat?: { id?: number; type?: string }; text?: string };
-  callback_query?: { id?: string; data?: string; from?: { id?: number }; message?: { chat?: { id?: number; type?: string } } };
+  message?: { chat?: { id?: number; type?: string }; text?: string; from?: Person };
+  callback_query?: { id?: string; data?: string; from?: Person; message?: { chat?: { id?: number; type?: string } } };
 };
 
-function keyboard(lang: CalendarLang, city: CalendarCity) {
-  const url = `https://${PORTUGAL_HUB_HOST}/calendar/${city}?app=1&lang=${lang}`;
+function asUser(id: number, from?: Person): SiteUser {
+  return { id, first_name: from?.first_name, username: from?.username };
+}
+
+function calendarUrl(lang: CalendarLang, city: CalendarCity, user: SiteUser): string {
+  const auth = signBotEntry(user);
+  const base = `https://${PORTUGAL_HUB_HOST}/calendar/${city}?app=1&lang=${lang}`;
+  return auth ? `${base}&auth=${encodeURIComponent(auth)}` : base;
+}
+
+function keyboard(lang: CalendarLang, url: string) {
   return {
     keyboard: [[{ text: BUTTON[lang], web_app: { url } }]],
     resize_keyboard: true,
     is_persistent: true,
   };
+}
+
+/** Menu button and the reply key both carry the signed user. Keyboard launches have no initData. */
+async function attachCalendar(chatId: number, lang: CalendarLang, city: CalendarCity, user: SiteUser): Promise<ReturnType<typeof keyboard>> {
+  const url = calendarUrl(lang, city, user);
+  await call("setChatMenuButton", {
+    chat_id: chatId,
+    menu_button: { type: "web_app", text: BUTTON[lang], web_app: { url } },
+  });
+  return keyboard(lang, url);
 }
 
 function cityPicker(lang: CalendarLang) {
@@ -114,7 +136,8 @@ export async function handleEbotUpdate(update: Update): Promise<void> {
     const city = parseCalendarCity(callback.data?.replace(/^cc:/, ""));
     if (city) {
       const lang = await rememberCity(userId, city);
-      await call("sendMessage", { chat_id: chatId, text: doneText(lang, city), reply_markup: keyboard(lang, city) });
+      const markup = await attachCalendar(chatId, lang, city, asUser(userId, callback.from));
+      await call("sendMessage", { chat_id: chatId, text: doneText(lang, city), reply_markup: markup });
       return;
     }
     const lang = parseCalendarLang(callback.data?.replace(/^cl:/, ""));
@@ -127,11 +150,12 @@ export async function handleEbotUpdate(update: Update): Promise<void> {
   const message = update.message;
   const chatId = message?.chat?.id;
   if (!chatId || message?.chat?.type !== "private" || !message.text) return;
-  const choosing = /^\/(start|language)(?:@\w+)?(?:\s|$)/i.test(message.text.trim());
-  if (!choosing) {
+  const restart = /^\/language(?:@\w+)?(?:\s|$)/i.test(message.text.trim());
+  if (!restart) {
     const saved = await savedChoice(chatId);
     if (saved.lang && saved.city) {
-      await call("sendMessage", { chat_id: chatId, text: doneText(saved.lang, saved.city), reply_markup: keyboard(saved.lang, saved.city) });
+      const markup = await attachCalendar(chatId, saved.lang, saved.city, asUser(chatId, message.from));
+      await call("sendMessage", { chat_id: chatId, text: doneText(saved.lang, saved.city), reply_markup: markup });
       return;
     }
     if (saved.lang) {

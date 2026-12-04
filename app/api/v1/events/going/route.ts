@@ -2,7 +2,7 @@ import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/admin/supabase";
 import { rememberSiteUser } from "@/lib/events/members";
-import { SITE_SESSION_COOKIE, SITE_SESSION_MAX_AGE, readSiteUser, sessionCookieDomain, signSiteUser, type SiteUser } from "@/lib/telegram/site-session";
+import { SITE_SESSION_COOKIE, SITE_SESSION_MAX_AGE, readBotEntry, readSiteUser, sessionCookieDomain, signSiteUser, type SiteUser } from "@/lib/telegram/site-session";
 import { openWebAppSession } from "@/lib/telegram/webapp-auth";
 
 export const dynamic = "force-dynamic";
@@ -30,9 +30,15 @@ async function snapshot(slug: string, meId: number | null) {
   };
 }
 
-async function currentUser(request: Request, initData?: unknown): Promise<SiteUser | null> {
+async function currentUser(request: Request, initData?: unknown, auth?: unknown): Promise<SiteUser | null> {
   const fromCookie = readSiteUser(cookies().get(SITE_SESSION_COOKIE)?.value);
   if (fromCookie) return fromCookie;
+  const entryRaw = typeof auth === "string" ? auth : request.headers.get("x-bot-entry");
+  const fromEntry = readBotEntry(entryRaw);
+  if (fromEntry) {
+    await rememberSiteUser(fromEntry);
+    return fromEntry;
+  }
   const raw = typeof initData === "string" ? initData : request.headers.get("x-telegram-init-data");
   const session = openWebAppSession(raw);
   if (!session) return null;
@@ -89,14 +95,14 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  let body: { slug?: string; going?: boolean; initData?: string };
+  let body: { slug?: string; going?: boolean; initData?: string; auth?: string };
   try {
     body = await request.json();
   } catch {
     return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
   }
   const hadCookie = Boolean(readSiteUser(cookies().get(SITE_SESSION_COOKIE)?.value));
-  const user = await currentUser(request, body.initData);
+  const user = await currentUser(request, body.initData, body.auth);
   if (!user) return NextResponse.json({ error: "Sign in with Telegram first" }, { status: 401 });
   const slug = body.slug ?? null;
   if (!validSlug(slug)) return NextResponse.json({ error: "slug required" }, { status: 400 });

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useCalendarCopy } from "@/components/satellite/CalendarLocale";
-import { ensureWebAppSession, insideTelegramApp, webAppInitData } from "@/components/satellite/webapp-session";
+import { botEntry, ensureWebAppSession, insideTelegramApp, webAppInitData } from "@/components/satellite/webapp-session";
 import { mainSiteUrl } from "@/lib/satellite/paths";
 
 type Person = { name: string; username: string | null; photo: string | null };
@@ -56,17 +56,18 @@ export function GoingBlock({
       setBusy(true);
       setError(null);
       try {
+        const body = JSON.stringify({ slug, going, initData: webAppInitData() || undefined, auth: botEntry() || undefined });
         const res = await fetch("/api/v1/events/going", {
           method: "POST",
           headers: { "content-type": "application/json" },
-          body: JSON.stringify({ slug, going, initData: webAppInitData() || undefined }),
+          body,
         });
         if (res.status === 401) {
           if (await ensureWebAppSession()) {
             const again = await fetch("/api/v1/events/going", {
               method: "POST",
               headers: { "content-type": "application/json" },
-              body: JSON.stringify({ slug, going, initData: webAppInitData() || undefined }),
+              body: JSON.stringify({ slug, going, initData: webAppInitData() || undefined, auth: botEntry() || undefined }),
             });
             if (again.ok) {
               setState((await again.json()) as State);
@@ -96,9 +97,13 @@ export function GoingBlock({
     ensureWebAppSession()
       .then(() => {
         const initData = webAppInitData();
+        const auth = botEntry();
+        const headers: Record<string, string> = {};
+        if (initData) headers["x-telegram-init-data"] = initData;
+        if (auth) headers["x-bot-entry"] = auth;
         return fetch(`/api/v1/events/going?slug=${encodeURIComponent(slug)}`, {
           cache: "no-store",
-          headers: initData ? { "x-telegram-init-data": initData } : {},
+          headers,
         });
       })
       .then((res) => (res.ok ? res.json() : EMPTY))
@@ -168,7 +173,7 @@ export function GoingBlock({
       </p>
     </div>
   ) : loaded ? (
-    <p className="text-[13px] text-[#8E8E93]">{copy.nobody}</p>
+    <p className="text-[13px] text-[#8E8E93] [html.tg-calendar_&]:hidden">{copy.nobody}</p>
   ) : null;
 
   if (pin) {
@@ -189,7 +194,13 @@ export function GoingBlock({
               {copy.cantGo}
             </button>
           ) : null}
-          {error ? <p className="mx-auto mt-1 max-w-lg text-center text-[13px] text-[#FF3B30]">{error}</p> : null}
+          {error === copy.loginError ? (
+            <a href="https://t.me/emigro_ebot?start=cal" className="mx-auto mt-1 block max-w-lg text-center text-[13px] font-medium text-[#FF3B30]">
+              {error}
+            </a>
+          ) : error ? (
+            <p className="mx-auto mt-1 max-w-lg text-center text-[13px] text-[#FF3B30]">{error}</p>
+          ) : null}
         </div>
       </>
     );
@@ -204,8 +215,14 @@ export function GoingBlock({
         </button>
       ) : null}
       {people ? <div className="mt-4">{people}</div> : null}
-      {!state.user && loaded ? <p className="mt-2 text-[13px] text-[#8E8E93]">{copy.loginHint}</p> : null}
-      {error ? <p className="mt-2 text-sm text-red-700">{error}</p> : null}
+      {!state.user && loaded ? <p className="mt-2 text-[13px] text-[#8E8E93] [html.tg-calendar_&]:hidden">{copy.loginHint}</p> : null}
+      {error === copy.loginError ? (
+        <a href="https://t.me/emigro_ebot?start=cal" className="mt-2 block text-center text-[13px] font-medium text-[#FF3B30]">
+          {error}
+        </a>
+      ) : error ? (
+        <p className="mt-2 text-sm text-red-700">{error}</p>
+      ) : null}
     </div>
   );
 }
