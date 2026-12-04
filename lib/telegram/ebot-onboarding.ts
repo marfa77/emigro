@@ -134,17 +134,25 @@ function inviteSlug(text: string): string | null {
   return payload;
 }
 
+function eventInviteUrl(slug: string, user: SiteUser): string {
+  const base = `https://${PORTUGAL_HUB_HOST}/calendar/${slug}?app=1`;
+  const auth = signBotEntry(user);
+  return auth ? `${base}&auth=${encodeURIComponent(auth)}` : base;
+}
+
 /** A friend opened the invite link. Show the event inside the bot, not the website. */
-async function sendEventInvite(chatId: number, text: string): Promise<boolean> {
+async function sendEventInvite(chatId: number, text: string, from?: Person): Promise<boolean> {
   const slug = inviteSlug(text);
   if (!slug) return false;
   const event = await getPortugalEvent(slug);
   if (!event) return false;
+  const userId = from?.id ?? chatId;
+  const webAppUrl = eventInviteUrl(event.slug, asUser(userId, from));
   await call("sendMessage", {
     chat_id: chatId,
     text: eventInviteText(event),
     reply_markup: {
-      inline_keyboard: [[{ text: "Открыть", web_app: { url: `https://${PORTUGAL_HUB_HOST}/calendar/${event.slug}?app=1` } }]],
+      inline_keyboard: [[{ text: "Открыть", web_app: { url: webAppUrl } }]],
     },
   });
   return true;
@@ -175,7 +183,7 @@ export async function handleEbotUpdate(update: Update): Promise<void> {
   const message = update.message;
   const chatId = message?.chat?.id;
   if (!chatId || message?.chat?.type !== "private" || !message.text) return;
-  const invited = await sendEventInvite(chatId, message.text);
+  const invited = await sendEventInvite(chatId, message.text, message.from);
   if (invited) return;
   const restart = /^\/language(?:@\w+)?(?:\s|$)/i.test(message.text.trim());
   if (!restart) {
