@@ -1,8 +1,25 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { webAppInitData } from "@/components/satellite/webapp-session";
 
 const STORAGE_KEY = "emigro-pt-saved-events";
+
+function persistSaved(body: { slug?: string; saved?: boolean; slugs?: string[] }) {
+  const initData = webAppInitData();
+  void fetch("/api/v1/events/saved", {
+    method: "POST",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ ...body, initData: initData || undefined }),
+  }).catch(() => undefined);
+}
+
+/** Upload hearts already stored on this phone, so the bot can remind about them. */
+export function syncSavedEvents(slugs: string[]) {
+  if (!slugs.length) return;
+  persistSaved({ slugs });
+}
 
 function readSaved(): string[] {
   try {
@@ -27,6 +44,7 @@ export function EventSaveButton({ slug, variant = "label" }: { slug: string; var
     localStorage.setItem(STORAGE_KEY, JSON.stringify([...next]));
     setSaved(next.has(slug));
     window.dispatchEvent(new Event("emigro-pt-saves"));
+    persistSaved({ slug, saved: next.has(slug) });
   }
 
   if (variant === "icon") {
