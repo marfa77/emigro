@@ -19,11 +19,14 @@ export function IosCalendarFrame() {
     const inside = Boolean((window as Window & { TelegramWebviewProxy?: unknown }).TelegramWebviewProxy) || Boolean(app?.initData) || /Telegram/i.test(navigator.userAgent);
     if (!inside) return;
     document.documentElement.classList.add("tg-calendar");
-    app?.ready?.();
-    app?.expand?.();
-    app?.setHeaderColor?.("#F2F2F7");
-    app?.setBackgroundColor?.("#F2F2F7");
-    void ensureWebAppSession().then(() => syncSavedEvents(savedEventSlugs()));
+    void ensureWebAppSession().then(() => {
+      const ready = (window as Window & { Telegram?: { WebApp?: TelegramWebApp } }).Telegram?.WebApp;
+      ready?.ready?.();
+      ready?.expand?.();
+      ready?.setHeaderColor?.("#F2F2F7");
+      ready?.setBackgroundColor?.("#F2F2F7");
+      syncSavedEvents(savedEventSlugs());
+    });
     return () => document.documentElement.classList.remove("tg-calendar");
   }, []);
   return null;

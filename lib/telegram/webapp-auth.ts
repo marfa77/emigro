@@ -45,8 +45,9 @@ export function readWebAppUser(initData: string, token: string, nowMs = Date.now
   if (!Number.isFinite(authDate) || authDate <= 0) return null;
   if (Math.floor(nowMs / 1000) - authDate > MAX_AGE_SECONDS) return null;
 
+  // `signature` is Telegram's Ed25519 field. The bot-token hash is computed without it.
   const pairs = [...new Set(params.keys())]
-    .filter((key) => key !== "hash")
+    .filter((key) => key !== "hash" && key !== "signature")
     .sort((a, b) => a.localeCompare(b))
     .map((key) => `${key}=${params.get(key)}`);
   const secret = createHmac("sha256", "WebAppData").update(token).digest();

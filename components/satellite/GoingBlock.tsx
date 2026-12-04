@@ -88,11 +88,14 @@ export function GoingBlock({ slug }: { slug: string }) {
 
   useEffect(() => {
     let alive = true;
-    const initData = webAppInitData();
-    fetch(`/api/v1/events/going?slug=${encodeURIComponent(slug)}`, {
-      cache: "no-store",
-      headers: initData ? { "x-telegram-init-data": initData } : {},
-    })
+    ensureWebAppSession()
+      .then(() => {
+        const initData = webAppInitData();
+        return fetch(`/api/v1/events/going?slug=${encodeURIComponent(slug)}`, {
+          cache: "no-store",
+          headers: initData ? { "x-telegram-init-data": initData } : {},
+        });
+      })
       .then((res) => (res.ok ? res.json() : EMPTY))
       .then((data: State) => {
         if (!alive) return;
@@ -106,7 +109,9 @@ export function GoingBlock({ slug }: { slug: string }) {
           if (data.user && !data.me) void send(true);
         }
       })
-      .catch(() => setLoaded(true));
+      .catch(() => {
+        if (alive) setLoaded(true);
+      });
     return () => {
       alive = false;
     };
