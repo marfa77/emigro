@@ -20,8 +20,12 @@ export const metadata: Metadata = {
   },
 };
 
-/** Runs before the header paints. The bot opens this site inside Telegram; the site nav stays on the public web. */
-const TG_APP_BOOT = `(function(){try{var tg=/[?&]app=1(?:&|$)/.test(location.search)||/Telegram/i.test(navigator.userAgent)||!!window.TelegramWebviewProxy;if(tg)document.documentElement.classList.add("tg-calendar");}catch(e){}})();`;
+/**
+ * Runs while the HTML is parsing, before Next.js can drop the Telegram hash.
+ * iOS only fills initData if telegram-web-app.js is already on the page.
+ * The site nav stays on the public web.
+ */
+const TG_APP_BOOT = `(function(){try{function save(d){if(d)sessionStorage.setItem("emigro-tg-init",d);}function read(){var d="";try{d=(window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.initData)||"";}catch(e){}if(!d&&location.hash){var q=new URLSearchParams(location.hash.replace(/^#/,""));d=q.get("tgWebAppData")||"";}save(d);return d;}var data=read();var tg=/[?&]app=1(?:&|$)/.test(location.search)||/Telegram/i.test(navigator.userAgent)||!!window.TelegramWebviewProxy||!!data;if(tg)document.documentElement.classList.add("tg-calendar");var n=0;var timer=setInterval(function(){n+=1;if(read()||n>25)clearInterval(timer);},120);}catch(e){}})();`;
 
 export default function PortugalSatelliteRootLayout({ children }: { children: React.ReactNode }) {
   return (
