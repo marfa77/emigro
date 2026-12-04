@@ -108,7 +108,10 @@ function EventMap({
 export default async function PortugalEventPage({ params, searchParams }: Params) {
   const event = await getPortugalEvent(params.slug);
   if (!event) notFound();
-  const inApp = searchParams?.app === "1" || /Telegram/i.test(headers().get("user-agent") || "");
+  const inApp =
+    searchParams?.app === "1" ||
+    cookies().get("emigro_cal_app")?.value === "1" ||
+    /Telegram/i.test(headers().get("user-agent") || "");
   const lang = calendarLangForRequest({
     inApp,
     query: searchParams?.lang,

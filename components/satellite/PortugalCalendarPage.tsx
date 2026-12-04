@@ -227,7 +227,10 @@ export async function PortugalCalendarPage({
   place?: CalendarPlace;
 }) {
   const [allEvents, members] = await Promise.all([listPortugalEvents(), listCalendarMembers(20)]);
-  const inApp = searchParams?.app === "1" || /Telegram/i.test(headers().get("user-agent") || "");
+  const inApp =
+    searchParams?.app === "1" ||
+    cookies().get("emigro_cal_app")?.value === "1" ||
+    /Telegram/i.test(headers().get("user-agent") || "");
   const scoped = place || (inApp ? parseCalendarCity(cookies().get(CAL_CITY_COOKIE)?.value) || undefined : undefined);
   const events = eventsForPlace(allEvents, scoped);
   const plan = planDays();
@@ -295,13 +298,13 @@ export async function PortugalCalendarPage({
         </nav>
       )}
       <h1 className={`font-bold leading-[1.05] tracking-[-0.02em] text-black ${inApp ? "mt-2 text-[28px]" : "mt-5 text-[34px]"}`}>{ui.h1[scoped || "all"]}</h1>
-      {inApp ? null : <p className="mt-2 line-clamp-2 max-w-2xl text-[15px] leading-snug text-[#8E8E93]">{ui.lede[scoped || "all"]}</p>}
-      {inApp ? null : <CalendarMembers
+      {inApp ? null : <p className="cal-public mt-2 line-clamp-2 max-w-2xl text-[15px] leading-snug text-[#8E8E93]">{ui.lede[scoped || "all"]}</p>}
+      {inApp ? null : <div className="cal-public"><CalendarMembers
         count={members.count}
         people={members.people}
         joinHref={mainSiteUrl(`/ru/tg-login?next=${encodeURIComponent(portugalSatelliteUrl(copy.path))}`)}
         inApp={inApp}
-      />}
+      /></div>}
 
       <DateRail days={railDays} path={path} today={plan.today} locale={intlLocale(lang)} />
 

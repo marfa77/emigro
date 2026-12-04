@@ -40,6 +40,8 @@ html.tg-calendar body {
   background: #f2f2f7;
 }
 html.tg-calendar header,
-html.tg-calendar footer {
+html.tg-calendar footer,
+html.tg-calendar .cal-public,
+html.tg-calendar a[href*="tg-login"] {
   display: none !important;
 }

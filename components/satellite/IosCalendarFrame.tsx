@@ -11,7 +11,7 @@ import {
   writeCalendarLangCookie,
   type CalendarCity,
 } from "@/lib/events/calendar-locale";
-import { ensureWebAppSession, webAppInitData } from "@/components/satellite/webapp-session";
+import { botEntry, ensureWebAppSession, webAppInitData } from "@/components/satellite/webapp-session";
 
 type TelegramWebApp = {
   ready?: () => void;
@@ -32,7 +32,11 @@ export function IosCalendarFrame() {
   }, []);
   useEffect(() => {
     const app = (window as Window & { Telegram?: { WebApp?: TelegramWebApp }; TelegramWebviewProxy?: unknown }).Telegram?.WebApp;
-    const inside = Boolean((window as Window & { TelegramWebviewProxy?: unknown }).TelegramWebviewProxy) || Boolean(app?.initData) || /Telegram/i.test(navigator.userAgent);
+    const inside =
+      new URLSearchParams(window.location.search).get("app") === "1" ||
+      Boolean((window as Window & { TelegramWebviewProxy?: unknown }).TelegramWebviewProxy) ||
+      Boolean(app?.initData) ||
+      /Telegram/i.test(navigator.userAgent);
     if (!inside) return;
     document.documentElement.classList.add("tg-calendar");
     void ensureWebAppSession().then(async () => {
@@ -43,11 +47,14 @@ export function IosCalendarFrame() {
       ready?.setBackgroundColor?.("#F2F2F7");
       syncSavedEvents(savedEventSlugs());
       const initData = webAppInitData();
-      if (!initData) return;
+      const auth = botEntry();
+      const headers: Record<string, string> = {};
+      if (initData) headers["x-telegram-init-data"] = initData;
+      if (auth) headers["x-bot-entry"] = auth;
       const params = new URLSearchParams(window.location.search);
       const queryLang = parseCalendarLang(params.get("lang"));
       const here = cityFromPath(window.location.pathname);
-      const res = await fetch("/api/v1/events/locale", { headers: { "x-telegram-init-data": initData }, cache: "no-store" });
+      const res = await fetch("/api/v1/events/locale", { headers, cache: "no-store", credentials: "same-origin" });
       if (!res.ok) return;
       const data = (await res.json()) as { lang?: string | null; city?: string | null };
       const lang = parseCalendarLang(data.lang);
