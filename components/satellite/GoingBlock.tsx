@@ -102,20 +102,20 @@ export function GoingBlock({ slug }: { slug: string }) {
 
   const shown = state.people.slice(0, 8);
   return (
-    <div className="mt-6 border-t border-granite-100 pt-5">
+    <div className="mt-4 border-t border-black/[0.06] pt-4">
       <button
         type="button"
         onClick={onClick}
         disabled={busy || !loaded}
         aria-pressed={state.me}
-        className={`flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full px-5 font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-azulejo-600 disabled:opacity-60 ${
-          state.me ? "bg-eletrico-400 text-granite-900 hover:bg-eletrico-300" : "border-2 border-granite-900 text-granite-900 hover:bg-granite-50"
+        className={`flex min-h-[50px] w-full items-center justify-center gap-2 rounded-[14px] px-5 text-[17px] font-semibold transition-opacity focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black active:opacity-80 disabled:opacity-60 ${
+          state.me ? "bg-[#34C759] text-white" : "bg-black text-white"
         }`}
       >
         {state.me ? "Вы идёте" : "Я иду"}
       </button>
       {state.me ? (
-        <button type="button" onClick={() => void send(false)} disabled={busy} className="mt-2 w-full text-center text-sm text-granite-500 underline underline-offset-2">
+        <button type="button" onClick={() => void send(false)} disabled={busy} className="mt-2 w-full text-center text-[15px] font-medium text-[#FF3B30]">
           Не смогу пойти
         </button>
       ) : null}
@@ -126,15 +126,15 @@ export function GoingBlock({ slug }: { slug: string }) {
               <Avatar key={`${person.username || person.name}-${index}`} person={person} />
             ))}
           </div>
-          <p className="text-sm text-granite-700">
+          <p className="text-[15px] text-black">
             {state.count} {goingWord(state.count)}
           </p>
         </div>
       ) : loaded ? (
-        <p className="mt-3 text-sm text-granite-500">Пока никто не отметился. Отметьтесь первым, чтобы другие знали, с кем встретиться.</p>
+        <p className="mt-3 text-[13px] text-[#8E8E93]">Пока никто не отметился. Отметьтесь первым, чтобы другие знали, с кем встретиться.</p>
       ) : null}
       {!state.user && loaded ? (
-        <p className="mt-2 text-xs text-granite-500">Вход через Telegram. Другие увидят ваше имя и аватар.</p>
+        <p className="mt-2 text-[13px] text-[#8E8E93]">Вход через Telegram. Другие увидят ваше имя и аватар.</p>
       ) : null}
       {error ? <p className="mt-2 text-sm text-red-700">{error}</p> : null}
     </div>

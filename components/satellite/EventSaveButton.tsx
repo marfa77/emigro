@@ -36,7 +36,7 @@ export function EventSaveButton({ slug, variant = "label" }: { slug: string; var
         aria-pressed={saved}
         aria-label={saved ? "Убрать из избранного" : "В избранное"}
         onClick={toggle}
-        className={`grid h-11 w-11 shrink-0 place-items-center rounded-full ${saved ? "text-rose-600" : "text-slate-400 hover:text-rose-600"}`}
+        className={`grid h-11 w-11 shrink-0 place-items-center rounded-full active:bg-black/5 ${saved ? "text-[#FF3B30]" : "text-[#C7C7CC]"}`}
       >
         <Heart filled={saved} />
       </button>
@@ -48,8 +48,8 @@ export function EventSaveButton({ slug, variant = "label" }: { slug: string; var
       type="button"
       aria-pressed={saved}
       onClick={toggle}
-      className={`inline-flex min-h-[44px] items-center rounded-full border px-3 text-sm ${
-        saved ? "border-rose-300 bg-rose-50 text-rose-800" : "border-slate-300 bg-white text-slate-700"
+      className={`inline-flex min-h-[44px] items-center rounded-[12px] px-3 text-[15px] font-semibold ${
+        saved ? "bg-[#FF3B30]/10 text-[#FF3B30]" : "bg-[#E5E5EA] text-black"
       }`}
     >
       {saved ? "В избранном" : "В избранное"}

@@ -13,6 +13,7 @@ const config: Config = {
       fontFamily: {
         "cal-display": ["var(--font-cal-display)", "system-ui", "sans-serif"],
         "cal-body": ["var(--font-cal-body)", "system-ui", "sans-serif"],
+        ios: ["-apple-system", "BlinkMacSystemFont", "SF Pro Text", "SF Pro Display", "Segoe UI", "Helvetica Neue", "sans-serif"],
       },
       colors: {
         /** Porto calendar: cobalt of the tiles, granite of the streets, tram yellow for today. */

@@ -7,9 +7,11 @@ import { withSatelliteAiMetadata } from "@/lib/community-notes/seo-page";
 import { displayTags, eventKind, eventMeta, formatClock, formatEventWhen, tagLabel, venueName } from "@/lib/events/calendar-types";
 import { mainSiteUrl, portugalCalendarPath } from "@/lib/satellite/paths";
 import { EventPicture, eventPhoto } from "@/components/satellite/EventPicture";
+import { EventInviteButton } from "@/components/satellite/EventInviteButton";
 import { GoingBlock } from "@/components/satellite/GoingBlock";
+import { eventInviteText } from "@/lib/events/event-invite";
 import { langName } from "@/lib/events/lang";
-import { calFontClass } from "@/lib/ui/calendar-fonts";
+import { IosCalendarFrame } from "@/components/satellite/IosCalendarFrame";
 import { getPortugalEvent } from "@/lib/events/portugal-calendar";
 import { fitMetaDescription, fitSeoTitlePart } from "@/lib/seo";
 import { portugalSatelliteUrl } from "@/lib/site-url";
@@ -67,7 +69,7 @@ function EventMap({ event }: { event: { lat?: number | null; lng?: number | null
   const src = `https://www.google.com/maps?q=${encodeURIComponent(query)}&hl=ru&z=15&output=embed`;
   return (
     <section className="min-w-0 lg:col-start-1" aria-label="Карта">
-      <div className="overflow-hidden rounded-3xl border border-granite-100 bg-granite-50">
+      <div className="overflow-hidden rounded-[22px] bg-[#E5E5EA]">
         <iframe
           src={src}
           title={`Карта: ${event.location}`}
@@ -78,7 +80,7 @@ function EventMap({ event }: { event: { lat?: number | null; lng?: number | null
       </div>
       <a
         href={event.maps_url || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`}
-        className="mt-2 inline-flex min-h-[40px] items-center text-sm font-medium text-azulejo-600 hover:text-azulejo-700"
+        className="mt-2 inline-flex min-h-[40px] items-center text-[17px] font-medium text-[#007AFF]"
       >
         Открыть маршрут в Google Maps
       </a>
@@ -132,101 +134,96 @@ export default async function PortugalEventPage({ params }: Params) {
   const free = !!event.price_label && /бесплатно|free|grátis|gratuito/i.test(event.price_label);
 
   return (
-    <main className={`${calFontClass} satellite-main mx-auto min-w-0 max-w-5xl overflow-x-clip px-4 pb-16 pt-6 text-granite-900 sm:pt-10`}>
-      <Link href={portugalCalendarPath()} className="inline-flex min-h-[40px] items-center gap-1 text-sm font-medium text-azulejo-600 hover:text-azulejo-700">
-        <span aria-hidden>‹</span> Все события
+    <main
+      className="satellite-main font-ios mx-auto min-h-screen min-w-0 max-w-lg overflow-x-clip bg-[#F2F2F7] px-4 pb-16 text-black sm:max-w-3xl"
+      style={{ paddingTop: "max(0.75rem, env(safe-area-inset-top))" }}
+    >
+      <IosCalendarFrame />
+      <Link href={portugalCalendarPath()} className="inline-flex min-h-[44px] items-center gap-1 text-[17px] font-medium text-[#007AFF]">
+        <span aria-hidden>‹</span> Календарь
       </Link>
-      <div className="mt-4 grid gap-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
+      <div className="mt-1 grid gap-4 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
         <article className="min-w-0">
-          <EventPicture src={eventPhoto(event)} className="mb-6 aspect-[16/10] w-full overflow-hidden rounded-3xl bg-granite-50" />
-          <p className="flex flex-wrap gap-2">
+          <EventPicture src={eventPhoto(event)} className="aspect-[16/10] w-full overflow-hidden rounded-[22px] bg-[#E5E5EA]" />
+          <p className="mt-3 flex flex-wrap gap-2">
             {displayTags(event).map((tag) => (
               <Link
                 key={tag}
                 href={`${portugalCalendarPath()}?when=all&tag=${tag}`}
-                className="inline-flex min-h-[32px] items-center rounded-full border border-granite-100 bg-white px-3 text-sm text-granite-700 hover:border-azulejo-200 hover:text-azulejo-700"
+                className="inline-flex min-h-[28px] items-center rounded-full bg-white px-3 text-[13px] font-medium text-black shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
               >
                 <EventTypeIcon type={tag} size="inline" />
                 {tagLabel(tag)}
               </Link>
             ))}
           </p>
-          <h1 className="mt-4 break-words font-cal-display text-3xl font-bold leading-[1.1] tracking-tight sm:text-[44px]">{event.title}</h1>
-          <p className="mt-3 text-lg text-granite-500">{venueName(event)}</p>
-          {blurb ? <p className="mt-6 max-w-2xl text-[17px] leading-[1.7] text-granite-700">{blurb}</p> : null}
+          <h1 className="mt-3 break-words text-[28px] font-bold leading-[1.12] tracking-[-0.02em]">{event.title}</h1>
+          <p className="mt-1 text-[17px] text-[#8E8E93]">{venueName(event)}</p>
+          {blurb ? <p className="mt-4 max-w-2xl text-[17px] leading-snug text-[#3C3C43]/90">{blurb}</p> : null}
         </article>
 
-        <aside className="rounded-3xl border border-granite-100 bg-white p-6 lg:sticky lg:top-6 lg:col-start-2 lg:row-span-2 lg:row-start-1">
-          <div className="flex items-end gap-4">
-            <span className="font-cal-display text-6xl font-bold leading-none text-azulejo-600">{dayNumber}</span>
+        <aside className="rounded-[22px] bg-white p-5 shadow-[0_1px_2px_rgba(0,0,0,0.04)] lg:sticky lg:top-6 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+          <div className="flex items-end gap-3">
+            <span className="text-[56px] font-bold leading-none tracking-tight text-[#FF3B30]">{dayNumber}</span>
             <span className="pb-1">
-              <span className="block font-semibold">{monthName}</span>
-              <span className="block capitalize text-granite-500">{weekdayName}</span>
+              <span className="block text-[17px] font-semibold">{monthName}</span>
+              <span className="block text-[15px] capitalize text-[#8E8E93]">{weekdayName}</span>
             </span>
           </div>
-          <dl className="mt-6 space-y-4 text-[15px]">
-            <div>
-              <dt className="text-sm text-granite-500">Время</dt>
-              <dd className="mt-0.5 font-medium tabular-nums">{clock || "Точный час на странице организатора"}</dd>
+          <dl className="mt-4 divide-y divide-black/[0.06] text-[17px]">
+            <div className="flex items-baseline justify-between gap-4 py-3">
+              <dt className="text-[#8E8E93]">Время</dt>
+              <dd className="text-right font-medium tabular-nums">{clock || "У организатора"}</dd>
             </div>
-            <div>
-              <dt className="text-sm text-granite-500">Место</dt>
-              <dd className="mt-0.5 font-medium">{event.location}</dd>
-              {event.address && event.address !== event.location ? <dd className="text-granite-500">{event.address}</dd> : null}
+            <div className="flex items-baseline justify-between gap-4 py-3">
+              <dt className="text-[#8E8E93]">Место</dt>
+              <dd className="max-w-[68%] text-right font-medium">
+                {event.location}
+                {event.address && event.address !== event.location ? <span className="mt-0.5 block text-[13px] font-normal text-[#8E8E93]">{event.address}</span> : null}
+              </dd>
             </div>
-            <div>
-              <dt className="text-sm text-granite-500">Язык</dt>
-              <dd className="mt-0.5 font-medium">{langName(event.lang) || "не указан"}</dd>
+            <div className="flex items-baseline justify-between gap-4 py-3">
+              <dt className="text-[#8E8E93]">Язык</dt>
+              <dd className="text-right font-medium">{langName(event.lang) || "не указан"}</dd>
             </div>
-            <div>
-              <dt className="text-sm text-granite-500">Цена</dt>
-              <dd className="mt-0.5">
-                <span className={free ? "rounded-full bg-azulejo-50 px-2.5 py-0.5 font-medium text-azulejo-700" : "font-medium"}>
-                  {event.price_label || "На странице организатора"}
-                </span>
+            <div className="flex items-baseline justify-between gap-4 py-3">
+              <dt className="text-[#8E8E93]">Цена</dt>
+              <dd className={`text-right font-medium ${free ? "text-[#34C759]" : ""}`}>
+                {event.price_label || "У организатора"}
               </dd>
             </div>
             {event.organizer && event.organizer !== venueName(event) ? (
-              <div>
-                <dt className="text-sm text-granite-500">Организатор</dt>
-                <dd className="mt-0.5 font-medium">{event.organizer}</dd>
+              <div className="flex items-baseline justify-between gap-4 py-3">
+                <dt className="text-[#8E8E93]">Кто зовёт</dt>
+                <dd className="text-right font-medium">{event.organizer}</dd>
               </div>
             ) : null}
           </dl>
           <a
             href={event.source_url}
-            className="mt-6 flex min-h-[48px] items-center justify-center rounded-full bg-azulejo-600 px-5 font-semibold text-white hover:bg-azulejo-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-azulejo-600"
+            className="mt-2 flex min-h-[50px] items-center justify-center rounded-[14px] bg-[#E5E5EA] px-5 text-[17px] font-semibold text-black active:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
           >
             Записаться у организатора
           </a>
-          <div className="mt-3 grid grid-cols-2 gap-2">
+          <div className="mt-2 grid grid-cols-2 gap-2">
             <a
               href={`${portugalCalendarPath(event.slug)}/ics`}
-              className="flex min-h-[44px] items-center justify-center rounded-full bg-granite-50 px-3 text-sm font-medium text-granite-700 hover:bg-granite-100"
+              className="flex min-h-[44px] items-center justify-center rounded-[12px] bg-[#E5E5EA] px-3 text-[15px] font-semibold text-black"
             >
               В календарь
             </a>
             {event.maps_url ? (
-              <a href={event.maps_url} className="flex min-h-[44px] items-center justify-center rounded-full bg-granite-50 px-3 text-sm font-medium text-granite-700 hover:bg-granite-100">
+              <a href={event.maps_url} className="flex min-h-[44px] items-center justify-center rounded-[12px] bg-[#E5E5EA] px-3 text-[15px] font-semibold text-black">
                 Карта
               </a>
             ) : null}
           </div>
           <GoingBlock slug={event.slug} />
-          <a
-            href={`https://t.me/share/url?url=${encodeURIComponent(pageUrl)}&text=${encodeURIComponent(
-              `Пойдём вместе? ${event.title}, ${weekdayName} ${dayNumber} ${monthName}${clock ? ` в ${clock.split("–")[0]}` : ""}`
-            )}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-3 flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#229ED9] px-5 text-sm font-semibold text-white hover:bg-[#1c8cc2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-azulejo-600"
-          >
-            Позвать друга в Telegram
-          </a>
+          <EventInviteButton slug={event.slug} href={pageUrl} title={event.title} text={eventInviteText(event)} />
           <div className="mt-4 flex items-center justify-between gap-2">
             <EventSaveButton slug={event.slug} />
             {event.telegram_message_id ? (
-              <a href={`https://t.me/emigro_portugal/${event.telegram_message_id}`} className="text-sm text-azulejo-600 underline underline-offset-2">
+              <a href={`https://t.me/emigro_portugal/${event.telegram_message_id}`} className="text-[15px] font-medium text-[#007AFF]">
                 Пост в канале
               </a>
             ) : null}

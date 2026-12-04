@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { decideUserRoute, parseAppSlashCommand, startPayloadFromText } from "../lib/telegram/bot/decide";
 import { isGlobalCommand } from "../lib/telegram/bot/home";
-import { parseMenuLabel } from "../lib/telegram/bot/markup";
+import { calendarMenuButton, parseMenuLabel, persistentMenuKeyboard } from "../lib/telegram/bot/markup";
 import { isOwnerCallbackData, isOwnerCommandText } from "../lib/telegram/bot/owner";
 import {
   assistBotStartPayload,
@@ -19,6 +19,8 @@ assert.equal(decideUserRoute({ text: "меню", hasLiveSession: true }).type, "
 assert.equal(decideUserRoute({ text: "отмена", hasLiveSession: true }).type, "home");
 assert.equal(isGlobalCommand("Меню"), true);
 assert.equal(parseMenuLabel("Новости"), "Новости");
+assert.equal(persistentMenuKeyboard().keyboard[0]?.[0]?.web_app?.url, "https://porto.emigro.online/calendar?app=1");
+assert.equal(calendarMenuButton().text, "Календарь");
 
 const unknown = decideUserRoute({ text: "сколько стоит D7", hasLiveSession: false });
 assert.equal(unknown.type, "home");

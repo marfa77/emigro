@@ -3,15 +3,16 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { EventPicture, eventPhoto } from "@/components/satellite/EventPicture";
+import { EventInviteButton } from "@/components/satellite/EventInviteButton";
 import { EventSaveButton, savedEventSlugs } from "@/components/satellite/EventSaveButton";
-import { EventTypeIcon } from "@/components/satellite/EventTypeIcon";
-import { Languages } from "lucide-react";
+import { eventInviteText } from "@/lib/events/event-invite";
 import { langLabel } from "@/lib/events/lang";
 import {
   eventKind,
   formatClock,
   lisbonDay,
   tagLabel,
+  themeDot,
   venueName,
   type CalendarEvent,
 } from "@/lib/events/calendar-types";
@@ -51,23 +52,23 @@ export function CalendarBoard({
 
   return (
     <div>
-      <div className="flex items-center justify-between gap-3 border-b border-granite-100 pb-3">
-        <p className="text-sm text-granite-500">
+      <div className="flex items-center justify-between gap-3">
+        <p className="min-w-0 truncate text-[13px] text-[#8E8E93]">
           {saved.length ? `Сохранено на этом устройстве: ${saved.length}` : "Сердечко сохраняет событие на этом устройстве"}
         </p>
         <button
           type="button"
           aria-pressed={onlySaved}
           onClick={() => setOnlySaved((value) => !value)}
-          className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-4 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-azulejo-600 ${
-            onlySaved ? "bg-rose-600 text-white" : "bg-granite-50 text-granite-700 hover:bg-granite-100"
+          className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-full px-3.5 text-[15px] font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007AFF] ${
+            onlySaved ? "bg-[#FF3B30] text-white" : "bg-white text-black shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
           }`}
         >
           Мои{saved.length ? ` ${saved.length}` : ""}
         </button>
       </div>
       {empty ? (
-        <p className="py-10 text-granite-500">
+        <p className="py-10 text-[17px] text-[#8E8E93]">
           {onlySaved
             ? "Здесь пока пусто. Нажмите сердечко у события, и оно появится в этом списке."
             : "На эти дни событий нет. Откройте все даты или уберите фильтр."}
@@ -94,9 +95,9 @@ function DayGroups({ section, pathPrefix, today }: { section: CalendarSection; p
     groups.set(day, [...(groups.get(day) ?? []), event]);
   }
   return (
-    <div className="mt-10 first:mt-6">
+    <div className="mt-7 first:mt-5">
       {section.kicker ? (
-        <h2 className="font-cal-display text-2xl font-medium text-granite-900 sm:text-[28px]">{section.kicker}</h2>
+        <h2 className="px-1 text-[22px] font-bold tracking-tight text-black">{section.kicker}</h2>
       ) : null}
       {[...groups.entries()].map(([day, items]) => {
         const parts = dayParts(items[0]!.start_at);
@@ -104,20 +105,20 @@ function DayGroups({ section, pathPrefix, today }: { section: CalendarSection; p
         const timed = items.filter((event) => formatClock(event.start_at, event.end_at));
         const open = items.filter((event) => !formatClock(event.start_at, event.end_at));
         return (
-          <section key={day} id={`d-${day}`} className="mt-6 scroll-mt-28">
-            <h3 className="sticky top-0 z-10 -mx-4 flex items-baseline gap-3 bg-slate-50/95 px-4 py-2 backdrop-blur supports-[backdrop-filter]:bg-slate-50/80">
-              <span className={`font-cal-display text-3xl font-bold tabular-nums leading-none ${isToday ? "text-eletrico-600" : "text-azulejo-600"}`}>
+          <section key={day} id={`d-${day}`} className="mt-4 scroll-mt-24">
+            <h3 className="sticky top-0 z-10 -mx-4 flex items-baseline gap-2 bg-[#F2F2F7]/90 px-5 py-2 backdrop-blur">
+              <span className={`text-[22px] font-bold tabular-nums leading-none ${isToday ? "text-[#FF3B30]" : "text-black"}`}>
                 {parts.day}
               </span>
-              <span className="text-base font-semibold capitalize text-granite-900">{parts.weekday}</span>
-              <span className="text-sm text-granite-500">{parts.month}</span>
+              <span className="text-[15px] capitalize text-[#8E8E93]">{parts.weekday}</span>
+              <span className="text-[13px] text-[#8E8E93]">{parts.month}</span>
               {isToday ? (
-                <span className="ml-auto rounded-full bg-eletrico-400 px-2.5 py-0.5 text-xs font-semibold text-granite-900">сегодня</span>
+                <span className="ml-auto text-[13px] font-semibold text-[#FF3B30]">сегодня</span>
               ) : (
-                <span className="ml-auto text-sm text-granite-500">{items.length}</span>
+                <span className="ml-auto text-[13px] tabular-nums text-[#8E8E93]">{items.length}</span>
               )}
             </h3>
-            <ul className="divide-y divide-granite-100">
+            <ul className="overflow-hidden rounded-[20px] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
               {[...timed, ...open].map((event) => (
                 <EventRow key={event.slug} event={event} href={`${pathPrefix}/${event.slug}`} />
               ))}
@@ -138,51 +139,38 @@ export function EventRow({ event, href }: { event: CalendarEvent; href: string }
   const [start, end] = clock ? clock.split("–") : [null, null];
   const kind = eventKind(event);
   return (
-    <li className="relative flex items-start gap-3 py-4 sm:gap-4">
-      <div className="w-14 shrink-0 pt-0.5 sm:w-16">
+    <li className="relative flex items-center gap-3 border-b border-black/[0.06] px-3 py-2.5 last:border-b-0">
+      <div className="w-12 shrink-0 text-right">
         {start ? (
           <>
-            <span className="block font-cal-display text-lg font-medium tabular-nums leading-none text-granite-900">{start}</span>
-            {end ? <span className="mt-1 block text-xs tabular-nums text-granite-500">до {end}</span> : null}
+            <span className="block text-[13px] font-medium tabular-nums leading-none text-[#8E8E93]">{start}</span>
+            {end ? <span className="mt-1 block text-[11px] tabular-nums text-[#C7C7CC]">до {end}</span> : null}
           </>
         ) : (
-          <span className="block text-sm leading-tight text-granite-500">весь день</span>
+          <span className="block text-[12px] leading-tight text-[#8E8E93]">весь день</span>
         )}
       </div>
-      <EventPicture src={eventPhoto(event)} className="hidden h-[72px] w-24 shrink-0 overflow-hidden rounded-xl bg-granite-50 sm:block" />
-      <div className="min-w-0 flex-1">
+      <span className={`h-11 w-1 shrink-0 rounded-full ${themeDot(kind)}`} aria-hidden />
+      <EventPicture src={eventPhoto(event)} className="hidden h-14 w-14 shrink-0 overflow-hidden rounded-[12px] bg-[#E5E5EA] sm:block" />
+      <div className="min-w-0 flex-1 py-0.5">
         <Link
           href={href}
-          className="block break-words text-[17px] font-semibold leading-snug text-granite-900 after:absolute after:inset-0 after:content-[''] hover:text-azulejo-600 focus-visible:outline-none focus-visible:after:rounded-xl focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-azulejo-600"
+          className="block break-words text-[17px] font-semibold leading-snug tracking-tight text-black after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-[#007AFF]"
         >
           {event.title}
         </Link>
-        <p className="mt-1 truncate text-sm text-granite-500">{venueName(event)}</p>
-        <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px]">
-          <span className="inline-flex items-center text-granite-700">
-            <EventTypeIcon type={kind} size="inline" />
-            {tagLabel(kind)}
-          </span>
-          {event.price_label ? (
-            <span
-              className={
-                isFree(event.price_label)
-                  ? "rounded-full bg-azulejo-50 px-2 py-0.5 font-medium text-azulejo-700"
-                  : "text-granite-700"
-              }
-            >
-              {event.price_label}
-            </span>
-          ) : null}
-          {langLabel(event.lang) ? (
-            <span className="inline-flex items-center gap-1 text-granite-700">
-              <Languages size={13} aria-hidden className="text-granite-500" />
-              {langLabel(event.lang)}
-            </span>
-          ) : null}
+        <p className="mt-0.5 truncate text-[13px] text-[#8E8E93]">
+          {venueName(event)}
+          {event.price_label ? ` · ${event.price_label}` : ""}
+          {langLabel(event.lang) ? ` · ${langLabel(event.lang)}` : ""}
+        </p>
+        <p className="sr-only">
+          {tagLabel(kind)}
+          {isFree(event.price_label) ? ", бесплатно" : ""}
         </p>
       </div>
-      <div className="relative z-10">
+      <div className="relative z-10 flex flex-col">
+        <EventInviteButton slug={event.slug} href={href} title={event.title} text={eventInviteText(event)} variant="icon" />
         <EventSaveButton slug={event.slug} variant="icon" />
       </div>
     </li>

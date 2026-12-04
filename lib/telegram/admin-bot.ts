@@ -60,14 +60,20 @@ export type TelegramInlineButton = {
   text: string;
   url?: string;
   callback_data?: string;
+  web_app?: { url: string };
 };
 
 export type TelegramInlineKeyboard = {
   inline_keyboard: TelegramInlineButton[][];
 };
 
+export type TelegramReplyButton = {
+  text: string;
+  web_app?: { url: string };
+};
+
 export type TelegramReplyKeyboard = {
-  keyboard: Array<Array<{ text: string }>>;
+  keyboard: TelegramReplyButton[][];
   resize_keyboard?: boolean;
   is_persistent?: boolean;
   one_time_keyboard?: boolean;

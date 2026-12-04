@@ -17,7 +17,7 @@ function Avatar({ person }: { person: CalendarMember }) {
       {person.name.trim().slice(0, 1).toUpperCase()}
     </span>
   );
-  const ring = "block h-9 w-9 shrink-0 overflow-hidden rounded-full ring-2 ring-slate-50";
+  const ring = "block h-9 w-9 shrink-0 overflow-hidden rounded-full ring-2 ring-[#F2F2F7]";
   return person.username ? (
     <a href={`https://t.me/${person.username}`} title={person.name} className={`${ring} focus-visible:outline focus-visible:outline-2 focus-visible:outline-azulejo-600`}>
       {inner}
@@ -32,7 +32,7 @@ function Avatar({ person }: { person: CalendarMember }) {
 /** Telegram members of the calendar: first faces, total count, a way in. */
 export function CalendarMembers({ count, people, joinHref }: { count: number; people: CalendarMember[]; joinHref: string }) {
   return (
-    <section aria-label="Участники календаря" className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
+    <section aria-label="Участники календаря" className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
       {people.length ? (
         <div className="flex -space-x-2">
           {people.map((person, index) => (
@@ -40,15 +40,15 @@ export function CalendarMembers({ count, people, joinHref }: { count: number; pe
           ))}
         </div>
       ) : null}
-      <p className="text-[15px] text-granite-700">
+      <p className="text-[15px] text-[#3C3C43]">
         {count ? (
           <>
-            Нас уже <span className="font-semibold text-granite-900">{count}</span> {ruPeople(count)} в календаре.
+            Нас уже <span className="font-semibold text-black">{count}</span> {ruPeople(count)} в календаре.
           </>
         ) : (
           "Отмечайтесь на событиях, чтобы видеть, кто ещё идёт."
         )}{" "}
-        <a href={joinHref} className="font-medium text-azulejo-600 underline underline-offset-2 hover:text-azulejo-700">
+        <a href={joinHref} className="font-medium text-[#007AFF]">
           Войти через Telegram
         </a>
       </p>

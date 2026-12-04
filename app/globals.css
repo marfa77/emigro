@@ -34,3 +34,12 @@
     }
   }
 }
+
+/* Calendar opened from the Telegram bot: full-screen app, no site chrome. */
+html.tg-calendar body {
+  background: #f2f2f7;
+}
+html.tg-calendar header,
+html.tg-calendar footer {
+  display: none !important;
+}

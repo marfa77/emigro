@@ -22,12 +22,12 @@ import {
 import { listPortugalEvents } from "@/lib/events/portugal-calendar";
 import { listCalendarMembers } from "@/lib/events/members";
 import { CalendarMembers } from "@/components/satellite/CalendarMembers";
+import { IosCalendarFrame } from "@/components/satellite/IosCalendarFrame";
 import { portugalCalendarPath, portugalNotePath, mainSiteUrl } from "@/lib/satellite/paths";
 import { cityChatForCountry } from "@/lib/satellite/city-chats";
 import { cityChatDeepLink } from "@/lib/telegram/deep-link";
 import { fitMetaDescription, fitSeoTitlePart, socialImageMetadata, DEFAULT_OG_IMAGE } from "@/lib/seo";
 import { portugalSatelliteUrl } from "@/lib/site-url";
-import { calFontClass } from "@/lib/ui/calendar-fonts";
 import { EventPicture, eventPhoto } from "@/components/satellite/EventPicture";
 
 export type CalendarPlace = "porto" | "lisboa";
@@ -189,28 +189,28 @@ function CalendarFunnel() {
   const chat = cityChatForCountry("portugal");
   const chatHref = chat ? cityChatDeepLink(chat, "calendar") : null;
   return (
-    <section className="mt-14 grid gap-4 rounded-3xl bg-azulejo-600 p-6 text-white sm:grid-cols-[1fr_auto] sm:items-center sm:p-8">
+    <section className="mt-8 rounded-[22px] bg-white p-5 shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
       <div>
-        <h2 className="font-cal-display text-xl font-medium">Новенькие в Порту собираются в чате</h2>
-        <p className="mt-2 max-w-xl leading-relaxed text-azulejo-100">
+        <h2 className="text-[22px] font-bold tracking-tight text-black">Новенькие в Порту собираются в чате</h2>
+        <p className="mt-2 max-w-xl text-[15px] leading-snug text-[#8E8E93]">
           Там зовут на встречи из календаря и отвечают про NIF, аренду и школы. Если карты ВНЖ ещё нет, подбор визы D8 или D7 займёт пару минут.
         </p>
       </div>
-      <div className="flex flex-wrap gap-2">
+      <div className="mt-4 flex flex-col gap-2">
         {chatHref ? (
-          <a href={chatHref} className="inline-flex min-h-[44px] items-center rounded-full bg-white px-5 text-sm font-semibold text-azulejo-700 hover:bg-azulejo-50">
+          <a href={chatHref} className="inline-flex min-h-[50px] items-center justify-center rounded-[14px] bg-black px-5 text-[17px] font-semibold text-white active:opacity-80">
             Открыть чат Порту
           </a>
         ) : null}
         <a
           href={mainSiteUrl("/ru/portugal/wizard")}
-          className="inline-flex min-h-[44px] items-center rounded-full border border-white/40 px-5 text-sm font-semibold text-white hover:bg-white/10"
+          className="inline-flex min-h-[50px] items-center justify-center rounded-[14px] bg-[#E5E5EA] px-5 text-[17px] font-semibold text-black active:opacity-80"
         >
           Подобрать визу
         </a>
         <Link
           href={portugalNotePath("nif-porto-kak-poluchit-2026")}
-          className="inline-flex min-h-[44px] items-center rounded-full border border-white/40 px-5 text-sm font-semibold text-white hover:bg-white/10"
+          className="inline-flex min-h-[44px] items-center justify-center text-[17px] font-semibold text-[#007AFF]"
         >
           NIF в Порту
         </Link>
@@ -272,17 +272,21 @@ export async function PortugalCalendarPage({
   const railDays = railFor(events, plan.today);
 
   return (
-    <main className={`${calFontClass} satellite-main mx-auto min-w-0 max-w-5xl overflow-x-clip px-4 pb-16 pt-6 text-granite-900 sm:pt-10`}>
+    <main
+      className="satellite-main font-ios mx-auto min-h-screen min-w-0 max-w-lg overflow-x-clip bg-[#F2F2F7] px-4 pb-16 text-black sm:max-w-3xl"
+      style={{ paddingTop: "max(1.25rem, env(safe-area-inset-top))" }}
+    >
+      <IosCalendarFrame />
       <p className="sr-only" data-llm="facts">
         {copy.lede} {answer} Аудитория: русскоязычные в Порту, Лиссабоне и на севере Португалии.
       </p>
-      <nav aria-label="Город" className="flex flex-wrap gap-1 text-sm">
+      <nav aria-label="Город" className="grid grid-cols-3 rounded-[10px] bg-black/[0.06] p-0.5 text-[13px] font-semibold">
         <PlaceTab href={`${portugalCalendarPath()}/porto`} active={place === "porto"} label="Порту" />
         <PlaceTab href={`${portugalCalendarPath()}/lisboa`} active={place === "lisboa"} label="Лиссабон" />
-        <PlaceTab href={portugalCalendarPath()} active={!place} label="Все города" />
+        <PlaceTab href={portugalCalendarPath()} active={!place} label="Все" />
       </nav>
-      <h1 className="mt-5 max-w-3xl font-cal-display text-[40px] font-bold leading-[1.05] tracking-tight sm:text-6xl">{copy.h1}</h1>
-      <p className="mt-4 max-w-2xl text-lg leading-relaxed text-granite-700">{copy.lede}</p>
+      <h1 className="mt-5 text-[34px] font-bold leading-[1.05] tracking-[-0.02em] text-black">{copy.h1}</h1>
+      <p className="mt-2 line-clamp-2 max-w-2xl text-[15px] leading-snug text-[#8E8E93]">{copy.lede}</p>
       <CalendarMembers
         count={members.count}
         people={members.people}
@@ -291,22 +295,24 @@ export async function PortugalCalendarPage({
 
       <DateRail days={railDays} path={path} today={plan.today} />
 
-      <div className="mt-6 flex flex-wrap items-center gap-3">
-        <div role="group" aria-label="Даты" className="inline-flex rounded-full bg-granite-50 p-1">
+      <div className="mt-5 flex flex-col gap-3">
+        <div role="group" aria-label="Даты" className="grid grid-cols-2 rounded-[10px] bg-black/[0.06] p-0.5">
           <Segment href={linkTo(path, { tag: type, city })} active={when === "all"} label="Все даты" />
-          <Segment href={linkTo(path, { when: "weekend", tag: type, city })} active={when === "weekend"} label="Эти выходные" />
+          <Segment href={linkTo(path, { when: "weekend", tag: type, city })} active={when === "weekend"} label="Выходные" />
         </div>
-        {PLACE_TAGS.filter((item) => item !== "porto" && item !== "lisboa").map((item) =>
-          cityCounts[item] ? (
-            <Filter
-              key={item}
-              href={linkTo(path, { when, tag: type, city: city === item ? undefined : item })}
-              active={city === item}
-              label={tagLabel(item)}
-              count={cityCounts[item]}
-            />
-          ) : null
-        )}
+        <div className="-mx-4 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {PLACE_TAGS.filter((item) => item !== "porto" && item !== "lisboa").map((item) =>
+            cityCounts[item] ? (
+              <Filter
+                key={item}
+                href={linkTo(path, { when, tag: type, city: city === item ? undefined : item })}
+                active={city === item}
+                label={tagLabel(item)}
+                count={cityCounts[item]}
+              />
+            ) : null
+          )}
+        </div>
       </div>
       <div className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden">
         {TYPE_TAGS.map((item) =>
@@ -324,11 +330,11 @@ export async function PortugalCalendarPage({
       </div>
 
       {featured.length && !type ? (
-        <section className="mt-10" aria-labelledby="featured">
-          <h2 id="featured" className="font-cal-display text-2xl font-medium sm:text-[28px]">
+        <section className="mt-7" aria-labelledby="featured">
+          <h2 id="featured" className="text-[22px] font-bold tracking-tight text-black">
             {todayIsWeekend ? "Сегодня и завтра" : "Стоит успеть на выходных"}
           </h2>
-          <ul className="-mx-4 mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4 [&::-webkit-scrollbar]:hidden">
+          <ul className="-mx-4 mt-3 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4 [&::-webkit-scrollbar]:hidden">
             {featured.map((event) => (
               <FeaturedCard key={event.slug} event={event} href={portugalCalendarPath(event.slug)} />
             ))}
@@ -336,30 +342,30 @@ export async function PortugalCalendarPage({
         </section>
       ) : null}
 
-      <div className="mt-10">
+      <div className="mt-7">
         <CalendarBoard sections={sections} savedPool={events} pathPrefix={portugalCalendarPath()} today={plan.today} />
       </div>
 
       <CalendarFunnel />
 
-      <section className="mt-14 max-w-3xl">
-        <h2 className="font-cal-display text-2xl font-medium">Вопросы</h2>
-        <div className="mt-4 divide-y divide-granite-100 border-y border-granite-100">
+      <section className="mt-8">
+        <h2 className="px-1 text-[13px] font-semibold uppercase tracking-wide text-[#8E8E93]">Вопросы</h2>
+        <div className="mt-2 overflow-hidden rounded-[22px] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
           {FAQ.map((item) => (
-            <details key={item.q} className="group py-4">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-granite-900 [&::-webkit-details-marker]:hidden">
+            <details key={item.q} className="group border-b border-black/[0.06] last:border-b-0">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-4 py-3.5 text-[17px] font-medium text-black [&::-webkit-details-marker]:hidden">
                 {item.q}
-                <span aria-hidden className="text-xl leading-none text-azulejo-600 transition-transform group-open:rotate-45">+</span>
+                <span aria-hidden className="text-[22px] font-light leading-none text-[#C7C7CC] transition-transform group-open:rotate-45">+</span>
               </summary>
-              <p className="mt-2 leading-relaxed text-granite-700">{item.a}</p>
+              <p className="px-4 pb-4 text-[15px] leading-snug text-[#3C3C43]/80">{item.a}</p>
             </details>
           ))}
         </div>
       </section>
 
-      <p className="mt-8 text-sm text-granite-500">
+      <p className="mt-6 px-1 text-[13px] text-[#8E8E93]">
         Три события в день публикуем в{" "}
-        <a className="text-azulejo-600 underline underline-offset-2" href="https://t.me/emigro_portugal">
+        <a className="text-[#007AFF]" href="https://t.me/emigro_portugal">
           @emigro_portugal
         </a>
         , а полный список здесь.
@@ -409,43 +415,47 @@ function DateRail({ days, path, today }: { days: RailDay[]; path: string; today:
   const month = (iso: string) =>
     new Intl.DateTimeFormat("ru-RU", { timeZone: "Europe/Lisbon", month: "long" }).format(new Date(`${iso}T12:00:00Z`));
   return (
-    <nav aria-label="Дни" className="-mx-4 mt-6 overflow-x-auto px-4 pb-2 pt-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-      <ol className="flex gap-1.5">
+    <nav aria-label="Дни" className="-mx-4 mt-4 overflow-x-auto px-4 pb-1 pt-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <ol className="flex gap-1">
         {days.map((day, index) => {
           const isToday = day.iso === today;
           const weekend = lisbonWeekIndex(day.iso) >= 5;
           const firstOfMonth = index === 0 || day.iso.endsWith("-01");
           const body = (
             <>
-              <span className={`text-[11px] ${isToday ? "text-granite-900" : weekend ? "font-semibold text-azulejo-600" : "text-granite-500"}`}>
-                {weekday(day.iso)}
+              <span className={`text-[11px] font-medium uppercase ${weekend ? "text-[#FF3B30]" : "text-[#8E8E93]"}`}>
+                {weekday(day.iso).replace(".", "")}
               </span>
-              <span className="mt-0.5 font-cal-display text-xl font-medium tabular-nums leading-none">{Number(day.iso.slice(-2))}</span>
-              <span className="mt-1.5 flex h-1.5 gap-0.5">
+              <span
+                className={`mt-1 grid h-9 w-9 place-items-center rounded-full text-[17px] font-semibold tabular-nums leading-none ${
+                  isToday ? "bg-[#FF3B30] text-white" : day.count ? "text-black" : "text-[#C7C7CC]"
+                }`}
+              >
+                {Number(day.iso.slice(-2))}
+              </span>
+              <span className="mt-1 flex h-1.5 gap-0.5">
                 {day.kinds.map((kind) => (
-                  <span key={kind} className={`h-1.5 w-1.5 rounded-full ${isToday ? "bg-granite-900" : themeDot(kind)}`} />
+                  <span key={kind} className={`h-1.5 w-1.5 rounded-full ${themeDot(kind)}`} />
                 ))}
               </span>
             </>
           );
-          const base = "flex w-12 flex-col items-center rounded-2xl py-2 transition-colors";
+          const base = "flex w-11 flex-col items-center py-1";
           return (
             <li key={day.iso} className="relative shrink-0">
               {firstOfMonth ? (
-                <span className="absolute -top-5 left-1 whitespace-nowrap text-xs font-medium capitalize text-granite-500">{month(day.iso)}</span>
+                <span className="absolute -top-5 left-0 whitespace-nowrap text-[11px] font-semibold capitalize text-[#8E8E93]">{month(day.iso)}</span>
               ) : null}
               {day.count ? (
                 <a
                   href={`${path}#d-${day.iso}`}
                   aria-label={`${day.iso}: ${day.count}`}
-                  className={`${base} focus-visible:outline focus-visible:outline-2 focus-visible:outline-azulejo-600 ${
-                    isToday ? "bg-eletrico-400 text-granite-900" : weekend ? "bg-azulejo-50 text-granite-900 hover:bg-azulejo-100" : "bg-granite-50 text-granite-900 hover:bg-granite-100"
-                  }`}
+                  className={`${base} focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#007AFF]`}
                 >
                   {body}
                 </a>
               ) : (
-                <span className={`${base} ${isToday ? "bg-eletrico-300 text-granite-900" : "text-granite-300"}`}>{body}</span>
+                <span className={base}>{body}</span>
               )}
             </li>
           );
@@ -462,22 +472,25 @@ function FeaturedCard({ event, href }: { event: CalendarEvent; href: string }) {
   );
   const clock = formatClock(event.start_at, event.end_at)?.split("–")[0];
   return (
-    <li className="relative w-[78%] shrink-0 snap-start sm:w-auto">
-      <EventPicture src={eventPhoto(event)} className="aspect-[4/3] w-full overflow-hidden rounded-2xl bg-granite-50" />
-      <p className="mt-3 text-sm text-granite-500">
-        <span className="font-semibold text-azulejo-600">{when}</span>
-        {clock ? <span className="tabular-nums">, {clock}</span> : null}
-      </p>
-      <Link
-        href={href}
-        className="mt-1 block text-lg font-semibold leading-snug text-granite-900 after:absolute after:inset-0 after:content-[''] hover:text-azulejo-600 focus-visible:outline-none focus-visible:after:rounded-2xl focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-azulejo-600"
-      >
-        {event.title}
-      </Link>
-      <p className="mt-1 truncate text-sm text-granite-500">
-        {venueName(event)}
-        {event.price_label ? `, ${event.price_label}` : ""}
-      </p>
+    <li className="relative w-[72%] shrink-0 snap-start overflow-hidden rounded-[22px] sm:w-auto">
+      <EventPicture src={eventPhoto(event)} className="aspect-[3/4] w-full overflow-hidden bg-[#E5E5EA]" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-black/10" />
+      <div className="absolute inset-x-0 bottom-0 p-4 text-white">
+        <p className="text-[13px] font-medium text-white/80">
+          {when}
+          {clock ? <span className="tabular-nums"> · {clock}</span> : null}
+        </p>
+        <Link
+          href={href}
+          className="mt-1 block text-[20px] font-semibold leading-tight tracking-tight after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:rounded-[22px] focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-white"
+        >
+          {event.title}
+        </Link>
+        <p className="mt-1 truncate text-[13px] text-white/75">
+          {venueName(event)}
+          {event.price_label ? ` · ${event.price_label}` : ""}
+        </p>
+      </div>
     </li>
   );
 }
@@ -487,8 +500,8 @@ function PlaceTab({ href, label, active }: { href: string; label: string; active
     <Link
       href={href}
       aria-current={active ? "page" : undefined}
-      className={`rounded-full px-3 py-1.5 font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-azulejo-600 ${
-        active ? "bg-granite-900 text-white" : "text-granite-700 hover:bg-granite-50"
+      className={`flex min-h-[32px] items-center justify-center rounded-[8px] px-2 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#007AFF] ${
+        active ? "bg-white text-black shadow-[0_1px_2px_rgba(0,0,0,0.12)]" : "text-black/80"
       }`}
     >
       {label}
@@ -501,8 +514,8 @@ function Segment({ href, label, active }: { href: string; label: string; active:
     <Link
       href={href}
       aria-current={active ? "true" : undefined}
-      className={`inline-flex min-h-[40px] items-center rounded-full px-4 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-azulejo-600 ${
-        active ? "bg-white text-granite-900 shadow-sm" : "text-granite-500 hover:text-granite-900"
+      className={`flex min-h-[32px] items-center justify-center rounded-[8px] text-[13px] font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#007AFF] ${
+        active ? "bg-white text-black shadow-[0_1px_2px_rgba(0,0,0,0.12)]" : "text-black/70"
       }`}
     >
       {label}
@@ -611,13 +624,13 @@ function Filter({ href, label, active, count, icon }: { href: string; label: str
     <Link
       href={href}
       aria-current={active ? "true" : undefined}
-      className={`inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-azulejo-600 ${
-        active ? "border-azulejo-600 bg-azulejo-600 text-white" : "border-granite-100 bg-white text-granite-700 hover:border-azulejo-200 hover:text-azulejo-700"
+      className={`inline-flex min-h-[34px] shrink-0 items-center gap-1.5 rounded-full px-3.5 text-[15px] font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007AFF] ${
+        active ? "bg-black text-white" : "bg-white text-black shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
       }`}
     >
       {icon ? <span className={active ? "[&_svg]:!text-white" : ""}><EventTypeIcon type={icon} size="inline" /></span> : null}
       {label}
-      <span className={`tabular-nums ${active ? "text-white/75" : "text-granite-500"}`}>{count}</span>
+      <span className={`tabular-nums ${active ? "text-white/70" : "text-[#8E8E93]"}`}>{count}</span>
     </Link>
   );
 }

@@ -1,4 +1,8 @@
 import type { TelegramInlineKeyboard, TelegramReplyKeyboard } from "@/lib/telegram/admin-bot";
+import { PORTUGAL_HUB_HOST } from "@/lib/satellite/portugal";
+
+/** Opens the Porto/Lisbon calendar inside the Telegram browser. */
+export const CALENDAR_WEB_APP_URL = `https://${PORTUGAL_HUB_HOST}/calendar?app=1`;
 
 export const MENU_REQUEST = "Подобрать специалиста";
 export const MENU_STATUS = "Мой запрос";
@@ -21,12 +25,25 @@ export const MENU_LABELS = [
   MENU_TAX,
 ] as const;
 
+export function calendarWebAppButton(): { text: string; web_app: { url: string } } {
+  return { text: "Календарь", web_app: { url: CALENDAR_WEB_APP_URL } };
+}
+
 export function persistentMenuKeyboard(): TelegramReplyKeyboard {
   return {
-    keyboard: [[{ text: MENU_REQUEST }], [{ text: MENU_STATUS }, { text: MENU_CITY }]],
+    keyboard: [[calendarWebAppButton()], [{ text: MENU_REQUEST }], [{ text: MENU_STATUS }, { text: MENU_CITY }]],
     resize_keyboard: true,
     is_persistent: true,
   };
+}
+
+/** The button beside the message field. Opens the calendar without sending a message. */
+export function calendarMenuButton(): {
+  type: "web_app";
+  text: string;
+  web_app: { url: string };
+} {
+  return { type: "web_app", text: "Календарь", web_app: { url: CALENDAR_WEB_APP_URL } };
 }
 
 export function inlineRows(rows: Array<Array<{ text: string; callback_data: string }>>): TelegramInlineKeyboard {
