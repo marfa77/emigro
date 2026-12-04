@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
-import { eventInviteResult } from "@/lib/events/event-invite";
+import { eventBotLink, eventInviteResult } from "@/lib/events/event-invite";
 import { getPortugalEvent } from "@/lib/events/portugal-calendar";
-import { portugalSatelliteUrl } from "@/lib/site-url";
 import { openWebAppSession } from "@/lib/telegram/webapp-auth";
 
 export const dynamic = "force-dynamic";
@@ -28,7 +27,7 @@ export async function POST(request: Request) {
   const event = await getPortugalEvent(body.slug);
   if (!event) return NextResponse.json({ error: "Event not found" }, { status: 404 });
 
-  const pageUrl = portugalSatelliteUrl(`/calendar/${event.slug}`);
+  const pageUrl = eventBotLink(event.slug);
   const prepared = await fetch(`https://api.telegram.org/bot${session.token}/savePreparedInlineMessage`, {
     method: "POST",
     headers: { "content-type": "application/json" },

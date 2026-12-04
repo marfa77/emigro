@@ -45,10 +45,8 @@ export function normalizeTelegramPublicUrl(input: string): string {
 }
 
 export function telegramShareUrl(params: { url: string; text: string }): string {
-  const share = new URL(`https://${TELEGRAM_PUBLIC_HOST}/share/url`);
-  share.searchParams.set("url", params.url);
-  share.searchParams.set("text", params.text);
-  return share.toString();
+  // encodeURIComponent uses %20. URLSearchParams uses +, and Telegram then shows the plus signs.
+  return `https://${TELEGRAM_PUBLIC_HOST}/share/url?url=${encodeURIComponent(params.url)}&text=${encodeURIComponent(params.text)}`;
 }
 
 export function looksLikeTelegramPublicContact(value: string): boolean {

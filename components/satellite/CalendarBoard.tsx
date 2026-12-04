@@ -226,7 +226,7 @@ export function EventRow({ event, href, title, showInvite = true }: { event: Cal
         </p>
       </div>
       <div className="relative z-10 flex flex-col">
-        {showInvite ? <EventInviteButton slug={event.slug} href={href} title={title || event.title} text={eventInviteText(event)} variant="icon" /> : null}
+        {showInvite ? <EventInviteButton slug={event.slug} title={title || event.title} text={eventInviteText(event)} variant="icon" /> : null}
         <EventSaveButton slug={event.slug} variant="icon" />
       </div>
     </li>

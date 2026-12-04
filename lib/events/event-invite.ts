@@ -23,9 +23,17 @@ export function eventInviteLine(event: InviteEvent): string {
   return [when, where].filter(Boolean).join(" · ") + price;
 }
 
-/** Plain text for the system share sheet and t.me/share. */
+const EVENT_BOT = "emigro_ebot";
+
+/** Opens @emigro_ebot on this event. A friend should not land on the public site. */
+export function eventBotLink(slug: string): string {
+  const param = slug.replace(/[^a-z0-9-]/g, "").slice(0, 64);
+  return `https://t.me/${EVENT_BOT}?start=${param}`;
+}
+
+/** Plain text for the system share sheet and t.me/share. The link is added separately. */
 export function eventInviteText(event: InviteEvent): string {
-  return `Пойдём вместе? ${event.title}, ${eventInviteLine(event)}`;
+  return [`Пойдём вместе?`, event.title, eventInviteLine(event)].filter(Boolean).join("\n");
 }
 
 /** HTML card Telegram shows in the chat the friend is picked from. */

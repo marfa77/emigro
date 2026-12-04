@@ -182,7 +182,7 @@ export default async function PortugalEventPage({ params, searchParams }: Params
             </Link>
             <div className="flex items-center">
               <EventSaveButton slug={event.slug} variant="icon" />
-              <EventInviteButton slug={event.slug} href={pageUrl} title={title} text={eventInviteText(event)} variant="icon" />
+              <EventInviteButton slug={event.slug} title={title} text={eventInviteText(event)} variant="icon" />
             </div>
           </div>
           <EventPicture src={eventPhoto(event)} className="mt-1 aspect-[16/10] w-full overflow-hidden rounded-[22px] bg-[#E5E5EA]" />
@@ -292,7 +292,7 @@ export default async function PortugalEventPage({ params, searchParams }: Params
             ) : null}
           </div>
           <GoingBlock slug={event.slug} />
-          <EventInviteButton slug={event.slug} href={pageUrl} title={title} text={eventInviteText(event)} />
+          <EventInviteButton slug={event.slug} title={title} text={eventInviteText(event)} />
           <div className="mt-4 flex items-center justify-between gap-2">
             <EventSaveButton slug={event.slug} />
             {event.telegram_message_id ? (

@@ -1,5 +1,7 @@
 import { createAdminClient } from "@/lib/admin/supabase";
 import { parseCalendarCity, parseCalendarLang, type CalendarCity, type CalendarLang } from "@/lib/events/calendar-locale";
+import { eventInviteText } from "@/lib/events/event-invite";
+import { getPortugalEvent } from "@/lib/events/portugal-calendar";
 import { PORTUGAL_HUB_HOST } from "@/lib/satellite/portugal";
 import { ebotToken } from "@/lib/telegram/ebot";
 import { signBotEntry, type SiteUser } from "@/lib/telegram/site-session";
@@ -125,6 +127,29 @@ async function savedChoice(userId: number): Promise<{ lang: CalendarLang | null;
   return { lang: parseCalendarLang(data?.lang), city: parseCalendarCity(data?.city) };
 }
 
+function inviteSlug(text: string): string | null {
+  const match = text.trim().match(/^\/start(?:@\w+)?(?:\s+(\S+))?/i);
+  const payload = match?.[1] || "";
+  if (!/^[a-z0-9-]{8,64}$/.test(payload) || !payload.includes("-")) return null;
+  return payload;
+}
+
+/** A friend opened the invite link. Show the event inside the bot, not the website. */
+async function sendEventInvite(chatId: number, text: string): Promise<boolean> {
+  const slug = inviteSlug(text);
+  if (!slug) return false;
+  const event = await getPortugalEvent(slug);
+  if (!event) return false;
+  await call("sendMessage", {
+    chat_id: chatId,
+    text: eventInviteText(event),
+    reply_markup: {
+      inline_keyboard: [[{ text: "Открыть", web_app: { url: `https://${PORTUGAL_HUB_HOST}/calendar/${event.slug}?app=1` } }]],
+    },
+  });
+  return true;
+}
+
 /** /start in @emigro_ebot asks for a language, then a city, then opens only that city. */
 export async function handleEbotUpdate(update: Update): Promise<void> {
   const callback = update.callback_query;
@@ -150,6 +175,8 @@ export async function handleEbotUpdate(update: Update): Promise<void> {
   const message = update.message;
   const chatId = message?.chat?.id;
   if (!chatId || message?.chat?.type !== "private" || !message.text) return;
+  const invited = await sendEventInvite(chatId, message.text);
+  if (invited) return;
   const restart = /^\/language(?:@\w+)?(?:\s|$)/i.test(message.text.trim());
   if (!restart) {
     const saved = await savedChoice(chatId);

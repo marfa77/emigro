@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { Send } from "lucide-react";
 import { useCalendarCopy } from "@/components/satellite/CalendarLocale";
+import { eventBotLink } from "@/lib/events/event-invite";
 import { telegramShareUrl } from "@/lib/telegram/public-url";
 
 type WebApp = {
@@ -26,11 +27,6 @@ declare global {
 }
 
 type Prepared = { id: string; exp: number };
-
-function absoluteUrl(href: string): string {
-  if (/^https?:\/\//i.test(href)) return href;
-  return new URL(href, window.location.origin).toString();
-}
 
 function telegramApp(): WebApp | null {
   const app = window.Telegram?.WebApp;
@@ -85,13 +81,11 @@ async function systemShare(title: string, text: string, url: string): Promise<bo
 
 export function EventInviteButton({
   slug,
-  href,
   title,
   text,
   variant = "bar",
 }: {
   slug: string;
-  href: string;
   title: string;
   text: string;
   variant?: "bar" | "icon";
@@ -119,7 +113,7 @@ export function EventInviteButton({
   async function invite() {
     if (busy) return;
     setBusy(true);
-    const url = absoluteUrl(href);
+    const url = eventBotLink(slug);
     const app = telegramApp();
     app?.HapticFeedback?.impactOccurred?.("medium");
     try {
