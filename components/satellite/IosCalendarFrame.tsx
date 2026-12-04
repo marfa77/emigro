@@ -62,7 +62,8 @@ export function IosCalendarFrame() {
       const langChanged = Boolean(lang && lang !== readCalendarLangCookie());
       if (langChanged && lang) writeCalendarLangCookie(lang);
       if (city) writeCalendarCityCookie(city);
-      if (!here && city) {
+      const onListRoot = /\/calendar\/?$/.test(window.location.pathname);
+      if (onListRoot && !here && city) {
         router.replace(`/calendar/${city}?app=1&lang=${queryLang || lang || "ru"}`);
         return;
       }

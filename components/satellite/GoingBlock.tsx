@@ -115,7 +115,8 @@ export function GoingBlock({
         if (params.get("going") === "1") {
           params.delete("going");
           const query = params.toString();
-          window.history.replaceState(null, "", `${window.location.pathname}${query ? `?${query}` : ""}`);
+          const hash = window.location.hash;
+          window.history.replaceState(null, "", `${window.location.pathname}${query ? `?${query}` : ""}${hash}`);
           if (data.user && !data.me) void send(true);
         }
       })

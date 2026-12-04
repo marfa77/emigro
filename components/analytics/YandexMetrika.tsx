@@ -1,13 +1,14 @@
 "use client";
 
 import Script from "next/script";
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import {
   yandexMetrikaCounterId,
   yandexMetrikaHit,
   yandexMetrikaPageUrl,
 } from "@/lib/analytics/yandex-metrika";
+import { shouldSkipMarketingAnalytics } from "@/lib/analytics/skip-in-telegram-webapp";
 
 /** Yandex Metrika — page views, PF signals, Webmaster crawl-by-counter. */
 export function YandexMetrika() {
@@ -15,9 +16,14 @@ export function YandexMetrika() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const skipFirstHit = useRef(true);
+  const [enabled, setEnabled] = useState(false);
+
+  useLayoutEffect(() => {
+    if (!shouldSkipMarketingAnalytics()) setEnabled(true);
+  }, []);
 
   useEffect(() => {
-    if (!counterId) return;
+    if (!enabled || !counterId) return;
 
     const query = searchParams.toString();
     const url = yandexMetrikaPageUrl(pathname, query);
@@ -28,9 +34,9 @@ export function YandexMetrika() {
     }
 
     yandexMetrikaHit(counterId, url);
-  }, [counterId, pathname, searchParams]);
+  }, [counterId, pathname, searchParams, enabled]);
 
-  if (!counterId) return null;
+  if (!enabled || !counterId) return null;
 
   return (
     <>

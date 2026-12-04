@@ -343,7 +343,7 @@ export async function PortugalCalendarPage({
       </div>
 
       <div className="mt-7">
-        <CalendarBoard sections={sections} savedPool={events} pathPrefix={portugalCalendarPath()} today={plan.today} compact={inApp} />
+        <CalendarBoard sections={sections} catalog={events} pathPrefix={portugalCalendarPath()} today={plan.today} compact={inApp} />
       </div>
 
       {inApp ? null : <CalendarFunnel lang={lang} />}
@@ -546,9 +546,11 @@ function buildSections(
   const kicker = sectionKickers(lang);
   if (when === "all") {
     const sections: CalendarSection[] = [
-      { id: "all", kicker: place === "porto" ? kicker.inPorto : kicker.weeks, events: placed.main },
+      { id: "all", kicker: place === "porto" ? kicker.inPorto : kicker.weeks, eventSlugs: placed.main.map((event) => event.slug) },
     ];
-    if (placed.trips.length) sections.push({ id: "trips", kicker: kicker.north, events: placed.trips });
+    if (placed.trips.length) {
+      sections.push({ id: "trips", kicker: kicker.north, eventSlugs: placed.trips.map((event) => event.slug) });
+    }
     return sections;
   }
   const weekendMain = onDays(placed.main, plan.weekend);
@@ -557,11 +559,15 @@ function buildSections(
   const nextTrips = onDays(placed.trips, plan.nextWeekend);
   const todayLabel = lisbonWeekIndex(plan.today) >= 5 ? kicker.todayWeekend : kicker.thisWeekend;
   const sections: CalendarSection[] = [
-    { id: `d-${plan.weekend[0]}`, kicker: todayLabel, events: weekendMain },
-    { id: `d-${plan.nextWeekend[0]}`, kicker: kicker.next, events: nextMain },
+    { id: `d-${plan.weekend[0]}`, kicker: todayLabel, eventSlugs: weekendMain.map((event) => event.slug) },
+    { id: `d-${plan.nextWeekend[0]}`, kicker: kicker.next, eventSlugs: nextMain.map((event) => event.slug) },
   ];
-  if (weekendTrips.length) sections.push({ id: "trips-now", kicker: kicker.northNow, events: weekendTrips });
-  if (nextTrips.length) sections.push({ id: "trips-next", kicker: kicker.northNext, events: nextTrips });
+  if (weekendTrips.length) {
+    sections.push({ id: "trips-now", kicker: kicker.northNow, eventSlugs: weekendTrips.map((event) => event.slug) });
+  }
+  if (nextTrips.length) {
+    sections.push({ id: "trips-next", kicker: kicker.northNext, eventSlugs: nextTrips.map((event) => event.slug) });
+  }
   return sections;
 }
 
