@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { Send } from "lucide-react";
+import { useCalendarCopy } from "@/components/satellite/CalendarLocale";
 import { telegramShareUrl } from "@/lib/telegram/public-url";
 
 type WebApp = {
@@ -95,6 +96,7 @@ export function EventInviteButton({
   text: string;
   variant?: "bar" | "icon";
 }) {
+  const copy = useCalendarCopy();
   const [sent, setSent] = useState(false);
   const [busy, setBusy] = useState(false);
   const prepared = useRef<Prepared | null>(null);
@@ -160,7 +162,7 @@ export function EventInviteButton({
           void invite();
         }}
         disabled={busy}
-        aria-label={sent ? "Позвать ещё" : "Позвать друзей"}
+        aria-label={sent ? copy.inviteAgain : copy.invite}
         className="grid h-11 w-11 place-items-center rounded-full text-[#8E8E93] active:bg-black/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#007AFF] disabled:opacity-60"
       >
         <Send size={18} aria-hidden />
@@ -177,10 +179,10 @@ export function EventInviteButton({
         className="flex min-h-[50px] w-full items-center justify-center gap-2 rounded-[14px] bg-[#E5E5EA] px-5 text-[17px] font-semibold text-black active:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black disabled:opacity-60"
       >
         <Send size={16} aria-hidden />
-        {sent ? "Позвать ещё" : "Позвать друзей"}
+        {sent ? copy.inviteAgain : copy.invite}
       </button>
       <p className="mt-2 text-center text-[13px] text-[#8E8E93]">
-        {sent ? "Ушло в чат. Можно отправить ещё кому-нибудь." : "Другу в личку или сразу в общий чат."}
+        {sent ? copy.inviteSent : copy.inviteHint}
       </p>
     </div>
   );

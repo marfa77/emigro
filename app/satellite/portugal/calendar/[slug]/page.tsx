@@ -1,34 +1,29 @@
 import type { Metadata } from "next";
+import { cookies, headers } from "next/headers";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CalendarLocaleProvider } from "@/components/satellite/CalendarLocale";
 import { EventSaveButton } from "@/components/satellite/EventSaveButton";
 import { EventTypeIcon } from "@/components/satellite/EventTypeIcon";
 import { withSatelliteAiMetadata } from "@/lib/community-notes/seo-page";
-import { displayTags, eventKind, eventMeta, formatClock, formatEventWhen, tagLabel, venueName } from "@/lib/events/calendar-types";
+import { displayTags, eventMeta, formatClock, formatEventWhen, venueName } from "@/lib/events/calendar-types";
+import { CAL_COOKIE, calendarCopy, calendarLangForRequest, intlLocale, languageName, tagLabelFor } from "@/lib/events/calendar-locale";
+import { eventTexts } from "@/lib/events/event-i18n";
 import { mainSiteUrl, portugalCalendarPath } from "@/lib/satellite/paths";
 import { EventPicture, eventPhoto } from "@/components/satellite/EventPicture";
 import { EventInviteButton } from "@/components/satellite/EventInviteButton";
 import { GoingBlock } from "@/components/satellite/GoingBlock";
 import { eventInviteText } from "@/lib/events/event-invite";
-import { langName } from "@/lib/events/lang";
 import { IosCalendarFrame } from "@/components/satellite/IosCalendarFrame";
 import { getPortugalEvent } from "@/lib/events/portugal-calendar";
 import { fitMetaDescription, fitSeoTitlePart } from "@/lib/seo";
 import { portugalSatelliteUrl } from "@/lib/site-url";
 
-export const revalidate = 300;
+export const dynamic = "force-dynamic";
 
-/**
- * Empty list on purpose: nothing is prerendered at build, but declaring static params
- * makes this an ISR route. Without it Vercel deployed the page as a plain function and
- * rendered every hit (cache-control: private, x-vercel-cache MISS); now the first hit
- * renders and the CDN serves the rest until `revalidate` expires.
- */
-export function generateStaticParams() {
-  return [];
-}
+/** Per-person language. Metadata stays Russian; the body follows the bot cookie. */
 
-type Params = { params: { slug: string } };
+type Params = { params: { slug: string }; searchParams?: { app?: string; lang?: string } };
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const event = await getPortugalEvent(params.slug);
@@ -63,16 +58,22 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 }
 
 /** Keyless Google Maps embed: coordinates when the source gave them, otherwise the address. */
-function EventMap({ event }: { event: { lat?: number | null; lng?: number | null; address: string | null; location: string; maps_url: string | null } }) {
+function EventMap({
+  event,
+  label,
+}: {
+  event: { lat?: number | null; lng?: number | null; address: string | null; location: string; maps_url: string | null };
+  label: string;
+}) {
   const query = event.lat && event.lng ? `${event.lat},${event.lng}` : event.address || event.location;
   if (!query || /^porto$/i.test(query.trim())) return null;
   const src = `https://www.google.com/maps?q=${encodeURIComponent(query)}&hl=ru&z=15&output=embed`;
   return (
-    <section className="min-w-0 lg:col-start-1" aria-label="Карта">
+    <section className="min-w-0 lg:col-start-1" aria-label={label}>
       <div className="overflow-hidden rounded-[22px] bg-[#E5E5EA]">
         <iframe
           src={src}
-          title={`Карта: ${event.location}`}
+          title={`${label}: ${event.location}`}
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
           className="block aspect-[16/10] w-full sm:aspect-[16/8]"
@@ -82,19 +83,29 @@ function EventMap({ event }: { event: { lat?: number | null; lng?: number | null
         href={event.maps_url || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`}
         className="mt-2 inline-flex min-h-[40px] items-center text-[17px] font-medium text-[#007AFF]"
       >
-        Открыть маршрут в Google Maps
+        {label}
       </a>
     </section>
   );
 }
 
-export default async function PortugalEventPage({ params }: Params) {
+export default async function PortugalEventPage({ params, searchParams }: Params) {
   const event = await getPortugalEvent(params.slug);
   if (!event) notFound();
+  const inApp = searchParams?.app === "1" || /Telegram/i.test(headers().get("user-agent") || "");
+  const lang = calendarLangForRequest({
+    inApp,
+    query: searchParams?.lang,
+    cookie: cookies().get(CAL_COOKIE)?.value,
+  });
+  const ui = calendarCopy(lang);
+  const translated = await eventTexts(lang, [event.slug]);
+  const title = translated[event.slug]?.title || event.title;
+  const description = translated[event.slug]?.description ?? event.description;
   const clock = formatClock(event.start_at, event.end_at);
   const blurb =
-    event.description && event.description.length > 120 && event.description.trim() !== event.location.trim()
-      ? event.description.trim()
+    description && description.length > 120 && description.trim() !== event.location.trim()
+      ? description.trim()
       : null;
   const pageUrl = portugalSatelliteUrl(`/calendar/${event.slug}`);
   const price = event.price_label?.match(/(\d+(?:[.,]\d{1,2})?)/)?.[1]?.replace(",", ".");
@@ -125,22 +136,22 @@ export default async function PortugalEventPage({ params }: Params) {
       : undefined,
   };
 
-  const kind = eventKind(event);
   const date = new Date(event.start_at);
-  const fmt = (options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("ru-RU", { timeZone: "Europe/Lisbon", ...options }).format(date);
+  const fmt = (options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(intlLocale(lang), { timeZone: "Europe/Lisbon", ...options }).format(date);
   const dayNumber = fmt({ day: "numeric" });
   const monthName = fmt({ day: "numeric", month: "long" }).replace(/^\d+\s*/, "");
   const weekdayName = fmt({ weekday: "long" });
   const free = !!event.price_label && /бесплатно|free|grátis|gratuito/i.test(event.price_label);
 
   return (
+    <CalendarLocaleProvider lang={lang}>
     <main
       className="satellite-main font-ios mx-auto min-h-screen min-w-0 max-w-lg overflow-x-clip bg-[#F2F2F7] px-4 pb-16 text-black sm:max-w-3xl"
       style={{ paddingTop: "max(0.75rem, env(safe-area-inset-top))" }}
     >
       <IosCalendarFrame />
-      <Link href={portugalCalendarPath()} className="inline-flex min-h-[44px] items-center gap-1 text-[17px] font-medium text-[#007AFF]">
-        <span aria-hidden>‹</span> Календарь
+      <Link href={inApp ? `${portugalCalendarPath()}?app=1&lang=${lang}` : portugalCalendarPath()} className="inline-flex min-h-[44px] items-center gap-1 text-[17px] font-medium text-[#007AFF]">
+        <span aria-hidden>‹</span> {ui.back}
       </Link>
       <div className="mt-1 grid gap-4 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
         <article className="min-w-0">
@@ -149,15 +160,15 @@ export default async function PortugalEventPage({ params }: Params) {
             {displayTags(event).map((tag) => (
               <Link
                 key={tag}
-                href={`${portugalCalendarPath()}?when=all&tag=${tag}`}
+                href={inApp ? `${portugalCalendarPath()}?app=1&lang=${lang}&when=all&tag=${tag}` : `${portugalCalendarPath()}?when=all&tag=${tag}`}
                 className="inline-flex min-h-[28px] items-center rounded-full bg-white px-3 text-[13px] font-medium text-black shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
               >
                 <EventTypeIcon type={tag} size="inline" />
-                {tagLabel(tag)}
+                {tagLabelFor(tag, lang)}
               </Link>
             ))}
           </p>
-          <h1 className="mt-3 break-words text-[28px] font-bold leading-[1.12] tracking-[-0.02em]">{event.title}</h1>
+          <h1 className="mt-3 break-words text-[28px] font-bold leading-[1.12] tracking-[-0.02em]">{title}</h1>
           <p className="mt-1 text-[17px] text-[#8E8E93]">{venueName(event)}</p>
           {blurb ? <p className="mt-4 max-w-2xl text-[17px] leading-snug text-[#3C3C43]/90">{blurb}</p> : null}
         </article>
@@ -172,29 +183,29 @@ export default async function PortugalEventPage({ params }: Params) {
           </div>
           <dl className="mt-4 divide-y divide-black/[0.06] text-[17px]">
             <div className="flex items-baseline justify-between gap-4 py-3">
-              <dt className="text-[#8E8E93]">Время</dt>
-              <dd className="text-right font-medium tabular-nums">{clock || "У организатора"}</dd>
+              <dt className="text-[#8E8E93]">{ui.when}</dt>
+              <dd className="text-right font-medium tabular-nums">{clock || ui.atOrganizer}</dd>
             </div>
             <div className="flex items-baseline justify-between gap-4 py-3">
-              <dt className="text-[#8E8E93]">Место</dt>
+              <dt className="text-[#8E8E93]">{ui.where}</dt>
               <dd className="max-w-[68%] text-right font-medium">
                 {event.location}
                 {event.address && event.address !== event.location ? <span className="mt-0.5 block text-[13px] font-normal text-[#8E8E93]">{event.address}</span> : null}
               </dd>
             </div>
             <div className="flex items-baseline justify-between gap-4 py-3">
-              <dt className="text-[#8E8E93]">Язык</dt>
-              <dd className="text-right font-medium">{langName(event.lang) || "не указан"}</dd>
+              <dt className="text-[#8E8E93]">{ui.language}</dt>
+              <dd className="text-right font-medium">{languageName(event.lang, lang)}</dd>
             </div>
             <div className="flex items-baseline justify-between gap-4 py-3">
-              <dt className="text-[#8E8E93]">Цена</dt>
+              <dt className="text-[#8E8E93]">{ui.price}</dt>
               <dd className={`text-right font-medium ${free ? "text-[#34C759]" : ""}`}>
-                {event.price_label || "У организатора"}
+                {event.price_label || ui.atOrganizer}
               </dd>
             </div>
             {event.organizer && event.organizer !== venueName(event) ? (
               <div className="flex items-baseline justify-between gap-4 py-3">
-                <dt className="text-[#8E8E93]">Кто зовёт</dt>
+                <dt className="text-[#8E8E93]">{ui.host}</dt>
                 <dd className="text-right font-medium">{event.organizer}</dd>
               </div>
             ) : null}
@@ -203,35 +214,36 @@ export default async function PortugalEventPage({ params }: Params) {
             href={event.source_url}
             className="mt-2 flex min-h-[50px] items-center justify-center rounded-[14px] bg-[#E5E5EA] px-5 text-[17px] font-semibold text-black active:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
           >
-            Записаться у организатора
+            {ui.signup}
           </a>
           <div className="mt-2 grid grid-cols-2 gap-2">
             <a
               href={`${portugalCalendarPath(event.slug)}/ics`}
               className="flex min-h-[44px] items-center justify-center rounded-[12px] bg-[#E5E5EA] px-3 text-[15px] font-semibold text-black"
             >
-              В календарь
+              {ui.toCalendar}
             </a>
             {event.maps_url ? (
               <a href={event.maps_url} className="flex min-h-[44px] items-center justify-center rounded-[12px] bg-[#E5E5EA] px-3 text-[15px] font-semibold text-black">
-                Карта
+                {ui.map}
               </a>
             ) : null}
           </div>
           <GoingBlock slug={event.slug} />
-          <EventInviteButton slug={event.slug} href={pageUrl} title={event.title} text={eventInviteText(event)} />
+          <EventInviteButton slug={event.slug} href={pageUrl} title={title} text={eventInviteText(event)} />
           <div className="mt-4 flex items-center justify-between gap-2">
             <EventSaveButton slug={event.slug} />
             {event.telegram_message_id ? (
               <a href={`https://t.me/emigro_portugal/${event.telegram_message_id}`} className="text-[15px] font-medium text-[#007AFF]">
-                Пост в канале
+                {ui.channelPost}
               </a>
             ) : null}
           </div>
         </aside>
-        <EventMap event={event} />
+        <EventMap event={event} label={ui.map} />
       </div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
     </main>
+    </CalendarLocaleProvider>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { useCalendarCopy } from "@/components/satellite/CalendarLocale";
 import { ensureWebAppSession, insideTelegramApp, webAppInitData } from "@/components/satellite/webapp-session";
 import { mainSiteUrl } from "@/lib/satellite/paths";
 
@@ -11,13 +12,6 @@ const EMPTY: State = { count: 0, me: false, people: [], user: null };
 
 function initials(name: string): string {
   return name.trim().slice(0, 1).toUpperCase() || "·";
-}
-
-function goingWord(count: number): string {
-  const mod10 = count % 10;
-  const mod100 = count % 100;
-  if (mod10 === 1 && mod100 !== 11) return "идёт";
-  return "идут";
 }
 
 function Avatar({ person }: { person: Person }) {
@@ -41,6 +35,7 @@ function Avatar({ person }: { person: Person }) {
 }
 
 export function GoingBlock({ slug }: { slug: string }) {
+  const copy = useCalendarCopy();
   const [state, setState] = useState<State>(EMPTY);
   const [loaded, setLoaded] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -69,7 +64,7 @@ export function GoingBlock({ slug }: { slug: string }) {
             }
           }
           if (insideTelegramApp()) {
-            setError("Не удалось войти. Закройте календарь и откройте его кнопкой бота ещё раз.");
+            setError(copy.loginError);
             return;
           }
           window.location.href = mainSiteUrl(`/ru/tg-login?next=${encodeURIComponent(window.location.href.split("?")[0]!)}`);
@@ -78,12 +73,12 @@ export function GoingBlock({ slug }: { slug: string }) {
         if (!res.ok) throw new Error();
         setState((await res.json()) as State);
       } catch {
-        setError("Не получилось сохранить. Обновите страницу и нажмите ещё раз.");
+        setError(copy.saveError);
       } finally {
         setBusy(false);
       }
     },
-    [slug]
+    [slug, copy.loginError, copy.saveError]
   );
 
   useEffect(() => {
@@ -127,7 +122,7 @@ export function GoingBlock({ slug }: { slug: string }) {
           return;
         }
         if (insideTelegramApp()) {
-          setError("Не удалось войти. Закройте календарь и откройте его кнопкой бота ещё раз.");
+          setError(copy.loginError);
           return;
         }
         window.location.href = mainSiteUrl(`/ru/tg-login?next=${encodeURIComponent(window.location.href.split("?")[0]!)}`);
@@ -149,11 +144,11 @@ export function GoingBlock({ slug }: { slug: string }) {
           state.me ? "bg-[#34C759] text-white" : "bg-black text-white"
         }`}
       >
-        {state.me ? "Вы идёте" : "Я иду"}
+        {state.me ? copy.goingDone : copy.going}
       </button>
       {state.me ? (
         <button type="button" onClick={() => void send(false)} disabled={busy} className="mt-2 w-full text-center text-[15px] font-medium text-[#FF3B30]">
-          Не смогу пойти
+          {copy.cantGo}
         </button>
       ) : null}
       {state.count ? (
@@ -164,14 +159,14 @@ export function GoingBlock({ slug }: { slug: string }) {
             ))}
           </div>
           <p className="text-[15px] text-black">
-            {state.count} {goingWord(state.count)}
+            {state.count} {state.count === 1 ? copy.goingOne : copy.goingMany}
           </p>
         </div>
       ) : loaded ? (
-        <p className="mt-3 text-[13px] text-[#8E8E93]">Пока никто не отметился. Отметьтесь первым, чтобы другие знали, с кем встретиться.</p>
+        <p className="mt-3 text-[13px] text-[#8E8E93]">{copy.nobody}</p>
       ) : null}
       {!state.user && loaded ? (
-        <p className="mt-2 text-[13px] text-[#8E8E93]">Имя и аватар из Telegram. Отдельный вход не нужен.</p>
+        <p className="mt-2 text-[13px] text-[#8E8E93]">{copy.loginHint}</p>
       ) : null}
       {error ? <p className="mt-2 text-sm text-red-700">{error}</p> : null}
     </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useCalendarCopy } from "@/components/satellite/CalendarLocale";
 import { webAppInitData } from "@/components/satellite/webapp-session";
 
 const STORAGE_KEY = "emigro-pt-saved-events";
@@ -31,6 +32,7 @@ function readSaved(): string[] {
 }
 
 export function EventSaveButton({ slug, variant = "label" }: { slug: string; variant?: "icon" | "label" }) {
+  const copy = useCalendarCopy();
   const [saved, setSaved] = useState(false);
 
   useEffect(() => {
@@ -52,7 +54,7 @@ export function EventSaveButton({ slug, variant = "label" }: { slug: string; var
       <button
         type="button"
         aria-pressed={saved}
-        aria-label={saved ? "Убрать из избранного" : "В избранное"}
+        aria-label={saved ? copy.unsave : copy.save}
         onClick={toggle}
         className={`grid h-11 w-11 shrink-0 place-items-center rounded-full active:bg-black/5 ${saved ? "text-[#FF3B30]" : "text-[#C7C7CC]"}`}
       >
@@ -70,7 +72,7 @@ export function EventSaveButton({ slug, variant = "label" }: { slug: string; var
         saved ? "bg-[#FF3B30]/10 text-[#FF3B30]" : "bg-[#E5E5EA] text-black"
       }`}
     >
-      {saved ? "В избранном" : "В избранное"}
+      {saved ? copy.saved : copy.save}
     </button>
   );
 }

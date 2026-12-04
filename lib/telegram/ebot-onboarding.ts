@@ -1,0 +1,143 @@
+import { createAdminClient } from "@/lib/admin/supabase";
+import { parseCalendarCity, parseCalendarLang, type CalendarCity, type CalendarLang } from "@/lib/events/calendar-locale";
+import { PORTUGAL_HUB_HOST } from "@/lib/satellite/portugal";
+import { ebotToken } from "@/lib/telegram/ebot";
+
+const ASK = `Choose a language for the calendar.
+Выберите язык календаря.
+Escolha a língua do calendário.`;
+
+const CITY_ASK: Record<CalendarLang, string> = {
+  orig: "Which city should the calendar show?",
+  en: "Which city should the calendar show?",
+  ru: "Какой город показывать в календаре?",
+  pt: "Que cidade mostrar no calendário?",
+};
+
+function cityName(lang: CalendarLang, city: CalendarCity): string {
+  if (city === "porto") return lang === "ru" ? "Порту" : "Porto";
+  if (lang === "ru") return "Лиссабон";
+  if (lang === "pt") return "Lisboa";
+  return "Lisbon";
+}
+
+function doneText(lang: CalendarLang, city: CalendarCity): string {
+  const name = cityName(lang, city);
+  if (lang === "ru") return `Календарь ${name}. Откройте его кнопкой внизу.`;
+  if (lang === "pt") return `Calendário de ${name}. Abra-o pelo botão em baixo.`;
+  return `The ${name} calendar is ready. Open it with the button below.`;
+}
+
+const BUTTON: Record<CalendarLang, string> = {
+  orig: "Calendar",
+  en: "Calendar",
+  ru: "Календарь",
+  pt: "Calendário",
+};
+
+type Update = {
+  message?: { chat?: { id?: number; type?: string }; text?: string };
+  callback_query?: { id?: string; data?: string; from?: { id?: number }; message?: { chat?: { id?: number; type?: string } } };
+};
+
+function keyboard(lang: CalendarLang, city: CalendarCity) {
+  const url = `https://${PORTUGAL_HUB_HOST}/calendar/${city}?app=1&lang=${lang}`;
+  return {
+    keyboard: [[{ text: BUTTON[lang], web_app: { url } }]],
+    resize_keyboard: true,
+    is_persistent: true,
+  };
+}
+
+function cityPicker(lang: CalendarLang) {
+  return {
+    inline_keyboard: [[
+      { text: cityName(lang, "porto"), callback_data: "cc:porto" },
+      { text: cityName(lang, "lisboa"), callback_data: "cc:lisboa" },
+    ]],
+  };
+}
+
+const PICKER = {
+  inline_keyboard: [
+    [
+      { text: "Original", callback_data: "cl:orig" },
+      { text: "English", callback_data: "cl:en" },
+    ],
+    [
+      { text: "Русский", callback_data: "cl:ru" },
+      { text: "Português", callback_data: "cl:pt" },
+    ],
+  ],
+};
+
+async function call(method: string, body: Record<string, unknown>): Promise<void> {
+  const token = ebotToken();
+  if (!token) return;
+  await fetch(`https://api.telegram.org/bot${token}/${method}`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(body),
+  }).catch(() => undefined);
+}
+
+async function rememberLang(userId: number, lang: CalendarLang): Promise<void> {
+  await createAdminClient()
+    .from("calendar_user_lang")
+    .upsert({ tg_user_id: userId, lang, updated_at: new Date().toISOString() }, { onConflict: "tg_user_id" });
+}
+
+async function rememberCity(userId: number, city: CalendarCity): Promise<CalendarLang> {
+  const db = createAdminClient();
+  const { data } = await db.from("calendar_user_lang").select("lang").eq("tg_user_id", userId).maybeSingle();
+  const lang = parseCalendarLang(data?.lang) || "ru";
+  await db.from("calendar_user_lang").upsert(
+    { tg_user_id: userId, lang, city, updated_at: new Date().toISOString() },
+    { onConflict: "tg_user_id" }
+  );
+  return lang;
+}
+
+async function savedChoice(userId: number): Promise<{ lang: CalendarLang | null; city: CalendarCity | null }> {
+  const { data } = await createAdminClient().from("calendar_user_lang").select("lang,city").eq("tg_user_id", userId).maybeSingle();
+  return { lang: parseCalendarLang(data?.lang), city: parseCalendarCity(data?.city) };
+}
+
+/** /start in @emigro_ebot asks for a language, then a city, then opens only that city. */
+export async function handleEbotUpdate(update: Update): Promise<void> {
+  const callback = update.callback_query;
+  if (callback?.id) {
+    const chatId = callback.message?.chat?.id;
+    const userId = callback.from?.id;
+    await call("answerCallbackQuery", { callback_query_id: callback.id });
+    if (!chatId || !userId || callback.message?.chat?.type !== "private") return;
+    const city = parseCalendarCity(callback.data?.replace(/^cc:/, ""));
+    if (city) {
+      const lang = await rememberCity(userId, city);
+      await call("sendMessage", { chat_id: chatId, text: doneText(lang, city), reply_markup: keyboard(lang, city) });
+      return;
+    }
+    const lang = parseCalendarLang(callback.data?.replace(/^cl:/, ""));
+    if (!lang) return;
+    await rememberLang(userId, lang);
+    await call("sendMessage", { chat_id: chatId, text: CITY_ASK[lang], reply_markup: cityPicker(lang) });
+    return;
+  }
+
+  const message = update.message;
+  const chatId = message?.chat?.id;
+  if (!chatId || message?.chat?.type !== "private" || !message.text) return;
+  const choosing = /^\/(start|language)(?:@\w+)?(?:\s|$)/i.test(message.text.trim());
+  if (!choosing) {
+    const saved = await savedChoice(chatId);
+    if (saved.lang && saved.city) {
+      await call("sendMessage", { chat_id: chatId, text: doneText(saved.lang, saved.city), reply_markup: keyboard(saved.lang, saved.city) });
+      return;
+    }
+    if (saved.lang) {
+      await call("sendMessage", { chat_id: chatId, text: CITY_ASK[saved.lang], reply_markup: cityPicker(saved.lang) });
+      return;
+    }
+  }
+  await call("sendMessage", { chat_id: chatId, text: ASK, reply_markup: PICKER });
+}

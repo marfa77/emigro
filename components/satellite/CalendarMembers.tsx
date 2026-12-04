@@ -1,11 +1,7 @@
-import type { CalendarMember } from "@/lib/events/members";
+"use client";
 
-function ruPeople(count: number): string {
-  const mod10 = count % 10;
-  const mod100 = count % 100;
-  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return "человека";
-  return "человек";
-}
+import { useCalendarCopy } from "@/components/satellite/CalendarLocale";
+import type { CalendarMember } from "@/lib/events/members";
 
 function Avatar({ person }: { person: CalendarMember }) {
   const inner = person.photo ? (
@@ -42,6 +38,7 @@ export function CalendarMembers({
   /** Opened from the bot. /start already identified the person, so there is no website login. */
   inApp?: boolean;
 }) {
+  const copy = useCalendarCopy();
   return (
     <section aria-label="Участники календаря" className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
       {people.length ? (
@@ -54,10 +51,10 @@ export function CalendarMembers({
       <p className="text-[15px] text-[#3C3C43]">
         {count ? (
           <>
-            Нас уже <span className="font-semibold text-black">{count}</span> {ruPeople(count)} в календаре.
+            <span className="font-semibold text-black">{count}</span> {count === 1 ? copy.peopleOne : copy.peopleMany} {copy.membersIn}
           </>
         ) : (
-          "Отмечайтесь на событиях, чтобы видеть, кто ещё идёт."
+          copy.membersEmpty
         )}
         {inApp ? null : (
           <>

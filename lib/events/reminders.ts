@@ -1,5 +1,6 @@
 import { createAdminClient } from "@/lib/admin/supabase";
 import { formatEventWhen } from "@/lib/events/calendar-types";
+import { intlLocale, parseCalendarLang, type CalendarLang } from "@/lib/events/calendar-locale";
 import { PORTUGAL_HUB_HOST } from "@/lib/satellite/portugal";
 import { sendEbotMessage } from "@/lib/telegram/ebot";
 import { escapeTelegramHtml } from "@/lib/news/story-lightning";
@@ -71,21 +72,48 @@ export function dueReminderKinds(now: Date, startIso: string): ReminderKind[] {
   return kinds;
 }
 
-function reminderText(event: DueEvent, kind: ReminderKind, interest: "going" | "saved"): string {
-  const when = formatEventWhen(event.start_at, event.end_at);
+const REMINDER_COPY: Record<CalendarLang, { soon: string; eve: string; going: string; saved: string; open: string }> = {
+  ru: { soon: "Через пару часов", eve: "Завтра", going: "Вы идёте.", saved: "У вас в избранном.", open: "Открыть" },
+  en: { soon: "In a couple of hours", eve: "Tomorrow", going: "You're going.", saved: "Saved in your list.", open: "Open" },
+  pt: { soon: "Daqui a umas horas", eve: "Amanhã", going: "Vai.", saved: "Está nos favoritos.", open: "Abrir" },
+  orig: { soon: "In a couple of hours", eve: "Tomorrow", going: "You're going.", saved: "Saved in your list.", open: "Open" },
+};
+
+function whenLine(startIso: string, endIso: string | null, lang: CalendarLang): string {
+  if (lang === "ru") return formatEventWhen(startIso, endIso);
+  const start = new Date(startIso);
+  if (!Number.isFinite(start.getTime())) return startIso;
+  const day = new Intl.DateTimeFormat(intlLocale(lang), {
+    timeZone: "Europe/Lisbon",
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+  }).format(start);
+  const clock = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/Lisbon",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).format(start);
+  if ((clock === "00:00" || clock === "23:59") && !endIso) return day;
+  return `${day}, ${clock}`;
+}
+
+function reminderText(event: DueEvent, kind: ReminderKind, interest: "going" | "saved", lang: CalendarLang, title: string): string {
+  const copy = REMINDER_COPY[lang];
   const place = [event.location, event.city].filter((part, index, all) => part && all.indexOf(part) === index).join(" · ");
   const lines = [
-    kind === "soon" ? "Через пару часов" : "Завтра",
-    `<b>${escapeTelegramHtml(event.title)}</b>`,
-    escapeTelegramHtml(when),
+    kind === "soon" ? copy.soon : copy.eve,
+    `<b>${escapeTelegramHtml(title)}</b>`,
+    escapeTelegramHtml(whenLine(event.start_at, event.end_at, lang)),
   ];
   if (place) lines.push(escapeTelegramHtml(place));
-  lines.push("", interest === "going" ? "Вы идёте." : "У вас в избранном.");
+  lines.push("", interest === "going" ? copy.going : copy.saved);
   return lines.join("\n");
 }
 
-function eventUrl(slug: string): string {
-  return `https://${PORTUGAL_HUB_HOST}/calendar/${slug}?app=1`;
+function eventUrl(slug: string, lang: CalendarLang): string {
+  return `https://${PORTUGAL_HUB_HOST}/calendar/${slug}?app=1&lang=${lang}`;
 }
 
 export async function sendEventReminders(now = new Date()): Promise<{ events: number; sent: number; skipped: number }> {
@@ -118,6 +146,26 @@ export async function sendEventReminders(now = new Date()): Promise<{ events: nu
   for (const row of savedRes.data ?? []) interest.set(`${row.event_slug}:${row.tg_user_id}`, "saved");
   for (const row of goingRes.data ?? []) interest.set(`${row.event_slug}:${row.tg_user_id}`, "going");
   const already = new Set((sentRes.data ?? []).map((row) => `${row.event_slug}:${row.tg_user_id}:${row.kind}`));
+  const userIds = [...new Set([...interest.keys()].map((key) => Number(key.slice(key.lastIndexOf(":") + 1))).filter((id) => Number.isFinite(id)))];
+  const [langRes, textRes] = userIds.length
+    ? await Promise.all([
+        db.from("calendar_user_lang").select("tg_user_id,lang").in("tg_user_id", userIds),
+        db.from("event_i18n").select("event_slug,lang,title").in("event_slug", slugs),
+      ])
+    : [{ error: null, data: [] }, { error: null, data: [] }];
+  const langByUser = new Map<number, CalendarLang>();
+  if (!langRes.error) {
+    for (const row of langRes.data ?? []) {
+      const lang = parseCalendarLang(row.lang);
+      if (lang) langByUser.set(Number(row.tg_user_id), lang);
+    }
+  }
+  const titleBySlug = new Map<string, string>();
+  if (!textRes.error) {
+    for (const row of textRes.data ?? []) {
+      if (row.lang === "en" || row.lang === "pt") titleBySlug.set(`${row.lang}:${row.event_slug}`, row.title);
+    }
+  }
 
   let sent = 0;
   let skipped = 0;
@@ -129,8 +177,10 @@ export async function sendEventReminders(now = new Date()): Promise<{ events: nu
       for (const kind of item.kinds) {
         const mark = `${item.event.slug}:${tgUserId}:${kind}`;
         if (already.has(mark)) continue;
-        const result = await sendEbotMessage(tgUserId, reminderText(item.event, kind, why), {
-          inline_keyboard: [[{ text: "Открыть", web_app: { url: eventUrl(item.event.slug) } }]],
+        const lang = langByUser.get(tgUserId) || "ru";
+        const title = (lang === "en" || lang === "pt" ? titleBySlug.get(`${lang}:${item.event.slug}`) : null) || item.event.title;
+        const result = await sendEbotMessage(tgUserId, reminderText(item.event, kind, why, lang, title), {
+          inline_keyboard: [[{ text: REMINDER_COPY[lang].open, web_app: { url: eventUrl(item.event.slug, lang) } }]],
         });
         if (!result.success && !result.permanent) {
           skipped++;
