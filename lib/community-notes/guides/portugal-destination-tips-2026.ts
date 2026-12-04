@@ -248,6 +248,29 @@ const bodySections: NoteBodySection[] = [
     ],
   },
   {
+    heading: "El Camino de Hierro — пешком по старой железной дороге у границы",
+    paragraphs: [
+      "Это уже испанская сторона Douro: бывшая железнодорожная линия между La Fregeneda и Vega Terrón (провинция Salamanca, природный парк Arribes del Duero), напротив Barca d'Alva. Рельсов нет, остались полотно, туннели и мосты: по официальным данным, на длинном маршруте 20 туннелей и 10 мостов, самый длинный туннель — больше 1,5 км.",
+      "Маршрут платный и только пешеходный, билеты продаются онлайн на официальном сайте. Длинный маршрут начинается у станции La Fregeneda: около 17 км и порядка 4,5 часа, уровень сложности сайт оценивает как средне-высокий. Короткий начинается в самом городке La Fregeneda: около 9 км и примерно 3 часа. Оба заканчиваются у речной пристани Vega Terrón, там же центр приёма посетителей и парковка.",
+      "Машину оставляют на пристани Vega Terrón, оттуда на трансфере едут к началу маршрута. По тарифам сайта трансфер, жилет и фонарик входят в билет: полный билет — 8 €, льготный и групповой — 7 €, для местных жителей — 4 €. Фонарик и жилет выдают на старте, но туннели тёмные, так что собственный налобный фонарь лишним не будет. Сайт советует трекинговую обувь, лучше с высоким верхом, и много воды: тени на маршруте мало.",
+      "**Ловушка со временем:** Испания живёт на час впереди Португалии. Время старта указано по испанским часам: короткий маршрут идёт только в 10:00 по Испании, то есть в 09:00 по Португалии; время длинного приходит на почту после бронирования, и изменить время входа система не даёт. Билет не возвращают, если вы опоздали, возможен только перенос даты. Проверьте, по какому часовому поясу показывает время телефон у границы, и лучше переночуйте рядом: в Barca d'Alva, Figueira de Castelo Rodrigo, Vila Nova de Foz Côa или на стороне La Fregeneda.",
+      "**Правила и сезон:** билеты продаются только онлайн, кассы на месте нет. Бронировать нужно не позже чем за три дня, до 10:00 (осень–зима) или до 8:30 (весна–лето) того дня; дневной лимит — 300 человек, в популярные даты места заканчиваются раньше. Вход только старше 10 лет, моложе 18 — со взрослым; по правилам сайта не допускаются люди с серьёзными болезнями сердца или дыхательной недостаточностью. Домашние животные на маршрут не допускаются. Закрыто по понедельникам, 24, 25 и 31 декабря, 1 и 6 января, а также около месяца летом по решению природного парка; доступ могут закрыть из-за погоды или ремонта. Маршрут нужно закончить до 16:30 (с 15 октября по 14 мая) или до 15:00 (с 15 мая по 14 октября).",
+      "**Время:** целый день вместе с дорогой.",
+      "**Транспорт:** автомобиль. Из Porto дорога занимает около двух–двух с половиной часов, точное время зависит от выбранной трассы и пересечения границы, поэтому проверьте маршрут в Google Maps.",
+      "Google Maps: [La Fregeneda, estación](https://www.google.com/maps/search/?api=1&query=Estacion+de+La+Fregeneda) · [Muelle de Vega Terrón](https://www.google.com/maps/search/?api=1&query=Muelle+de+Vega+Terron) · [Barca d'Alva](https://www.google.com/maps/search/?api=1&query=Barca+d%27Alva+Portugal) · [Маршрут Porto — Muelle de Vega Terrón](https://www.google.com/maps/dir/?api=1&origin=Porto+Portugal&destination=Muelle+de+Vega+Terron)",
+      "Официальный сайт с тарифами, расписанием и бронированием: [caminodehierro.es](https://caminodehierro.es/tarifas/).",
+    ],
+    images: [
+      shot(
+        "dest-camino-de-hierro.webp",
+        "Мост Puente de los Poyos на Camino de Hierro у La Fregeneda",
+        "Puente de los Poyos на Camino de Hierro, La Fregeneda.",
+        "Tanja Freibott, CC BY-SA 4.0, Wikimedia Commons",
+        "https://commons.wikimedia.org/wiki/File:Camino_de_Hierro_La_Fregeneda_Parque_Natural_Arribes_del_Duero_Salamanca_Puente_Los_Poyos.jpg",
+      ),
+    ],
+  },
+  {
     heading: "Peneda-Gerês — горы, водопады и другая Португалия",
     paragraphs: [
       "Если вы устали от городов и хотите настоящей природы, отправляйтесь в единственный национальный парк Португалии.",
@@ -784,6 +807,7 @@ export const PORTUGAL_DESTINATION_TIPS_GUIDE = {
     { title: "Parques de Sintra", url: "https://www.parquesdesintra.pt/" },
     { title: "516 Arouca", url: "https://516arouca.pt/" },
     { title: "ICNF", url: "https://www.icnf.pt/" },
+    { title: "Camino de Hierro — La Fregeneda", url: "https://caminodehierro.es/" },
     { title: "Arouca Geopark", url: "https://aroucageopark.pt/" },
     { title: "Turismo de Espinho — Feira Semanal", url: "https://www.turismo.espinho.pt/pt/turismo/feira-semanal/" },
     { title: "Feira Nacional do Cavalo 2026", url: "https://feiranacionaldocavalo.com/fnc-2026-2/" },

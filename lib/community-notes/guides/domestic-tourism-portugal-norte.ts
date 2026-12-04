@@ -9,6 +9,7 @@ import { buildNoteHashtags } from "@/lib/community-notes/hashtags";
 import { formatPracticeTakeaway } from "@/lib/community-notes/practice-format";
 import { CAR_PORTUGAL_GUIDE_SLUG } from "@/lib/community-notes/guides/car-portugal-buy-rent-import";
 import { MEDITSINA_NORTE_HEALTHCARE_SLUG } from "@/lib/community-notes/guides/meditsina-norte-healthcare";
+import { PORTUGAL_DESTINATION_TIPS_SLUG } from "@/lib/community-notes/guides/portugal-destination-tips-2026";
 import { PORTO_VS_BRAGA_FAMILY_SCHOOLS_SLUG } from "@/lib/community-notes/guides/porto-vs-braga-family-schools";
 import { TOLLS_FINES_ACCIDENTS_GUIDE_SLUG } from "@/lib/community-notes/guides/tolls-fines-accidents-norte-portugal";
 import type {
@@ -82,7 +83,7 @@ const bodySections: NoteBodySection[] = [
       "Пятница вечером карта уже знакома, почти слишком знакома. Braga была десятый раз, Douro всё ещё «надо бы», в Algarve все едут в августе, а у вас понедельник на работе и дети, которым в воскресенье хочется домашнего ужина. Хороший уикенд здесь — не объехать всю Португалию, а четыре-пять проверенных дорог в радиусе пары часов, когда асфальт ещё пахнет дождём Norte, а не чужим отпуском. В чатах Lisboa и por_tugal чаще катают по Norte и центру; юг и острова — отдельные поездки, когда есть три–пять дней и терпение к бронированию.",
       "Minho закрывает субботу без героизма. Guimarães — castelo и centro histórico, Braga — Bom Jesus, вечером Viana do Castelo: сорок–пятьдесят минут по A3 или CP. База сравнения городов — [Порту vs Брага](/notes/" +
         PORTO_VS_BRAGA_FAMILY_SCHOOLS_SLUG +
-        "). Douro просит субботу–воскресенье: Peso da Régua или Pinhão, час пятнадцать по A4 или CP до Régua и boat cruise; летом historic train Douro лучше бронировать заранее — так в lepta и советовали. Gerês держит два дня: Cascata do Arado, aldeia Vilarinho da Furna, ночь в turismo rural, когда в квартире ещё пахнет сыростью, а в горах уже другой воздух.",
+        "). Douro просит субботу–воскресенье: Peso da Régua или Pinhão, час пятнадцать по A4 или CP до Régua и boat cruise; летом historic train Douro лучше бронировать заранее — так в lepta и советовали. Если хочется пешком, у границы есть платный маршрут по старой железной дороге с туннелями — [Camino de Hierro](/notes/" + PORTUGAL_DESTINATION_TIPS_SLUG + "). Gerês держит два дня: Cascata do Arado, aldeia Vilarinho da Furna, ночь в turismo rural, когда в квартире ещё пахнет сыростью, а в горах уже другой воздух.",
       "Aveiro — день: «Venice of Portugal», час CP Regional из Campanhã, moliceiro сорок пять–шестьдесят минут, ориентир €15–25 по опыту chatlisboa. Coimbra — Universidade и Baixa, Intercidades около часа; IKEA открылся в июле 2026 — бытовой стоп по пути, если нужен. Óbidos и Nazaré на два дня — medieval wall walk и океан, около двух часов по A1/A8; portagem не забудьте — [гайд по платным дорогам](/notes/" +
         TOLLS_FINES_ACCIDENTS_GUIDE_SLUG +
         "). Если нужен не уикенд, а 10–14 дней пешком из Porto до Santiago — [Путь Сантьяго](/notes/put-santyago-porto-camino-portugues-2026). Юг и Azores с Madeira уже не воскресный ужин дома.",
