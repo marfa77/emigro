@@ -4,6 +4,7 @@ export type WebAppUser = {
   id: number;
   first_name?: string;
   username?: string;
+  photo_url?: string;
 };
 
 const MAX_AGE_SECONDS = 24 * 60 * 60;
@@ -61,13 +62,14 @@ export function readWebAppUser(initData: string, token: string, nowMs = Date.now
   const rawUser = params.get("user");
   if (!rawUser) return null;
   try {
-    const user = JSON.parse(rawUser) as { id?: unknown; first_name?: unknown; username?: unknown };
+    const user = JSON.parse(rawUser) as { id?: unknown; first_name?: unknown; username?: unknown; photo_url?: unknown };
     const id = Number(user.id);
     if (!Number.isFinite(id) || id <= 0) return null;
     return {
       id,
       first_name: typeof user.first_name === "string" ? user.first_name : undefined,
       username: typeof user.username === "string" ? user.username : undefined,
+      photo_url: typeof user.photo_url === "string" ? user.photo_url : undefined,
     };
   } catch {
     return null;

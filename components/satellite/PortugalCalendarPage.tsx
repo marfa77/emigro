@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import Link from "next/link";
 import { CalendarBoard, type CalendarSection } from "@/components/satellite/CalendarBoard";
 import { EventTypeIcon } from "@/components/satellite/EventTypeIcon";
@@ -223,7 +224,7 @@ export async function PortugalCalendarPage({
   searchParams,
   place,
 }: {
-  searchParams?: { when?: string; tag?: string; theme?: string; city?: string; place?: string };
+  searchParams?: { when?: string; tag?: string; theme?: string; city?: string; place?: string; app?: string };
   place?: CalendarPlace;
 }) {
   const [allEvents, members] = await Promise.all([listPortugalEvents(), listCalendarMembers(20)]);
@@ -231,6 +232,7 @@ export async function PortugalCalendarPage({
   const plan = planDays();
   const copy = COPY[place || "all"];
   // All dates by default: weekday meetups matter as much as weekends.
+  const inApp = searchParams?.app === "1" || /Telegram/i.test(headers().get("user-agent") || "");
   const when = searchParams?.when === "weekend" ? "weekend" : "all";
   const rawTag = searchParams?.tag || searchParams?.theme || "";
   const rawCity = searchParams?.city || searchParams?.place || "";
@@ -291,6 +293,7 @@ export async function PortugalCalendarPage({
         count={members.count}
         people={members.people}
         joinHref={mainSiteUrl(`/ru/tg-login?next=${encodeURIComponent(portugalSatelliteUrl(copy.path))}`)}
+        inApp={inApp}
       />
 
       <DateRail days={railDays} path={path} today={plan.today} />

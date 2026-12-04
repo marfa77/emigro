@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { ensureWebAppSession, insideTelegramApp, webAppInitData } from "@/components/satellite/webapp-session";
 import { mainSiteUrl } from "@/lib/satellite/paths";
 
 type Person = { name: string; username: string | null; photo: string | null };
@@ -53,9 +54,24 @@ export function GoingBlock({ slug }: { slug: string }) {
         const res = await fetch("/api/v1/events/going", {
           method: "POST",
           headers: { "content-type": "application/json" },
-          body: JSON.stringify({ slug, going }),
+          body: JSON.stringify({ slug, going, initData: webAppInitData() || undefined }),
         });
         if (res.status === 401) {
+          if (await ensureWebAppSession()) {
+            const again = await fetch("/api/v1/events/going", {
+              method: "POST",
+              headers: { "content-type": "application/json" },
+              body: JSON.stringify({ slug, going, initData: webAppInitData() || undefined }),
+            });
+            if (again.ok) {
+              setState((await again.json()) as State);
+              return;
+            }
+          }
+          if (insideTelegramApp()) {
+            setError("Не удалось войти. Закройте календарь и откройте его кнопкой бота ещё раз.");
+            return;
+          }
           window.location.href = mainSiteUrl(`/ru/tg-login?next=${encodeURIComponent(window.location.href.split("?")[0]!)}`);
           return;
         }
@@ -72,7 +88,11 @@ export function GoingBlock({ slug }: { slug: string }) {
 
   useEffect(() => {
     let alive = true;
-    fetch(`/api/v1/events/going?slug=${encodeURIComponent(slug)}`, { cache: "no-store" })
+    const initData = webAppInitData();
+    fetch(`/api/v1/events/going?slug=${encodeURIComponent(slug)}`, {
+      cache: "no-store",
+      headers: initData ? { "x-telegram-init-data": initData } : {},
+    })
       .then((res) => (res.ok ? res.json() : EMPTY))
       .then((data: State) => {
         if (!alive) return;
@@ -94,7 +114,19 @@ export function GoingBlock({ slug }: { slug: string }) {
 
   function onClick() {
     if (!state.user) {
-      window.location.href = mainSiteUrl(`/ru/tg-login?next=${encodeURIComponent(window.location.href.split("?")[0]!)}`);
+      void (async () => {
+        const user = await ensureWebAppSession();
+        if (user) {
+          setState((current) => ({ ...current, user: { name: user.name } }));
+          await send(true);
+          return;
+        }
+        if (insideTelegramApp()) {
+          setError("Не удалось войти. Закройте календарь и откройте его кнопкой бота ещё раз.");
+          return;
+        }
+        window.location.href = mainSiteUrl(`/ru/tg-login?next=${encodeURIComponent(window.location.href.split("?")[0]!)}`);
+      })();
       return;
     }
     void send(!state.me);
@@ -134,7 +166,7 @@ export function GoingBlock({ slug }: { slug: string }) {
         <p className="mt-3 text-[13px] text-[#8E8E93]">Пока никто не отметился. Отметьтесь первым, чтобы другие знали, с кем встретиться.</p>
       ) : null}
       {!state.user && loaded ? (
-        <p className="mt-2 text-[13px] text-[#8E8E93]">Вход через Telegram. Другие увидят ваше имя и аватар.</p>
+        <p className="mt-2 text-[13px] text-[#8E8E93]">Имя и аватар из Telegram. Отдельный вход не нужен.</p>
       ) : null}
       {error ? <p className="mt-2 text-sm text-red-700">{error}</p> : null}
     </div>

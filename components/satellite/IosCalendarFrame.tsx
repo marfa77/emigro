@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { ensureWebAppSession } from "@/components/satellite/webapp-session";
 
 type TelegramWebApp = {
   ready?: () => void;
@@ -21,6 +22,7 @@ export function IosCalendarFrame() {
     app?.expand?.();
     app?.setHeaderColor?.("#F2F2F7");
     app?.setBackgroundColor?.("#F2F2F7");
+    void ensureWebAppSession();
     return () => document.documentElement.classList.remove("tg-calendar");
   }, []);
   return null;

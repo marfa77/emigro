@@ -30,7 +30,18 @@ function Avatar({ person }: { person: CalendarMember }) {
 }
 
 /** Telegram members of the calendar: first faces, total count, a way in. */
-export function CalendarMembers({ count, people, joinHref }: { count: number; people: CalendarMember[]; joinHref: string }) {
+export function CalendarMembers({
+  count,
+  people,
+  joinHref,
+  inApp = false,
+}: {
+  count: number;
+  people: CalendarMember[];
+  joinHref: string;
+  /** Opened from the bot. /start already identified the person, so there is no website login. */
+  inApp?: boolean;
+}) {
   return (
     <section aria-label="Участники календаря" className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
       {people.length ? (
@@ -47,10 +58,15 @@ export function CalendarMembers({ count, people, joinHref }: { count: number; pe
           </>
         ) : (
           "Отмечайтесь на событиях, чтобы видеть, кто ещё идёт."
-        )}{" "}
-        <a href={joinHref} className="font-medium text-[#007AFF]">
-          Войти через Telegram
-        </a>
+        )}
+        {inApp ? null : (
+          <>
+            {" "}
+            <a href={joinHref} className="font-medium text-[#007AFF]">
+              Войти через Telegram
+            </a>
+          </>
+        )}
       </p>
     </section>
   );
