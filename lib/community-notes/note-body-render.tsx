@@ -97,6 +97,13 @@ function renderInlineSegment(part: string, key: number): ReactNode | ReactNode[]
         </a>
       );
     }
+    if (href.startsWith("#")) {
+      return (
+        <a key={key} href={href} className={LINK_CLASS}>
+          {label}
+        </a>
+      );
+    }
     if (href.startsWith("/")) {
       return (
         <Link key={key} href={href} className={LINK_CLASS}>

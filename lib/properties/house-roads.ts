@@ -9,7 +9,7 @@
 export type RoadLeg = { km: number; car: number; walk?: number };
 export type QuarterRoads = {
   sea: RoadLeg & { walk: number; name: string };
-  park: RoadLeg & { walk: number };
+  park: RoadLeg & { walk?: number };
   airport: RoadLeg;
   norteshopping: RoadLeg;
   centre: RoadLeg;
@@ -141,5 +141,28 @@ export const QUARTER_ROADS: Record<string, QuarterRoads> = {
     airport: { km: 22.2, car: 21 },
     norteshopping: { km: 14.9, car: 16 },
     centre: { km: 6.3, car: 9 },
+  },
+  /**
+   * atlantic-villas (Canidelo, Gaia): OSRM routing.openstreetmap.de, 2026-12-05.
+   * Sea — foot/car to Praia de Canidelo (no ferry).
+   * Car to park / airport / NorteShopping / centre: origin → single waypoint on Ponte da Arrábida deck
+   * (car /nearest 41.14265,-8.635156 → Via Engenheiro Edgar Cardoso) → destination; no ferry, no u-turn steps.
+   * Park km — foot via same bridge snap (sidewalk): Gaia approach (Cabedelo → Arrábida ramp) + bridge → park ring;
+   * OSRM single-request foot from Canidelo inserts Afurada ferry, so walk km = chained ferry-free foot segments (~10 km).
+   * Park walk min omitted (>90 min; UI shows drive). Park target: 41.166512,-8.67958 (Parque ring, Porto side).
+   */
+  "atlantic-villas": {
+    sea: { km: 0.6, car: 3, walk: 7, name: "Praia de Canidelo" },
+    park: { km: 10, car: 14 },
+    airport: { km: 20.8, car: 22 },
+    norteshopping: { km: 12.5, car: 15 },
+    centre: { km: 11.3, car: 16 },
+  },
+  "montebelo-villas": {
+    sea: { km: 0.1, car: 2, walk: 2, name: "Praia dos Ingleses" },
+    park: { km: 1.9, car: 3, walk: 23 },
+    airport: { km: 12.7, car: 13 },
+    norteshopping: { km: 5.1, car: 8 },
+    centre: { km: 8.4, car: 12 },
   },
 };

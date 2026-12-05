@@ -119,6 +119,18 @@ export const QUARTER_PHOTOS: Record<string, ProjectPhoto> = {
     url: iv("exclusiva-moradia-de-luxo-em-condominio-fechado-ID1gbHH"),
     alt: "Отдельный дом из гранита и белой штукатурки в Quinta do Sardão",
   },
+  "atlantic-villas": {
+    src: "/properties/doma/atlantic-villas.webp",
+    credit: "Dils",
+    url: "https://porto.emigro.online/doma/atlantic-villas",
+    alt: "Atlantic Villas: дом с частным бассейном и видом на Атлантику в Canidelo",
+  },
+  "montebelo-villas": {
+    src: "/properties/doma/montebelo-villas.webp",
+    credit: "Dils",
+    url: "https://porto.emigro.online/doma/montebelo-villas",
+    alt: "Montebelo Villas: дом с садом в Foz Velha",
+  },
 };
 
 /** Reference points for the map; the same targets as in house-roads.ts. */
