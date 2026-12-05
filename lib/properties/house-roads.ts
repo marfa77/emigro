@@ -142,13 +142,19 @@ export const QUARTER_ROADS: Record<string, QuarterRoads> = {
     norteshopping: { km: 14.9, car: 16 },
     centre: { km: 6.3, car: 9 },
   },
-  /** atlantic-villas / montebelo-villas: OSRM routing.openstreetmap.de (car + foot), origins = approx quarter centres in houses.ts, 2026-12-05 (Nominatim-checked). */
+  /**
+   * atlantic-villas (Canidelo, Gaia): OSRM routing.openstreetmap.de, 2026-12-05.
+   * Sea — local foot/car to Praia de Canidelo (no ferry).
+   * Park / airport / NorteShopping / centre — car via Ponte da Arrábida waypoints (41.14325,-8.6415 → 41.14265,-8.6310);
+   * foot OSRM from Canidelo uses Afurada ferry, so walk min = bridge car-route km ÷ 80 m/min (same as other quarters).
+   * Park target: nearest Parque da Cidade ring point on Porto side (41.166512,-8.67958). Ferry steps: none on car legs.
+   */
   "atlantic-villas": {
     sea: { km: 0.6, car: 3, walk: 7, name: "Praia de Canidelo" },
-    park: { km: 2.9, car: 6, walk: 36 },
-    airport: { km: 14.8, car: 16 },
-    norteshopping: { km: 6.5, car: 9 },
-    centre: { km: 6.7, car: 10 },
+    park: { km: 13.8, car: 18, walk: 173 },
+    airport: { km: 22.5, car: 26 },
+    norteshopping: { km: 14.2, car: 19 },
+    centre: { km: 13.1, car: 19 },
   },
   "montebelo-villas": {
     sea: { km: 0.1, car: 2, walk: 2, name: "Praia dos Ingleses" },

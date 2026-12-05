@@ -1526,6 +1526,7 @@ export const HOUSE_QUARTERS: HouseQuarter[] = [
     notes: [
       "В заголовке брошюры — «Canidelo, Porto»; в тексте — первая линия моря в Vila Nova de Gaia.",
       "Точка на карте примерная: Rua do Cabedelo, Canidelo — Nominatim (2026-12-05): Canidelo, Vila Nova de Gaia.",
+      "До Parque da Cidade и центра Porto в карточке — маршрут через Ponte da Arrábida (OSRM car, без парома Afurada).",
       "Обложка — визуализация из брошюры Dils, не проверенная уличная съёмка.",
     ],
     unknowns: [
