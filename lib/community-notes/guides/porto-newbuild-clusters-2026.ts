@@ -477,7 +477,7 @@ const bodySections: NoteBodySection[] = [
     heading: "Пять комплексов, которых не было в обзоре",
     section_kind: "practice",
     paragraphs: [
-      "Ниже — квартирные проекты из брошюры Dils Living Collection (факты на осень 2026). В тексте брошюры нет прайса и сроков сдачи; мы не подставляем цены с агрегаторов. Отдельные виллы из того же каталога — в разделе [дома у Parque da Cidade](/doma).",
+      "Ниже — квартирные проекты из брошюры Dils Living Collection (факты на осень 2026). В тексте брошюры нет прайса и сроков сдачи; мы не подставляем цены с агрегаторов. Moradias из того же каталога (Canidelo и Foz Velha) — в [каталоге домов](/doma).",
       DILS_LEAD_TAIL,
       "Главное: это дополнение к таблице выше, не замена визитов на сайты застройщиков по уже описанным проектам.",
     ],
@@ -486,8 +486,7 @@ const bodySections: NoteBodySection[] = [
   projectCard({
     heading: "Gaia Hills — берег Douro в Gaia",
     lead: "Vila Nova de Gaia, на берегу Douro напротив исторического центра Порту: в брошюре подчёркнуты вид на реку и город.",
-    detail:
-      "Типологии, площади квартир, цена и срок сдачи в брошюре не указаны. " + DILS_LEAD_TAIL,
+    detail: "Типологии и площади квартир в брошюре не указаны.",
     closing: "Имеет смысл, если важен вид на Douro со стороны Gaia, а не только «центр Порту» на карте.",
     images: [dilsPhoto("gaia-hills.webp", "Gaia Hills", "Фасад со стороны реки")],
     bullets: ["[Узнать у нас](#assist-intake) — актуальные лоты и сдача через Emigro."],
@@ -496,8 +495,7 @@ const bodySections: NoteBodySection[] = [
   projectCard({
     heading: "Alfândega 80 — Ribeira, малый масштаб",
     lead: "Небольшой дом в историческом центре Порту, в зоне набережной: в брошюре — 6 квартир и «интимный, частный масштаб».",
-    detail:
-      "Конкретные типологии, площади, цена и срок сдачи не указаны. " + DILS_LEAD_TAIL,
+    detail: "Конкретные типологии и площади в брошюре не указаны.",
     closing: "Редкий формат в Ribeira — сравнивайте с шумом туристической зоны, а не только с рендером гостиной.",
     images: [dilsPhoto("alfandega-80.webp", "Alfândega 80", "Интерьер гостиной")],
     bullets: ["[Узнать у нас](#assist-intake) — актуальные лоты и сдача через Emigro."],
@@ -507,8 +505,7 @@ const bodySections: NoteBodySection[] = [
     heading: "Pousio — Requesende",
     lead: "Новый кондоминиум в Requesende (в брошюре — «no Porto»; точный муниципалитет и улица не названы). Квартиры T1–T3.",
     detail:
-      "В комплексе по тексту брошюры: спортзал, coworking, sala gourmet, сад и детская площадка; «тихое место с удобным выездом в город». Цены и срок сдачи не указаны. " +
-      DILS_LEAD_TAIL,
+      "В комплексе по тексту брошюры: спортзал, coworking, sala gourmet, сад и детская площадка; «тихое место с удобным выездом в город».",
     closing: "Семейный формат с инфраструктурой во дворе — уточните адрес и стадию до визита.",
     images: [dilsPhoto("pousio.webp", "Pousio", "Фасад и сад с детской площадкой")],
     bullets: ["[Узнать у нас](#assist-intake) — актуальные лоты и сдача через Emigro."],
@@ -517,8 +514,7 @@ const bodySections: NoteBodySection[] = [
   projectCard({
     heading: "Land Roots River Apartments — историческая Gaia",
     lead: "Комплекс в историческом центре Vila Nova de Gaia. Типологии в брошюре: T2 и T2 duplex, с внешними пространствами и видом на Douro.",
-    detail:
-      "Общие зоны в тексте: крытый бассейн, спортзал, сауна, хамам. Площади, цена и срок сдачи не указаны. " + DILS_LEAD_TAIL,
+    detail: "Общие зоны в тексте: крытый бассейн, спортзал, сауна, хамам. Площади квартир в брошюре не указаны.",
     closing: "Формат «квартира + общие wellness-зоны» на Gaia — не путать с муниципалитетом Porto.",
     images: [dilsPhoto("land-roots-river-apartments.webp", "Land Roots River Apartments", "Терраса с видом на Douro")],
     bullets: ["[Узнать у нас](#assist-intake) — актуальные лоты и сдача через Emigro."],
@@ -528,8 +524,7 @@ const bodySections: NoteBodySection[] = [
     heading: "Aurios — Freixo, Quinta da China",
     lead: "Жилой комплекс на склоне Quinta da China в Freixo с видом на Douro.",
     detail:
-      "Типологии, число квартир или домов, площади, цена, срок сдачи и список amenities в тексте брошюры не указаны — не додумывайте по фото. " +
-      DILS_LEAD_TAIL,
+      "Типологии, число квартир, площади и перечень amenities в тексте брошюры не опубликованы — актуальные детали можем уточнить по вашему запросу.",
     closing: "Локация между рекой и холмом Freixo — сверяйте маршрут до работы или школы в час пик.",
     images: [dilsPhoto("aurios.webp", "Aurios", "Вид на Douro с террасы у воды")],
     bullets: ["[Узнать у нас](#assist-intake) — актуальные лоты и сдача через Emigro."],

@@ -1508,7 +1508,7 @@ export const HOUSE_QUARTERS: HouseQuarter[] = [
     name: "Atlantic Villas",
     altName: "Canidelo, первая линия",
     kind: "gated",
-    tagline: "Восемь домов на первой линии в Canidelo, Gaia",
+    tagline: "Canidelo, Gaia — восемь moradias на первой линии океана",
     municipality: "Vila Nova de Gaia",
     freguesia: "Canidelo",
     lat: 41.1452,
@@ -1519,7 +1519,7 @@ export const HOUSE_QUARTERS: HouseQuarter[] = [
     programme: "Conjunto de 8 moradias, брошюра Dils Living Collection",
     houses: "8",
     houseType:
-      "Отдельные дома (moradias) T4 и T5; в брошюре у каждого — частный бассейн и вид на Атлантику. Площади участков и домов не указаны.",
+      "Moradias T4 и T5; в брошюре у каждого — частный бассейн и вид на Атлантику. Площади участков и домов не указаны.",
     summary:
       "Закрытый набор из восьми домов на первой линии моря в Canidelo (Vila Nova de Gaia). В брошюре подчёркнуты частные бассейны, вид на океан и приватность. Цену, срок сдачи и точный адрес не публиковали. Актуальные дома — через форму «узнать у нас» на Emigro.",
     listings: [],
