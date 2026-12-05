@@ -15,6 +15,8 @@ import { SatelliteFunnelCta } from "@/components/satellite/SatelliteFunnelCta";
 import { Prep2GoPromo } from "@/components/satellite/Prep2GoPromo";
 import { PixIDPromo } from "@/components/satellite/PixIDPromo";
 import { PortoChatCta } from "@/components/satellite/PortoChatCta";
+import { SatelliteAssistIntake } from "@/components/satellite/SatelliteAssistIntake";
+import { PORTO_NEWBUILD_CLUSTERS_SLUG } from "@/lib/community-notes/guides/porto-newbuild-clusters-2026";
 import {
   buildCommunityNoteLlmDescription,
   buildCommunityNoteLlmFacts,
@@ -220,6 +222,8 @@ export default async function PortugalNotePage({ params }: { params: { slug: str
       <PortugalNoteCrossLinks slug={note.slug} />
 
       <PortoChatCta source="portugal_satellite_note" noteSlug={note.slug} />
+
+      {note.slug === PORTO_NEWBUILD_CLUSTERS_SLUG && <SatelliteAssistIntake countryKey="portugal" />}
 
       <SatelliteFunnelCta
         countryKey="portugal"

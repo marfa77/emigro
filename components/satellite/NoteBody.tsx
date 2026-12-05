@@ -275,11 +275,24 @@ async function SectionContent({
               <p className={`mt-3 text-sm leading-relaxed text-slate-600 ${section.card_layout === "steps" ? "sm:ml-10" : ""}`}>
                 {parseInlineMarkdown(card.body)}
               </p>
-              {card.href && card.link_label && (
-                <Link href={card.href} className={`mt-4 inline-flex w-fit items-center gap-1 text-sm font-semibold text-teal-800 underline decoration-teal-300 underline-offset-4 hover:text-teal-950 ${section.card_layout === "steps" ? "sm:ml-10" : ""}`}>
-                  {card.link_label}<span aria-hidden="true">→</span>
-                </Link>
-              )}
+              {card.href && card.link_label &&
+                (card.href.startsWith("#") ? (
+                  <a
+                    href={card.href}
+                    className={`mt-4 inline-flex w-fit items-center gap-1 text-sm font-semibold text-teal-800 underline decoration-teal-300 underline-offset-4 hover:text-teal-950 ${section.card_layout === "steps" ? "sm:ml-10" : ""}`}
+                  >
+                    {card.link_label}
+                    <span aria-hidden="true">→</span>
+                  </a>
+                ) : (
+                  <Link
+                    href={card.href}
+                    className={`mt-4 inline-flex w-fit items-center gap-1 text-sm font-semibold text-teal-800 underline decoration-teal-300 underline-offset-4 hover:text-teal-950 ${section.card_layout === "steps" ? "sm:ml-10" : ""}`}
+                  >
+                    {card.link_label}
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                ))}
             </li>
           ))}
         </ul>

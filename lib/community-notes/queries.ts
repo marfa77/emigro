@@ -14,6 +14,7 @@ import { isRelocantSignalChannel as isSpainRelocantChannel } from "@/lib/satelli
 import { isRelocantSignalChannel as isItalyRelocantChannel } from "@/lib/satellite/italy";
 import { isRelocantSignalChannel as isThailandRelocantChannel } from "@/lib/satellite/thailand";
 import { CLUBS_PORTUGAL_UNDERGROUND_GUIDE } from "@/lib/community-notes/guides/clubs-portugal-underground-2026";
+import { PORTO_NEWBUILD_CLUSTERS_GUIDE } from "@/lib/community-notes/guides/porto-newbuild-clusters-2026";
 
 /** Ingest allowlist — third-party chats only (never owned Emigro surfaces). */
 function filterRelocantSignals<T extends { channel_username: string }>(signals: T[]): T[] {
@@ -36,8 +37,13 @@ const EDITORIAL_SCAFFOLDING = [
 
 /** Repo source of truth until the hand-guide publish script can write Supabase. */
 function applyRepoHandGuides(note: CommunityNote): CommunityNote {
-  if (note.slug !== CLUBS_PORTUGAL_UNDERGROUND_GUIDE.slug) return note;
-  const guide = CLUBS_PORTUGAL_UNDERGROUND_GUIDE;
+  const guide =
+    note.slug === CLUBS_PORTUGAL_UNDERGROUND_GUIDE.slug
+      ? { ...CLUBS_PORTUGAL_UNDERGROUND_GUIDE, city: "porto" }
+      : note.slug === PORTO_NEWBUILD_CLUSTERS_GUIDE.slug
+        ? { ...PORTO_NEWBUILD_CLUSTERS_GUIDE, city: "porto" }
+        : null;
+  if (!guide) return note;
   return {
     ...note,
     category: guide.category,

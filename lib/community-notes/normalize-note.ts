@@ -82,11 +82,16 @@ function asBodyCards(value: unknown): NoteBodyCard[] | undefined {
     .filter((item): item is Record<string, unknown> => item != null && typeof item === "object")
     .map((item) => {
       const href = asString(item.href);
+      const safeHref =
+        (href.startsWith("#") && !href.startsWith("#//")) ||
+        (href.startsWith("/") && !href.startsWith("//"))
+          ? href
+          : undefined;
       return {
         title: asString(item.title),
         body: asString(item.body),
         eyebrow: asString(item.eyebrow) || undefined,
-        href: href.startsWith("/") && !href.startsWith("//") ? href : undefined,
+        href: safeHref,
         link_label: asString(item.link_label) || undefined,
       };
     })

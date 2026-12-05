@@ -142,4 +142,18 @@ export const QUARTER_ROADS: Record<string, QuarterRoads> = {
     norteshopping: { km: 14.9, car: 16 },
     centre: { km: 6.3, car: 9 },
   },
+  "atlantic-villas": {
+    sea: { km: 0.2, car: 1, walk: 3, name: "Praia de Canidelo" },
+    park: { km: 9.8, car: 12, walk: 132 },
+    airport: { km: 21.5, car: 22 },
+    norteshopping: { km: 11.2, car: 14 },
+    centre: { km: 8.4, car: 14 },
+  },
+  "montebelo-villas": {
+    sea: { km: 0.4, car: 1, walk: 5, name: "Praia da Aguda" },
+    park: { km: 2.8, car: 4, walk: 38 },
+    airport: { km: 18.2, car: 20 },
+    norteshopping: { km: 7.8, car: 11 },
+    centre: { km: 5.2, car: 9 },
+  },
 };
