@@ -697,7 +697,10 @@ export const EDITORIAL_GLOSSARIES: Record<string, GlossaryTerm[]> = {
     { pt: "multa", ru: "штраф — за скорость, portagem, парковку и др." },
     { pt: "radar", ru: "камера или радар контроля скорости" },
     { pt: "declaração amigável", ru: "дружеский протокол ДТП — constatação amigável на месте" },
-    { pt: "seguro automóvel", ru: "обязательная страховка авто; livro verde в машине" },
+    {
+      pt: "seguro automóvel",
+      ru: "обязательная страховка авто; в машине — действующий comprovativo de seguro (carta verde, certificado или aviso-recibo, допустим в электронном виде)",
+    },
     { pt: "GNR", context: "Guarda Nacional Republicana", ru: "жандармерия; на трассах Norte чаще GNR" },
     { pt: "EasyToll", ru: "регистрация иностранного номера для оплаты электронных portagens" },
   ],
