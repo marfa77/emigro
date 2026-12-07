@@ -1,15 +1,15 @@
 ---
 slug: vnj-chehiya-2026
 title: "ВНЖ Чехия 2026: employee card, Blue Card и živnost для RU/UA/BY/KZ"
-seo_title: "ВНЖ Чехия 2026 — employee card и Blue Card пороги"
-seo_description: "Employee Card от CZK 22 400 брутто; Blue Card CZK 73 823 с 01.05.2026. MOI, сроки для RU/BY/UA/KZ."
+seo_title: "ВНЖ Чехия 2026 — employee card и Blue Card"
+seo_description: "ВНЖ Чехия 2026 для RU/BY/UA/KZ: employee card от CZK 22 400; Blue Card CZK 73 823 с 01.05.2026. Подача вне CZ для RU/BY часто заморожена — wizard."
 excerpt: "Чехия — Prague и Brno для IT: employee card, Blue Card, živnost и учёба — с порогами зарплат и сроками MOI 2026."
 quick_answer: |-
-  Основные маршруты: employee card от CZK 22 400 брутто в месяц; EU Blue Card CZK 73 823 с 1 мая 2026; živnost в IT — ориентир около €2 500; учёба — средства по формуле MOI около CZK 115 810 на 12 месяцев (не 149 тысяч); с accredited degree можно работать без лимита 20 часов в неделю; семья.
+  Основные маршруты: employee card от **CZK 22 400** брутто/мес; EU Blue Card **CZK 73 823** с 1 мая 2026 (MPSV 44/2026); živnost в IT — рыночный ориентир ~€2 500 (не порог закона); учёба — средства по формуле MOI ~**CZK 115 810**/12 мес (не 149 тысяч); с accredited degree — работа без лимита 20 ч/нед.
 
-  ПМЖ около 5 лет. Гражданство: 5 лет на ПМЖ плюс B1 или ПМЖ плюс предшествующий легальный stay не меньше 10 лет суммарно (zákon 186/2013).
+  Для **RU/BY** подача виз/ВНЖ **извне CZ** с 2022 обычно приостановлена (исключения: интерес государства, семья резидента CZ, часть стипендий) — не планируйте «консульство РФ → employee card» как дефолт.
 
-  Сравнение с Польшей — в [wizard по Чехии](/ru/czechia/wizard).
+  ПМЖ ~5 лет. Гражданство: 5 лет на ПМЖ + B1 или ПМЖ + предшествующий stay ≥10 лет (zákon 186/2013). Сравнение с PL — [/ru/czechia/wizard](/ru/czechia/wizard).
 corridor_slugs: [ru-speaking-to-czechia]
 topic_keys: [czechia, work, visa]
 tags: [Чехия, ВНЖ, Blue Card, živnost, employee card, 2026, CZ]
@@ -33,14 +33,14 @@ official_sources:
     label: gov.cz — гражданство (условия проживания)
 estimated_minutes: 18
 date_published: 2026-06-29
-date_modified: 2026-10-19
+date_modified: 2026-12-07
 ---
 
 ## Кому подходит этот гайд
 
 Чехия — employee card и Blue Card, не «živnost с ноутбуком = ВНЖ». Prague/Brno IT — рынок, закон считает зарплату и основание.
 
-> **Nota Emigro (fact-check, сентябрь 2026).** **OK:** employee card от **CZK 22 400** брутто/мес. Blue Card **CZK 73 823** с **01.05.2026**. Учёба: средства ~**CZK 115 810**/12 мес (не 149k). Accredited degree → работа без лимита 20 ч/нед. ПМЖ ~**5 лет**. Гражданство: **5 лет на ПМЖ + B1** или ПМЖ + предшествующий stay ≥**10 лет** (zákon 186/2013). živnost «~€2 500» — рынок, не порог закона. Язык паспорта — **B1**, не A2. [CCE на Prep2Go пока нет](https://www.prep2go.study/practice-exam?utm_source=emigro&utm_medium=guide&utm_campaign=prep2go_czechia&utm_content=vnj-chehiya-2026) — честный practice-exam, не подмена экзамена.
+> **Nota Emigro (fact-check, декабрь 2026).** **OK:** employee card от **CZK 22 400** брутто/мес ([MPSV 356/2025](https://www.zakonyprolidi.cz/cs/2025-356)). Blue Card **CZK 73 823** с **01.05.2026** (1,5× avg, [MPSV 44/2026](https://mpsv.gov.cz/)). Учёба: средства ~**CZK 115 810**/12 мес (не 149k). Accredited degree → работа без лимита 20 ч/нед. ПМЖ ~**5 лет**. Гражданство: **5 лет на ПМЖ + B1** или ПМЖ + stay ≥**10 лет**. živnost «~€2 500» — рынок, не порог. Язык паспорта — **B1**. **Soft/Fixed:** для **RU/BY** визы и pobyt **вне CZ** обычно заморожены с 2022 (исключения узкие) — не описывайте консульскую подачу из РФ как стандартный путь. [CCE на Prep2Go пока нет](https://www.prep2go.study/practice-exam?utm_source=emigro&utm_medium=guide&utm_campaign=prep2go_czechia&utm_content=vnj-chehiya-2026).
 
 Для граждан **России, Украины, Беларуси, Казахстана** и других стран вне EU/EEA, которые рассматривают **долгосрочный pobyt (ВНЖ) в Чехии** в 2026 году.
 
@@ -295,6 +295,13 @@ CZ — ниже порог Blue Card (~€2 900 vs ~PLN 13 355 / €3 110 в PL)
 Hub wizard: [/ru/wizard](/ru/wizard).
 
 ---
+
+## Коротко для проверки маршрута
+
+- Employee card: от **CZK 22 400**/мес; Blue Card: **CZK 73 823** с 01.05.2026.
+- RU/BY: подача **вне CZ** часто недоступна — сверяйте исключения и хаб [/ru/czechia](/ru/czechia).
+- Учёба: ~**CZK 115 810**/12 мес (не 149k). Гражданство: B1, не A2.
+- Wizard: [/ru/czechia/wizard](/ru/czechia/wizard) · hub [/ru/wizard](/ru/wizard).
 
 ## Дисклеймер
 

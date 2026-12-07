@@ -1,10 +1,10 @@
 ---
 slug: grazhdanstvo-portugaliya-ispaniya-2026
 title: "Гражданство Португалии и Испании 2026: сроки, язык, двойной паспорт"
-seo_title: "Гражданство PT и ES 2026 — 10 лет, CIPLE, DELE+CCSE"
-seo_description: "Португалия: 10 лет, CIPLE A2 и знание культуры и устройства государства (с 19.05.2026), двойное гражданство — да. Испания: 10 лет, DELE A2 + CCSE, отказ от РФ."
+seo_title: "Гражданство PT и ES 2026 — 10 лет, CIPLE, CCSE"
+seo_description: "Гражданство Португалии и Испании 2026 для RU: 10 лет, не LATAM «2 года». PT: CIPLE+культура; ES: DELE+CCSE и отказ от РФ. UniPrep mocks + wizard."
 excerpt: "Для RU/BY/KZ — 10 лет, не «2 года как LATAM». PT: CIPLE + культура и гражданские знания с 19.05.2026; ES: DELE + CCSE. Двойное гражданство: PT да, ES нет."
-quick_answer: "Португалия: 10 лет легального проживания (реформа 19.05.2026 для большинства вне EU/CPLP) + язык A2 (CIPLE) + знание культуры, истории, символов и устройства государства + торжественная декларация + отсутствие тяжких судимостей; формат теста на культуру ещё не утверждён; двойное гражданство разрешено. Испания: 10 лет + DELE A2 + CCSE; двойное гражданство с РФ — нет (отказ от паспорта). LATAM 2 года — не для паспорта РФ. Estancia por estudios 0% к art. 22. ПМЖ PT/ES ~5 лет — отдельный статус, гражданство считают по годам legal residence."
+quick_answer: "Португалия (RU/BY/KZ): **10 лет** legal residence с 19.05.2026 (Lei Orgânica 1/2026) + CIPLE A2 + знание культуры/истории/символов и устройства государства + торжественная декларация; **регламент теста на культуру на декабрь 2026 ещё не опубликован** — CIPLE закрывает язык, не весь блок знаний. Dual со стороны PT разрешён. Испания: **10 лет** + DELE A2 + CCSE; dual с РФ — нет (отказ). LATAM «2 года» — не для паспорта РФ. Estancia por estudios **0%** к art. 22. ПМЖ ~5 лет — отдельный статус."
 corridor_slugs: [ru-speaking-to-portugal, ru-speaking-to-spain]
 topic_keys: [portugal, spain, citizenship]
 tags: [гражданство, Португалия, Испания, CIPLE, DELE, 2026, натурализация]
@@ -26,7 +26,7 @@ official_sources:
     label: Instituto Cervantes — DELE / CCSE
 estimated_minutes: 18
 date_published: 2026-06-29
-date_modified: 2026-09-30
+date_modified: 2026-12-07
 ---
 
 ## Зачем отдельный гайд по гражданству
@@ -37,7 +37,7 @@ date_modified: 2026-09-30
 
 Подробнее по ВНЖ: [D8/D7 Португалия](/ru/guides/vnj-portugaliya-d8-d7-grazhdanstvo-2026) · [Испания 2026](/ru/guides/vnj-ispaniya-2026) · [PT vs ES](/ru/guides/portugaliya-vs-ispaniya-vnj-2026).
 
-> **Nota Emigro (fact-check, сентябрь 2026).** **OK:** PT натурализация **10 лет** legal residence с **19.05.2026** (Lei Orgânica 1/2026) для большинства вне EU/CPLP; CIPLE A2; dual со стороны PT разрешён. ES стандарт **10 лет** + DELE A2 + CCSE; для РФ — **отказ** от исходного гражданства (исключения art. 22 не включают РФ). ПМЖ ~**5 лет** — отдельный статус: считают **годы legal residence**, не «обязательно ещё 5 после ПМЖ». **Fixed overlay:** **2 года** в строке LATAM — для iberoamericanos / особых категорий, **не** для паспорта РФ/BY/KZ. **Estancia por estudios = 0%** к nacionalidad art. 22 (50% = только larga duración-UE). **Soft:** «не более 6 мес. подряд» — типичное требование **резиденции/продления**, не формула art. 22. CIPLE «бессрочно для гражданства» — практика CAPLE. **Fixed (30.09.2026):** PT — не «только CIPLE»: ст. 6.º/1 c)–e) Lei Orgânica 1/2026 добавила знание культуры, истории, символов, прав и обязанностей и устройства государства плюс торжественную декларацию; регламент проверки не опубликован. Prep: [CIPLE на Prep2Go](https://www.prep2go.study/ciple-a2-mock-test?utm_source=emigro&utm_medium=guide&utm_campaign=citizenship_pt_es) · [CCSE на UniPrep2Go](https://uniprep2go.study/mock-exams/ccse-espana-readiness-check?utm_source=emigro&utm_medium=guide&utm_campaign=citizenship_pt_es) · [DELE на Prep2Go](https://www.prep2go.study/dele-a2-mock-test?utm_source=emigro&utm_medium=guide&utm_campaign=citizenship_pt_es).
+> **Nota Emigro (fact-check, декабрь 2026).** **OK:** PT натурализация **10 лет** с **19.05.2026** (Lei Orgânica 1/2026) для большинства вне EU/CPLP; CIPLE A2; dual PT-side разрешён. ES **10 лет** + DELE A2 + CCSE; для РФ — **отказ** от исходного паспорта. ПМЖ ~**5 лет** — считают годы legal residence. **Fixed:** LATAM **2 года** ≠ РФ/BY/KZ; estancia por estudios **0%** к art. 22. **Soft (07.12.2026):** ст. 6.º/1 c)–e) требуют культуру/историю/символы + права/обязанности + декларацию; **регламент экзамена по-прежнему не опубликован** (совет министров одобрял проект — сверяйте Diário da República / IRN на дату подачи). Prep: [CIPLE Prep2Go](https://www.prep2go.study/ciple-a2-mock-test?utm_source=emigro&utm_medium=guide&utm_campaign=citizenship_pt_es) · [CCSE UniPrep2Go](https://uniprep2go.study/mock-exams/ccse-espana-readiness-check?utm_source=emigro&utm_medium=guide&utm_campaign=citizenship_pt_es) · [DELE Prep2Go](https://www.prep2go.study/dele-a2-mock-test?utm_source=emigro&utm_medium=guide&utm_campaign=citizenship_pt_es).
 
 ---
 
@@ -267,7 +267,14 @@ TP **не засчитывается** как обычный pobyt для нат
 
 ## Emigro wizard
 
-На [emigro.online/ru/wizard](https://www.emigro.online/ru/wizard) укажите паспорт, доход и горизонт «паспорт EU» — система сопоставит PT D7/D8 и ES DNV/work.
+На [emigro.online/ru/wizard](https://www.emigro.online/ru/wizard) укажите паспорт, доход и горизонт «паспорт EU» — система сопоставит PT D7/D8 и ES DNV/work. Коридоры: [/ru/portugal](/ru/portugal) · [/ru/spain](/ru/spain).
+
+## Коротко для проверки маршрута
+
+- RU/BY/KZ: PT и ES — **10 лет**, не LATAM «2 года».
+- PT: CIPLE ≠ весь блок культуры (регламент теста ещё не в DR). ES: DELE + CCSE + отказ от РФ.
+- Estancia por estudios **0%** к art. 22. ПМЖ ~5 лет ≠ формула «ещё 5 после ПМЖ».
+- Mocks: Prep2Go CIPLE/DELE · UniPrep2Go CCSE · wizard [/ru/wizard](/ru/wizard).
 
 ---
 
