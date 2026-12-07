@@ -1,11 +1,13 @@
 ---
 slug: vnj-kipr-2026-digital-nomad-fip-non-dom
 title: "ВНЖ Кипр 2026: Digital Nomad, Pink Slip, Category F, Fast Track и Non-Dom"
-seo_title: "ВНЖ Кипр 2026 — DN €3500, Pink Slip, Fast Track €300k"
-seo_description: "Кипр 2026: DN €3 500 net (max 3г), Fast Track €300k, Non-Dom 17+5+5, CIT 15%, PIT 0% до €22k, SDC дивиденды domiciled 5%. Гражданство 7+1 / highly skilled 4–5г."
+seo_title: "ВНЖ Кипр 2026 — DN €3500, Pink Slip, Fast Track"
+seo_description: "Кипр ВНЖ 2026 для RU/BY/UA/KZ: DN €3 500 net (схема 1+2=3 года, квота 500), Pink Slip ~€2k, Fast Track €300k. Шенген ≠ ВНЖ — /ru/cyprus/wizard."
 excerpt: "Маршруты Кипра для RU/BY/UA/KZ: Digital Nomad vs Pink Slip vs Category F vs Fast Track; Non-Dom как налог (не ВНЖ); налоговая реформа 2026 (CIT 15%, SDC 5%, 60-day)."
 quick_answer: |-
-  Digital nomad на Кипре: €3 500 чистыми, схема 1+2 года (потолок 3 года), квота около 500. Pink Slip — около €2 000 в месяц без права работать. Category F и Fast Track 6(2) — от €300 000 плюс €50 000 на счёте.
+  Digital nomad на Кипре: **€3 500** net, схема **1+2** (макс. **3 года**), квота ~**500** — Migration Department снова принимает заявки при открытом окне. Кипрский ВНЖ ≠ Шенген.
+
+  Pink Slip — около **€2 000**/мес без права работать. Category F и Fast Track 6(2) — от **€300 000** плюс **€50 000** на счёте / доход. Non-Dom — налоговый статус, не виза.
 
   Налоговый non-dom: 0% спецсбора на пассив до 17 лет, продление дважды по 5 лет за €250 000 (примерно до 27). С 2026 корпоративный налог 15%, необлагаемый PIT до €22 000, сбор на дивиденды domiciled 5% с прибыли после 1 января 2026; non-dom по-прежнему 0%. Правило 60 дней больше не требует «не быть резидентом нигде ещё» — при двойном резидентстве решает соглашение об избежании двойного налогообложения.
 
@@ -29,7 +31,7 @@ official_sources:
     label: GESY — здравоохранение
 estimated_minutes: 24
 date_published: 2026-07-28
-date_modified: 2026-09-19
+date_modified: 2026-12-07
 ---
 
 **Fact-check Emigro (07.08.2026):** DN **1+2=3**, квота ~500. Налоги 2026: **CIT 15%**, PIT 0% до **€22k**, SDC дивиденды domiciled **5%** (с прибыли 2026+), non-dom 0%. Non-dom extension: **€250k × два 5-летних периода** (до ~27 лет). **60-day:** условие «не tax resident elsewhere» снято. Гражданство: **7/10 + 12 мес** (B1); highly skilled **3г+B1 / 4г+A2** (+ финальный год). Dual OK. RCB не рекомендуем.
@@ -38,7 +40,7 @@ date_modified: 2026-09-19
 
 Digital nomad, Pink Slip, Category F, Fast Track и Non-Dom — это не ступени одной лестницы. Nomad даёт удалёнку на три года. Pink Slip — жить без работы. Fast Track — ПМЖ за капитал, не паспорт. Non-Dom — налог, не ВНЖ.
 
-> **Nota Emigro (fact-check, сентябрь 2026).** **OK:** DN **€3 500 net**, макс. **1+2=3 года**, квота ~**500** ([gov.cy](https://www.gov.cy/mip-md/en/documents/digital-nomads-and-family-members/)). Pink Slip ~**€2 000**/мес, без работы, отсутствие **~3 месяцев подряд** рвёт статус. Fast Track **€300k** + доход **€50k**. Non-Dom = SDC 0% **17 лет** + **2×€250k/5 лет**; CIT **15%**; PIT free **€22k**; domiciled dividend SDC **5%** с прибыли 2026+. Гражданство **7/10 + 12 мес** (~8 лет) + греческий **B1**; highly skilled **3г+B1 / 4г+A2** (+финальный год). Dual **разрешён**. **Fixed:** Category F — бэклог **годы**, не «3–6 месяцев». RCB больше не рекомендуем. **Soft:** KYC банка 2–4 недели; сроки Pink Slip 3–6 мес. — поле.
+> **Nota Emigro (fact-check, декабрь 2026).** **OK:** DN **€3 500 net**, макс. **1+2=3 года**, квота ~**500** ([Migration Department](https://www.gov.cy/mip-md/en/documents/digital-nomads-and-family-members/) — заявки снова принимаются при открытом окне). Pink Slip ~**€2 000**/мес, без работы; отсутствие **~3 месяцев подряд** рвёт статус. Fast Track **€300k** + доход **€50k**. Non-Dom = SDC 0% **17 лет** + **2×€250k/5 лет**; CIT **15%**; PIT free **€22k**; domiciled dividend SDC **5%**. Гражданство **7/10 + 12 мес** + греческий **B1**; HS **3г+B1 / 4г+A2**. Dual **разрешён**. Category F — бэклог **годы**. **Soft:** надбавки семьи **+20%/+15%** к DN — частая вторичная таблица; на live gov.cy странице схемы они не всегда прописаны цифрами — сверяйте checklist/письмо поста. KYC банка 2–4 нед.
 
 | | **Digital Nomad** | **Pink Slip (visitor)** | **Category F** | **Fast Track ПМЖ 6(2)** | **Non-Dom** |
 |--|-------------------|-------------------------|----------------|-------------------------|-------------|
@@ -75,9 +77,9 @@ Digital nomad, Pink Slip, Category F, Fast Track и Non-Dom — это не ст
 
 | Состав | Мин. net / мес |
 |--------|----------------|
-| Соло | **€3 500** |
-| + супруг/партнёр | +20% → **€4 200** |
-| + ребёнок | +15% от базы каждый |
+| Соло | **€3 500** (официально) |
+| + супруг/партнёр | ориентир +20% → **€4 200** (soft — сверяйте post) |
+| + ребёнок | ориентир +15% от базы (soft — сверяйте post) |
 
 Подтверждение: договоры, выписки, инвойсы за **3–6 месяцев**. Доход — **net** после foreign tax/contributions.
 
@@ -306,7 +308,13 @@ CoL: Лимассол **€1 200–1 800+**/мес на одного реа�
 - **Паспорт** → ordinary **7/10 + 12 мес** (B1) или HS **≈4 (B1) / ≈5 (A2)**.
 - Wizard: [/ru/cyprus/wizard](/ru/cyprus/wizard) · хаб [/ru/cyprus](/ru/cyprus) · [работа в Европе — сравнение DN](/ru/guides/rabota-v-evrope-dlya-rossiyan-2026).
 
-*Август 2026. Не юридическая консультация. Primary: Migration Department + Tax Department (gov.cy).*
+## Коротко для проверки маршрута
+
+- DN: **€3 500** net, **1+2=3** года, квота ~**500** — окно может закрываться.
+- Pink Slip ~€2k без работы; Fast Track €300k + доход — PR, не паспорт.
+- Non-Dom ≠ ВНЖ; Кипр ≠ Шенген. Wizard: [/ru/cyprus/wizard](/ru/cyprus/wizard).
+
+*Декабрь 2026. Не юридическая консультация. Primary: Migration Department + Tax Department (gov.cy).*
 
 ## FAQ
 

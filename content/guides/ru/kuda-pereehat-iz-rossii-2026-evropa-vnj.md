@@ -1,11 +1,15 @@
 ---
 slug: kuda-pereehat-iz-rossii-2026-evropa-vnj
 title: "Куда переехать из России в 2026: 7 стран ЕС с реальными маршрутами ВНЖ"
-seo_title: "Куда переехать из России в 2026: D8, DN, Blue Card"
-seo_description: "Куда переехать из России в 2026: 7 коридоров ВНЖ — PT D8 ~€3 680, ES DN ≈ €2.442/мес, DE Blue Card €50 700. Шенген ≠ ВНЖ. Wizard Emigro."
+seo_title: "Куда переехать из России 2026: D8, DN, Blue Card"
+seo_description: "Куда переехать из России в 2026: PT D8 ~€3 680, ES DN €34 188/год (=€2 442×14), DE Blue Card €50 700. Шенген ≠ ВНЖ. Сравните в hub wizard Emigro."
 excerpt: "Карта легальных коридоров, не рейтинг стран: пороги 2026, консульский старт D7/D8/NLV, горизонт паспорта 5–10 лет."
 quick_answer: |-
-  **Куда переехать из России в 2026:** в ЕС нет «одной волшебной страны» — есть маршруты под профиль: удалёнка (D8 Португалия ~€3 680/мес, digital nomad Испания ≈ €2.442/мес), работа по найму (Blue Card Германия €50 700/год), пассивный доход (D7 ~€920/мес, non-lucrative Испания), учёба или воссоединение семьи. Туристический шенген ≠ ВНЖ.
+  **Куда переехать из России в 2026:** в ЕС нет «одной волшебной страны» — есть маршруты под профиль.
+
+  Удалёнка: Португалия D8 ~**€3 680**/мес; Испания digital nomad **€34 188**/год (200% SMI = consular **€2 442×14** / **€2 849×12** — не €2 442×12).
+
+  Найм: Германия Blue Card **€50 700**/год (shortage **€45 934**). Пассивный доход: PT D7 ~**€920**/мес; ES non-lucrative ~**€2 400**/мес (400% IPREM). Также учёба или воссоединение семьи. Туристический шенген ≠ ВНЖ.
 
   Hub wizard Emigro сравнивает около 44 программ по активным EU-коридорам, не заставляя выбрать страну заранее.
 corridor_slugs: [ru-speaking-to-portugal, ru-speaking-to-spain, ru-speaking-to-germany, ru-speaking-to-italy, ru-speaking-to-france, ru-speaking-to-netherlands, ru-speaking-to-sweden, ru-speaking-to-norway, ru-speaking-to-finland, ru-speaking-to-denmark]
@@ -24,10 +28,10 @@ official_sources:
   - url: https://ind.nl/en/news/fees-and-required-amounts-for-2026-known
     label: IND — пороги HSM / Blue Card 2026
   - url: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000052158121
-    label: Франция — arrêté 21.08.2025 (Talent / Carte Bleue)
+    label: Франция — arrêté 29.08.2025 (Talent / Carte Bleue; JO 31.08)
 estimated_minutes: 16
 date_published: 2026-06-25
-date_modified: 2026-09-19
+date_modified: 2026-12-07
 ---
 
 ## Почему вопрос «куда валить» в 2026 звучит иначе
@@ -36,7 +40,7 @@ date_modified: 2026-09-19
 
 Этот гайд — не рейтинг «лучших стран». Это карта **реальных коридоров ВНЖ** для граждан РФ, Беларуси, Казахстана и Украины.
 
-> **Nota Emigro (fact-check, сентябрь 2026).** **OK:** пороги таблицы совпадают с аудитом авг 2026: PT D8 ~**€3 680** / D7 ~**€920** (RMMG); ES DN **≈ €2.442/мес (200% SMI mensual)**; ES NLV ~**€2 400** (400% IPREM); DE Blue Card **€50 700** / shortage **€45 934**; FR Talent salarié **€39 582** / Carte Bleue **€59 373**; NL HSM **€5 942 / €4 357**; SE **SEK 34 470**; NO **NOK 545 400 / 624 700**; IT DN практика **€28–28,5k**. ES Golden Visa закрыта **03.04.2025**. Гражданство PT **10 лет** с 19.05.2026. **Fixed overlay:** D7/D8 и ES no lucrativa inicial стартуют в **консульстве**, не «туристом внутри». Italy **Investor Visa для РФ/РБ приостановлена** — в хабе её нет как маршрута. **Soft:** ES estancia por estudios **0%** к nacionalidad art. 22; «модификация на работу» в таблице учёбы ≠ годы к паспорту. AIMA **8–24 мес.**
+> **Nota Emigro (fact-check, декабрь 2026).** **OK:** PT D8 ~**€3 680** / D7 ~**€920** (RMMG €920). ES DN **€34 188**/год = 200% SMI ([RD 126/2026](https://www.boe.es/eli/es/rd/2026/02/18/126/con): SMI **€1 221** ×14) — monthly **€2 849×12** или consular **€2 442×14**, не €2 442×12. ES NLV ~**€2 400** (400% IPREM). DE Blue Card **€50 700** / shortage **€45 934** (Make it in Germany 2026). FR Talent salarié **€39 582** / Carte Bleue **€59 373** (arrêté **29.08.2025**). NL HSM **€5 942 / €4 357**. SE **SEK 34 470**. NO **NOK 545 400 / 624 700**. IT DN практика **€28–28,5k**. ES Golden Visa закрыта **03.04.2025**. Гражданство PT **10 лет** с 19.05.2026. **Fixed:** D7/D8 и ES no lucrativa inicial — **консульство**, не турист→ВНЖ; Italy Investor Visa для РФ/РБ приостановлена. **Soft:** ES estudios **0%** к art. 22; AIMA **8–24 мес.**
 
 **Рекомендация Emigro:** начните с **Португалии D8/D7** — единственный коридор с полным стеком: wizard, новости, pillar-гид и **живая практика** (NIF, AIMA, банки) на [porto.emigro.online](https://porto.emigro.online). Pillar: [D8 и D7 Португалия 2026](/ru/guides/vnj-portugaliya-d8-d7-grazhdanstvo-2026). Все EU-коридоры для граждан РФ на одной странице: [origin hub Emigro](/ru/rossiyane).
 
@@ -49,7 +53,7 @@ date_modified: 2026-09-19
 | Страна | Сильный маршрут | Профиль заявителя | Ориентир бюджета/дохода |
 |--------|-----------------|-------------------|-------------------------|
 | **Португалия** ⭐ | D8 (удалёнка), D7 (пассивный доход), D2 | IT, фриланс, пенсионеры | D8 ~€3 680/мес. **Pillar + практика:** [D8/D7 2026](/ru/guides/vnj-portugaliya-d8-d7-grazhdanstvo-2026) · [porto.emigro.online](https://porto.emigro.online) |
-| **Испания** | Digital nomad, non-lucrative, highly qualified | Удалёнщики, специалисты, пассивный доход | Digital nomad: ≈ €2.442/мес (200% SMI mensual). Pillar: [Digital nomad Испания 2026](/ru/guides/vnj-ispaniya-2026) |
+| **Испания** | Digital nomad, non-lucrative, highly qualified | Удалёнщики, специалисты, пассивный доход | Digital nomad: **€34 188**/год (200% SMI; ≈ €2.442/мес ×14). Pillar: [Digital nomad Испания 2026](/ru/guides/vnj-ispaniya-2026) |
 | **Германия** | EU Blue Card, Chancenkarte, работа | Найм, STEM, опыт 3+ года | Blue Card: €45 934+/год (shortage) или €50 700+/год (общий) |
 | **Италия** | Digital Nomad, lavoro subordinato, elective residence | Удалёнка, контракт, пассивный доход | DN **~€28–28,5k/год** (практ.); формула ≈€24 789 — не бюджет. Pillar: [DN Италия](/ru/guides/vnj-italiya-2026-digital-nomad) |
 | **Франция** | Passeport Talent, VLS-TS salarié | Квалифицированные специалисты, стартапы | Talent Salarié: €39 582+/год; Carte Bleue: €59 373+/год (1,5× reference, arrêté 21.08.2025) |
@@ -74,7 +78,7 @@ date_modified: 2026-09-19
 
 ## Испания: конкурент Португалии для удалёнщиков
 
-Испания ужесточила, но сохранила привлекательные маршруты: **digital nomad visa** (доход от иностранных источников, ≈ €2.442/мес (200% SMI mensual); UGE и/или консульство), **non-lucrative** (без права работы в Испании, ~€2 400/мес по IPREM — **inicial только в консульстве**, не туристом внутри), **highly qualified professional**. Налоговый режим Beckham (~24%) — не отдельная виза, а опция для части резидентов; сверяйте применимость. Мадрид и Барселона — дороже Лиссабона; регионы (Валенсия, Андалусия) — мягче по жизни. Golden Visa закрыта с апреля 2025.
+Испания ужесточила, но сохранила привлекательные маршруты: **digital nomad visa** (доход от иностранных источников, **€34 188**/год = 200% SMI; consular **≈ €2.442/мес ×14**; UGE и/или консульство), **non-lucrative** (без права работы в Испании, ~€2 400/мес по IPREM — **inicial только в консульстве**, не туристом внутри), **highly qualified professional**. Налоговый режим Beckham (~24%) — не отдельная виза, а опция для части резидентов; сверяйте применимость. Мадрид и Барселона — дороже Лиссабона; регионы (Валенсия, Андалусия) — мягче по жизни. Golden Visa закрыта с апреля 2025.
 
 Сравнение nomad-маршрутов: [сравнение Digital Nomad Европы](/ru/guides/digital-nomad-vizy-evropy-sravnenie-2026).
 
@@ -223,9 +227,9 @@ PT D8/D7, ES digital nomad / no lucrativa, DE Blue Card / Chancenkarte, IT/FR/NL
 
 ## Коротко для проверки маршрута
 
-- Граждане РФ в 2026 используют маршруты ВНЖ: PT D7/D8, ES nomad/non-lucrative, DE Blue Card/Chancenkarte, IT/FR/NL/SE — работа или пассивный доход.
-- Туристический шенген не заменяет ВНЖ.
-- Португалия удлинила путь к гражданству до 10 лет (май 2026) — ВНЖ по-прежнему доступен.
-- Emigro hub wizard подбирает программы по фактам без выбора страны заранее: emigro.online/ru/wizard
+- Граждане РФ/BY/UA/KZ в 2026: PT D7/D8, ES nomad/non-lucrative, DE Blue Card/Chancenkarte, IT/FR/NL — работа или пассивный доход.
+- ES DN: **€34 188**/год (не €2 442×12). Шенген ≠ ВНЖ; D7/D8/NLV inicial — консульство.
+- Португалия: гражданство **10 лет** с 19.05.2026 — ВНЖ по-прежнему доступен.
+- Hub wizard: [/ru/wizard](/ru/wizard)
 
 *Не юридическая консультация. Проверяйте пороги на дату подачи.*
