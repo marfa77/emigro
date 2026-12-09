@@ -5,7 +5,16 @@ import { SCREENING_FIELDS, SCREENING_SECTIONS } from "@/lib/screening/questions"
 
 export const dynamic = "force-dynamic";
 
-type Packet = { ref?: string | null; answers?: Record<string, string> };
+type Packet = {
+  ref?: string | null;
+  answers?: Record<string, string>;
+  partner_consent_outreach?: { partner?: string; status?: string; sent_at?: string; message_id?: number | null; error?: string };
+  partner_consent?: { partner?: string; answer?: "yes" | "no"; at?: string };
+};
+
+function lisbon(iso?: string): string {
+  return iso ? `${new Date(iso).toLocaleString("ru-RU", { timeZone: "Europe/Lisbon" })} (Лиссабон)` : "";
+}
 
 const KNOWN_IDS = new Set(SCREENING_FIELDS.map((field) => field.id));
 
@@ -71,6 +80,29 @@ export default async function AdminScreeningPage() {
                     </section>
                   );
                 })}
+                {packet.partner_consent_outreach || packet.partner_consent ? (
+                  <section className="mt-4 rounded-lg bg-slate-50 p-3 text-sm">
+                    <h3 className="text-xs font-semibold uppercase tracking-wide text-corridor-700">Передача партнёру</h3>
+                    {packet.partner_consent_outreach ? (
+                      <p className="mt-1">
+                        Вопрос о передаче контакта ({packet.partner_consent_outreach.partner ?? "партнёр"}):{" "}
+                        {packet.partner_consent_outreach.status === "sent"
+                          ? `отправлен ${lisbon(packet.partner_consent_outreach.sent_at)}`
+                          : `${packet.partner_consent_outreach.status ?? "—"}${
+                              packet.partner_consent_outreach.error ? ` (${packet.partner_consent_outreach.error})` : ""
+                            }`}
+                      </p>
+                    ) : null}
+                    <p className="mt-1">
+                      Ответ:{" "}
+                      {packet.partner_consent?.answer
+                        ? `${packet.partner_consent.answer === "yes" ? "✅ «Да, передайте»" : "❌ «Нет, спасибо»"} · ${lisbon(
+                            packet.partner_consent.at
+                          )}`
+                        : "пока нет"}
+                    </p>
+                  </section>
+                ) : null}
                 {extra.length > 0 ? (
                   <section className="mt-4">
                     <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">Старые поля</h3>
