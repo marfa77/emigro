@@ -19,6 +19,7 @@ import {
 import { INVEST_EN_COUNTRY } from "@/lib/investment/invest-en-copy";
 import { investMetadata, investServiceSchema } from "@/lib/investment/invest-seo";
 import { buildFaqSchema } from "@/lib/seo/corridor-page-seo";
+import { getLongTailByPath } from "@/lib/seo/query-longtail";
 
 export const dynamicParams = false;
 
@@ -29,11 +30,13 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: { params: { country: string } }): Metadata {
   if (!isInvestCountrySlug(params.country)) return {};
   const copy = INVEST_EN_COUNTRY[params.country];
+  const path = investPagePath("en", params.country);
+  const longTail = getLongTailByPath(path);
   return investMetadata({
     locale: "en",
     key: params.country,
-    title: copy.title,
-    description: copy.description,
+    title: longTail?.seoTitle ?? copy.title,
+    description: longTail?.seoDescription ?? copy.description,
     aiDescription: copy.aiDescription,
   });
 }
@@ -110,16 +113,12 @@ export default function EnInvestCountryPage({ params }: { params: { country: str
           </div>
         ) : null}
 
-        <div className="mt-8">
-          <GoldenVisaFactTable row={row} locale="en" />
-        </div>
-
         {slug === "malta" ? (
-          <section className="mt-8 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
-            <h2 className="text-xl font-bold text-slate-950">Malta MPRP — quick answer</h2>
+          <section className="mt-8 rounded-2xl border border-corridor-200 bg-corridor-50/80 p-5 sm:p-6">
+            <h2 className="text-xl font-bold text-slate-950">MPRP Malta — quick answer</h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-700">
-              The <strong>Malta Permanent Residence Programme (MPRP)</strong> grants permanent residence after qualifying
-              assets, property or lease, government contribution and fees published by{" "}
+              <strong>MPRP Malta</strong> (Malta Permanent Residence Programme) grants <strong>Malta PR</strong> after
+              qualifying assets, property or lease, government contribution and fees published by{" "}
               <a
                 href="https://residencymalta.gov.mt/legal-framework-mprp-2/"
                 className="font-medium text-corridor-700 underline"
@@ -127,10 +126,19 @@ export default function EnInvestCountryPage({ params }: { params: { country: str
               >
                 Residency Malta Agency
               </a>
-              . It is not a passport route; Russian and Belarusian nationals are currently not eligible.
+              . Not an EU passport; Russian and Belarusian nationals are currently not eligible.
             </p>
           </section>
         ) : null}
+
+        <section className="mt-8">
+          {slug === "malta" ? (
+            <h2 className="text-xl font-bold text-slate-950">MPRP Malta requirements &amp; fees (2026)</h2>
+          ) : null}
+          <div className={slug === "malta" ? "mt-4" : undefined}>
+            <GoldenVisaFactTable row={row} locale="en" />
+          </div>
+        </section>
 
         {slug === "spain" ? (
           <div className="mt-8">

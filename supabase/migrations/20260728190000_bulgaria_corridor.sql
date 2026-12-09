@@ -154,7 +154,7 @@ INSERT INTO emigro_news_topics (
   'ru-speaking-to-bulgaria', 'active',
   ARRAY['Болгария ВНЖ','Digital Nomad Болгария','EOOD Болгария','Type D Болгария','релокация в Болгарию','русскоязычные'],
   ARRAY['Bulgaria digital nomad visa','Bulgaria EOOD residence permit','Bulgaria Type D visa','Болгария ВНЖ digital nomad','Bulgaria 10 percent flat tax'],
-  '{"landing":"/ru/bulgaria","wizard":"/ru/bulgaria/wizard","guide":"/ru/guides/vnj-bolgariya-2026-type-d-digital-nomad-eood"}'::jsonb,
+  '{"landing":"/ru/bulgaria","wizard":"/ru/bulgaria/wizard","guide":"/ru/bulgaria/digest"}'::jsonb,
   15
 )
 ON CONFLICT (key) DO UPDATE SET

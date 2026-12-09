@@ -3,6 +3,8 @@ export type QueryLongTailTarget = {
   path?: string;
   guideSlug?: string;
   programSlug?: string;
+  /** Optional on-page H1 override (program pages only). */
+  pageH1?: string;
   primaryQuery: string;
   queries: string[];
   seoTitle: string;
@@ -1621,13 +1623,31 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
       "fast track scheme denmark",
       "fast track visa",
       "work permit denmark",
+      "denmark work permit",
+      "pay limit scheme denmark",
+      "positive list denmark",
       "работа в дании от прямого работодателя",
       "pay limit scheme дания",
       "siri pay limit dkk 552000",
     ],
-    seoTitle: "Work permit Дания 2026: Pay Limit, Fast-track",
+    seoTitle: "Denmark work permit 2026: Pay Limit, Fast-track",
     seoDescription:
-      "Рабочий ВНЖ Дании: Pay Limit от DKK 552 000, Fast-track SIRI у сертифицированного работодателя. Сбор DKK 6 810. Оффер от датской фирмы, не удалёнка в РФ.",
+      "Denmark work permit (Pay Limit Scheme): DKK 552 000, Fast-track scheme, Supplementary Pay Limit, Positive List — SIRI, Danish employer offer. Fee DKK 6 810. Not remote work abroad.",
+    pageH1: "Denmark work permit: Pay Limit, Fast-track, Positive List (SIRI)",
+  },
+  {
+    path: "/en/invest/malta",
+    primaryQuery: "mprp malta",
+    queries: [
+      "mprp malta",
+      "malta mprp",
+      "malta pr",
+      "malta permanent residence programme",
+      "malta golden visa mprp",
+    ],
+    seoTitle: "MPRP Malta 2026: Malta Permanent Residence Programme",
+    seoDescription:
+      "MPRP Malta (Malta Permanent Residence Programme): assets, property or lease, contribution and fees — Residency Malta Agency. Malta PR route; RU/BY not eligible.",
   },
   {
     path: "/ru/norway/programs/norway-family-reunification",
