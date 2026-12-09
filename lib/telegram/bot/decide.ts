@@ -31,6 +31,7 @@ export function parseAppSlashCommand(text: string): BotDeepLink | null {
 
 export function isUserAppCallback(data: string): boolean {
   return (
+    data.startsWith("ob:") ||
     data.startsWith("rs:") ||
     data.startsWith("as:") ||
     data.startsWith("pr:") ||
@@ -93,7 +94,9 @@ export function decideUserRoute(input: {
   }
 
   if (data) {
-    if (data.startsWith("rs:")) return input.hasLiveSession ? { type: "continue-session" } : { type: "open", link: { app: "request" } };
+    if (data.startsWith("ob:") || data.startsWith("rs:")) {
+      return input.hasLiveSession ? { type: "continue-session" } : { type: "open", link: { app: "request" } };
+    }
     if (parseNewsBotCallback(data)) return { type: "home", hint: NEWS_PAUSED_HINT };
     if (data.startsWith("home:assist")) {
       const country = data.startsWith("home:assist:")
