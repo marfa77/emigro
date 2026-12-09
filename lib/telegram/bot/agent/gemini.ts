@@ -156,6 +156,41 @@ export async function runAgent(opts: {
 }
 
 /** Main model, then the fallback on any API failure. Tools are read-only, so a restart is safe. */
+/** Structured JSON via responseSchema — same API key / model list as the owner agent. */
+export async function geminiStructuredJson<T>(
+  system: string,
+  user: string,
+  schema: Record<string, unknown>,
+  maxOutputTokens = 2048,
+): Promise<T> {
+  let last: unknown;
+  for (const model of AGENT_MODELS()) {
+    try {
+      const data = await call(
+        {
+          system_instruction: { parts: [{ text: system }] },
+          contents: [{ role: "user", parts: [{ text: user }] }],
+          generationConfig: {
+            temperature: 0.3,
+            maxOutputTokens,
+            responseMimeType: "application/json",
+            responseSchema: schema,
+          },
+        },
+        model,
+      );
+      const parts = data.candidates?.[0]?.content?.parts || [];
+      const text = textOf(parts);
+      if (!text) throw new Error("empty JSON");
+      return JSON.parse(text) as T;
+    } catch (e) {
+      last = e;
+      console.warn(`[agent] ${model} JSON failed:`, e instanceof Error ? e.message : e);
+    }
+  }
+  throw last instanceof Error ? last : new Error(String(last));
+}
+
 export async function runAgentWithFallback(
   opts: Omit<Parameters<typeof runAgent>[0], "model" | "sources">,
 ): Promise<{ text: string; model: string; sources: Source[] }> {

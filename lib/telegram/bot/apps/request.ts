@@ -10,6 +10,8 @@ import { clearSession, REQUEST_TTL_MS, setSession } from "@/lib/telegram/bot/ses
 import type { BotIncoming, BotUserCtx } from "@/lib/telegram/bot/types";
 import { SCREENING_FIELDS } from "@/lib/screening/questions";
 import { saveScreeningLead } from "@/lib/screening/save";
+import { isOnboardingAgentEnabled } from "@/lib/screening/onboarding-flag";
+import { continueOnboardingAgent, startOnboardingAgent } from "@/lib/telegram/bot/apps/onboarding-agent";
 
 export const BOT_REQUEST_CONSENT_VERSION = "bot-request-2026-11-19";
 
@@ -151,6 +153,10 @@ export async function startRequest(
   ctx: BotUserCtx,
   opts: { country?: string; source?: string; goal?: string } = {}
 ): Promise<void> {
+  if (isOnboardingAgentEnabled(ctx.userId)) {
+    await startOnboardingAgent(ctx, opts);
+    return;
+  }
   const payload: RequestPayload = { answers: {}, source: opts.source };
   const country = opts.country ? COUNTRY_LABELS[opts.country] : undefined;
   if (country) payload.answers.destination = country;
@@ -202,6 +208,10 @@ export async function continueRequest(
   raw: Record<string, unknown>,
   currentStep: string
 ): Promise<void> {
+  if ((raw as { flow?: string }).flow === "onboarding_agent") {
+    await continueOnboardingAgent(ctx, incoming, raw, currentStep);
+    return;
+  }
   const payload = payloadOf(raw);
 
   if (incoming.kind === "callback") {

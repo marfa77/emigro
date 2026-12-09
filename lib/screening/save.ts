@@ -4,6 +4,7 @@ import { publicSiteUrl } from "@/lib/site-url";
 import { sendOwnerTelegramDm, sendOwnerTelegramHtmlWithButtons } from "@/lib/telegram";
 import { looksLikeTelegramPublicContact } from "@/lib/telegram/public-url";
 import { SCREENING_FIELDS, SCREENING_SCHEMA_VERSION, type ScreeningAnswers } from "@/lib/screening/questions";
+import { formatVerdictForOwner, type ScreeningVerdict } from "@/lib/screening/onboarding-verdict";
 
 export type ScreeningChannel = "web" | "bot";
 
@@ -15,6 +16,10 @@ export type SaveScreeningInput = {
   consentVersion: string;
   /** Present when the request came through @emigro_chat_bot — lets Emigro message the person back. */
   telegram?: { userId: number; chatId: number; username?: string };
+  /** Conversational onboarding extras + transcript (bot agent flow). */
+  onboarding?: Record<string, unknown>;
+  /** Owner-only screening hint from vetted rules table; stored in lead_packet. */
+  screeningVerdict?: ScreeningVerdict;
 };
 
 export type SaveScreeningResult = { id: string | null; error?: string };
@@ -67,6 +72,8 @@ export async function saveScreeningLead(input: SaveScreeningInput): Promise<Save
           ref: ref || null,
           answers: { ...answers, contact },
           telegram: telegram ? { user_id: telegram.userId, chat_id: telegram.chatId, username: telegram.username ?? null } : null,
+          ...(input.onboarding ? { onboarding: input.onboarding } : {}),
+          ...(input.screeningVerdict ? { screening_verdict: input.screeningVerdict } : {}),
         },
         consent_at: new Date().toISOString(),
         consent_version: input.consentVersion,
@@ -99,6 +106,12 @@ export async function saveScreeningLead(input: SaveScreeningInput): Promise<Save
       ? `${publicSiteUrl()}/admin/screening#${leadId}`
       : `⚠ Не сохранилось в базе: ${escapeHtml(storageError)}`,
     telegram && leadId ? "Кнопки ниже отправят человеку статус в бот." : "",
+    input.screeningVerdict
+      ? formatVerdictForOwner(input.screeningVerdict)
+          .split("\n")
+          .map((line) => escapeHtml(line).replace(/&lt;b&gt;/g, "<b>").replace(/&lt;\/b&gt;/g, "</b>"))
+          .join("\n")
+      : "",
   ]
     .filter(Boolean)
     .join("\n");
