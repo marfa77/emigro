@@ -2,9 +2,12 @@
  * Pure onboarding flow logic (Telegram-agnostic). Covered by scripts/test-onboarding-agent-flow.ts.
  */
 import type { OnboardingFieldDef } from "@/lib/screening/onboarding-fields";
-import { ONBOARDING_FIELD_ORDER } from "@/lib/screening/onboarding-fields";
+import {
+  ONBOARDING_FIELD_ORDER,
+  ORIGIN_PRESET_MAP,
+} from "@/lib/screening/onboarding-fields";
 
-export const ONBOARDING_FLOW_VERSION = "2026-12-09";
+export const ONBOARDING_FLOW_VERSION = "2026-12-10";
 
 export type TranscriptLine = { role: "bot" | "user"; text: string };
 
@@ -14,7 +17,6 @@ export type OnboardingState = {
   onboarding: Record<string, string>;
   transcript: TranscriptLine[];
   phase: "collecting" | "consent";
-  /** Field id waiting for free-text (buttons disabled). */
   awaitingTextFor?: string;
   source?: string;
   reminded?: boolean;
@@ -31,41 +33,96 @@ function isFamilyReunificationGoal(answers: Record<string, string>): boolean {
   return g.includes("воссоедин") || g.includes("семь");
 }
 
-function hadRefusals(answers: Record<string, string>): boolean {
-  return answers.refusals === "Были";
+function usesOriginCustomPath(state: OnboardingState): boolean {
+  return state.onboarding.origin_preset === "Другое";
 }
 
-/** Ordered fields with skip rules — typically 6–9 visible questions. */
+function originCustomComplete(state: OnboardingState): boolean {
+  return Boolean(
+    state.answers.citizenship && state.answers.residence_country && state.answers.residence_status,
+  );
+}
+
+export function fieldIsComplete(fieldId: string, state: OnboardingState): boolean {
+  const field = ONBOARDING_FIELD_ORDER.find((f) => f.id === fieldId);
+  if (!field) return false;
+  if (fieldId === "origin_preset") {
+    if (state.onboarding.origin_preset === "Другое") return originCustomComplete(state);
+    return Boolean(state.onboarding.origin_preset && ORIGIN_PRESET_MAP[state.onboarding.origin_preset]);
+  }
+  if (fieldId === "citizenship" || fieldId === "residence_country" || fieldId === "residence_status") {
+    if (!usesOriginCustomPath(state)) return true;
+  }
+  if (shouldSkipField(fieldId, state.answers)) return true;
+  return Boolean(state.answers[fieldId] ?? state.onboarding[fieldId]);
+}
+
+/** Field ids the user will actually answer for this in-progress case (honest progress bar). */
+export function visibleFieldIds(state: OnboardingState): string[] {
+  const { answers } = state;
+  const ids: string[] = ["origin_preset"];
+  if (usesOriginCustomPath(state)) {
+    ids.push("citizenship", "residence_country", "residence_status");
+  }
+  ids.push("destination", "goal", "timeline");
+  if (answers.goal) {
+    if (isFamilyReunificationGoal(answers)) ids.push("family_sponsor");
+    else ids.push("household");
+  }
+  ids.push("income_source", "income_monthly", "refusals", "final_notes");
+  return ids.filter((id) => !shouldSkipField(id, answers));
+}
+
 export function plannedFieldOrder(): OnboardingFieldDef[] {
   return ONBOARDING_FIELD_ORDER;
 }
 
 export function shouldSkipField(fieldId: string, answers: Record<string, string>): boolean {
-  if (fieldId === "family_in_destination" || fieldId === "family_member_status") {
-    return !isFamilyReunificationGoal(answers);
+  if (fieldId === "citizenship" || fieldId === "residence_country" || fieldId === "residence_status") {
+    return false;
   }
-  if (fieldId === "refusals_details") return !hadRefusals(answers);
+  if (fieldId === "household") return isFamilyReunificationGoal(answers);
+  if (fieldId === "family_sponsor") return !isFamilyReunificationGoal(answers);
   return false;
 }
 
+function shouldSkipInState(fieldId: string, state: OnboardingState): boolean {
+  if (fieldId === "citizenship" || fieldId === "residence_country" || fieldId === "residence_status") {
+    if (!usesOriginCustomPath(state)) return true;
+    return false;
+  }
+  return shouldSkipField(fieldId, state.answers);
+}
+
+export function questionForField(field: OnboardingFieldDef, state: OnboardingState): string {
+  if (field.id === "family_sponsor") {
+    const dest = state.answers.destination?.trim() || "стране назначения";
+    return `Кто из близких уже в ${dest} и на каком статусе?`;
+  }
+  if (field.id === "final_notes") {
+    if (state.answers.refusals === "Были") {
+      return "Последний шаг: кратко — где и когда был отказ; какие документы уже есть; чем помочь в первую очередь.";
+    }
+    return "Последний шаг: какие документы уже есть и чем помочь в первую очередь (документы, подача, где застряли).";
+  }
+  return field.question;
+}
+
 export function nextField(state: OnboardingState): OnboardingFieldDef | null {
-  const order = plannedFieldOrder();
-  for (const field of order) {
-    if (state.answers[field.id] || state.onboarding[field.id]) continue;
-    if (shouldSkipField(field.id, state.answers)) continue;
-    return field;
+  const plan = visibleFieldIds(state);
+  for (const id of plan) {
+    if (shouldSkipInState(id, state)) continue;
+    if (fieldIsComplete(id, state)) continue;
+    return ONBOARDING_FIELD_ORDER.find((f) => f.id === id) ?? null;
   }
   return null;
 }
 
 export function progressLabel(state: OnboardingState): string {
-  const order = plannedFieldOrder();
-  const total = order.filter((f) => !shouldSkipField(f.id, state.answers)).length;
-  const done = order.filter(
-    (f) => !shouldSkipField(f.id, state.answers) && (state.answers[f.id] || state.onboarding[f.id]),
-  ).length;
-  const current = Math.min(done + 1, total);
-  return `${current}/${total}`;
+  const plan = visibleFieldIds(state);
+  const done = plan.filter((id) => fieldIsComplete(id, state)).length;
+  const current = Math.min(done + 1, plan.length);
+  return `${current}/${plan.length}`;
 }
 
 export function createInitialState(opts?: { source?: string; prefill?: Record<string, string> }): OnboardingState {
@@ -86,6 +143,20 @@ export function recordBotMessage(state: OnboardingState, text: string): Onboardi
 
 export function recordUserMessage(state: OnboardingState, text: string): OnboardingState {
   return { ...state, transcript: [...state.transcript, { role: "user", text }] };
+}
+
+export function applyOriginPreset(state: OnboardingState, label: string): OnboardingState {
+  const next = {
+    ...state,
+    awaitingTextFor: undefined as string | undefined,
+    stepIndex: state.stepIndex + 1,
+    onboarding: { ...state.onboarding, origin_preset: label },
+  };
+  const mapped = ORIGIN_PRESET_MAP[label];
+  if (mapped) {
+    next.answers = { ...state.answers, ...mapped };
+  }
+  return next;
 }
 
 export function applyFieldAnswer(
@@ -120,44 +191,60 @@ export function startOutcome(state: OnboardingState): OnboardingFieldOutcome {
 
 export function buildConsentLines(state: OnboardingState): string[] {
   const lines: string[] = [];
-  const order = plannedFieldOrder();
-  for (const field of order) {
-    const v = state.answers[field.id] ?? state.onboarding[field.id];
+  for (const id of visibleFieldIds(state)) {
+    const field = ONBOARDING_FIELD_ORDER.find((f) => f.id === id);
+    if (!field) continue;
+    let v = state.answers[field.id] ?? state.onboarding[field.id];
+    if (id === "origin_preset" && state.onboarding.origin_preset && ORIGIN_PRESET_MAP[state.onboarding.origin_preset]) {
+      v = state.onboarding.origin_preset;
+    }
     if (!v) continue;
-    if (shouldSkipField(field.id, state.answers)) continue;
     lines.push(`• ${field.label}: ${v}`);
   }
   return lines;
 }
 
-/** Map onboarding help_type → screening consultation field. */
 export function buildFinalScreeningAnswers(
   state: OnboardingState,
   contactFields: { name: string; contact: string },
 ): Record<string, string> {
-  const help = state.onboarding.help_type ?? state.answers.consultation;
-  const consultation =
-    help && help !== "Пока не знаю"
-      ? help.includes("специалист")
-        ? help
-        : "Подбор специалиста (юрист или агентство)"
-      : "Подбор специалиста (юрист или агентство)";
-
-  const main =
-    state.onboarding.main_blocker?.trim() ||
-    state.answers.main_question?.trim() ||
-    state.onboarding.documents_on_hand?.trim() ||
-    "Запрос через бот (онбординг-агент)";
+  const notes = state.onboarding.final_notes?.trim() ?? "";
+  const household =
+    state.answers.household ??
+    (isFamilyReunificationGoal(state.answers) ? "Только я" : state.answers.household ?? "");
 
   return {
     ...state.answers,
+    household,
     ...contactFields,
-    consultation,
-    main_question: main,
-    refusals_details: state.onboarding.refusals_details ?? state.answers.refusals_details ?? "",
+    consultation: "Подбор специалиста (юрист или агентство)",
+    main_question: notes || "Запрос через бот (онбординг-агент)",
+    refusals_details: state.answers.refusals === "Были" ? notes : "",
   };
 }
 
 export function stateForConsent(state: OnboardingState): OnboardingState {
   return { ...state, phase: "consent" };
+}
+
+/** Simulate button/text steps for regression tests (no Telegram). Returns field ids answered in order. */
+export function simulateFieldSteps(actions: Array<{ fieldId: string; value: string }>): {
+  state: OnboardingState;
+  fieldIds: string[];
+} {
+  let state = createInitialState();
+  const fieldIds: string[] = [];
+  for (const action of actions) {
+    const field = ONBOARDING_FIELD_ORDER.find((f) => f.id === action.fieldId);
+    if (!field) continue;
+    fieldIds.push(action.fieldId);
+    if (action.fieldId === "origin_preset") {
+      state = recordUserMessage(state, action.value);
+      state = applyOriginPreset(state, action.value);
+      continue;
+    }
+    state = recordUserMessage(state, action.value);
+    state = applyFieldAnswer(state, field, action.value);
+  }
+  return { state, fieldIds };
 }

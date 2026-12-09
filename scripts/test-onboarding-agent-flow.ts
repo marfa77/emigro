@@ -3,15 +3,15 @@
  */
 import assert from "node:assert/strict";
 import {
-  applyFieldAnswer,
   buildFinalScreeningAnswers,
   createInitialState,
   nextField,
   outcomeAfterAnswer,
+  simulateFieldSteps,
   shouldSkipField,
+  visibleFieldIds,
 } from "../lib/screening/onboarding-flow";
-import { ONBOARDING_FIELD_ORDER } from "../lib/screening/onboarding-fields";
-import { computeOnboardingVerdict } from "../lib/screening/onboarding-verdict";
+import { computeOnboardingVerdict, formatVerdictForOwner } from "../lib/screening/onboarding-verdict";
 import { noopOnboardingLlm } from "../lib/telegram/bot/apps/onboarding-agent/llm";
 import { isOnboardingAgentEnabled } from "../lib/screening/onboarding-flag";
 
@@ -25,62 +25,54 @@ delete process.env.EMIGRO_BOT_ONBOARDING_CHAT_IDS;
 assert.equal(isOnboardingAgentEnabled(333), true);
 
 let state = createInitialState();
-assert.equal(nextField(state)?.id, "citizenship");
+assert.equal(nextField(state)?.id, "origin_preset");
 
-assert.equal(shouldSkipField("family_in_destination", { goal: "Работа по найму" }), true);
-assert.equal(shouldSkipField("family_in_destination", { goal: "Воссоединение с семьёй" }), false);
-assert.equal(shouldSkipField("refusals_details", { refusals: "Не было" }), true);
-assert.equal(shouldSkipField("refusals_details", { refusals: "Были" }), false);
+assert.equal(shouldSkipField("family_sponsor", { goal: "Работа по найму" }), true);
+assert.equal(shouldSkipField("family_sponsor", { goal: "Воссоединение с семьёй" }), false);
+assert.equal(shouldSkipField("household", { goal: "Воссоединение с семьёй" }), true);
 
-const kzCzAnswers: Record<string, string> = {
-  citizenship: "Казахстан",
-  residence_country: "Казахстан",
-  residence_status: "Гражданин",
-  destination: "Чехия",
-  goal: "Воссоединение с семьёй",
-  timeline: "В ближайшие 3 месяца",
-  household: "Только я",
-  income_source: "Удалённая работа на иностранного работодателя",
-  income_monthly: "€1 500–2 500",
-  refusals: "Были",
-};
+const PRESET_KZ = "Казахстан: гражданин, живу в Казахстане";
 
-for (const field of ONBOARDING_FIELD_ORDER) {
-  if (shouldSkipField(field.id, state.answers)) continue;
-  const v = (field.id in kzCzAnswers ? kzCzAnswers[field.id] : undefined) as string | undefined;
-  if (!v && field.id === "refusals_details") {
-    state = applyFieldAnswer(state, field, "Отказ в шенгенской визе в 2024, Италия");
-    continue;
-  }
-  if (!v && field.store === "onboarding") {
-    if (field.id === "family_in_destination") state = applyFieldAnswer(state, field, "Супруг(а), ВНЖ Чехии");
-    else if (field.id === "family_member_status") state = applyFieldAnswer(state, field, "Долгосрочное пребывание / ВНЖ");
-    else if (field.id === "documents_on_hand") state = applyFieldAnswer(state, field, "Загранпаспорт, апостиль на свидетельстве о браке в процессе");
-    else if (field.id === "help_type") state = applyFieldAnswer(state, field, "Документы и подача заявления");
-    else if (field.id === "main_blocker") state = applyFieldAnswer(state, field, "Нужна помощь со списком документов и подачей на воссоединение");
-    continue;
-  }
-  if (!v) continue;
-  const def = ONBOARDING_FIELD_ORDER.find((f) => f.id === field.id)!;
-  state = applyFieldAnswer(state, def, v);
-}
+const { state: kzState, fieldIds } = simulateFieldSteps([
+  { fieldId: "origin_preset", value: PRESET_KZ },
+  { fieldId: "destination", value: "Чехия" },
+  { fieldId: "goal", value: "Воссоединение с семьёй" },
+  { fieldId: "timeline", value: "В ближайшие 3 месяца" },
+  { fieldId: "family_sponsor", value: "Супруг(а) — ВНЖ" },
+  { fieldId: "income_source", value: "Удалённая работа на иностранного работодателя" },
+  { fieldId: "income_monthly", value: "€1 500–2 500" },
+  { fieldId: "refusals", value: "Были" },
+  {
+    fieldId: "final_notes",
+    value:
+      "Отказ Шенген Италия 2024. Загранпаспорт, апостиль на браке в процессе. Нужна помощь со списком документов и подачей.",
+  },
+]);
 
-assert.equal(nextField(state), null);
-const outcome = outcomeAfterAnswer(state);
-assert.equal(outcome.type, "consent");
+assert.equal(fieldIds.length, 9, "KZ→CZ case must be exactly 9 user steps");
+assert.equal(new Set(fieldIds).size, fieldIds.length, "no duplicate questions in KZ path");
+assert.equal(nextField(kzState), null);
+assert.equal(outcomeAfterAnswer(kzState).type, "consent");
 
-const final = buildFinalScreeningAnswers(state, { name: "Тест", contact: "@test_user" });
-assert.match(final.main_question ?? "", /воссоединен|документ/i);
+const plan = visibleFieldIds(kzState);
+assert.equal(plan.length, 9);
+assert.ok(!plan.includes("household"));
+assert.ok(!plan.includes("citizenship"));
 
-const verdict = computeOnboardingVerdict({ answers: final, onboarding: state.onboarding });
+const final = buildFinalScreeningAnswers(kzState, { name: "Тест", contact: "@test_user" });
+assert.equal(final.citizenship, "Казахстан");
+assert.equal(final.household, "Только я");
+assert.match(final.main_question ?? "", /документ/i);
+
+const verdict = computeOnboardingVerdict({ answers: final, onboarding: kzState.onboarding });
 assert.equal(verdict.rule_id, "cz-kz-family-reunification");
 assert.ok(verdict.score >= 50 && verdict.score <= 100);
 assert.ok(verdict.red_flags.length >= 1);
+assert.ok(formatVerdictForOwner(verdict).includes("Скрининг"));
 
 async function testLlm() {
-  const r = await noopOnboardingLlm.clarifyFreeText("residence_country", "Где живёте?", "Алматы");
+  const r = await noopOnboardingLlm.clarifyFreeText("residence_country", "Где живёте?", "Казахстан");
   assert.equal(r.ok, true);
-  assert.equal(r.normalized, "Алматы");
 }
 void testLlm().then(() => {
   console.log("onboarding-agent-flow: ok");

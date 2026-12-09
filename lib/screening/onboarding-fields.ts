@@ -5,7 +5,6 @@ export type OnboardingFieldDef = {
   label: string;
   question: string;
   store: "answers" | "onboarding";
-  /** When set, show inline buttons; otherwise free text. */
   options?: readonly string[];
   otherLabel?: string;
 };
@@ -21,34 +20,77 @@ export const ONBOARDING_DESTINATIONS = [
   "ОАЭ",
 ] as const;
 
-export const ONBOARDING_CITIZENSHIPS = ["Россия", "Беларусь", "Украина", "Казахстан"] as const;
+/** One tap: citizenship + residence country + «гражданин» status. */
+export const ORIGIN_PRESET_OPTIONS = [
+  "Казахстан: гражданин, живу в Казахстане",
+  "Россия: гражданин, живу в России",
+  "Беларусь: гражданин, живу в Беларуси",
+  "Украина: гражданин, живу в Украине",
+  "Другое",
+] as const;
 
-export const HELP_TYPE_OPTIONS = [
-  "Документы и подача заявления",
-  "Подбор маршрута и специалиста",
-  "Проверить готовность кейса",
-  "Пока не знаю",
+export const ORIGIN_PRESET_MAP: Record<
+  string,
+  { citizenship: string; residence_country: string; residence_status: string }
+> = {
+  "Казахстан: гражданин, живу в Казахстане": {
+    citizenship: "Казахстан",
+    residence_country: "Казахстан",
+    residence_status: "Гражданин",
+  },
+  "Россия: гражданин, живу в России": {
+    citizenship: "Россия",
+    residence_country: "Россия",
+    residence_status: "Гражданин",
+  },
+  "Беларусь: гражданин, живу в Беларуси": {
+    citizenship: "Беларусь",
+    residence_country: "Беларусь",
+    residence_status: "Гражданин",
+  },
+  "Украина: гражданин, живу в Украине": {
+    citizenship: "Украина",
+    residence_country: "Украина",
+    residence_status: "Гражданин",
+  },
+};
+
+export const FAMILY_SPONSOR_OPTIONS = [
+  "Супруг(а) — ВНЖ",
+  "Супруг(а) — ПМЖ",
+  "Супруг(а) — гражданство",
+  "Супруг(а) — долгосрочная виза",
+  "Ребёнок или родитель — ВНЖ",
+  "Другое",
 ] as const;
 
 export const ONBOARDING_FIELD_ORDER: OnboardingFieldDef[] = [
   {
+    id: "origin_preset",
+    label: "Паспорт и где живёте",
+    question:
+      "Начнём с базового: где ваш паспорт и где вы сейчас живёте как гражданин? Выберите вариант или «Другое».",
+    store: "onboarding",
+    options: ORIGIN_PRESET_OPTIONS,
+  },
+  {
     id: "citizenship",
     label: "Гражданство",
-    question: "Подскажите, какое у вас гражданство? Если паспортов несколько — выберите основной для поездки.",
+    question: "Ваше гражданство (основной паспорт)?",
     store: "answers",
-    options: ONBOARDING_CITIZENSHIPS,
+    options: ["Россия", "Беларусь", "Украина", "Казахстан"],
     otherLabel: "Другое или несколько",
   },
   {
     id: "residence_country",
     label: "Страна проживания",
-    question: "В какой стране вы сейчас живёте?",
+    question: "В какой стране вы сейчас живёте? Достаточно названия страны, без города.",
     store: "answers",
   },
   {
     id: "residence_status",
     label: "Статус в стране",
-    question: "Какой у вас сейчас статус в этой стране?",
+    question: "Какой у вас статус в этой стране?",
     store: "answers",
     options: optionsOf("residence_status"),
   },
@@ -82,20 +124,16 @@ export const ONBOARDING_FIELD_ORDER: OnboardingFieldDef[] = [
     options: optionsOf("household"),
   },
   {
-    id: "family_in_destination",
+    id: "family_sponsor",
     label: "Родственник в стране назначения",
-    question: "Кто из близких уже в стране назначения и на каком статусе? Напишите коротко.",
+    question: "Кто из близких уже в стране назначения и на каком статусе?",
     store: "onboarding",
-  },
-  {
-    id: "family_member_status",
-    label: "Статус родственника",
-    question: "Уточните статус родственника (ВНЖ, гражданство, национальная виза и т.д.).",
-    store: "onboarding",
+    options: FAMILY_SPONSOR_OPTIONS,
+    otherLabel: "Другое — напишу текстом",
   },
   {
     id: "income_source",
-    label: "Доход",
+    label: "Источник дохода",
     question: "Откуда основной доход сейчас?",
     store: "answers",
     options: optionsOf("income_source"),
@@ -110,33 +148,15 @@ export const ONBOARDING_FIELD_ORDER: OnboardingFieldDef[] = [
   {
     id: "refusals",
     label: "Отказы",
-    question: "Были ли отказы в визах или ВНЖ?",
+    question: "Были отказы в визах или ВНЖ?",
     store: "answers",
     options: optionsOf("refusals"),
   },
   {
-    id: "refusals_details",
-    label: "Детали отказов",
-    question: "Кратко: где и когда был отказ и по какой причине, если знаете.",
-    store: "onboarding",
-  },
-  {
-    id: "documents_on_hand",
-    label: "Документы",
-    question: "Какие документы уже есть на руках (паспорт, справки, договор, апостиль и т.д.)?",
-    store: "onboarding",
-  },
-  {
-    id: "help_type",
-    label: "Нужна помощь",
-    question: "С чем важнее всего помочь на первом шаге?",
-    store: "onboarding",
-    options: HELP_TYPE_OPTIONS,
-  },
-  {
-    id: "main_blocker",
-    label: "Застряли",
-    question: "Что сейчас главный стоппер или вопрос — в двух предложениях?",
+    id: "final_notes",
+    label: "Документы и помощь",
+    question:
+      "Последний шаг: какие документы уже есть; если были отказы — кратко где и когда; чем помочь в первую очередь (документы, подача, где застряли).",
     store: "onboarding",
   },
 ];

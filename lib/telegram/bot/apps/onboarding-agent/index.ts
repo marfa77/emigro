@@ -13,7 +13,9 @@ import {
   buildConsentLines,
   buildFinalScreeningAnswers,
   createInitialState,
+  applyOriginPreset,
   outcomeAfterAnswer,
+  questionForField,
   recordBotMessage,
   recordUserMessage,
   startOutcome,
@@ -69,7 +71,7 @@ async function sendQuestion(
   progress: string,
   llm: OnboardingLlm,
 ): Promise<OnboardingState> {
-  const warm = await llm.warmQuestion(field.id, field.question, state.answers);
+  const warm = await llm.warmQuestion(field.id, questionForField(field, state), state.answers);
   const text = `${progress} · ${warm}`;
   const withBot = recordBotMessage(state, text);
   await persist(ctx, withBot, field.id);
@@ -112,7 +114,7 @@ async function submit(ctx: BotUserCtx, state: OnboardingState): Promise<void> {
     consentVersion: BOT_REQUEST_CONSENT_VERSION,
     telegram: { userId: ctx.userId, chatId: ctx.chatId, username: ctx.username },
     onboarding: {
-      flow_version: "2026-12-09",
+      flow_version: "2026-12-10",
       extras: state.onboarding,
       transcript: state.transcript,
     },
@@ -226,7 +228,17 @@ export async function continueOnboardingAgent(
     const value = field.options?.[Number(match[2])];
     if (!value) return;
     state = recordUserMessage(state, value);
-    state = applyFieldAnswer(state, field, value);
+    if (field.id === "origin_preset") {
+      state = applyOriginPreset(state, value);
+    } else if (value === "Другое" && (field.otherLabel || field.id === "family_sponsor")) {
+      state = applyFieldAnswer(state, field, value);
+      state = { ...state, awaitingTextFor: field.id };
+      await persist(ctx, state, field.id);
+      await sendStatsBotMessage(ctx.chatId, "Напишите коротко одним сообщением.", { parseMode: null });
+      return;
+    } else {
+      state = applyFieldAnswer(state, field, value);
+    }
     await advanceAfterAnswer(ctx, state, llm);
     return;
   }
