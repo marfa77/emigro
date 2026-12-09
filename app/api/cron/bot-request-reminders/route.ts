@@ -3,6 +3,7 @@ import { createAdminClient } from "@/lib/admin/supabase";
 import { sendStatsBotMessage } from "@/lib/telegram/admin-bot";
 import { inlineRows } from "@/lib/telegram/bot/markup";
 import { REQUEST_DB_APPS, REQUEST_TTL_MS } from "@/lib/telegram/bot/session";
+import { sendApprovedPartnerConsentAsks } from "@/lib/telegram/bot/partner-consent";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -47,5 +48,11 @@ export async function GET(request: Request) {
       })
       .eq("telegram_user_id", row.telegram_user_id);
   }
-  return NextResponse.json({ ok: true, candidates: data?.length ?? 0, reminded });
+  // One-shot partner-consent ask approved by Pavel (lead_packet.partner_consent_outreach.status = "approved").
+  const partnerConsent = await sendApprovedPartnerConsentAsks().catch((err) => ({
+    sent: 0,
+    failed: 0,
+    error: err instanceof Error ? err.message : "failed",
+  }));
+  return NextResponse.json({ ok: true, candidates: data?.length ?? 0, reminded, partnerConsent });
 }

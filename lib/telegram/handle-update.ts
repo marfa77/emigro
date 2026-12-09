@@ -2,6 +2,10 @@ import { tryHandleOwnerAgent } from "@/lib/telegram/bot/agent";
 import { tryHandleOwnerUpdate } from "@/lib/telegram/bot/owner";
 import { routeTelegramUpdate } from "@/lib/telegram/bot/router";
 import { getLiveSession } from "@/lib/telegram/bot/session";
+import {
+  handlePartnerConsentCallback,
+  isPartnerConsentCallback,
+} from "@/lib/telegram/bot/partner-consent";
 import type { TelegramMessage, TelegramUpdate } from "@/lib/telegram/bot/types";
 
 export type { TelegramMessage, TelegramUpdate };
@@ -20,6 +24,16 @@ export async function processTelegramMessage(message: TelegramMessage): Promise<
 }
 
 export async function processTelegramUpdate(update: TelegramUpdate): Promise<void> {
+  const cb = update.callback_query;
+  if (cb?.id && cb.data && isPartnerConsentCallback(cb.data)) {
+    await handlePartnerConsentCallback({
+      data: cb.data,
+      fromUserId: cb.from?.id != null ? Number(cb.from.id) : undefined,
+      callbackQueryId: cb.id,
+    });
+    return;
+  }
+
   if (await tryHandleOwnerUpdate(update)) return;
 
   const userId = telegramUserIdFromUpdate(update);
