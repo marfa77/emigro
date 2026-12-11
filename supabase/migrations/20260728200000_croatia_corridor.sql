@@ -131,7 +131,7 @@ INSERT INTO emigro_news_topics (
   'ru-speaking-to-croatia', 'active',
   ARRAY['Хорватия ВНЖ','Digital Nomad Хорватия','MUP digital nomad','релокация в Хорватию','русскоязычные'],
   ARRAY['Croatia digital nomad visa','Croatia temporary stay digital nomads','Croatia MUP digital nomad 2026','Хорватия digital nomad','Croatia nomad income threshold'],
-  '{"landing":"/ru/croatia","wizard":"/ru/croatia/wizard","guide":"/ru/guides/vnj-horvatiya-2026-digital-nomad"}'::jsonb,
+  '{"landing":"/ru/croatia","wizard":"/ru/croatia/wizard","guide":"/ru/croatia/digest"}'::jsonb,
   16
 )
 ON CONFLICT (key) DO UPDATE SET

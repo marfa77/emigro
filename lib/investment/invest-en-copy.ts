@@ -426,14 +426,14 @@ export const INVEST_EN_COUNTRY: Record<InvestCountrySlug, InvestEnCountryCopy> =
     ruGuidePath: "/ru/hungary/programs/hungary-guest-investor",
   },
   malta: {
-    title: "Malta MPRP 2026: requirements & fees",
+    title: "MPRP Malta 2026: Malta Permanent Residence Programme",
     description:
-      "Malta Permanent Residence Programme (MPRP): assets, property or lease, contribution — Residency Malta Agency. RU/BY currently not eligible.",
-    h1: "Malta Permanent Residence Programme (MPRP)",
+      "MPRP Malta (Malta Permanent Residence Programme): assets, property or lease, contribution and fees — Residency Malta Agency. Malta PR route; RU/BY currently not eligible.",
+    h1: "MPRP Malta — Malta Permanent Residence Programme",
     intro:
-      "MPRP grants Malta permanent residence after qualifying assets, housing, government contribution and fees (see residencymalta.gov.mt legal framework). It is not citizenship; Russian and Belarusian nationals are currently not eligible per Residency Malta.",
+      "The Malta Permanent Residence Programme (MPRP Malta) grants Malta PR (permanent residence) after qualifying assets, housing, government contribution and fees on residencymalta.gov.mt. Searches like «malta mprp», «mprp malta» and «malta pr» refer to this programme — not an EU passport; Russian and Belarusian nationals are currently not eligible per Residency Malta.",
     aiDescription:
-      "Malta MPRP 2026: €500K assets (€150K liquid), property from €375K or lease from €14K/yr, €60K admin fee, €37K contribution, €2K donation — Residency Malta legal framework; RU/BY not eligible; PR ≠ passport.",
+      "MPRP Malta 2026: Malta Permanent Residence Programme — €500K assets (€150K liquid), property from €375K or lease from €14K/yr, €60K admin fee, €37K contribution, €2K donation; RU/BY not eligible; Malta PR ≠ passport.",
     suits: [
       "You want EU permanent residence without a minimum stay.",
       "You can fund the full family package, not just the €500K asset test.",
@@ -452,13 +452,18 @@ export const INVEST_EN_COUNTRY: Record<InvestCountrySlug, InvestEnCountryCopy> =
     ],
     faq: [
       {
-        question: "What is Malta MPRP?",
+        question: "What is MPRP Malta?",
         answer:
-          "The Malta Permanent Residence Programme (MPRP) grants permanent residence after verified assets, qualifying property or lease, government contribution and fees published on residencymalta.gov.mt.",
+          "MPRP Malta is the Malta Permanent Residence Programme — legal permanent residence (Malta PR) after verified assets, qualifying property or lease, government contribution and fees on residencymalta.gov.mt.",
       },
       {
-        question: "Is the Malta golden visa open in 2026?",
-        answer: "MPRP is open to most nationalities, but not to Russian and Belarusian citizens at the moment.",
+        question: "MPRP Malta vs «Malta golden visa» or Malta PR?",
+        answer:
+          "Official name: Malta Permanent Residence Programme (MPRP). It is often searched as «malta mprp», «mprp malta» or «malta pr»; colloquial «golden visa» usually means the same residence-by-investment route, not EU citizenship.",
+      },
+      {
+        question: "Is the Malta golden visa / MPRP open in 2026?",
+        answer: "MPRP Malta is open to most nationalities, but not to Russian and Belarusian citizens at the moment.",
       },
       {
         question: "What is the minimum investment for MPRP?",

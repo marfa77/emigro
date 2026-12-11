@@ -49,6 +49,7 @@ import {
   verifiedDateToLastModified,
 } from "@/lib/seo/corridor-page-seo";
 import { pageUrl } from "@/lib/seo";
+import { getLongTailByProgramSlug } from "@/lib/seo/query-longtail";
 import { ISO2_TO_SEGMENT } from "@/lib/corridor/paths";
 import { createServerClient } from "@/lib/supabase/server";
 import { InlineHelpForm } from "@/components/assist/InlineHelpForm";
@@ -182,6 +183,9 @@ function programSummaryRu(program: ProgramDetail): string {
   if (program.slug === "austria-rwr-card") {
     return "RWR Card для квалифицированных специалистов с работой и порогом зарплаты по категории RWR.";
   }
+  if (program.slug === "denmark-work-permit") {
+    return "Denmark work permit: Pay Limit Scheme (DKK 552 000), Fast-track scheme, Supplementary Pay Limit и Positive List в SIRI — только оффер датского работодателя, не удалёнка на иностранную компанию.";
+  }
   return program.summary_ru;
 }
 
@@ -237,6 +241,8 @@ export default async function CountryProgramPage({
   const url = pageUrl(path);
   const faq = buildProgramFaq(program, topic);
   const quickAnswer = buildProgramQuickAnswer(program, topic);
+  const longTail = getLongTailByProgramSlug(program.slug);
+  const pageH1 = longTail?.pageH1 ?? program.title_ru;
   const incomeRequirement = findRequirement(program, /доход|зарплат|income|salary|средств|сбереж/i);
   const documentRequirement = findRequirement(program, /документ|справк|договор|контракт|анкета|страхов/i);
   const fundsCost = findCost(program, /средств|баланс|депозит|доход|сбереж/i);
@@ -290,7 +296,7 @@ export default async function CountryProgramPage({
               </span>
             )}
           </div>
-          <h1 className="mt-4 max-w-3xl text-3xl font-bold sm:text-4xl lg:text-5xl">{program.title_ru}</h1>
+          <h1 className="mt-4 max-w-3xl text-3xl font-bold sm:text-4xl lg:text-5xl">{pageH1}</h1>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-corridor-100">{programSummaryRu(program)}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a

@@ -71,6 +71,8 @@
 /ru/norway/digest
 /ru/finland/digest
 /ru/denmark/digest
+/ru/bulgaria/digest
+/ru/croatia/digest
 
 # === Wizard коридоров (10) ===
 /ru/portugal/wizard
