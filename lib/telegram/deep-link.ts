@@ -123,6 +123,34 @@ export function assistBotDeepLink(opts?: { country?: string; tier?: AssistPlanTi
   return startUrl(assistBotStartPayload(opts));
 }
 
+const PROGRAM_START_PREFIX = "prog_";
+
+/** ≤64 chars for Telegram /start — carries program slug from a program page (`program_<slug>` source). */
+export function programLeadBotStartPayload(programSlug: string): string {
+  const slug = programSlug.replace(/[^a-z0-9-]/gi, "").slice(0, 50).toLowerCase();
+  return `${PROGRAM_START_PREFIX}${slug}`;
+}
+
+export function parseProgramLeadStartPayload(payload: string): { programSlug: string } | null {
+  const clean = payload.trim().toLowerCase();
+  if (!clean.startsWith(PROGRAM_START_PREFIX)) return null;
+  const programSlug = clean.slice(PROGRAM_START_PREFIX.length);
+  if (!/^[a-z0-9-]{1,50}$/.test(programSlug)) return null;
+  return { programSlug };
+}
+
+/**
+ * Deep link for web lead CTAs: program pages use `prog_<slug>`; other sources fall back to assist partner + country.
+ */
+export function webLeadBotDeepLink(opts: { source?: string; countrySegment?: string } = {}): string {
+  const source = opts.source?.trim() ?? "";
+  if (source.startsWith("program_")) {
+    return startUrl(programLeadBotStartPayload(source.slice("program_".length)));
+  }
+  const country = opts.countrySegment?.replace(/[^a-z]/gi, "").toLowerCase();
+  return assistBotDeepLink({ country, tier: "partner-match" });
+}
+
 export function propertyBotStartPayload(dest?: "uae" | "thailand"): string {
   if (dest === "uae") return "property_uae";
   if (dest === "thailand") return "property_thailand";
@@ -198,6 +226,9 @@ export function parseBotStartPayload(payload: string): BotDeepLink | null {
 
   const assist = parseAssistPayload(clean);
   if (assist) return assist;
+
+  const program = parseProgramLeadStartPayload(raw);
+  if (program) return { app: "request", source: `program_${program.programSlug}` };
 
   return null;
 }

@@ -59,11 +59,12 @@ export async function saveScreeningLead(input: SaveScreeningInput): Promise<Save
         status: "new",
         name: answers.name || "Без имени",
         email: contact,
-        telegram: telegram?.username
-          ? `@${telegram.username}`
-          : looksLikeTelegramPublicContact(contact)
-            ? contact
-            : null,
+        telegram:
+          channel === "bot" && telegram?.username
+            ? `@${telegram.username}`
+            : channel === "bot" && looksLikeTelegramPublicContact(contact)
+              ? contact
+              : null,
         preferred_language: "ru",
         notes: answers.main_question ?? null,
         lead_packet: {

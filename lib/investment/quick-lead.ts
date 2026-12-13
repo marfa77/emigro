@@ -3,6 +3,7 @@ import {
   type InvestLocale,
   type InvestPageKey,
 } from "@/lib/investment/golden-visa-2026";
+import { validateLeadEmail } from "@/lib/leads/contact-validation";
 import type { InvestmentOutcome } from "@/lib/investment/registry";
 
 /** Short above-the-fold investment form (spec 2026-10-14). Shared by client and API. */
@@ -36,21 +37,13 @@ export type QuickOutcome = (typeof QUICK_OUTCOMES)[number];
 
 export const QUICK_PAGE_KEYS: readonly InvestPageKey[] = [...INVEST_COUNTRY_SLUGS, "hub", "compare"];
 
-const TELEGRAM_RE = /^@?[A-Za-z0-9_]{5,32}$/;
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-export function quickContactType(contact: string): "telegram" | "email" | null {
-  const value = contact.trim();
-  if (EMAIL_RE.test(value)) return "email";
-  if (TELEGRAM_RE.test(value)) return "telegram";
-  return null;
+export function quickContactType(contact: string): "email" | null {
+  return validateLeadEmail(contact).ok ? "email" : null;
 }
 
-/** Telegram handles are stored with a leading @ so they match the full profiler. */
 export function normalizeQuickContact(contact: string): string {
-  const value = contact.trim();
-  if (quickContactType(value) === "telegram" && !value.startsWith("@")) return `@${value}`;
-  return value;
+  const validated = validateLeadEmail(contact);
+  return validated.ok ? validated.email : contact.trim();
 }
 
 export function quickPassportGroup(passport: string): "ru_by" | "other" {
@@ -100,7 +93,7 @@ export type QuickLeadValidation =
         passportOther: string | null;
         outcome: QuickOutcome;
         contact: string;
-        contactType: "telegram" | "email";
+        contactType: "email";
       };
     }
   | { ok: false; error: string };

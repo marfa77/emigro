@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { trackServerEvent } from "@/lib/analytics/server";
 import { getCorridorBySlug } from "@/lib/corridor/queries";
+import { assertValidLeadEmail } from "@/lib/leads/contact-validation";
 import { formatLeadTelegramMessage } from "@/lib/leads/format-telegram";
 import { createServerClient } from "@/lib/supabase/server";
 import { sendOwnerTelegramDm } from "@/lib/telegram";
@@ -15,10 +16,15 @@ export async function POST(
   }
 
   const body = await request.json();
-  const { name, email, telegram, notes, passport_iso2, selected_program_slugs, session_id } = body;
+  const { name, email, notes, passport_iso2, selected_program_slugs, session_id } = body;
 
   if (!name || !email || !passport_iso2) {
     return NextResponse.json({ error: "name, email, passport_iso2 required" }, { status: 400 });
+  }
+
+  const emailCheck = assertValidLeadEmail(String(email));
+  if ("error" in emailCheck) {
+    return NextResponse.json({ error: emailCheck.error }, { status: 400 });
   }
 
   const supabase = createServerClient();
@@ -28,8 +34,8 @@ export async function POST(
       corridor_id: corridor.id,
       session_id: session_id ?? null,
       name,
-      email,
-      telegram: telegram ?? null,
+      email: emailCheck.email,
+      telegram: null,
       notes: notes ?? null,
       passport_iso2,
       selected_program_slugs: selected_program_slugs ?? [],
@@ -55,8 +61,8 @@ export async function POST(
     corridorTitle: corridor.title_ru,
     corridorSlug: params.slug,
     name,
-    email,
-    telegram: telegram ?? null,
+    email: emailCheck.email,
+    telegram: null,
     notes: notes ?? null,
     passportIso2: passport_iso2,
     programSlugs: selected_program_slugs ?? [],

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { trackServerEvent } from "@/lib/analytics/server";
 import { listGuides } from "@/lib/guides/load";
 import { isStoryGenre, isStoryRole, STORY_GENRE_LABELS, STORY_ROLE_LABELS } from "@/lib/stories/genres";
+import { assertValidLeadEmail } from "@/lib/leads/contact-validation";
 import { sendOwnerTelegramDm } from "@/lib/telegram";
 
 export const runtime = "nodejs";
@@ -109,6 +110,12 @@ export async function POST(request: Request) {
   if (!body.consent) {
     return NextResponse.json({ error: "consent required" }, { status: 400 });
   }
+
+  const emailCheck = assertValidLeadEmail(contact);
+  if ("error" in emailCheck) {
+    return NextResponse.json({ error: emailCheck.error }, { status: 400 });
+  }
+  const contactEmail = emailCheck.email;
   if (!knownGuideSlug(relatedGuideSlug)) {
     return NextResponse.json({ error: "Unknown guide slug" }, { status: 400 });
   }
@@ -117,7 +124,7 @@ export async function POST(request: Request) {
   }
 
   const ip = clientIp(request);
-  const throttleKey = `${ip}:${contact.toLowerCase()}`;
+  const throttleKey = `${ip}:${contactEmail.toLowerCase()}`;
   const now = Date.now();
   const last = recent.get(throttleKey) ?? 0;
   if (now - last < THROTTLE_MS) {
@@ -137,7 +144,7 @@ export async function POST(request: Request) {
     genre,
     body: storyBody,
     wouldDoDifferently,
-    contact,
+    contact: contactEmail,
     backlinkUrl,
     relatedGuideSlug,
     disagree,

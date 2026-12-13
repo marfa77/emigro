@@ -3,6 +3,9 @@
 import Link from "next/link";
 import { useState } from "react";
 import { trackEvent } from "@/lib/analytics/client";
+import { LeadEmailWithTelegramCta } from "@/components/leads/LeadEmailWithTelegramCta";
+import { leadEmailErrorMessage, validateLeadEmail } from "@/lib/leads/contact-validation";
+import { webLeadBotDeepLink } from "@/lib/telegram/deep-link";
 import { formField } from "@/lib/ui/mobile";
 
 interface LeadFormProps {
@@ -16,8 +19,8 @@ interface LeadFormProps {
 export function LeadForm({ corridorSlug, sessionId, programSlugs, defaultPassport, countryRu = "Португалии" }: LeadFormProps) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [telegram, setTelegram] = useState("");
   const [notes, setNotes] = useState("");
+  const [emailError, setEmailError] = useState<string | null>(null);
   const [selected, setSelected] = useState<string[]>(programSlugs.slice(0, 2));
   const [status, setStatus] = useState<"idle" | "loading" | "done" | "error">("idle");
   const [message, setMessage] = useState("");
@@ -25,6 +28,13 @@ export function LeadForm({ corridorSlug, sessionId, programSlugs, defaultPasspor
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setStatus("loading");
+    setEmailError(null);
+    const validated = validateLeadEmail(email);
+    if (!validated.ok) {
+      setEmailError(leadEmailErrorMessage(validated.code, "ru"));
+      setStatus("idle");
+      return;
+    }
     try {
       const res = await fetch(`/api/v1/corridors/${corridorSlug}/leads`, {
         method: "POST",
@@ -32,8 +42,7 @@ export function LeadForm({ corridorSlug, sessionId, programSlugs, defaultPasspor
         body: JSON.stringify({
           session_id: sessionId,
           name,
-          email,
-          telegram,
+          email: validated.email,
           notes,
           passport_iso2: defaultPassport ?? "RU",
           selected_program_slugs: selected,
@@ -78,19 +87,12 @@ export function LeadForm({ corridorSlug, sessionId, programSlugs, defaultPasspor
         onChange={(e) => setName(e.target.value)}
         className={formField}
       />
-      <input
-        required
-        type="email"
-        placeholder="Email"
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
-        className={formField}
-      />
-      <input
-        placeholder="Telegram (необязательно)"
-        value={telegram}
-        onChange={(e) => setTelegram(e.target.value)}
-        className={formField}
+      <LeadEmailWithTelegramCta
+        email={email}
+        onEmailChange={setEmail}
+        telegramHref={webLeadBotDeepLink({ source: `corridor_${corridorSlug}` })}
+        error={emailError}
+        inputClassName={formField}
       />
       <textarea
         placeholder="Комментарий"

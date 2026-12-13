@@ -3,7 +3,7 @@ import { trackServerEvent } from "@/lib/analytics/server";
 import { getCorridorBySlug } from "@/lib/corridor/queries";
 import { formatAssistLeadTelegramMessage } from "@/lib/leads/format-telegram";
 import { createAdminClient } from "@/lib/admin/supabase";
-import { looksLikeTelegramPublicContact } from "@/lib/telegram/public-url";
+import { assertValidLeadEmail } from "@/lib/leads/contact-validation";
 import { sendOwnerTelegramDm, sendOwnerTelegramHtmlWithButtons } from "@/lib/telegram";
 import { requestOwnerKeyboard } from "@/lib/screening/save";
 import { publicSiteUrl } from "@/lib/site-url";
@@ -50,6 +50,11 @@ export type SubmitAssistLeadResult = {
 };
 
 export async function submitAssistLead(input: SubmitAssistLeadInput): Promise<SubmitAssistLeadResult> {
+  const emailCheck = assertValidLeadEmail(input.contact);
+  if ("error" in emailCheck) {
+    throw new Error(emailCheck.error);
+  }
+
   const source = input.source || "emigro_assist";
   const planTier = input.planTier || "partner-match";
   const sessionId = input.sessionId && isValidWizardSessionId(input.sessionId) ? input.sessionId : null;
@@ -88,8 +93,8 @@ export async function submitAssistLead(input: SubmitAssistLeadInput): Promise<Su
         destination_iso2: input.destinationIso2 || null,
         session_id: sessionId,
         name: input.name,
-        email: input.contact,
-        telegram: looksLikeTelegramPublicContact(input.contact) ? input.contact : null,
+        email: emailCheck.email,
+        telegram: null,
         notes,
         passport_iso2: null,
         selected_program_slugs: [input.programRoute],
@@ -142,7 +147,7 @@ export async function submitAssistLead(input: SubmitAssistLeadInput): Promise<Su
           : PAYMENT_METHOD_LABELS[input.paymentMethod ?? ""] ?? input.paymentMethod,
       selectedProviders: providers,
       name: input.name,
-      contact: input.contact,
+      contact: emailCheck.email,
       message: input.message,
       resultsUrl: input.resultsPath ? `${publicSiteUrl()}${input.resultsPath}` : null,
     });

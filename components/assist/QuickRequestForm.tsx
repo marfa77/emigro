@@ -1,13 +1,18 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { trackEvent } from "@/lib/analytics/client";
-import { assistBotDeepLink } from "@/lib/telegram/deep-link";
+import { LeadEmailWithTelegramCta } from "@/components/leads/LeadEmailWithTelegramCta";
+import {
+  leadEmailErrorMessage,
+  validateLeadEmail,
+} from "@/lib/leads/contact-validation";
+import { webLeadBotDeepLink } from "@/lib/telegram/deep-link";
 import type { AssistCountryOption } from "@/components/assist/AssistLeadForm";
 
 type Props = {
-  /** Lead source tag stored with the request (e.g. "wizard_hub_results", "emigro_assist"). */
+  /** Lead source tag stored with the request (e.g. "wizard_hub_results", "program_foo"). */
   source: string;
   /** Fixed destination from context (wizard pick). When set, no country picker is shown. */
   countryLabel?: string;
@@ -24,7 +29,7 @@ type Props = {
   /**
    * Wizard results: the visitor already answered the quiz, so the form is only "describe your
    * situation" (required — it decides which partner gets the case), contact and consent. No name
-   * field, no Telegram detour.
+   * field — email path + Telegram CTA.
    */
   situationFirst?: boolean;
   /** Path of the wizard results page this form sits on — sent so the owner can open the case. */
@@ -35,8 +40,8 @@ const field =
   "w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-900 shadow-sm focus:border-corridor-500 focus:outline-none focus:ring-2 focus:ring-corridor-200";
 
 /**
- * The one way to reach Emigro from a results page or an Assist CTA: name + contact, the rest
- * comes from context. Owner gets the request in Telegram through /api/v1/assist/leads.
+ * The one way to reach Emigro from a results page or an Assist CTA: valid email (web) or
+ * @emigro_chat_bot /start (Telegram button). Owner gets the request through /api/v1/assist/leads.
  */
 export function QuickRequestForm({
   source,
@@ -57,11 +62,12 @@ export function QuickRequestForm({
     pickerOptions.find((option) => option.value === initialCountry) ?? undefined;
   const [country, setCountry] = useState(initialOption?.value ?? "");
   const [name, setName] = useState("");
-  const [contact, setContact] = useState("");
+  const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [consent, setConsent] = useState(false);
   const [status, setStatus] = useState<"idle" | "loading" | "done" | "error">("idle");
   const [error, setError] = useState("");
+  const [emailError, setEmailError] = useState<string | null>(null);
 
   useEffect(() => {
     // Arriving from another page with #assist…: re-align once layout settles (content above can shift).
@@ -75,10 +81,13 @@ export function QuickRequestForm({
   }, []);
 
   const selected = pickerOptions.find((option) => option.value === country);
+  const telegramHref = useMemo(
+    () => webLeadBotDeepLink({ source, countrySegment: countrySegment ?? selected?.value }),
+    [source, countrySegment, selected?.value]
+  );
   const [started, setStarted] = useState(false);
 
   function markStarted() {
-    // First interaction with the form: tells a drop-off before typing from one after it.
     if (started) return;
     setStarted(true);
     trackEvent("assist_form_start", { source });
@@ -88,6 +97,15 @@ export function QuickRequestForm({
     event.preventDefault();
     setStatus("loading");
     setError("");
+    setEmailError(null);
+
+    const validated = validateLeadEmail(email);
+    if (!validated.ok) {
+      setEmailError(leadEmailErrorMessage(validated.code, "ru"));
+      setStatus("idle");
+      return;
+    }
+
     const destination = countryLabel ?? selected?.label ?? "не указано";
     const note = [contextNote, message.trim()].filter(Boolean).join("\n\n");
     try {
@@ -102,7 +120,7 @@ export function QuickRequestForm({
           program_route: programRoute || "",
           plan_tier: "partner-match",
           name: name.trim() || "Без имени",
-          contact,
+          contact: validated.email,
           message: note,
           consent,
           session_id: sessionId || undefined,
@@ -125,7 +143,7 @@ export function QuickRequestForm({
     } catch (err) {
       const msg = err instanceof Error ? err.message : "Не удалось отправить заявку";
       trackEvent("lead_error", { source, message: msg });
-      setError(`${msg}. Напишите нам в Telegram — ответим там.`);
+      setError(`${msg}. Или откройте @emigro_chat_bot через кнопку выше.`);
       setStatus("error");
     }
   }
@@ -134,7 +152,18 @@ export function QuickRequestForm({
     return (
       <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900" role="status">
         <p className="font-semibold">Заявка отправлена.</p>
-        <p className="mt-1">Свяжемся с вами: {contact}.</p>
+        <p className="mt-1">Ответ придёт на {email.trim()}.</p>
+        <p className="mt-3">
+          <a
+            href={telegramHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-corridor-700 underline"
+          >
+            Открыть @emigro_chat_bot
+          </a>{" "}
+          — если удобнее продолжить в Telegram.
+        </p>
       </div>
     );
   }
@@ -171,17 +200,13 @@ export function QuickRequestForm({
               По этому описанию выберем специалиста, который ведёт именно такие случаи.
             </span>
           </label>
-          <label className="block text-sm font-medium text-slate-800">
-            Email или Telegram для связи
-            <input
-              required
-              value={contact}
-              onChange={(e) => setContact(e.target.value)}
-              placeholder="name@mail.com или @username"
-              autoComplete="email"
-              className={`mt-1 ${field}`}
-            />
-          </label>
+          <LeadEmailWithTelegramCta
+            email={email}
+            onEmailChange={setEmail}
+            telegramHref={telegramHref}
+            error={emailError}
+            inputClassName={`mt-1 ${field}`}
+          />
         </>
       ) : (
         <>
@@ -190,18 +215,14 @@ export function QuickRequestForm({
               Имя
               <input required value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" className={`mt-1 ${field}`} />
             </label>
-            <label className="block text-sm font-medium text-slate-800">
-              Email или Telegram
-              <input
-                required
-                value={contact}
-                onChange={(e) => setContact(e.target.value)}
-                placeholder="name@mail.com или @username"
-                autoComplete="email"
-                className={`mt-1 ${field}`}
-              />
-            </label>
           </div>
+          <LeadEmailWithTelegramCta
+            email={email}
+            onEmailChange={setEmail}
+            telegramHref={telegramHref}
+            error={emailError}
+            inputClassName={`mt-1 ${field}`}
+          />
           <label className="block text-sm font-medium text-slate-800">
             Коротко о задаче <span className="font-normal text-slate-500">(необязательно)</span>
             <textarea
@@ -232,14 +253,6 @@ export function QuickRequestForm({
       >
         {status === "loading" ? "Отправляем…" : submitLabel}
       </button>
-      {situationFirst ? null : (
-      <p className="text-sm text-slate-600">
-        Удобнее в Telegram?{" "}
-        <a href={assistBotDeepLink()} target="_blank" rel="noopener noreferrer" className="font-medium text-corridor-700 underline">
-          Напишите @emigro_chat_bot
-        </a>
-      </p>
-      )}
     </form>
   );
 }

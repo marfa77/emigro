@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { SCREENING_FIELDS, cleanScreeningAnswers } from "@/lib/screening/questions";
+import { assertValidLeadEmail } from "@/lib/leads/contact-validation";
 import { saveScreeningLead } from "@/lib/screening/save";
 
 const SCREENING_CONSENT_VERSION = "screening-2026-11-10";
@@ -31,6 +32,12 @@ export async function POST(req: Request) {
       .join(", ");
     return NextResponse.json({ error: `Заполните поля: ${labels}`, missing }, { status: 400 });
   }
+
+  const emailCheck = assertValidLeadEmail(answers.contact ?? "");
+  if ("error" in emailCheck) {
+    return NextResponse.json({ error: emailCheck.error }, { status: 400 });
+  }
+  answers.contact = emailCheck.email;
 
   const ref = clean(body.ref, 80);
   const saved = await saveScreeningLead({
