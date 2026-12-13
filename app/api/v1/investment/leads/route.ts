@@ -12,6 +12,7 @@ import { signInvestmentResultToken, verifyInvestmentResultToken } from "@/lib/in
 import { trackServerEvent } from "@/lib/analytics/server";
 import { goldenVisaRow } from "@/lib/investment/golden-visa-2026";
 import { signInvestPdfUrl } from "@/lib/investment/pdf-link";
+import { assertValidLeadEmail } from "@/lib/leads/contact-validation";
 import {
   isQuickLeadSource,
   quickBudgetFloorEur,
@@ -177,14 +178,6 @@ function clientIp(request: Request): string {
   return request.headers.get("x-real-ip")?.trim() || "unknown";
 }
 
-function isValidContact(contact: string): boolean {
-  return (
-    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact) ||
-    /^https:\/\/t\.me\/[A-Za-z0-9_]{5,32}\/?$/.test(contact) ||
-    /^@[A-Za-z0-9_]{5,32}$/.test(contact) ||
-    /^\+?[0-9][0-9 ()-]{6,24}$/.test(contact)
-  );
-}
 
 function safeMatch(route: ReturnType<typeof qualifyInvestmentRoutes>[number]) {
   return {
@@ -275,7 +268,7 @@ export async function POST(request: Request) {
 
   const body = raw as InvestmentLeadBody;
   const name = strictString(body.name, 120);
-  const contact = strictString(body.contact, 200);
+  const contactRaw = strictString(body.contact, 200);
   const passportCitizenship = strictString(body.passport_citizenship, 100);
   const timeline = strictString(body.timeline, 32);
   const fundingReadiness = strictString(body.funding_readiness, 32);
@@ -299,7 +292,7 @@ export async function POST(request: Request) {
 
   if (
     !name ||
-    !contact ||
+    !contactRaw ||
     !passportCitizenship ||
     !timeline ||
     !fundingReadiness ||
@@ -351,9 +344,11 @@ export async function POST(request: Request) {
   ) {
     return NextResponse.json({ error: "Invalid investment lead payload" }, { status: 400 });
   }
-  if (!isValidContact(contact)) {
-    return NextResponse.json({ error: "Invalid contact" }, { status: 400 });
+  const emailCheck = assertValidLeadEmail(contactRaw);
+  if ("error" in emailCheck) {
+    return NextResponse.json({ error: emailCheck.error }, { status: 400 });
   }
+  const contact = emailCheck.email;
 
   const evaluatedRoutes = qualifyInvestmentRoutes({
     budgetEur,
@@ -451,7 +446,7 @@ export async function POST(request: Request) {
     session_id: sessionId,
     name,
     email: contact,
-    telegram: contact.startsWith("@") || contact.startsWith("https://t.me/") ? contact : null,
+    telegram: null,
     passport_iso2: normalizeInvestmentPassport(passportCitizenship),
     preferred_language: body.locale === "en" ? "en" : "ru",
     selected_program_slugs: selectedProgram ? [selectedProgram] : [],
@@ -652,7 +647,7 @@ async function handleQuickLead(request: Request, raw: Record<string, unknown>) {
       session_id: uuidOrNull(raw.session_id),
       name: "—",
       email: lead.contact,
-      telegram: lead.contactType === "telegram" ? lead.contact : null,
+      telegram: null,
       passport_iso2: passportIso2 ?? null,
       preferred_language: lead.locale,
       selected_program_slugs: [],

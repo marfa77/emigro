@@ -23,6 +23,8 @@ import {
   type QuickOutcome,
   type QuickPassport,
 } from "@/lib/investment/quick-lead";
+import { LeadEmailWithTelegramCta } from "@/components/leads/LeadEmailWithTelegramCta";
+import { leadEmailErrorMessage, validateLeadEmail, type LeadEmailLocale } from "@/lib/leads/contact-validation";
 import { investBotDeepLink } from "@/lib/telegram/deep-link";
 import { formField, formFieldWhite } from "@/lib/ui/mobile";
 
@@ -58,9 +60,8 @@ const COPY = {
       tax: "Налоговая оптимизация",
       business: "Бизнес / компания",
     } satisfies Record<QuickOutcome, string>,
-    contact: "Telegram или e-mail",
-    contactPlaceholder: "@username или name@email.com",
-    contactError: "Укажите @username в Telegram или e-mail",
+    contact: "Email для ответа",
+    contactError: "Укажите настоящий email или откройте @emigro_chat_bot через кнопку ниже",
     consentBefore: "Согласен(на) на обработку данных по ",
     consentLink: "Политике конфиденциальности",
     consentError: "Отметьте согласие на обработку данных",
@@ -112,9 +113,8 @@ const COPY = {
       tax: "Tax residency",
       business: "Business / company",
     } satisfies Record<QuickOutcome, string>,
-    contact: "Telegram or email",
-    contactPlaceholder: "@username or name@email.com",
-    contactError: "Enter a Telegram @username or an email",
+    contact: "Email for our reply",
+    contactError: "Enter a real email or open @emigro_chat_bot via the button below",
     consentBefore: "I agree to data processing under the ",
     consentLink: "Privacy Policy",
     consentError: "Please accept the data-processing consent",
@@ -165,6 +165,7 @@ export function InvestQuickLead({
   const [consent, setConsent] = useState(false);
   const [website, setWebsite] = useState("");
   const [fieldError, setFieldError] = useState<string | null>(null);
+  const [emailError, setEmailError] = useState<string | null>(null);
   const [status, setStatus] = useState<"idle" | "loading" | "error" | "done">("idle");
   const [pdfUrl, setPdfUrl] = useState<string | null>(null);
   const [prefill, setPrefill] = useState<InvestPrefill | null>(null);
@@ -198,11 +199,13 @@ export function InvestQuickLead({
       setFieldError(t.missing);
       return;
     }
-    const contactType = quickContactType(contact);
-    if (!contactType) {
-      setFieldError(t.contactError);
+    setEmailError(null);
+    const validated = validateLeadEmail(contact);
+    if (!validated.ok) {
+      setEmailError(leadEmailErrorMessage(validated.code, locale as LeadEmailLocale));
       return;
     }
+    const contactType = quickContactType(validated.email);
     if (!consent) {
       setFieldError(t.consentError);
       return;
@@ -229,7 +232,7 @@ export function InvestQuickLead({
       passport_citizenship: passport,
       ...(passport === "Other" ? { passport_other: passportOther.trim() } : {}),
       outcome,
-      contact: contact.trim(),
+      contact: validated.email,
       consent: true,
       preferred_country: pageKey === "hub" || pageKey === "compare" ? "any" : pageKey,
       session_id: getSessionId(),
@@ -271,7 +274,7 @@ export function InvestQuickLead({
         budgetEur: quickBudgetFloorEur(budget),
         passport: quickPassportLabel(passport, passportOther, locale),
         outcome: quickOutcomeToProfiler(outcome),
-        contact: contact.trim(),
+        contact: validated.email,
         preferredCountry: pageKey === "hub" || pageKey === "compare" ? "any" : pageKey,
       };
       try {
@@ -455,18 +458,15 @@ export function InvestQuickLead({
               </div>
             </fieldset>
 
-            <label className="block text-sm font-medium text-slate-800">
-              {t.contact}
-              <input
-                name="contact"
-                required
-                autoComplete="email"
-                value={contact}
-                onChange={(e) => setContact(e.target.value)}
-                placeholder={t.contactPlaceholder}
-                className={`mt-1.5 ${formField}`}
-              />
-            </label>
+            <LeadEmailWithTelegramCta
+              email={contact}
+              onEmailChange={setContact}
+              telegramHref={tgHref}
+              locale={locale}
+              label={t.contact}
+              error={emailError}
+              inputClassName={`mt-1.5 ${formField}`}
+            />
 
             <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
               <label>

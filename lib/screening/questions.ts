@@ -21,8 +21,7 @@ export const SCREENING_SECTIONS: readonly ScreeningSection[] = [
     title: "Контакты",
     fields: [
       { id: "name", label: "Имя", type: "text", required: true },
-      { id: "contact", label: "Email или Telegram", type: "text", required: true, placeholder: "name@mail.com или @username" },
-      { id: "phone", label: "Телефон или WhatsApp", type: "text" },
+      { id: "contact", label: "Email для ответа", type: "text", required: true, placeholder: "name@mail.com" },
     ],
   },
   {

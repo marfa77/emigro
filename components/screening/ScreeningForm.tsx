@@ -3,7 +3,10 @@
 import { useState } from "react";
 import Link from "next/link";
 import { trackEvent } from "@/lib/analytics/client";
+import { LeadEmailWithTelegramCta } from "@/components/leads/LeadEmailWithTelegramCta";
+import { leadEmailErrorMessage, validateLeadEmail } from "@/lib/leads/contact-validation";
 import { SCREENING_SECTIONS, type ScreeningField } from "@/lib/screening/questions";
+import { webLeadBotDeepLink } from "@/lib/telegram/deep-link";
 
 const field =
   "mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-900 shadow-sm focus:border-corridor-500 focus:outline-none focus:ring-2 focus:ring-corridor-200";
@@ -14,6 +17,7 @@ export function ScreeningForm({ refTag }: { refTag?: string }) {
   const [website, setWebsite] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "done" | "error">("idle");
   const [error, setError] = useState("");
+  const [emailError, setEmailError] = useState<string | null>(null);
 
   const set = (id: string, value: string) => setAnswers((prev) => ({ ...prev, [id]: value }));
 
@@ -21,11 +25,23 @@ export function ScreeningForm({ refTag }: { refTag?: string }) {
     event.preventDefault();
     setStatus("loading");
     setError("");
+    setEmailError(null);
+    const validated = validateLeadEmail(answers.contact ?? "");
+    if (!validated.ok) {
+      setEmailError(leadEmailErrorMessage(validated.code, "ru"));
+      setStatus("idle");
+      return;
+    }
     try {
       const res = await fetch("/api/v1/screening", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ answers, consent, ref: refTag ?? "", website }),
+        body: JSON.stringify({
+          answers: { ...answers, contact: validated.email },
+          consent,
+          ref: refTag ?? "",
+          website,
+        }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || "Не удалось отправить анкету");
@@ -55,9 +71,22 @@ export function ScreeningForm({ refTag }: { refTag?: string }) {
             {index + 1}. {section.title}
           </legend>
           <div className="mt-2 grid gap-4 sm:grid-cols-2">
-            {section.fields.map((f) => (
-              <Field key={f.id} f={f} value={answers[f.id] ?? ""} onChange={(v) => set(f.id, v)} />
-            ))}
+            {section.fields.map((f) => {
+              if (f.id === "contact") {
+                return (
+                  <div key={f.id} className="sm:col-span-2">
+                    <LeadEmailWithTelegramCta
+                      email={answers.contact ?? ""}
+                      onEmailChange={(value) => set("contact", value)}
+                      telegramHref={webLeadBotDeepLink({ source: refTag ? `screening_${refTag}` : "screening" })}
+                      error={emailError}
+                      inputClassName={field}
+                    />
+                  </div>
+                );
+              }
+              return <Field key={f.id} f={f} value={answers[f.id] ?? ""} onChange={(v) => set(f.id, v)} />;
+            })}
           </div>
         </fieldset>
       ))}

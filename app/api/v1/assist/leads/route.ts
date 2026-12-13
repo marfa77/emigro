@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { isValidWizardSessionId } from "@/lib/assist/session-id";
 import { getProviderById } from "@/lib/providers/registry";
+import { assertValidLeadEmail } from "@/lib/leads/contact-validation";
 import { submitAssistLead } from "@/lib/leads/submit-assist";
 
 type AssistLeadBody = {
@@ -83,22 +84,33 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "consent required" }, { status: 400 });
   }
 
-  const result = await submitAssistLead({
-    country,
-    corridorSlug: corridorSlug || undefined,
-    destinationIso2: destinationIso2 || undefined,
-    programRoute: programRoute || "не указано",
-    planTier: planTier || undefined,
-    paymentMethod: paymentMethod || undefined,
-    selectedProviders: providers,
-    name,
-    contact,
-    message: message || "(без описания)",
-    source: assistSource,
-    sessionId,
-    preferredLanguage,
-    resultsPath,
-  });
+  const emailCheck = assertValidLeadEmail(contact);
+  if ("error" in emailCheck) {
+    return NextResponse.json({ error: emailCheck.error }, { status: 400 });
+  }
+
+  let result;
+  try {
+    result = await submitAssistLead({
+      country,
+      corridorSlug: corridorSlug || undefined,
+      destinationIso2: destinationIso2 || undefined,
+      programRoute: programRoute || "не указано",
+      planTier: planTier || undefined,
+      paymentMethod: paymentMethod || undefined,
+      selectedProviders: providers,
+      name,
+      contact: emailCheck.email,
+      message: message || "(без описания)",
+      source: assistSource,
+      sessionId,
+      preferredLanguage,
+      resultsPath,
+    });
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : "lead submit failed";
+    return NextResponse.json({ error: msg }, { status: 400 });
+  }
 
   return NextResponse.json({ id: result.leadId, status: "new", stored: result.stored });
 }

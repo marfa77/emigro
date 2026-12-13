@@ -14,13 +14,16 @@ import {
   qualifyInvestmentRoutes,
 } from "@/lib/investment/registry";
 import { dubaiOfferVerdictUrl } from "@/lib/investment/uae-offer-verdict";
-import { goldenVisaRow, type InvestLocale } from "@/lib/investment/golden-visa-2026";
+import { goldenVisaRow, type InvestLocale, type InvestPageKey } from "@/lib/investment/golden-visa-2026";
 import {
   INVEST_PREFILL_EVENT,
   INVEST_PREFILL_KEY,
   type InvestPrefill,
 } from "@/lib/investment/quick-lead";
 import { PARTNER_LINK_REL } from "@/lib/partners/link";
+import { LeadEmailWithTelegramCta } from "@/components/leads/LeadEmailWithTelegramCta";
+import { leadEmailErrorMessage, validateLeadEmail, type LeadEmailLocale } from "@/lib/leads/contact-validation";
+import { investBotDeepLink } from "@/lib/telegram/deep-link";
 import { formField, formFieldWhite } from "@/lib/ui/mobile";
 
 type QualifierAsset = InvestmentAsset;
@@ -177,8 +180,7 @@ const T = {
     sofHint:
       "Зачем спрашиваем: банки и часть программ требуют документально подтвердить происхождение капитала до перевода средств.",
     name: "Имя",
-    contact: "Email или Telegram",
-    contactPlaceholder: "name@email.com или @username",
+    contact: "Email для ответа",
     consentA: "Я принимаю ",
     consentLink: "политику конфиденциальности",
     consentB:
@@ -292,8 +294,7 @@ const T = {
     ],
     sofHint: "Why we ask: banks and several programmes require documented source of funds before the transfer.",
     name: "Name",
-    contact: "Email or Telegram",
-    contactPlaceholder: "name@email.com or @username",
+    contact: "Email for our reply",
     consentA: "I accept the ",
     consentLink: "privacy policy",
     consentB:
@@ -333,6 +334,8 @@ export function InvestmentQualifier({
   const [preferredCountry, setPreferredCountry] = useState(defaultPreferredCountry);
   const [offerReceived, setOfferReceived] = useState("no");
   const [prefill, setPrefill] = useState<InvestPrefill | null>(null);
+  const [contactEmail, setContactEmail] = useState("");
+  const [emailError, setEmailError] = useState<string | null>(null);
   const [formKey, setFormKey] = useState(0);
   const isUae = preferredCountry === "uae";
 
@@ -340,6 +343,7 @@ export function InvestmentQualifier({
     function apply(next: InvestPrefill | null) {
       if (!next?.leadId) return;
       setPrefill(next);
+      if (next.contact) setContactEmail(next.contact);
       if (next.preferredCountry && next.preferredCountry !== "any") setPreferredCountry(next.preferredCountry);
       setFormKey((key) => key + 1);
     }
@@ -364,6 +368,14 @@ export function InvestmentQualifier({
     event.preventDefault();
     setStatus("loading");
     setNotice("");
+    setEmailError(null);
+
+    const validatedEmail = validateLeadEmail(contactEmail);
+    if (!validatedEmail.ok) {
+      setEmailError(leadEmailErrorMessage(validatedEmail.code, locale as LeadEmailLocale));
+      setStatus("idle");
+      return;
+    }
 
     const form = new FormData(event.currentTarget);
     const budgetEur = Number(form.get("budget_eur"));
@@ -383,7 +395,7 @@ export function InvestmentQualifier({
     const attr = captureAttribution();
     const payload: Record<string, unknown> = {
       name: String(form.get("name") ?? "").trim(),
-      contact: String(form.get("contact") ?? "").trim(),
+      contact: validatedEmail.email,
       budget_eur: budgetEur,
       passport_citizenship: passportCitizenship,
       asset,
@@ -816,23 +828,23 @@ export function InvestmentQualifier({
           <span className="mt-1 block text-xs font-normal text-slate-500">{t.sofHint}</span>
         </label>
 
-        <div className="grid gap-5 sm:grid-cols-2">
-          <label className="text-sm font-medium text-slate-800">
-            {t.name}
-            <input name="name" required autoComplete="name" className={`mt-2 ${formField}`} />
-          </label>
-          <label className="text-sm font-medium text-slate-800">
-            {t.contact}
-            <input
-              name="contact"
-              required
-              autoComplete="email"
-              defaultValue={prefill?.contact ?? undefined}
-              placeholder={t.contactPlaceholder}
-              className={`mt-2 ${formField}`}
-            />
-          </label>
-        </div>
+        <label className="text-sm font-medium text-slate-800">
+          {t.name}
+          <input name="name" required autoComplete="name" className={`mt-2 ${formField}`} />
+        </label>
+
+        <LeadEmailWithTelegramCta
+          email={contactEmail}
+          onEmailChange={setContactEmail}
+          telegramHref={investBotDeepLink(
+            preferredCountry !== "any" ? (preferredCountry as InvestPageKey) : "hub",
+            locale
+          )}
+          locale={locale}
+          label={t.contact}
+          error={emailError}
+          inputClassName={`mt-2 ${formField}`}
+        />
 
         <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
           <input name="website" tabIndex={-1} autoComplete="off" defaultValue="" />

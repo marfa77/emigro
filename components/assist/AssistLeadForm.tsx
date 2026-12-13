@@ -3,6 +3,13 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { trackEvent } from "@/lib/analytics/client";
+import { LeadEmailWithTelegramCta } from "@/components/leads/LeadEmailWithTelegramCta";
+import {
+  leadEmailErrorMessage,
+  type LeadEmailLocale,
+  validateLeadEmail,
+} from "@/lib/leads/contact-validation";
+import { webLeadBotDeepLink } from "@/lib/telegram/deep-link";
 import { formField, formFieldWhite } from "@/lib/ui/mobile";
 
 export type AssistCountryGroup = "europe" | "settle" | "transit";
@@ -267,7 +274,8 @@ export function AssistLeadForm({
   const [planTier, setPlanTier] = useState<AssistPlanTier>(defaultPlanTier === "partner-match" ? defaultPlanTier : "partner-match");
   const [paymentMethod, setPaymentMethod] = useState<AssistPaymentMethod>("paypal");
   const [name, setName] = useState("");
-  const [contact, setContact] = useState("");
+  const [email, setEmail] = useState("");
+  const [emailError, setEmailError] = useState<string | null>(null);
   const [message, setMessage] = useState("");
   const [consent, setConsent] = useState(false);
   const [status, setStatus] = useState<"idle" | "loading" | "done" | "error">("idle");
@@ -276,6 +284,8 @@ export function AssistLeadForm({
   const countryOption = countries.find((option) => option.value === country) ?? countries[0];
   const wizardSessionId = initialSessionId?.trim() ?? "";
   const corridorSlug = countryOption?.corridorSlug ?? "";
+  const emailLocale: LeadEmailLocale = isEs ? "es" : isFr ? "fr" : isEn ? "en" : "ru";
+  const telegramHref = webLeadBotDeepLink({ source: assistSource, countrySegment: country });
   const corridorProviders = useMemo(
     () =>
       corridorSlug
@@ -338,6 +348,14 @@ export function AssistLeadForm({
     e.preventDefault();
     setStatus("loading");
     setNotice("");
+    setEmailError(null);
+
+    const validated = validateLeadEmail(email);
+    if (!validated.ok) {
+      setEmailError(leadEmailErrorMessage(validated.code, emailLocale));
+      setStatus("idle");
+      return;
+    }
 
     try {
       const res = await fetch("/api/v1/assist/leads", {
@@ -353,7 +371,7 @@ export function AssistLeadForm({
           plan_tier: planTier,
           payment_method: planTier === "partner-match" ? undefined : paymentMethod,
           name,
-          contact,
+          contact: validated.email,
           message,
           consent,
           session_id: wizardSessionId || undefined,
@@ -577,39 +595,28 @@ export function AssistLeadForm({
         </fieldset>
       )}
 
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div>
-          <label className="text-sm font-medium text-slate-800" htmlFor="assist-name">
-            {isEn ? "Name" : isEs ? "Nombre" : isFr ? "Nom" : "Имя"}
-          </label>
-          <input
-            id="assist-name"
-            required
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            className={`mt-2 ${formField}`}
-          />
-        </div>
-        <div>
-          <label className="text-sm font-medium text-slate-800" htmlFor="assist-contact">
-            {isEn ? "Email or Telegram" : isEs ? "Email o Telegram" : isFr ? "Email ou Telegram" : "Email или Telegram"}
-          </label>
-          <input
-            id="assist-contact"
-            required
-            value={contact}
-            onChange={(e) => setContact(e.target.value)}
-            placeholder={
-              isEs
-                ? "name@email.com o @username"
-                : isFr
-                  ? "name@email.com ou @username"
-                  : "name@email.com или @username"
-            }
-            className={`mt-2 ${formField}`}
-          />
-        </div>
+      <div>
+        <label className="text-sm font-medium text-slate-800" htmlFor="assist-name">
+          {isEn ? "Name" : isEs ? "Nombre" : isFr ? "Nom" : "Имя"}
+        </label>
+        <input
+          id="assist-name"
+          required
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          className={`mt-2 ${formField}`}
+        />
       </div>
+
+      <LeadEmailWithTelegramCta
+        id="assist-email"
+        email={email}
+        onEmailChange={setEmail}
+        telegramHref={telegramHref}
+        locale={emailLocale}
+        error={emailError}
+        inputClassName={`mt-2 ${formField}`}
+      />
 
       <div>
         <label className="text-sm font-medium text-slate-800" htmlFor="assist-message">

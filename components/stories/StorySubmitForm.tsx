@@ -11,6 +11,9 @@ import {
 } from "@/lib/stories/genres";
 import { STORIES_INDEX_PATH } from "@/lib/stories/paths";
 import { STORY_GENRES, STORY_ROLES, type StoryGenre, type StoryRole } from "@/lib/stories/types";
+import { LeadEmailWithTelegramCta } from "@/components/leads/LeadEmailWithTelegramCta";
+import { leadEmailErrorMessage, validateLeadEmail } from "@/lib/leads/contact-validation";
+import { webLeadBotDeepLink } from "@/lib/telegram/deep-link";
 import { formFieldWhite } from "@/lib/ui/mobile";
 
 const COUNTRY_OPTIONS = [
@@ -51,11 +54,20 @@ export function StorySubmitForm({ initialGuideSlug = "", disagree = false }: Pro
   const [consent, setConsent] = useState(false);
   const [status, setStatus] = useState<"idle" | "loading" | "done" | "error">("idle");
   const [notice, setNotice] = useState("");
+  const [emailError, setEmailError] = useState<string | null>(null);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setStatus("loading");
     setNotice("");
+    setEmailError(null);
+
+    const validated = validateLeadEmail(contact);
+    if (!validated.ok) {
+      setEmailError(leadEmailErrorMessage(validated.code, "ru"));
+      setStatus("idle");
+      return;
+    }
 
     const resolvedCountry = country === "Другая" ? countryOther.trim() : country;
 
@@ -70,7 +82,7 @@ export function StorySubmitForm({ initialGuideSlug = "", disagree = false }: Pro
           genre,
           body: body.trim(),
           would_do_differently: wouldDoDifferently.trim(),
-          contact: contact.trim(),
+          contact: validated.email,
           backlink_url: wantBacklink ? backlinkUrl.trim() : "",
           related_guide_slug: relatedGuide.trim(),
           disagree,
@@ -241,19 +253,16 @@ export function StorySubmitForm({ initialGuideSlug = "", disagree = false }: Pro
       </div>
 
       <div>
-        <label htmlFor="story-contact" className="block text-sm font-medium text-slate-800">
-          Telegram или email
-        </label>
-        <input
+        <LeadEmailWithTelegramCta
           id="story-contact"
-          required
-          maxLength={120}
-          value={contact}
-          onChange={(e) => setContact(e.target.value)}
-          placeholder="@username или email — не публикуем"
-          className={`mt-1.5 ${formFieldWhite}`}
+          email={contact}
+          onEmailChange={setContact}
+          telegramHref={webLeadBotDeepLink({ source: "story_submit" })}
+          error={emailError}
+          inputClassName={`mt-1.5 ${formFieldWhite}`}
+          label="Email для связи с редакцией"
         />
-        <p className="mt-1 text-xs text-slate-500">Только для редакции: согласовать правки и публикацию.</p>
+        <p className="mt-1 text-xs text-slate-500">Не публикуем. Нужен, чтобы согласовать правки и ответить вам.</p>
       </div>
 
       <div>
