@@ -1,15 +1,15 @@
 ---
 slug: vnj-austria-2026
 title: "ВНЖ Австрия 2026: RWR Card, Blue Card — без digital nomad"
-seo_title: "ВНЖ Австрия 2026: RWR, семья, MA 35"
-seo_description: "Австрия 2026: нет DNV. RWR Other Key Workers €3 465/мес, Blue Card €55 678/год. Self-Employed Key Worker ≠ фриланс (€100k/макропольза). SVS, 45+, RWR Plus."
+seo_title: "ВНЖ Австрия 2026: RWR €3 465, без DNV"
+seo_description: "Австрия 2026 без DNV: RWR Other Key Workers €3 465/мес, Blue Card €55 678/год. Self-Employed ≠ фриланс (€100k). AMS/MA35 для RU/BY."
 excerpt: "Честный гайд: Австрия без digital nomad визы. RWR/Blue Card с оффером; самозанятость — только Key Worker/стартап с капиталом. Налоги SVS+PIT, не «открой ИП»."
 quick_answer: |-
   Отдельной digital nomad visa в Австрии нет. Жить и работать, в том числе удалённо на иностранного работодателя, без подходящего вида на жительство нельзя: туризм и шенген C работу запрещают.
 
-  Основные пути 2026: RWR Other Key Workers — оффер, AMS и от €3 465 брутто в месяц плюс баллы; EU Blue Card от €55 678 в год; отдельно shortage, выпускники и Very Highly Qualified. Self-Employed Key Worker — не «фриланс с ноутбуком»: нужен макроэкономический эффект (€100 000 капитала или рабочие места / know-how / регион). Start-up Founder: €30 000, доля от 50%, 50/85 баллов и инновация. Сначала RWR на 24 месяца, затем RWR Card Plus.
+  Основные пути 2026: RWR Other Key Workers — оффер, AMS и от €3 465 брутто в месяц плюс баллы ([migration.gv.at](https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/other-key-workers/)); EU Blue Card от €55 678 в год; отдельно shortage, выпускники и Very Highly Qualified. Self-Employed Key Worker — не «фриланс с ноутбуком»: нужен макроэкономический эффект (€100 000 капитала или рабочие места / know-how / регион). Start-up Founder: €30 000, доля от 50%, 50/85 баллов и инновация. Сначала RWR на 24 месяца, затем RWR Card Plus.
 
-  Соискателям 45+ при первом въезде часто смотрят зарплату или пенсию по той же логике, что в Германии. Подача из РФ — через третьи страны. ПМЖ около 5 лет, гражданство около 10 лет и B1.
+  Соискателям 45+ при первом въезде часто смотрят зарплату или пенсию по той же логике, что в Германии. Подача из РФ — через третьи страны. ПМЖ около 5 лет, гражданство около 10 лет и B1. Сравните в [/ru/austria/wizard](/ru/austria/wizard).
 corridor_slugs: [ru-speaking-to-austria]
 topic_keys: [austria, work, visa]
 tags: [Австрия, ВНЖ, Blue Card, RWR Card, 2026, AT, без digital nomad]
@@ -23,20 +23,20 @@ official_sources:
     label: migration.gv.at — Self-employed Key Workers
   - url: https://www.migration.gv.at/en/types-of-immigration/permanent-immigration-red-white-red-card/start-up-founders.html
     label: migration.gv.at — Start-up Founders
-  - url: https://www.migration.gv.at/en/types-of-residence/all-types-of-residence/eu-blue-card/
+  - url: https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/eubluecard/
     label: migration.gv.at — EU Blue Card
   - url: https://www.migration.gv.at/en/types-of-residence/all-types-of-residence/family-reunification/
     label: migration.gv.at — воссоединение семьи
 estimated_minutes: 20
 date_published: 2026-06-29
-date_modified: 2026-09-19
+date_modified: 2026-12-14
 ---
 
 ## Главный вердикт (прочитайте первым)
 
 **Австрия — плохой выбор для «классического digital nomad’а»** (ноутбук + иностранный работодатель/клиенты без австрийского оффера).
 
-> **Nota Emigro (fact-check, сентябрь 2026).** **OK:** dedicated DNV **нет**. RWR Other Key Workers **€3 465** брутто/мес (не €2 835). Blue Card **€55 678**/год. Self-Employed Key Worker = **€100k или макропольза**, не «ИП с Upwork». Start-up: **€30k**, доля **≥50%**, **50/85** баллов. Сначала RWR **~24 мес**, потом Plus. ПМЖ ~**5 лет**, гражданство ~**10 лет** + **B1**. Источники: [migration.gv.at](https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/other-key-workers/). **Fixed overlay:** Neue Selbständige / Gewerbe ≠ виза. Schengen C работу не даёт. **Soft:** 4–8 мес. / MA35 3–6 мес. Termin — поле. 45+ при первом въезде — зарплата/пенсия как в DE, не жёсткий закон «запрещено».
+> **Nota Emigro (fact-check, 14.12.2026).** **OK:** dedicated DNV **нет**. RWR Other Key Workers **€3 465** брутто/мес (+ Sonderzahlungen; не €2 835) — [migration.gv.at](https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/other-key-workers/). Blue Card **€55 678**/год — [отдельная страница](https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/eubluecard/). Self-Employed Key Worker = **€100k или макропольза**, не «ИП с Upwork». Start-up: **€30k**, доля **≥50%**, **50/85** баллов. Сначала RWR **~24 мес**, потом Plus. ПМЖ ~**5 лет**, гражданство ~**10 лет** + **B1**. **Fixed overlay:** Neue Selbständige / Gewerbe ≠ виза. Schengen C работу не даёт. **Soft (сроки):** консульство+AMS+MA35 часто **4–8 мес.**; MA35 Termin отдельно **3–6 мес.** — поле. 45+ при первом въезде — зарплата/пенсия как в DE, не жёсткий закон «запрещено».
 
 | Миф | Факт |
 |-----|------|

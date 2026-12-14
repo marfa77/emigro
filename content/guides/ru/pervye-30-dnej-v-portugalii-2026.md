@@ -1,15 +1,15 @@
 ---
 slug: pervye-30-dnej-v-portugalii-2026
 title: "Первые 30 дней в Португалии 2026: чек-лист, бюджет, ловушки"
-seo_title: "Первые 30 дней в Португалии 2026 — NIF, банк, AIMA, бюджет"
-seo_description: "Чек-лист после прилёта в Португалию 2026: NIF, аренда, банк, AIMA, SNS, бюджет семьи. D7/D8/D2; ARI — если карта уже есть. Для RU/BY/UA/KZ."
+seo_title: "NIF Португалия 2026 — 30 дней для RU/BY"
+seo_description: "Первые 30 дней в Португалии 2026: NIF, аренда, PT-банк, AIMA за 4 мес., SNS. D7 €920 / D8 €3 680; биометрия 8–24 мес. RU/BY/UA/KZ."
 excerpt: "Практический месяц после въезда по D7/D8/D2 или Golden Visa: NIF, жильё, португальский банк, подача в AIMA, SNS и типичные ошибки."
 quick_answer: |-
   Первая неделя: SIM и NIF в Finanças или через налогового представителя. Вторая: аренда с регистрацией в Finanças и счёт в Millennium, CGD или ActivoBank.
 
   На Título de Residência в AIMA нужно подать в течение 4 месяцев с въезда. Биометрия реалистично 8–24 месяца, в Лиссабоне чаще 15–24. SNS и Número de Utente — после NIF и адреса.
 
-  D7 — около €920 в месяц плюс сбережения; D8 — около €3 680. Старый NHR для новых закрыт. Гражданство для большинства — 10 лет после реформы мая 2026.
+  D7 — около €920 в месяц плюс сбережения; D8 — около €3 680. Старый NHR для новых закрыт. Гражданство для большинства — 10 лет после реформы мая 2026. Коридор: [/ru/portugal/wizard](/ru/portugal/wizard).
 corridor_slugs: [ru-speaking-to-portugal]
 topic_keys: [portugal, checklist, arrival]
 tags: [Португалия, чеклист, 2026, NIF, AIMA, SNS, D7, D8]
@@ -27,12 +27,12 @@ official_sources:
     label: Segurança Social — NISS
 estimated_minutes: 22
 date_published: 2026-06-27
-date_modified: 2026-09-19
+date_modified: 2026-12-14
 ---
 
 **Чек-лист, бюджет и ловушки первого месяца для D7 / D8 / D2 / Golden Visa**
 
-> **Fact-check Emigro (июль 2026):** пороги D7/D8 привязаны к **RMMG €920** ([Decreto-Lei 139/2025](https://diariodarepublica.pt/dr/detalhe/decreto-lei/139-2025-992879809)): D8 ≈ **4×** (~€3 680/мес), D7 ≈ **1×** + сбережения. **NHR** закрыт для новых с 2024 (IFICI — узкий режим, не «20% для любого IT»). Гражданство: Lei Orgânica n.º 1/2026 с **19.05.2026** — для большинства **10 лет** (EU/CPLP — **7**), не «8 лет». AIMA: запись на биометрию **8–24 мес.** (Lisboa **15–24**); карта после биометрии часто **3–6 мес.** Цены аренды / сборы / NIF-rep — ориентиры рынка. Практика: [porto.emigro.online](https://porto.emigro.online).
+> **Fact-check Emigro (14.12.2026):** пороги D7/D8 привязаны к **RMMG €920** ([Decreto-Lei 139/2025](https://diariodarepublica.pt/dr/detalhe/decreto-lei/139-2025-992879809) / [vistos.mne](https://vistos.mne.gov.pt/en/national-visas/necessary-documentation/means-of-subsistence)): D8 ≈ **4×** (~€3 680/мес), D7 ≈ **1×** + сбережения. **NHR** закрыт для новых с 2024 (IFICI — узкий режим, не «20% для любого IT»). Гражданство: Lei Orgânica n.º 1/2026 с **19.05.2026** — для большинства **10 лет** (EU/CPLP — **7**). AIMA: запись на биометрию **8–24 мес.** (Lisboa **15–24**); карта после биометрии часто **3–6 мес.** Пошлины temporary renovação ориентир **€185,60** digital / **€247,30** balcão ([prodlenie](/ru/guides/prodlenie-vnzh-portugaliya-aima-2026)) — не «€99,80 за всё» и не €440. Цены аренды / NIF-rep — ориентиры рынка. Практика: [porto.emigro.online](https://porto.emigro.online).
 
 Pillar по визам: [D8 и D7 Португалия 2026](/ru/guides/vnj-portugaliya-d8-d7-grazhdanstvo-2026) · wizard [/ru/portugal/wizard](/ru/portugal/wizard).
 
@@ -167,7 +167,7 @@ Pillar по визам: [D8 и D7 Португалия 2026](/ru/guides/vnj-port
 
 Для визы D: в разумный срок после въезда (практический ориентир — **в течение ~4 месяцев**) подайте на residence permit через [aima.gov.pt](https://www.aima.gov.pt/) / региональный balcão. Охота за слотом Agora vs portal-renovacoes — [гайд AIMA Agora 2026](https://porto.emigro.online/notes/aima-agora-zapis-2026). Если título уехал на старый адрес за границей — [проверка morada / доставка карты](https://porto.emigro.online/notes/polet-bez-karty-vnzh-aima-portugalia). Аренда Lisboa в первый месяц — [гайд Idealista / fiador](https://porto.emigro.online/notes/arenda-kvartiry-lisbon-pervyi-mesyac-2026).
 
-**Пакет (типично):** паспорт + копии, виза D, несудимость, страховка, доход, жильё, NIF, фото, сбор (ориентир **€85–170** — сверяйте на дату).
+**Пакет (типично):** паспорт + копии, виза D, несудимость, страховка, доход, жильё, NIF, фото, сбор (ориентир temporary **€185,60–€247,30** digital/balcão — сверяйте DUC; см. [prodlenie](/ru/guides/prodlenie-vnzh-portugaliya-aima-2026)).
 
 **Сроки (реалистично 2026, Emigro):**
 
@@ -219,7 +219,7 @@ Jardim de infância / escola pública — португальский язык, �
 | Интернет | €35–50 |
 | Частная медстраховка (2 взрослых + ребёнок) | €150–250 |
 | NIF (representative) | €80–250 *(разово)* |
-| AIMA сбор | €85–170 *(разово)* |
+| AIMA сбор | €185–250 *(разово, DUC)* |
 | Мебель / техника (если пустая квартира) | €500–1 500 *(разово)* |
 | **Разовые (месяц 1)** | **~€5 000–8 000** |
 | **Ежемесячные** | **~€2 700–3 800** |
