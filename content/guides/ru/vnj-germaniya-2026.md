@@ -1,13 +1,13 @@
 ---
 slug: vnj-germaniya-2026
 title: "ВНЖ Германия 2026: все пути получения для граждан РФ, BY, UA, KZ"
-seo_title: "ВНЖ Германии 2026 для россиян: пути"
-seo_description: "ВНЖ Германия 2026: Blue Card €50 700/€45 934, Chancenkarte (A1=0 баллов), §19c ПМЖ ~5 лет, §18 без job-match, §21, ПМЖ 21–27 мес / 3 года."
+seo_title: "ВНЖ Германия 2026: Blue Card €50 700"
+seo_description: "ВНЖ Германия 2026: Blue Card €50 700/€45 934, Chancenkarte (A1=0), §19c ~5 лет, §21. Turbo 3г снят с 30.10.2025 — гражданство от 5 лет."
 excerpt: "Германия 2026: Blue Card, Chancenkarte, §19c, фриланс §21. ПМЖ Blue Card 21–27 мес; §18 — 3 года; §19c(2) — обычно 5 лет (§9). Job-match для §18a/§18b снят с 2023."
 quick_answer: |-
   Основные пути 2026: Blue Card от €50 700 (дефицитные профессии €45 934) при контракте от 6 месяцев, на практике чаще 12+; §18a/§18b — признанная квалификация на любую квалифицированную работу (жёсткий job-match сняли в ноябре 2023); §19c(2) — опыт и от €45 630, ПМЖ обычно около 5 лет по §9, не 3; Chancenkarte — 6+ баллов, A1 даёт 0, фриланс запрещён, подработка по найму до 20 часов в неделю можно; §21 — около €18–24 тысяч в год.
 
-  ПМЖ: Blue Card 21 месяц с B1 или 27 с A1; по §18 — 3 года; семья и §19c чаще 5 лет. Соискателям 45+ часто нужен доход от €55 770 или пенсия. Подача из РФ — через хабы.
+  ПМЖ: Blue Card 21 месяц с B1 или 27 с A1; по §18 — 3 года; семья и §19c чаще 5 лет. Гражданство Anspruch — от **5 лет** (turbo §10 Abs.3 снят с **30.10.2025**). Соискателям 45+ часто нужен доход от €55 770 или пенсия. Подача из РФ — через хабы.
 corridor_slugs: [ru-speaking-to-germany]
 topic_keys: [germany, work, visa]
 tags: [ВНЖ, Германия, Blue Card, Chancenkarte, переезд, 2026, BAMF, §19c]
@@ -29,12 +29,12 @@ official_sources:
     label: anabin — признание иностранных вузов/квалификаций
 estimated_minutes: 20
 date_published: 2026-06-27
-date_modified: 2026-09-19
+date_modified: 2026-12-14
 ---
 
 ## Кому подходит этот гайд
 
-> **Nota Emigro (fact-check, сентябрь 2026).** **OK:** Blue Card **€50 700** / дефицит **€45 934**. §19c(2) от **€45 630**, ПМЖ обычно **~5 лет** по §9, не 3. Chancenkarte: A1 = **0 баллов**, фриланс запрещён, подработка ≤**20 ч**. §21 ориентир **€18–24k**/год. ПМЖ Blue Card **21 мес B1 / 27 A1**; §18 — **3 года**. 45+: часто **€55 770** или пенсия. **Soft:** сроки ABH 4–14 мес. DTZ: [Prep2Go](https://www.prep2go.study/dtz-mock-test?utm_source=emigro&utm_medium=guide&utm_campaign=prep2go_germany&utm_content=vnj-germaniya-2026).
+> **Nota Emigro (fact-check, 14.12.2026).** **OK:** Blue Card **€50 700** / дефицит **€45 934,20** ([Make it in Germany](https://www.make-it-in-germany.com/en/visa-recognition/visa-types/eu-blue-card) / BAnz 18.12.2025). §19c/опыт от **€45 630**, ПМЖ обычно **~5 лет** по §9, не 3. Chancenkarte: средства **€1 091**/мес (~**€13 092**/год), A1 = **0 баллов**, фриланс запрещён, подработка ≤**20 ч**. §21 ориентир **€18–24k**/год. ПМЖ Blue Card **21 мес B1 / 27 A1**; §18 — **3 года**. 45+: часто **€55 770** или пенсия. **Fixed:** turbo-Einbürgerung §10 Abs.3 (**3 года**) **отменена с 30.10.2025** ([BMI](https://www.bmi.bund.de/SharedDocs/gesetzgebungsverfahren/DE/VII5/gesetz-6-aenderung-des-staatsangehoerigkeitsrechts.html)) — Anspruch снова **от 5 лет**; без переходки для незавершённых turbo-заявок. **Soft:** сроки ABH 4–14 мес. DTZ: [Prep2Go](https://www.prep2go.study/dtz-mock-test?utm_source=emigro&utm_medium=guide&utm_campaign=prep2go_germany&utm_content=vnj-germaniya-2026).
 
 Этот гайд — для граждан России, Беларуси, Украины, Казахстана и других стран СНГ, которые рассматривают переезд в Германию в 2026 году. Здесь — основные легальные пути: **Blue Card**, **§18**, **§19c**, **Chancenkarte**, **§21**, воссоединение семьи — плюс блокеры (45+, сроки ABH, Scheinselbstständigkeit), о которых часто молчат.
 
@@ -307,13 +307,13 @@ date_modified: 2026-09-19
 
 ### Гражданство (Einbürgerung)
 
-С 2024 года вступили в силу изменения Закона о гражданстве (StAG):
-- **Минимальный срок:** 5 лет легального проживания (сокращён с 8 лет)
-- **Ускоренная натурализация:** 3 года при особых интеграционных достижениях (волонтёрство, языковые успехи, профессиональные достижения)
+С 2024 года реформа StAG сократила обычный срок с 8 до **5 лет** и разрешила двойное гражданство. С **30.10.2025** «turbo» (§10 Abs.3 — **3 года** при особых интеграционных достижениях) **отменена** без переходного режима для незавершённых заявок ([BMI](https://www.bmi.bund.de/SharedDocs/gesetzgebungsverfahren/DE/VII5/gesetz-6-aenderung-des-staatsangehoerigkeitsrechts.html); практика городов: [Düsseldorf](https://www.duesseldorf.de/amt-fuer-migration-und-integration/einbuergerung/aktuelle-informationen)).
+- **Минимальный срок Anspruch:** **5 лет** легального проживания (не 3)
 - **Двойное гражданство:** с 2024 года разрешено — **гражданство РФ отдавать больше не требуется**
 - **Немецкий язык B1** (минимум)
 - Отказ от пособий последние 2 года
 - Знание конституционного строя (Einbürgerungstest — 33 вопроса из 310)
+- Подробнее: [гражданство Германии и Польши 2026](/ru/guides/grazhdanstvo-germaniya-polsha-2026)
 
 Язык B1 на практике часто сдают как **DTZ** (telc / BAMF). Timed mock: [DTZ B1 на Prep2Go](https://www.prep2go.study/dtz-b1-mock-test?utm_source=emigro&utm_medium=guide&utm_campaign=prep2go_germany&utm_content=vnj-germaniya-2026). Civics: [Leben in Deutschland на UniPrep2Go](https://uniprep2go.study/mock-exams/leben-in-deutschland-readiness-check?utm_source=emigro&utm_medium=guide&utm_campaign=uniprep_germany&utm_content=vnj-germaniya-2026). Не официальные экзамены BAMF/BAMF-Träger.
 
@@ -329,7 +329,7 @@ date_modified: 2026-09-19
 | Пластиковая Blue Card | ~Авг–окт 2026 | часто **конец 2026 – сер. 2027** (4–8+ мес. от въезда) |
 | ПМЖ при B1 | ~21 мес. от Blue Card / стажа по правилам | то же |
 | ПМЖ при A1 | ~27 мес. | то же |
-| Гражданство | ~5 лет legal residence (или 3 при ускорении) | то же |
+| Гражданство | ~**5 лет** legal residence (turbo 3г снят с 30.10.2025) | то же |
 
 Не путайте **право работать по визе D / Fiktionsbescheinigung** с датой выдачи пластиковой карты. В мегаполисах «въезд в июне → карта в августе» — редкость.
 
