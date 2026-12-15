@@ -52,7 +52,7 @@ const COPY = {
     inside: [
       ["2", "Обзор", "8 программ в одной таблице"],
       ["3–6", "Карточки стран", "Маршруты, пороги, источники"],
-      ["7", "Что дальше", "Подбор и Route Check"],
+      ["7", "Что дальше", "Бесплатный подбор"],
     ],
     overviewTitle: "Обзор: 8 программ на одной странице",
     overviewLead: "Пороги и статусы из официальных источников. Подробности и ссылки — в карточках стран.",
@@ -73,8 +73,7 @@ const COPY = {
       "Таблица показывает правила. Какая программа реально открыта под ваш паспорт, бюджет и семью — разберём бесплатно, до разговора с фондом или брокером.",
     offers: [
       { name: "Бесплатный подбор маршрута", price: "€0", text: "4 вопроса на сайте — пришлём подходящие программы в течение 1 рабочего дня.", path: "compare", slot: "match" },
-      { name: "Route Check", price: "€129", text: "Разовый созвон и PDF-маршрут за 48 часов: документы, сроки, риски отказа.", path: "/ru/route-check", slot: "route_check" },
-      { name: "Сопровождение", price: "€100/час", text: "Письма, формы, разбор отказов — по часам, без пакетов.", path: "/ru/assist", slot: "assist" },
+      { name: "Подбор специалиста", price: "€0", text: "Подберём юриста или агентство под вашу программу. Комиссию Emigro платит специалист.", path: "/ru/assist", slot: "assist" },
     ],
     open: "Открыть",
     telegram: "Вопрос по программе? Напишите в Telegram",
@@ -107,7 +106,7 @@ const COPY = {
     inside: [
       ["2", "Overview", "8 programmes in one table"],
       ["3–6", "Country cards", "Routes, thresholds, sources"],
-      ["7", "Next steps", "Free shortlist and Route Check"],
+      ["7", "Next steps", "Free matching"],
     ],
     overviewTitle: "Overview: 8 programmes on one page",
     overviewLead: "Thresholds and statuses from official sources. Details and links are in the country cards.",
@@ -128,8 +127,7 @@ const COPY = {
       "The table shows the rules. Which programme is actually open to your passport, budget and family — we check that for free, before you talk to a fund or a broker.",
     offers: [
       { name: "Free route match", price: "€0", text: "4 questions on the site — we send matching programmes within 1 business day.", path: "compare", slot: "match" },
-      { name: "Route Check", price: "€129", text: "One-off call and a PDF route within 48 hours: documents, timing, refusal risks.", path: "/ru/route-check", slot: "route_check" },
-      { name: "Accompaniment", price: "€100/hour", text: "Emails, forms, refusal reviews — by the hour, no packages.", path: "/ru/assist", slot: "assist" },
+      { name: "Specialist match", price: "€0", text: "We match a lawyer or agency to your programme. The specialist pays Emigro's commission.", path: "/ru/assist", slot: "assist" },
     ],
     open: "Open",
     telegram: "Question about a programme? Message us on Telegram",

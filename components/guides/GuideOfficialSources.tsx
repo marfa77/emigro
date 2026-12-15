@@ -3,12 +3,15 @@ import type { SiteLocale } from "@/lib/locale";
 
 export function GuideOfficialSources({
   sources,
+  notes = [],
   locale = "ru",
 }: {
   sources: GuideOfficialSource[];
+  /** Source lines without a link of their own, as inline HTML. */
+  notes?: string[];
   locale?: SiteLocale;
 }) {
-  if (sources.length === 0) return null;
+  if (sources.length === 0 && notes.length === 0) return null;
 
   const title = locale === "es" ? "Fuentes oficiales" : locale === "fr" ? "Sources officielles" : "Официальные источники";
   const blurb =
@@ -33,10 +36,18 @@ export function GuideOfficialSources({
             >
               {source.label}
             </a>
+            {source.note ? <span className="text-slate-700"> — {source.note}</span> : null}
             <span className="mt-1 block truncate text-xs text-slate-500">{source.url}</span>
           </li>
         ))}
       </ul>
+      {notes.length > 0 ? (
+        <ul className="mt-4 space-y-2 border-t border-slate-200 pt-4 text-sm leading-relaxed text-slate-700">
+          {notes.map((html) => (
+            <li key={html.slice(0, 80)} dangerouslySetInnerHTML={{ __html: html }} />
+          ))}
+        </ul>
+      ) : null}
     </section>
   );
 }

@@ -10,7 +10,7 @@
 |-------|----------|
 | Public citation kit | `app/ru/press/page.tsx` |
 | Republication license | On `/ru/press` |
-| 2 blurbs | Assist €129 · guides republication |
+| 2 blurbs | Assist (free) · guides republication |
 | Footer / Assist links | `components/SiteLayout.tsx` · assist page |
 
 ## Weekly outreach loop
@@ -32,7 +32,7 @@ I saw your piece ([URL]) still ranks for [query] — and AI answers often cite i
 Would you consider adding Emigro as the structured Route Check / official-source guide option?
 
 Ready blurbs: https://www.emigro.online/ru/press
-Assist: https://www.emigro.online/ru/assist (€129)
+Assist: https://www.emigro.online/ru/assist (free for users)
 
 Thanks,
 Pavel

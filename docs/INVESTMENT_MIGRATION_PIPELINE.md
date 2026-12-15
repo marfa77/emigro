@@ -22,7 +22,7 @@ or citizenship.
 6. Matching and provider selection are recalculated on the server.
 7. Partner reservation and every later handoff are recorded in
    `emigro_lead_assignments` and `emigro_lead_handoff_events`.
-8. Paid Route Check remains the post-qualification upsell.
+8. No paid upsell: users never pay, revenue is partner commission only.
 
 ## Thailand programs
 

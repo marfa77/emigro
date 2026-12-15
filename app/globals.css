@@ -45,3 +45,46 @@ html.tg-calendar .cal-public,
 html.tg-calendar a[href*="tg-login"] {
   display: none !important;
 }
+
+/* Guide tables with 4+ columns: one card per row on phones. */
+@media (max-width: 639px) {
+  .guide-cards,
+  .guide-cards .overflow-x-auto {
+    overflow: visible;
+    border: 0;
+    background: none;
+  }
+  .guide-cards table,
+  .guide-cards tbody,
+  .guide-cards tr,
+  .guide-cards td {
+    display: block;
+    width: 100%;
+  }
+  .guide-cards thead {
+    display: none;
+  }
+  .guide-cards tr {
+    margin-bottom: 0.75rem;
+    border: 1px solid rgb(226 232 240);
+    border-radius: 0.75rem;
+    background: #fff;
+    padding: 0.75rem 1rem;
+  }
+  .guide-cards td {
+    border: 0;
+    padding: 0.25rem 0;
+  }
+  .guide-cards td:first-child {
+    font-size: 1rem;
+  }
+  .guide-cards td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.75rem;
+    color: rgb(100 116 139);
+  }
+  .guide-cards td[data-label]:empty {
+    display: none;
+  }
+}

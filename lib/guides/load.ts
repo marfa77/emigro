@@ -15,6 +15,17 @@ export { guidePath };
 import type { GuideOfficialSource, GuideFrontmatter, GuideArticle } from "@/lib/guides/types";
 import type { GuideLocale } from "@/lib/locale";
 import { inlineMarkdown } from "@/lib/markdown/inline";
+import {
+  escapeAttr,
+  factcheckSummary,
+  headingId,
+  isFactcheckHeading,
+  isFactcheckNote,
+  italics,
+  splitTableRow,
+  thinBold,
+  withoutBold,
+} from "@/lib/guides/readable-html";
 
 function guidesDir(locale: GuideLocale = "ru"): string {
   return path.join(process.cwd(), "content/guides", locale);
@@ -142,13 +153,15 @@ function mapFrontmatter(
   };
 }
 
-function markdownToHtml(markdown: string): string {
+function markdownToHtml(markdown: string, locale: GuideLocale = "ru"): string {
   const lines = markdown.split("\n");
   const html: string[] = [];
   let inList = false;
   let inOrderedList = false;
   let inTable = false;
   let tableRowIndex = 0;
+  let tableHead: string[] = [];
+  const headingIds = new Set<string>();
 
   const closeList = () => {
     if (inList) {
@@ -171,10 +184,17 @@ function markdownToHtml(markdown: string): string {
     }
   };
 
+  let inFactcheckSection = false;
+  const closeFactcheckSection = () => {
+    if (inFactcheckSection) html.push("</div></details>");
+    inFactcheckSection = false;
+  };
+
   let inBlockquote = false;
+  let blockquoteEnd = "</aside>";
   const closeBlockquote = () => {
     if (inBlockquote) {
-      html.push("</aside>");
+      html.push(blockquoteEnd);
       inBlockquote = false;
     }
   };
@@ -202,7 +222,14 @@ function markdownToHtml(markdown: string): string {
       closeList();
       closeTable();
       const quoteText = trimmed.replace(/^>\s?/, "");
-      if (!inBlockquote) {
+      if (!inBlockquote && isFactcheckNote(quoteText)) {
+        html.push(
+          `<details class="guide-factcheck not-prose mt-6 rounded-xl border border-slate-200 bg-slate-50 text-sm leading-relaxed text-slate-700"><summary class="cursor-pointer px-4 py-3 font-medium text-slate-700">${factcheckSummary(quoteText, locale)}</summary><div class="space-y-2 px-4 pb-4">`
+        );
+        blockquoteEnd = "</div></details>";
+        inBlockquote = true;
+      } else if (!inBlockquote) {
+        blockquoteEnd = "</aside>";
         html.push(
           '<aside class="mt-6 space-y-2 rounded-2xl border border-amber-200 bg-amber-50/70 px-5 py-4 text-sm leading-relaxed text-slate-800">'
         );
@@ -221,7 +248,7 @@ function markdownToHtml(markdown: string): string {
       const nextLine = lines[i + 1]?.trim();
       if (nextLine && !nextLine.startsWith("#") && !nextLine.startsWith("|") && !nextLine.startsWith("- ")) {
         html.push(
-          `<section class="mt-4 rounded-2xl border border-slate-200 bg-slate-50/80 p-5 shadow-sm"><h3 class="text-base font-semibold text-slate-950">${inlineMarkdown(faqQuestion[1])}</h3><p class="mt-2 text-slate-700 leading-relaxed">${inlineMarkdown(nextLine)}</p></section>`
+          `<section class="mt-4 rounded-2xl border border-slate-200 bg-slate-50/80 p-5 shadow-sm"><h3 class="text-base font-semibold text-slate-950">${inlineMarkdown(faqQuestion[1])}</h3><p class="mt-2 text-slate-700 leading-relaxed">${thinBold(italics(inlineMarkdown(nextLine)))}</p></section>`
         );
         i++;
         continue;
@@ -231,7 +258,16 @@ function markdownToHtml(markdown: string): string {
     if (trimmed.startsWith("## ")) {
       closeList();
       closeTable();
-      html.push(`<h2 class="mt-12 flex items-start gap-3 text-2xl font-bold tracking-tight text-slate-950"><span class="mt-2 h-2.5 w-2.5 flex-none rounded-full bg-corridor-500 shadow-[0_0_0_6px_rgba(37,99,235,0.10)]"></span><span>${inlineMarkdown(trimmed.slice(3))}</span></h2>`);
+      closeFactcheckSection();
+      const heading = trimmed.slice(3);
+      if (isFactcheckHeading(heading)) {
+        html.push(
+          `<details class="guide-factcheck mt-6 rounded-xl border border-slate-200 bg-slate-50 text-base"><summary class="cursor-pointer px-4 py-3 text-sm font-medium text-slate-700">${factcheckSummary(`**${heading}**`, locale)}</summary><div class="px-4 pb-4">`
+        );
+        inFactcheckSection = true;
+        continue;
+      }
+      html.push(`<h2 id="${headingId(trimmed.slice(3), headingIds)}" class="mt-12 scroll-mt-24 text-2xl font-bold tracking-tight text-slate-950">${inlineMarkdown(trimmed.slice(3))}</h2>`);
       continue;
     }
 
@@ -251,26 +287,25 @@ function markdownToHtml(markdown: string): string {
 
     if (trimmed.startsWith("|")) {
       closeList();
-      const cells = trimmed
-        .split("|")
-        .map((c) => c.trim())
-        .filter(Boolean);
-      if (cells.every((c) => /^-+$/.test(c))) continue;
+      const cells = splitTableRow(trimmed);
+      if (cells.every((c) => /^:?-+:?$/.test(c))) continue;
       if (!inTable) {
-        html.push('<div class="not-prose my-7 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm ring-1 ring-slate-950/5"><div class="overflow-x-auto"><table class="min-w-full border-separate border-spacing-0 text-sm">');
+        tableHead = cells;
+        html.push(`<div class="not-prose my-7 overflow-hidden rounded-2xl border border-slate-200 bg-white${cells.length >= 4 ? " guide-cards" : ""}"><div class="overflow-x-auto"><table class="min-w-full border-separate border-spacing-0 text-sm">`);
         inTable = true;
       }
       const isHeader = tableRowIndex === 0;
       if (isHeader) html.push("<thead>");
       if (tableRowIndex === 1) html.push("<tbody>");
       html.push(
-        `<tr class="${isHeader ? "bg-slate-950 text-white" : tableRowIndex % 2 === 0 ? "bg-slate-50/70" : "bg-white"}">${cells.map((c, cellIndex) => {
+        `<tr class="${isHeader ? "bg-slate-100" : tableRowIndex % 2 === 0 ? "bg-slate-50/70" : "bg-white"}">${cells.map((c, cellIndex) => {
           const tag = isHeader ? "th" : "td";
           const align = cellIndex === 0 ? "font-semibold text-slate-900" : "text-slate-700";
           const base = isHeader
-            ? "px-4 py-3 text-left text-xs font-bold uppercase tracking-wide text-white"
+            ? "px-4 py-3 text-left align-bottom font-semibold text-slate-900"
             : `border-t border-slate-100 px-4 py-3 align-top leading-relaxed ${align}`;
-          return `<${tag} class="${base}">${inlineMarkdown(c)}</${tag}>`;
+          const label = !isHeader && cellIndex > 0 && tableHead[cellIndex] ? ` data-label="${escapeAttr(inlineMarkdown(tableHead[cellIndex]))}"` : "";
+          return `<${tag} class="${base}"${label}>${withoutBold(inlineMarkdown(c))}</${tag}>`;
         }).join("")}</tr>`
       );
       if (isHeader) html.push("</thead>");
@@ -285,7 +320,7 @@ function markdownToHtml(markdown: string): string {
         html.push('<ul class="mt-4 space-y-3 text-slate-700">');
         inList = true;
       }
-      html.push(`<li class="flex gap-3 leading-relaxed"><span class="mt-2 h-2 w-2 flex-none rounded-full bg-corridor-500"></span><span>${inlineMarkdown(trimmed.slice(2))}</span></li>`);
+      html.push(`<li class="flex gap-3 leading-relaxed"><span class="mt-2 h-2 w-2 flex-none rounded-full bg-corridor-500"></span><span>${thinBold(italics(inlineMarkdown(trimmed.slice(2))))}</span></li>`);
       continue;
     }
 
@@ -297,18 +332,19 @@ function markdownToHtml(markdown: string): string {
         html.push('<ol class="mt-4 list-decimal space-y-3 pl-6 text-slate-700 marker:font-bold marker:text-corridor-600">');
         inOrderedList = true;
       }
-      html.push(`<li class="pl-1 leading-relaxed">${inlineMarkdown(orderedItem[1])}</li>`);
+      html.push(`<li class="pl-1 leading-relaxed">${thinBold(italics(inlineMarkdown(orderedItem[1])))}</li>`);
       continue;
     }
 
     closeList();
     closeTable();
-    html.push(`<p class="mt-5 text-slate-700 leading-8">${inlineMarkdown(trimmed)}</p>`);
+    html.push(`<p class="mt-5 text-slate-700 leading-8">${thinBold(italics(inlineMarkdown(trimmed)))}</p>`);
   }
 
   closeList();
   closeTable();
   closeBlockquote();
+  closeFactcheckSection();
   return html.join("\n");
 }
 
@@ -334,23 +370,45 @@ function normalizeSourceUrl(url: string): string {
   return url.trim().replace(/^http:\/\//i, "https://").replace("://www.", "://").split("#")[0].replace(/\/+$/, "").toLowerCase();
 }
 
-/** Drops a body «Источники» section when <GuideOfficialSources> already renders every link in it. */
-function dropDuplicateSourcesSection(body: string, sources: GuideOfficialSource[]): string {
-  if (sources.length === 0) return body;
-  const known = new Set(sources.map((s) => normalizeSourceUrl(s.url)));
+/**
+ * One sources list per guide: a body «Источники» section of links moves into <GuideOfficialSources>, with its notes.
+ * Lines without a single link of their own (laws, citations) are kept as text notes under the list.
+ */
+function mergeSourcesSection(
+  body: string,
+  sources: GuideOfficialSource[]
+): { body: string; sources: GuideOfficialSource[]; notes: string[] } {
+  const unchanged = { body, sources, notes: [] };
+  if (sources.length === 0) return unchanged;
   const lines = body.split("\n");
   const start = lines.findIndex((l) => SOURCES_HEADING_RE.test(l.trim()) && l.trim().split(/\s+/).length <= 4);
-  if (start === -1) return body;
+  if (start === -1) return unchanged;
   let end = lines.findIndex((l, i) => i > start && /^##\s/.test(l.trim()));
   if (end === -1) end = lines.length;
   const content = lines.slice(start + 1, end).map((l) => l.trim()).filter((l) => l && l !== "---");
-  if (content.length === 0) return body;
-  const allCovered = content.every((l) => {
-    const urls = Array.from(l.matchAll(/\]\((https?:\/\/[^)\s]+)\)/g), (m) => m[1]);
-    return urls.length > 0 && urls.every((u) => known.has(normalizeSourceUrl(u)));
-  });
-  if (!allCovered) return body;
-  return [...lines.slice(0, start), ...lines.slice(end)].join("\n");
+  if (content.length === 0 || content.some((l) => /^[#|>]/.test(l))) return unchanged;
+  const known = new Set(sources.map((source) => normalizeSourceUrl(source.url)));
+  const notes: string[] = [];
+  const merged = sources.map((source) => ({ ...source }));
+  // «- [a](…) · [b](…)» is two sources on one line.
+  const entries = content.flatMap((l) => (/\) · \[/.test(l) ? l.replace(/^[-*]\s+/, "").split(" · ").map((part) => `- ${part}`) : [l]));
+  for (const line of entries) {
+    // «- Name: **[label](url)** — note»: one link, the words around it are kept as label and note.
+    const item = /^(?:[-*]|\d+\.)\s+([^[\]]*?)(?:\*\*)?\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)(?:\*\*)?(.*)$/.exec(line);
+    if (!item || /\]\(/.test(item[4])) {
+      const urls = Array.from(line.matchAll(/\]\((https?:\/\/[^)\s]+)\)/g), (m) => normalizeSourceUrl(m[1]));
+      if (urls.length > 0 && urls.every((url) => known.has(url))) continue;
+      notes.push(italics(inlineMarkdown(line.replace(/^(?:[-*]|\d+\.)\s+/, ""))));
+      continue;
+    }
+    const note = item[4].replace(/\*\*/g, "").replace(/^[\s—–:.;,-]+/, "").trim() || undefined;
+    const name = item[1].replace(/\*\*/g, "").trim();
+    const label = `${name}${name ? " " : ""}${item[2].replace(/\*\*/g, "")}`;
+    const existing = merged.find((source) => normalizeSourceUrl(source.url) === normalizeSourceUrl(item[3]));
+    if (existing) existing.note ??= note;
+    else merged.push({ url: item[3], label, note });
+  }
+  return { body: [...lines.slice(0, start), ...lines.slice(end)].join("\n"), sources: merged, notes };
 }
 
 /** Public path for a guide slug in the locale where its file exists (ru, then es, then fr). */
@@ -368,11 +426,12 @@ export function loadGuideUncached(slug: string, locale: GuideLocale = "ru"): Gui
   const raw = fs.readFileSync(filePath, "utf8");
   const { meta, body } = parseFrontmatter(raw);
   const frontmatterBlock = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? "";
-  const officialSources = parseOfficialSources(frontmatterBlock);
+  const { body: articleBody, sources: officialSources, notes } = mergeSourcesSection(body, parseOfficialSources(frontmatterBlock));
 
   return {
     ...mapFrontmatter(meta, slug, officialSources),
-    bodyHtml: markdownToHtml(dropDuplicateSourcesSection(body, officialSources)),
+    bodyHtml: markdownToHtml(articleBody, locale),
+    source_notes: notes.length > 0 ? notes : undefined,
   };
 }
 

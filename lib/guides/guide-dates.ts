@@ -1,5 +1,11 @@
-/** Format guide `date_modified` / `date_published` (YYYY-MM-DD) for RU display. */
+const DATE_LOCALE = { ru: "ru-RU", es: "es-ES", fr: "fr-FR" } as const;
+
 export function formatGuideAsOfDateRu(iso: string | undefined | null): string | null {
+  return formatGuideAsOfDate(iso, "ru");
+}
+
+/** Format guide `date_modified` / `date_published` (YYYY-MM-DD) for display. */
+export function formatGuideAsOfDate(iso: string | undefined | null, locale: keyof typeof DATE_LOCALE): string | null {
   if (!iso) return null;
   const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso.trim());
   if (!match) return iso;
@@ -10,7 +16,7 @@ export function formatGuideAsOfDateRu(iso: string | undefined | null): string | 
 
   // Noon UTC avoids off-by-one when formatting date-only ISO in local TZ.
   const date = new Date(Date.UTC(year, month - 1, day, 12));
-  return date.toLocaleDateString("ru-RU", {
+  return date.toLocaleDateString(DATE_LOCALE[locale], {
     day: "numeric",
     month: "long",
     year: "numeric",

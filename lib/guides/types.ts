@@ -3,6 +3,8 @@ import type { FactcheckCadence, GuideReviewTier } from "@/lib/guides/review-tier
 export type GuideOfficialSource = {
   url: string;
   label: string;
+  /** Short comment from the guide body, shown after the link. */
+  note?: string;
 };
 
 export type GuideFrontmatter = {
@@ -31,4 +33,6 @@ export type GuideFrontmatter = {
 
 export type GuideArticle = GuideFrontmatter & {
   bodyHtml: string;
+  /** Lines of the body sources section that have no single link: laws, citations. Inline HTML. */
+  source_notes?: string[];
 };

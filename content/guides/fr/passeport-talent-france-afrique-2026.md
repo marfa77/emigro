@@ -194,13 +194,13 @@ Non. Le délai général est **~5 ans** de résidence régulière ([F2213](https
 
 ### Emigro donne-t-il un conseil juridique ?
 
-Non. Emigro est un navigateur. Vérifiez France-Visas, service-public et le consulat. Route Check : [/fr/assist](/fr/assist).
+Non. Emigro est un navigateur. Vérifiez France-Visas, service-public et le consulat. Trouver un spécialiste, gratuitement : [/fr/assist](/fr/assist).
 
 ## Et maintenant ?
 
 1. Lisez le [hub France](/fr/france) et votre hub d'origine.
 2. Passeport Talent : [guide Talent](/fr/guides/passeport-talent-france-afrique-2026).
 3. Naturalisation : [guide naturalisation](/fr/guides/naturalisation-france-afrique-2026).
-4. Besoin d'un Route Check : [Emigro Assist](/fr/assist) (équipe Emigro).
+4. Besoin d'un spécialiste : [Emigro Assist](/fr/assist), mise en relation gratuite.
 
 *Dernière mise à jour : août 2026. Vérifiez toujours les sources officielles.*

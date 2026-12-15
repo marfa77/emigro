@@ -451,9 +451,9 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
   },
   {
     path: "/ru/assist",
-    primaryQuery: "route check emigro assist",
+    primaryQuery: "emigro assist подбор специалиста внж",
     queries: [
-      "route check emigro assist",
+      "emigro assist подбор специалиста внж",
       "проверка маршрута внж консультация",
       "emigro assist сколько стоит",
       "помощь с документами внж европа",
@@ -951,7 +951,6 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
     primaryQuery: "consulta residencia España Emigro assist",
     queries: [
       "consulta residencia España Emigro assist",
-      "route check residencia LATAM España",
       "ayuda documentos visa España latinoamericanos",
       "revisión ruta nómada digital España",
     ],
@@ -1182,7 +1181,7 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
     ],
     seoTitle: "Teletrabajo España 2026: 200% SMI = €2.442",
     seoDescription:
-      "Ingreso mínimo teletrabajo/nómada 2026: 200% SMI (€1.221/mes) = €2.442/mes titular, MAEC/UGE. No confundir con €2.849. UGE o consulado.",
+      "Ingreso mínimo teletrabajo: 200% SMI = €2.442/mes en 2026 y €2.572 desde el 1.1.2027. Por qué también circulan €2.849 y €3.001. UGE o consulado.",
   },
   {
     path: "/es/guides/visado-no-lucrativa-espana-latam-2026",

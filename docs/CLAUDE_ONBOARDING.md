@@ -59,7 +59,7 @@
 | `/ru/guides/[slug]` | Pillar-гайды |
 | `/ru/wizard`, `/ru/portugal` | Общий и португальский визард |
 | `/ru/news`, `/ru/news/feed.xml` | Новости |
-| `/ru/assist`, `/ru/route-check` | Assist: подбор €0, Route Check €129, сопровождение €100/ч |
+| `/ru/assist` | Assist: бесплатный подбор специалиста. Платит партнёр (комиссия), пользователь не платит никогда |
 | `/ru/invest` | Инвестиционные маршруты |
 | `/ru/role-radar` | Лендинг Role Radar |
 | `/es`, `/es/{uy,ec,pe,cl,py,co,…}`, `/es/guides`, `/es/wizard`, `/es/assist` | LATAM → ES/PT, испанский регистр |
@@ -494,7 +494,7 @@ Ingest сигналов: `POST /api/v1/ingest/community-signals` с `COMMUNITY_I
 1. UniPrep2Go — гражданство, CCSE, язык.
 2. Prep2Go — PT и DELE.
 3. Role Radar — работа и DN.
-4. Assist — результат визарда и «следующий шаг». Route Check €129, час сопровождения €100, подбор партнёра €0.
+4. Assist — результат визарда и «следующий шаг». Для пользователя всё бесплатно, доход только от комиссии партнёра.
 
 Не вешать UniPrep на страницы только про банк, налог или Beckham. Хелпер: `shouldShowUniPrepOnGuide`.
 

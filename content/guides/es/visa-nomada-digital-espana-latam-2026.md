@@ -2,9 +2,9 @@
 slug: visa-nomada-digital-espana-latam-2026
 title: "Visa nómada digital España 2026 para latinoamericanos"
 seo_title: "Teletrabajo España 2026: 200% SMI = €2.442"
-seo_description: "Ingreso mínimo teletrabajo/nómada 2026: 200% SMI (€1.221/mes) = €2.442/mes titular, MAEC/UGE. No confundir con €2.849. UGE o consulado."
+seo_description: "Ingreso mínimo teletrabajo: 200% SMI = €2.442/mes en 2026 y €2.572 desde el 1.1.2027. Por qué también circulan €2.849 y €3.001. UGE o consulado."
 excerpt: "Pillar canónico teletrabajo internacional LATAM: 200% SMI 2026, documentos, consulado/UGE y errores frecuentes."
-quick_answer: "Ingreso mínimo oficial del titular en 2026: 200% del SMI mensual (RD 126/2026: SMI €1.221/mes → ≈ €2.442/mes). No use la cifra antigua €2.849. Fuente: criterio MAEC/consulados (200% SMI) + [BOE RD 126/2026](https://www.boe.es/eli/es/rd/2026/02/18/126/con). Encaja si teletrabajas para clientes fuera de España y ≤20% ingresos de clientes españoles. Consulado: visado ~1 año; UGE in-country: hasta 3 años. Nacionalidad art. 22 (~2 años iberoamericanos)."
+quick_answer: "Ingreso mínimo oficial del titular en 2026: 200% del SMI mensual (RD 126/2026: SMI €1.221/mes → ≈ €2.442/mes). Desde el 1 de enero de 2027: ≈ €2.572/mes (SMI €1.286, [RD 1013/2026](https://www.boe.es/eli/es/rd/2026/11/18/1013)). Algunos consulados parten del SMI anual (14 pagas ÷ 12): ≈ €2.849/mes en 2026 y ≈ €3.001/mes en 2027; confirme qué cálculo usa el suyo. Encaja si teletrabajas para clientes fuera de España y ≤20% ingresos de clientes españoles. Consulado: visado ~1 año; UGE in-country: hasta 3 años. Nacionalidad art. 22 (~2 años iberoamericanos)."
 corridor_slugs: [es-speaking-uruguay-to-spain, es-speaking-ecuador-to-spain, es-speaking-peru-to-spain, es-speaking-paraguay-to-spain, es-speaking-latam-to-europe]
 topic_keys: [spain, uruguay, ecuador, peru, paraguay, work, visa, digital-nomad]
 tags: [España, LATAM, Uruguay, Ecuador, Perú, Paraguay, nómada digital, teletrabajo, 2026]
@@ -18,25 +18,28 @@ official_sources:
     label: Ministerio de Asuntos Exteriores
   - url: https://www.boe.es/eli/es/rd/2026/02/18/126/con
     label: BOE — SMI 2026 (Real Decreto 126/2026)
+  - url: https://www.boe.es/eli/es/rd/2026/11/18/1013
+    label: BOE — SMI 2027 (Real Decreto 1013/2026)
   - url: https://www.inclusion.gob.es/
     label: Ministerio de Inclusión, Seguridad Social y Migraciones
 estimated_minutes: 14
 date_published: 2026-08-10
-date_modified: 2026-11-26
+date_modified: 2026-12-15
 ---
 
-## Ingreso mínimo teletrabajo 2026 (200% SMI oficial)
+## Ingreso mínimo teletrabajo 2026 y 2027 (200% SMI)
 
-| Concepto | Cifra oficial 2026 |
-|----------|-------------------|
-| SMI mensual | **€1.221/mes** ([BOE RD 126/2026](https://www.boe.es/eli/es/rd/2026/02/18/126/con)) |
-| Titular teletrabajo | **200% SMI = ≈ €2.442/mes** |
-| 1.er familiar | **+75%** del SMI mensual |
-| Familiar adicional | **+25%** del SMI mensual |
+| Concepto | Hasta 31.12.2026 | Desde 1.1.2027 |
+|----------|------------------|----------------|
+| SMI mensual | **€1.221** ([RD 126/2026](https://www.boe.es/eli/es/rd/2026/02/18/126/con)) | **€1.286** ([RD 1013/2026](https://www.boe.es/eli/es/rd/2026/11/18/1013)) |
+| Titular, 200% | **≈ €2.442/mes** | **≈ €2.572/mes** |
+| 1.er familiar, +75% | +€915,75/mes | +€964,50/mes |
+| Familiar adicional, +25% | +€305,25/mes | +€321,50/mes |
+| Titular si el consulado parte del SMI anual (14 pagas ÷ 12) | ≈ €2.849/mes | ≈ €3.001/mes |
 
-Los consulados del [MAEC](https://www.exteriores.gob.es/) aplican el **200% del SMI** vigente; no confunda con importes antiguos (~**€2.849**) de años con otro SMI. Confirme la hoja del consulado competente el día de la cita.
+Los consulados del [MAEC](https://www.exteriores.gob.es/) piden el **200% del SMI** vigente, pero no todos lo calculan igual. La [hoja de Buenos Aires](https://www.exteriores.gob.es/Consulados/buenosaires/es/Comunicacion/Noticias/PublishingImages/Paginas/Articulos/20230418_NOT010418-610/Hoja%20informativa%20visado%20de%20residencia%20por%20teletrabajo%20de%20car%C3%A1cter%20internacional.pdf) (2023) tomaba el SMI mensual: 2 × €1.080 = €2.160. La [hoja de Santiago de Chile](https://www.exteriores.gob.es/Consulados/santiagodechile/es/ServiciosConsulares/Documents/Requisitos%20visado%20TEL.pdf) (2023) citaba el SMI anual de €15.120, es decir, €2.520/mes. Por eso para 2026 circulan **€2.442** y **€2.849**: ambas salen del mismo SMI. Si puede, acredite la cifra más alta y confirme la hoja de su consulado el día de la cita.
 
-El texto consolidado del [BOE RD 126/2026](https://www.boe.es/eli/es/rd/2026/02/18/126/con) señala que el **RD 1013/2026 (BOE-A-2026-24189)** fija el SMI para **2027** con efectos desde el **1 de enero de 2027**; a partir de esa fecha el umbral **200% SMI** del teletrabajo cambiará — no anticipe importes en euros de 2027 hasta consultar el BOE vigente.
+El [RD 1013/2026](https://www.boe.es/eli/es/rd/2026/11/18/1013) (BOE del 19 de noviembre de 2026) fija el SMI de **2027** en **€1.286/mes** con efectos desde el **1 de enero de 2027**. Los importes de teletrabajo de 2027 de esta tabla son nuestro cálculo sobre ese SMI; no hemos visto aún una hoja consular con cifras de 2027.
 
 ---
 
@@ -82,7 +85,7 @@ No confunda un viaje corto con permiso para **vivir y teletrabajar**.
 
 ## Umbral económico 2026 (orientativo)
 
-SMI mensual 2026 (RD 126/2026 / [BOE](https://www.boe.es/eli/es/rd/2026/02/18/126/con)): **€1.221/mes**. **Criterio oficial UGE/consulados:** **200% del SMI mensual** al titular (marco teletrabajo Ley 14/2013 art. 74 bis; SMI RD 126/2026 — sin prorrateo 14 pagas ÷12).
+SMI mensual 2026 (RD 126/2026 / [BOE](https://www.boe.es/eli/es/rd/2026/02/18/126/con)): **€1.221/mes**. **Criterio oficial UGE/consulados:** **200% del SMI mensual** al titular (marco teletrabajo Ley 14/2013 art. 74 bis; SMI RD 126/2026). Algún consulado parte del SMI anual: vea la tabla de arriba.
 
 | Concepto | Orientación 2026 |
 |----------|------------------|
@@ -92,7 +95,7 @@ SMI mensual 2026 (RD 126/2026 / [BOE](https://www.boe.es/eli/es/rd/2026/02/18/12
 
 El consulado o la UGE pueden pedir **margen**. Confirme en la instrucción vigente el día de la cita.
 
-Fuente SMI: [BOE RD 126/2026](https://www.boe.es/eli/es/rd/2026/02/18/126/con). Desde **1 enero 2027** el SMI pasa al marco del **RD 1013/2026 (BOE-A-2026-24189)** según el aviso en el mismo BOE consolidado; recalcule el 200% con el SMI publicado para ese año.
+Fuente SMI: [BOE RD 126/2026](https://www.boe.es/eli/es/rd/2026/02/18/126/con). Desde el **1 de enero de 2027** rige el [RD 1013/2026](https://www.boe.es/eli/es/rd/2026/11/18/1013): SMI **€1.286/mes**, titular **≈ €2.572/mes**.
 
 ---
 
@@ -152,7 +155,7 @@ Misma lógica de umbrales; hubs AR/MX/VE llegan después. Chile y Colombia ya ti
 Vea [no lucrativa LATAM](/es/guides/visado-no-lucrativa-espana-latam-2026) (solicitud típica en consulado). Comparar Portugal: [D8/D7](/es/guides/portugal-d8-d7-latam-2026).
 
 **¿El ingreso mínimo es €2.849 al mes?**  
-No en 2026. El criterio oficial es **200% del SMI mensual** (RD 126/2026: **€1.221/mes** → **≈ €2.442/mes** titular). Cifras antiguas en foros suelen ser de otro año de SMI.
+Depende del cálculo del consulado. **€2.442** es el 200% del SMI mensual de 2026 (€1.221). **€2.849** es el 200% del mismo SMI con las 14 pagas repartidas en 12 meses (€17.094 ÷ 12 × 2). Desde el 1 de enero de 2027 las cifras equivalentes son **€2.572** y **€3.001**. Las normas que citan los consulados hablan del 200% «mensual» y no detallan el prorrateo, así que pregunte al suyo.
 
 **¿Dónde confirma exteriores el teletrabajo?**  
 En las fichas de **visado de residencia para teletrabajo** de cada consulado en [exteriores.gob.es](https://www.exteriores.gob.es/) (200% SMI; familiares +75% / +25%).

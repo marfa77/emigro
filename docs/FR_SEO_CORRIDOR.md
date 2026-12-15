@@ -49,7 +49,7 @@ Since **01.01.2026**: language **B2** + **examen civique** for naturalisation by
 | `/fr/france` | Destination hub |
 | `/fr/guides` + `[slug]` | Pillars |
 | `/fr/wizard` + `/fr/wizard/results` | Full FR evaluator (MA/DZ/TN/SN → France) |
-| `/fr/assist` | Assist FR (Route Check €129 + accompagnement) |
+| `/fr/assist` | Assist FR (mise en relation gratuite) |
 | `/fr/contact` | Trust / handoff |
 
 ## Monetization (in scope)

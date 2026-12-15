@@ -36,7 +36,7 @@ const bodySections: NoteBodySection[] = [
       "OK: из third country — visado D teletrabajo в **consulado** demarcación residencia ([exteriores — visado teletrabajo](https://www.exteriores.gob.es/Consulados/moscu/es/Comunicacion/Noticias/Paginas/Articulos/20230502_NOT1.aspx)).",
       "OK: уже **legal stay** в ES — autorización residencia через **UGE-CE** (hasta 3 años), sin visado previo; plazo resolución 20 días (та же noticia consulado).",
       "OK: visado consulado — validez **hasta 1 año**; autorización UGE inicial — **3 años** (exteriores / one.gob.es).",
-      "OK: доход titular — **200% SMI mensual**; SMI 2026 = **1.221 €/mes** ([BOE RD 126/2026](https://www.boe.es/buscar/doc.php?id=BOE-A-2026-3815)) → **≈ 2.442 €/mes** (UGE/consulados; sin prorrateo 14 pagas ÷12; one.gob.es).",
+      "OK: доход titular — **200% SMI mensual**; SMI 2026 = **1.221 €/mes** ([BOE RD 126/2026](https://www.boe.es/buscar/doc.php?id=BOE-A-2026-3815)) → **≈ 2.442 €/mes** (one.gob.es). С 1 января 2027 — **≈ 2.572 €/mes** (SMI 1.286 €, [RD 1013/2026](https://www.boe.es/eli/es/rd/2026/11/18/1013)). Часть consulados считает от годового SMI (14 pagas ÷ 12): ≈ 2.849 € в 2026, ≈ 3.001 € в 2027.",
       "OK: autónomo teletrabajo — max **20%** ingresos de clientes ES ([one.gob.es — requisitos nómada digital](https://www.one.gob.es/es/tramites/solicitud-del-visado-de-nomada-digital)).",
       "OK: familia — +**75% SMI** primer reagrupado, +**25% SMI** cada miembro adicional (one.gob.es / exteriores).",
       "Fixed: «UGE из туриста» → turismo Schengen **≠ legal stay**; UGE no sustituye visado de entrada.",
@@ -112,7 +112,7 @@ const bodySections: NoteBodySection[] = [
       "Titulación universitaria o **3 años** experiencia profesional analogable (one.gob.es). Antecedentes penales 2 años residencia + declaración 5 años.",
     ],
     bullets: [
-      "200% SMI — OK BOE + one.gob.es; no redondear «2 800» en contrato si umbral ≈ 2.442 €.",
+      "200% SMI — OK BOE + one.gob.es; уточните у своего consulado, от месячного или от годового SMI он считает: ≈ 2.442 € или ≈ 2.849 € в 2026, ≈ 2.572 € или ≈ 3.001 € с 1 января 2027.",
       "20% ES clients — contabilizar antes de solicitud; gestoría puede reestructurar facturación.",
       "Empresa extranjera — certificado registro mercantil ≥1 año actividad.",
       "Cuenta ajena — carta employer autorizando remote desde ES.",
@@ -215,7 +215,7 @@ const faq: CommunityNoteFaq[] = [
   },
   {
     q: "Сколько дохода нужно в 2026?",
-    a: "По правилам — 200% SMI: **≈ 2.442 €/mes** titular (SMI 1 221 € BOE 2026). Familia: +€916 primer miembro (+75% SMI mensual), +€305 adicionales (+25%). На практике conviene margen sobre umbral por tipo de cambio.",
+    a: "По правилам — 200% SMI: **≈ 2.442 €/mes** titular (SMI 1 221 € BOE 2026). Familia: +€916 primer miembro (+75% SMI mensual), +€305 adicionales (+25%). С 1 января 2027 — ≈ 2.572 € (SMI 1.286 €), familia +964,50 € и +321,50 €. На практике conviene margen sobre umbral por tipo de cambio.",
   },
   {
     q: "Можно работать на испанского клиента?",

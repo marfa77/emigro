@@ -14,8 +14,8 @@ function escapeHtml(text: string): string {
 
 export const ASSIST_PLAN_TIER_LABELS: Record<string, string> = {
   "partner-match": "Бесплатный подбор партнёра",
-  "route-check": "Route Check (€129)",
-  accompaniment: "Сопровождение (€100/час)",
+  "route-check": "Подбор специалиста (старая форма)",
+  accompaniment: "Сопровождение (старая форма)",
 };
 
 const PAYMENT_METHOD_LABELS: Record<string, string> = {
