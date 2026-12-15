@@ -1,9 +1,8 @@
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, ShieldCheck } from "lucide-react";
-import { AssistLeadForm, type AssistProviderOption } from "@/components/assist/AssistLeadForm";
+import { CheckCircle2, ShieldCheck } from "lucide-react";
+import { QuickRequestForm } from "@/components/assist/QuickRequestForm";
 import { SiteFooter, SiteHeader } from "@/components/SiteLayout";
 import { ES_PATHS } from "@/lib/es/corridor";
-import { getAssistLeadProviders, PROVIDER_CATEGORY_LABELS_RU } from "@/lib/providers/registry";
 import { buildBreadcrumbSchema } from "@/lib/seo/corridor-page-seo";
 import { pageMetadata, pageUrl } from "@/lib/seo";
 import { publicSiteUrl } from "@/lib/site-url";
@@ -102,15 +101,10 @@ const FLOW_STEPS = [
 export default function EsAssistPage({
   searchParams,
 }: {
-  searchParams: { session?: string; country?: string; program?: string };
+  searchParams: { session?: string; country?: string; program?: string; source?: string };
 }) {
-  const providers: AssistProviderOption[] = getAssistLeadProviders().map((provider) => ({
-    id: provider.id,
-    name: provider.name,
-    category: PROVIDER_CATEGORY_LABELS_RU[provider.category],
-    corridorSlugs: provider.corridorSlugs ?? [],
-  }));
-
+  const attributedSource =
+    searchParams.source && /^[a-z0-9_.-]{1,140}$/i.test(searchParams.source) ? searchParams.source : undefined;
   const origin = publicSiteUrl();
   const assistUrl = pageUrl(ES_PATHS.assist);
   const initialCountry =
@@ -182,7 +176,20 @@ export default function EsAssistPage({
           Usted acuerda sus servicios directamente con él.
         </p>
 
-        <ul className="mt-6 space-y-2 text-sm text-slate-700">
+        <section id="assist-form" className="mt-6 scroll-mt-24 rounded-2xl border border-corridor-200 bg-corridor-50 p-5 sm:p-6">
+          <h2 className="text-xl font-semibold text-slate-950">Solicitud</h2>
+          <p className="mb-4 mt-2 text-sm text-slate-600">Solo necesitamos su email. Compartimos su solicitud solo con su consentimiento.</p>
+          <QuickRequestForm
+            locale="es"
+            source={attributedSource ?? "emigro_assist_es"}
+            countries={[...ES_ASSIST_COUNTRIES]}
+            initialCountry={initialCountry}
+            programRoute={searchParams.program}
+            sessionId={searchParams.session}
+          />
+        </section>
+
+        <ul className="mt-10 space-y-2 text-sm text-slate-700">
           {AUDIENCE_POINTS.map((point) => (
             <li key={point} className="flex items-start gap-2">
               <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-corridor-600" aria-hidden />
@@ -190,20 +197,6 @@ export default function EsAssistPage({
             </li>
           ))}
         </ul>
-
-        <section className="mt-10 grid gap-4 sm:grid-cols-1">
-          <div className="rounded-2xl border-2 border-green-600 bg-green-50/50 p-5 shadow-sm">
-            <p className="text-xs font-semibold uppercase text-green-700">Encontrar especialista</p>
-            <p className="mt-1 text-3xl font-bold text-green-800">Gratis</p>
-            <p className="mt-2 text-sm text-slate-600">Selección + introducción con su consentimiento</p>
-            <a
-              href="#assist-form"
-              className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-green-800 hover:underline"
-            >
-              Describir mi caso <ArrowRight className="h-4 w-4" />
-            </a>
-          </div>
-        </section>
 
         <section className="mt-10">
           <h2 className="text-xl font-semibold text-slate-950">Cómo funciona</h2>
@@ -264,24 +257,6 @@ export default function EsAssistPage({
           Emigro Assist 2026 (LATAM → Spain/Portugal) is free for users. The chosen specialist pays Emigro a referral
           commission and bills the client directly. Emigro sells no paid services to users and is not a law firm.
         </div>
-
-        <section id="assist-form" className="mt-10 scroll-mt-24">
-          <h2 className="text-xl font-semibold text-slate-950">Solicitud</h2>
-          <p className="mt-2 text-sm text-slate-600">
-            Gratis para usted. Compartimos su solicitud solo con su consentimiento.
-          </p>
-          <div className="mt-4">
-            <AssistLeadForm
-              countries={[...ES_ASSIST_COUNTRIES]}
-              providers={providers}
-              initialSessionId={searchParams.session}
-              initialCountry={initialCountry}
-              initialProgramRoute={searchParams.program}
-              defaultPlanTier="partner-match"
-              locale="es"
-            />
-          </div>
-        </section>
 
         <p className="mt-8 flex items-start gap-2 text-xs text-slate-500">
           <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />

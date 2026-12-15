@@ -20,7 +20,8 @@ export function publicSiteUrl(): string {
   const serverEnv = process.env.EMIGRO_PUBLIC_SITE_URL?.trim();
   if (serverEnv) return stripTrailingSlash(serverEnv);
 
-  if (process.env.NODE_ENV === "production") {
+  // Server and build must fail loudly; in the browser a throw here would blank the whole page.
+  if (process.env.NODE_ENV === "production" && typeof window === "undefined") {
     throw new Error(
       "Missing canonical site URL: set NEXT_PUBLIC_SITE_URL or EMIGRO_PUBLIC_SITE_URL in production"
     );

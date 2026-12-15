@@ -34,7 +34,67 @@ type Props = {
   situationFirst?: boolean;
   /** Path of the wizard results page this form sits on — sent so the owner can open the case. */
   resultsPath?: string;
+  locale?: "ru" | "es" | "fr";
 };
+
+const COPY = {
+  ru: {
+    submit: "Подобрать специалиста — бесплатно",
+    sending: "Отправляем…",
+    country: "Страна",
+    countryHint: "(если уже знаете)",
+    countryEmpty: "Пока не знаю или другое",
+    task: "Коротко о задаче",
+    optional: "(необязательно)",
+    taskPlaceholder: "Например: паспорт РФ, семья 4 человека, удалённая работа, хотим переехать весной",
+    consentBefore: "Согласен(на) с ",
+    consentLink: "политикой конфиденциальности",
+    consentAfter: " и передачей запроса подходящему специалисту. Emigro не юридическая фирма.",
+    telegram: "Удобнее в Telegram? Напишите боту @emigro_chat_bot",
+    failed: "Не удалось отправить заявку",
+    failedHint: "Попробуйте ещё раз или напишите в Telegram @emigro_chat_bot.",
+    doneTitle: "Заявка отправлена.",
+    doneText: (email: string) => `Ответ придёт на ${email}.`,
+  },
+  es: {
+    submit: "Encontrar especialista gratis",
+    sending: "Enviando…",
+    country: "País",
+    countryHint: "(si ya lo sabe)",
+    countryEmpty: "Aún no lo sé u otro",
+    task: "Su caso en pocas palabras",
+    optional: "(opcional)",
+    taskPlaceholder: "Por ejemplo: pasaporte peruano, trabajo remoto, viajamos dos personas en primavera",
+    consentBefore: "Acepto la ",
+    consentLink: "política de privacidad",
+    consentAfter: " y que mi solicitud se comparta con un especialista adecuado. Emigro no es un bufete.",
+    telegram: "¿Prefiere Telegram? Escriba al bot @emigro_chat_bot",
+    failed: "No se pudo enviar la solicitud",
+    failedHint: "Inténtelo de nuevo o escriba por Telegram a @emigro_chat_bot.",
+    doneTitle: "Solicitud enviada.",
+    doneText: (email: string) => `Le responderemos a ${email}.`,
+  },
+  fr: {
+    submit: "Trouver un spécialiste, gratuitement",
+    sending: "Envoi…",
+    country: "Pays",
+    countryHint: "(si vous le savez déjà)",
+    countryEmpty: "Je ne sais pas encore ou autre",
+    task: "Votre situation en quelques mots",
+    optional: "(facultatif)",
+    taskPlaceholder: "Par exemple : passeport marocain, contrat de travail en France, départ au printemps",
+    consentBefore: "J'accepte la ",
+    consentLink: "politique de confidentialité",
+    consentAfter: " et la transmission de ma demande à un spécialiste adapté. Emigro n'est pas un cabinet d'avocats.",
+    telegram: "Vous préférez Telegram ? Écrivez au bot @emigro_chat_bot",
+    failed: "Impossible d'envoyer la demande",
+    failedHint: "Réessayez ou écrivez sur Telegram à @emigro_chat_bot.",
+    doneTitle: "Demande envoyée.",
+    doneText: (email: string) => `Nous vous répondrons à ${email}.`,
+  },
+} as const;
+
+const AUDIENCE = { ru: "ru", es: "latam", fr: "fr_africa" } as const;
 
 const field =
   "w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-900 shadow-sm focus:border-corridor-500 focus:outline-none focus:ring-2 focus:ring-corridor-200";
@@ -53,15 +113,16 @@ export function QuickRequestForm({
   programRoute,
   sessionId,
   contextNote,
-  submitLabel = "Отправить заявку",
+  submitLabel,
   situationFirst = false,
   resultsPath,
+  locale = "ru",
 }: Props) {
+  const t = COPY[locale];
   const pickerOptions = countryLabel ? [] : countries ?? [];
   const initialOption =
     pickerOptions.find((option) => option.value === initialCountry) ?? undefined;
   const [country, setCountry] = useState(initialOption?.value ?? "");
-  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [consent, setConsent] = useState(false);
@@ -101,7 +162,7 @@ export function QuickRequestForm({
 
     const validated = validateLeadEmail(email);
     if (!validated.ok) {
-      setEmailError(leadEmailErrorMessage(validated.code, "ru"));
+      setEmailError(leadEmailErrorMessage(validated.code, locale));
       setStatus("idle");
       return;
     }
@@ -119,51 +180,61 @@ export function QuickRequestForm({
           destination_iso2: selected?.destinationIso2,
           program_route: programRoute || "",
           plan_tier: "partner-match",
-          name: name.trim() || "Без имени",
+          name: "Без имени",
           contact: validated.email,
           message: note,
           consent,
           session_id: sessionId || undefined,
           results_path: resultsPath,
-          preferred_language: "ru",
-          audience: "ru",
+          preferred_language: locale,
+          audience: AUDIENCE[locale],
           source,
         }),
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.error || "Не удалось отправить заявку");
+      if (!res.ok) throw new Error(data.error || t.failed);
       trackEvent("assist_lead_submitted", {
         source,
         country: countrySegment ?? selected?.value ?? "",
         plan_tier: "partner-match",
         session_id: sessionId ?? "",
-        locale: "ru",
+        locale,
       });
       setStatus("done");
     } catch (err) {
-      const msg = err instanceof Error ? err.message : "Не удалось отправить заявку";
+      const msg = err instanceof Error ? err.message : t.failed;
       trackEvent("lead_error", { source, message: msg });
-      setError(`${msg}. Или откройте @emigro_chat_bot через кнопку выше.`);
+      setError(`${t.failed}. ${t.failedHint}`);
       setStatus("error");
     }
   }
 
+  const telegramLink = (
+    <a
+      href={telegramHref}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="text-sm font-medium text-corridor-700 underline"
+      onClick={() =>
+        trackEvent("assist_cta_click", {
+          placement: "request_form_telegram",
+          link_label: "telegram",
+          target_path: telegramHref,
+          locale,
+          source,
+        })
+      }
+    >
+      {t.telegram}
+    </a>
+  );
+
   if (status === "done") {
     return (
       <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900" role="status">
-        <p className="font-semibold">Заявка отправлена.</p>
-        <p className="mt-1">Ответ придёт на {email.trim()}.</p>
-        <p className="mt-3">
-          <a
-            href={telegramHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-medium text-corridor-700 underline"
-          >
-            Открыть @emigro_chat_bot
-          </a>{" "}
-          — если удобнее продолжить в Telegram.
-        </p>
+        <p className="font-semibold">{t.doneTitle}</p>
+        <p className="mt-1">{t.doneText(email.trim())}</p>
+        <p className="mt-3">{telegramLink}</p>
       </div>
     );
   }
@@ -172,9 +243,9 @@ export function QuickRequestForm({
     <form onSubmit={submit} onFocus={markStarted} className="space-y-3">
       {!countryLabel && pickerOptions.length > 0 ? (
         <label className="block text-sm font-medium text-slate-800">
-          Страна <span className="font-normal text-slate-500">(если уже знаете)</span>
+          {t.country} <span className="font-normal text-slate-500">{t.countryHint}</span>
           <select value={country} onChange={(e) => setCountry(e.target.value)} className={`mt-1 ${field}`}>
-            <option value="">Пока не знаю или другое</option>
+            <option value="">{t.countryEmpty}</option>
             {pickerOptions.map((option) => (
               <option key={option.value} value={option.value}>
                 {option.label}
@@ -210,26 +281,22 @@ export function QuickRequestForm({
         </>
       ) : (
         <>
-          <div className="grid gap-3 sm:grid-cols-2">
-            <label className="block text-sm font-medium text-slate-800">
-              Имя
-              <input required value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" className={`mt-1 ${field}`} />
-            </label>
-          </div>
           <LeadEmailWithTelegramCta
             email={email}
             onEmailChange={setEmail}
             telegramHref={telegramHref}
+            locale={locale}
+            showTelegram={false}
             error={emailError}
             inputClassName={`mt-1 ${field}`}
           />
           <label className="block text-sm font-medium text-slate-800">
-            Коротко о задаче <span className="font-normal text-slate-500">(необязательно)</span>
+            {t.task} <span className="font-normal text-slate-500">{t.optional}</span>
             <textarea
               rows={2}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              placeholder="Например: семья 4 человека, хотим переехать весной"
+              placeholder={t.taskPlaceholder}
               className={`mt-1 ${field}`}
             />
           </label>
@@ -238,11 +305,11 @@ export function QuickRequestForm({
       <label className="flex items-start gap-2 text-xs leading-relaxed text-slate-600">
         <input required type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 h-4 w-4" />
         <span>
-          Согласен(на) с{" "}
-          <Link href="/ru/privacy" className="text-corridor-700 underline">
-            политикой конфиденциальности
-          </Link>{" "}
-          и передачей запроса подходящему специалисту. Emigro не юридическая фирма.
+          {t.consentBefore}
+          <Link href={`/${locale}/privacy`} className="text-corridor-700 underline">
+            {t.consentLink}
+          </Link>
+          {t.consentAfter}
         </span>
       </label>
       {status === "error" ? <p className="text-sm text-red-700">{error}</p> : null}
@@ -251,8 +318,9 @@ export function QuickRequestForm({
         disabled={status === "loading"}
         className="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-corridor-600 px-5 py-3 text-base font-semibold text-white shadow-sm hover:bg-corridor-700 disabled:opacity-60 sm:w-auto"
       >
-        {status === "loading" ? "Отправляем…" : submitLabel}
+        {status === "loading" ? t.sending : submitLabel ?? t.submit}
       </button>
+      {situationFirst ? null : <p>{telegramLink}</p>}
     </form>
   );
 }

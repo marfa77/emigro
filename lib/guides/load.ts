@@ -459,6 +459,13 @@ export async function getGuidesIndex(locale: GuideLocale = "ru"): Promise<GuideF
   })();
 }
 
+/** Stable order for equally related guides, different on each page: otherwise the alphabet picks the same few. */
+function pairHash(from: string, to: string): number {
+  let hash = 2166136261;
+  for (const char of `${from}>${to}`) hash = Math.imul(hash ^ char.charCodeAt(0), 16777619);
+  return hash >>> 0;
+}
+
 export function getRelatedGuides(
   currentSlug: string,
   corridorSlugs?: string[],
@@ -479,10 +486,12 @@ export function getRelatedGuides(
       for (const key of Array.from(specificGuideTopicKeys(guide.topic_keys))) {
         if (topics.has(key)) score += 1;
       }
-      return { guide, score };
+      // Overviews that cover many countries match everyone: a guide about the same one or two ranks first.
+      const breadth = (guide.corridor_slugs?.length ?? 0) + specificGuideTopicKeys(guide.topic_keys).size;
+      return { guide, score: score / Math.sqrt(Math.max(1, breadth)) };
     })
     .filter(({ score }) => score > 0)
-    .sort((a, b) => b.score - a.score)
+    .sort((a, b) => b.score - a.score || pairHash(currentSlug, a.guide.slug) - pairHash(currentSlug, b.guide.slug))
     .slice(0, limit)
     .map(({ guide }) => guide);
 }

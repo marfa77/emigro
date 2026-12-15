@@ -17,6 +17,7 @@ const UI = {
     related: "Читайте также",
     more: "Ещё по теме",
     wizard: "Подобрать маршрут",
+    help: "Найти специалиста",
   },
   es: {
     back: "Todas las guías",
@@ -27,6 +28,7 @@ const UI = {
     related: "Guías relacionadas",
     more: "Más sobre el tema",
     wizard: "Evaluar mi ruta",
+    help: "Encontrar especialista",
   },
   fr: {
     back: "Tous les guides",
@@ -37,6 +39,7 @@ const UI = {
     related: "Guides liés",
     more: "Pour aller plus loin",
     wizard: "Évaluer mon parcours",
+    help: "Trouver un spécialiste",
   },
 } as const;
 
@@ -72,7 +75,7 @@ type Props = {
   wrapProse?: (prose: ReactNode) => ReactNode;
   sources?: GuideOfficialSource[];
   sourceNotes?: string[];
-  /** Exactly one offer after the article. */
+  /** Request form after the article, plus at most one topical offer. */
   nextStep: ReactNode;
   related: Array<{ href: string; title: string }>;
   /** Secondary blocks, collapsed. */
@@ -80,6 +83,8 @@ type Props = {
   /** Feedback, sharing, disclaimer. */
   footer?: ReactNode;
   wizardHref?: string;
+  /** Anchor of the request form on this page. */
+  helpHref?: string;
 };
 
 /** Shared reading frame of RU, ES and FR guides: answer, contents, text, sources, one next step, related. */
@@ -103,6 +108,7 @@ export function GuideArticleLayout({
   more,
   footer,
   wizardHref,
+  helpHref,
 }: Props) {
   const t = UI[locale];
   return (
@@ -208,10 +214,18 @@ export function GuideArticleLayout({
                   <GuideToc items={toc} className="mt-2 text-sm" />
                 </nav>
               )}
+              {helpHref ? (
+                <a
+                  href={helpHref}
+                  className="mt-5 block rounded-lg bg-corridor-600 px-4 py-3 text-center text-sm font-medium text-white hover:bg-corridor-700"
+                >
+                  {t.help}
+                </a>
+              ) : null}
               {wizardHref ? (
                 <Link
                   href={wizardHref}
-                  className="mt-5 block rounded-lg bg-corridor-600 px-4 py-3 text-center text-sm font-medium text-white hover:bg-corridor-700"
+                  className="mt-2 block rounded-lg border border-corridor-200 bg-white px-4 py-3 text-center text-sm font-medium text-corridor-700 hover:bg-corridor-50"
                 >
                   {t.wizard}
                 </Link>

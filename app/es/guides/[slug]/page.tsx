@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { SiteFooter, SiteHeader } from "@/components/SiteLayout";
-import { RouteNextStep } from "@/components/assist/RouteNextStep";
+import { GuideHelpForm } from "@/components/guides/GuideHelpForm";
 import { GuideArticleLayout } from "@/components/guides/GuideArticleLayout";
 import { GuideWizardStart } from "@/components/wizard/GuideWizardStart";
 import { Disclaimer } from "@/components/Disclaimer";
@@ -183,18 +183,22 @@ export default function EsGuidePage({ params }: { params: { slug: string } }) {
     mainEntityOfPage: url,
   };
 
-  /** Exactly one offer after the article: the closest to what this reader does next. */
-  const nextStep = /nacionalidad|ley-memoria/.test(guide.slug) && uniPrepOffer ? (
+  /** Offer that fits this topic, after the request form. */
+  const topicOffer = /nacionalidad|ley-memoria/.test(guide.slug) && uniPrepOffer ? (
     <UniPrep2GoPromo placement="guide_article" offer={uniPrepOffer} contentId={guide.slug} locale="es" />
   ) : esWizard ? (
     <GuideWizardStart locale="es" title={esWizard.title} body={esWizard.body} interest={esWizard.interest} />
-  ) : (
-    <RouteNextStep
-      placement="es_guide_end"
-      source={`guide_${guide.slug}`}
-      countrySegment={guide.slug.includes("portugal") ? "portugal" : "spain"}
-      locale="es"
-    />
+  ) : null;
+  const nextStep = (
+    <>
+      <GuideHelpForm
+        locale="es"
+        slug={guide.slug}
+        title={guide.title}
+        country={guide.slug.includes("portugal") ? { segment: "portugal", label: "Португалия" } : { segment: "spain", label: "Испания" }}
+      />
+      {topicOffer ? <div className="mt-6">{topicOffer}</div> : null}
+    </>
   );
 
   const faqSchema = buildFaqPageSchema(extractGuideFaq(guide.bodyHtml));
@@ -245,6 +249,7 @@ export default function EsGuidePage({ params }: { params: { slug: string } }) {
         sources={guide.official_sources}
         sourceNotes={guide.source_notes}
         nextStep={nextStep}
+        helpHref="#help"
         related={related.map((item) => ({ href: esGuidePath(item.slug), title: item.title }))}
         footer={
           <div className="mt-8">

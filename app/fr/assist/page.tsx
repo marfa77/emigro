@@ -1,9 +1,8 @@
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, ShieldCheck } from "lucide-react";
-import { AssistLeadForm, type AssistProviderOption } from "@/components/assist/AssistLeadForm";
+import { CheckCircle2, ShieldCheck } from "lucide-react";
+import { QuickRequestForm } from "@/components/assist/QuickRequestForm";
 import { SiteFooter, SiteHeader } from "@/components/SiteLayout";
 import { FR_PATHS } from "@/lib/fr/corridor";
-import { getAssistLeadProviders, PROVIDER_CATEGORY_LABELS_RU } from "@/lib/providers/registry";
 import { buildBreadcrumbSchema } from "@/lib/seo/corridor-page-seo";
 import { pageMetadata, pageUrl } from "@/lib/seo";
 import { publicSiteUrl } from "@/lib/site-url";
@@ -61,18 +60,13 @@ const FLOW_STEPS = [
 export default function FrAssistPage({
   searchParams,
 }: {
-  searchParams: { session?: string; country?: string; program?: string };
+  searchParams: { session?: string; country?: string; program?: string; source?: string };
 }) {
-  const providers: AssistProviderOption[] = getAssistLeadProviders().map((provider) => ({
-    id: provider.id,
-    name: provider.name,
-    category: PROVIDER_CATEGORY_LABELS_RU[provider.category],
-    corridorSlugs: provider.corridorSlugs ?? [],
-  }));
-
+  const attributedSource =
+    searchParams.source && /^[a-z0-9_.-]{1,140}$/i.test(searchParams.source) ? searchParams.source : undefined;
   const origin = publicSiteUrl();
   const assistUrl = pageUrl(FR_PATHS.assist);
-  const initialCountry = searchParams.country === "france" ? "france" : undefined;
+  const initialCountry = "france";
 
   const breadcrumbSchema = buildBreadcrumbSchema([
     { name: "Emigro FR", item: pageUrl(FR_PATHS.home) },
@@ -123,7 +117,20 @@ export default function FrAssistPage({
           Gratuit pour vous. Nous ne sommes pas un cabinet d’avocats.
         </p>
 
-        <ul className="mt-6 space-y-2 text-sm text-slate-700">
+        <section id="assist-form" className="mt-6 scroll-mt-24 rounded-2xl border border-corridor-200 bg-corridor-50 p-5 sm:p-6">
+          <h2 className="text-xl font-semibold text-slate-950">Demande</h2>
+          <p className="mb-4 mt-2 text-sm text-slate-600">Votre email suffit. Nous transmettons votre demande uniquement avec votre accord.</p>
+          <QuickRequestForm
+            locale="fr"
+            source={attributedSource ?? "emigro_assist_fr"}
+            countries={[...FR_ASSIST_COUNTRIES]}
+            initialCountry={initialCountry}
+            programRoute={searchParams.program}
+            sessionId={searchParams.session}
+          />
+        </section>
+
+        <ul className="mt-10 space-y-2 text-sm text-slate-700">
           {AUDIENCE_POINTS.map((point) => (
             <li key={point} className="flex items-start gap-2">
               <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-corridor-600" aria-hidden />
@@ -131,20 +138,6 @@ export default function FrAssistPage({
             </li>
           ))}
         </ul>
-
-        <section className="mt-10 grid gap-4 sm:grid-cols-1">
-          <div className="rounded-2xl border-2 border-green-600 bg-green-50/50 p-5 shadow-sm">
-            <p className="text-xs font-semibold uppercase text-green-700">Trouver un spécialiste</p>
-            <p className="mt-1 text-3xl font-bold text-green-800">Gratuit</p>
-            <p className="mt-2 text-sm text-slate-600">Sélection + mise en relation avec votre accord</p>
-            <a
-              href="#assist-form"
-              className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-green-800 hover:underline"
-            >
-              Décrire mon cas <ArrowRight className="h-4 w-4" />
-            </a>
-          </div>
-        </section>
 
         <section className="mt-10">
           <h2 className="text-xl font-semibold text-slate-950">Comment ça marche</h2>
@@ -160,24 +153,6 @@ export default function FrAssistPage({
               </li>
             ))}
           </ol>
-        </section>
-
-        <section id="assist-form" className="mt-10 scroll-mt-24">
-          <h2 className="text-xl font-semibold text-slate-950">Demande</h2>
-          <p className="mt-2 text-sm text-slate-600">
-            Gratuit pour vous. Nous transmettons votre demande uniquement avec votre accord.
-          </p>
-          <div className="mt-4">
-            <AssistLeadForm
-              countries={[...FR_ASSIST_COUNTRIES]}
-              providers={providers}
-              initialSessionId={searchParams.session}
-              initialCountry={initialCountry}
-              initialProgramRoute={searchParams.program}
-              defaultPlanTier="partner-match"
-              locale="fr"
-            />
-          </div>
         </section>
 
         <p className="mt-8 flex items-start gap-2 text-xs text-slate-500">

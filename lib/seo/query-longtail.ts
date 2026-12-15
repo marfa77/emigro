@@ -104,10 +104,11 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
       "digital nomad испания 2026",
       "digital nomad visa испания для россиян 2026",
       "внж испания teletrabajo порог дохода",
+      "digital nomad испания 2027 доход",
     ],
     seoTitle: "Digital nomad ES 2026: 200% SMI teletrabajo",
     seoDescription:
-      "Digital nomad visa Испания 2026: 200% SMI mensual (≈ €2.442/мес, RD 126/2026), teletrabajo, Beckham, non-lucrative. Pillar для RU/BY/UA/KZ.",
+      "Digital nomad в Испании: доход от €2.442/мес в 2026 и €2.572 с 1 января 2027. Семья, документы, сроки, Beckham и non-lucrative для RU/BY/UA/KZ.",
   },
   {
     path: "/ru/spain/programs/spain-digital-nomad",

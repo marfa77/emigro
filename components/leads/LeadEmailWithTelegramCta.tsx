@@ -13,6 +13,8 @@ type Props = {
   error?: string | null;
   className?: string;
   inputClassName?: string;
+  /** Off when the form shows its own, quieter Telegram link. */
+  showTelegram?: boolean;
 };
 
 const LABELS: Record<
@@ -56,6 +58,7 @@ export function LeadEmailWithTelegramCta({
   error,
   className = "",
   inputClassName = "",
+  showTelegram = true,
 }: Props) {
   const copy = LABELS[locale];
   const emailLabel =
@@ -88,18 +91,20 @@ export function LeadEmailWithTelegramCta({
         {error ? <p className="mt-1 text-sm text-red-700">{error}</p> : null}
       </label>
 
-      <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-4">
-        <p className="text-sm font-medium text-slate-900">{copy.telegramTitle}</p>
-        <p className="mt-1 text-xs leading-relaxed text-slate-600">{copy.telegramHint}</p>
-        <a
-          href={telegramHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-corridor-600 bg-white px-4 py-2.5 text-sm font-semibold text-corridor-700 shadow-sm hover:bg-corridor-50 sm:w-auto"
-        >
-          {copy.telegramButton}
-        </a>
-      </div>
+      {showTelegram ? (
+        <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-4">
+          <p className="text-sm font-medium text-slate-900">{copy.telegramTitle}</p>
+          <p className="mt-1 text-xs leading-relaxed text-slate-600">{copy.telegramHint}</p>
+          <a
+            href={telegramHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-corridor-600 bg-white px-4 py-2.5 text-sm font-semibold text-corridor-700 shadow-sm hover:bg-corridor-50 sm:w-auto"
+          >
+            {copy.telegramButton}
+          </a>
+        </div>
+      ) : null}
     </div>
   );
 }

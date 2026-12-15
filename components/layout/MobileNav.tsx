@@ -186,7 +186,7 @@ function isWizardFormPath(pathname: string | null): boolean {
       (/\/wizard\/?$/.test(pathname) ||
         /^\/ru\/wizard\/results\/?$/.test(pathname) ||
         /^\/ru\/[a-z-]+\/results\/?$/.test(pathname) ||
-        /^\/ru\/assist\/?$/.test(pathname) ||
+        /^\/(?:ru|es|fr)\/assist\/?$/.test(pathname) ||
         /^\/ru\/anketa\/?$/.test(pathname))
   );
 }
@@ -272,14 +272,20 @@ export function MobileBottomBar({ locale = "ru" }: MobileBottomBarProps) {
         </Link>
         <Link
           href={secondaryHref}
-          onClick={() =>
+          onClick={(event) => {
+            // Guides carry the request form at the end: scroll to it instead of leaving the page.
+            const form = document.getElementById("help");
+            if (form) {
+              event.preventDefault();
+              form.scrollIntoView({ block: "start" });
+            }
             trackEvent("assist_cta_click", {
               placement: "mobile_bottom_bar",
               link_label: helpLabel,
-              target_path: secondaryHref,
+              target_path: form ? `${pathname}#help` : secondaryHref,
               locale: locale === "es" || locale === "fr" ? locale : "ru",
-            })
-          }
+            });
+          }}
           className="flex flex-1 items-center justify-center rounded-lg border border-corridor-200 bg-white px-2 py-2.5 text-center text-sm font-medium leading-tight text-corridor-700 hover:border-corridor-300 hover:bg-corridor-50"
         >
           {helpLabel}

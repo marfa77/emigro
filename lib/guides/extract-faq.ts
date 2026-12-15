@@ -6,13 +6,20 @@ function stripHtml(html: string) {
 
 /** Heading text of this h2 only — do not match “RMA FAQ” in an earlier section. */
 const FAQ_HEADING =
-  /<h2[^>]*>((?:(?!<\/h2>)[\s\S])*?(?:FAQ|Preguntas frecuentes|Foire aux questions|Questions fr[ée]quentes)(?:(?!<\/h2>)[\s\S])*)<\/h2>([\s\S]*?)(?=<h2|$)/i;
+  /<h2[^>]*>((?:(?!<\/h2>)[\s\S])*?(?:FAQ|Часто задаваемые вопросы|Частые вопросы|Preguntas frecuentes|Foire aux questions|Questions fr[ée]quentes)(?:(?!<\/h2>)[\s\S])*)<\/h2>([\s\S]*?)(?=<h2|$)/gi;
 
 export type GuideFaqItem = { question: string; answer: string };
 
 export function extractGuideFaq(bodyHtml: string, limit = 7): GuideFaqItem[] {
-  const faqSection = FAQ_HEADING.exec(bodyHtml)?.[2] ?? "";
+  // A guide may have several FAQ sections; each is parsed on its own because their markup can differ.
+  const seen = new Set<string>();
+  return Array.from(bodyHtml.matchAll(FAQ_HEADING), (match) => extractSection(match[2] ?? ""))
+    .flat()
+    .filter((item) => !seen.has(item.question) && seen.add(item.question))
+    .slice(0, limit);
+}
 
+function extractSection(faqSection: string): GuideFaqItem[] {
   const sectionMatches = Array.from(
     faqSection.matchAll(
       /<section[^>]*>[\s\S]*?<h3[^>]*>([\s\S]*?)<\/h3>[\s\S]*?<p[^>]*>([\s\S]*?)<\/p>[\s\S]*?<\/section>/g
@@ -37,13 +44,15 @@ export function extractGuideFaq(bodyHtml: string, limit = 7): GuideFaqItem[] {
           ? legacyCombined
           : legacySplit;
 
-  return matches
+  const items = matches
     .map((match) => ({
       question: stripHtml(match[1] ?? ""),
       answer: stripHtml(match[2] ?? ""),
     }))
-    .filter((item) => item.question && item.answer)
-    .slice(0, limit);
+    .filter((item) => item.question && item.answer);
+  // Subheadings («Россия») and bold openings of ordinary paragraphs are not questions.
+  const questions = items.filter((item) => item.question.includes("?"));
+  return questions.length > 0 ? questions : items;
 }
 
 export function buildFaqPageSchema(items: GuideFaqItem[]) {

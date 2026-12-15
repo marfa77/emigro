@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ShareButtons } from "@/components/share/ShareButtons";
 import { SiteFooter, SiteHeader } from "@/components/SiteLayout";
-import { RouteNextStep } from "@/components/assist/RouteNextStep";
+import { GuideHelpForm } from "@/components/guides/GuideHelpForm";
+import { getAssistCountryOptions } from "@/lib/corridor/registry";
 import { GuideWizardStart } from "@/components/wizard/GuideWizardStart";
 import { getGuideWizardEmbed } from "@/lib/guides/wizard-embed";
 import { UniPrep2GoPromo, UniPrepCitizenshipHubPromo } from "@/components/sponsors/UniPrep2GoPromo";
@@ -170,8 +171,9 @@ export default async function GuideArticlePage({ params }: { params: { slug: str
   const relatedStories = listStoriesForGuide(guide.slug, 3);
   const relatedStoryCount = countStoriesForGuide(guide.slug);
   const wizardEmbed = getGuideWizardEmbed(guide.slug);
-  /** Exactly one offer after the article: the closest to what this reader does next. */
-  const nextStep: ReactNode = showUaeProperty ? (
+  /** Offer that fits this topic. Property and investment guides have their own request form. */
+  const ownRequest = (showUaeProperty && /oae|dubaj/.test(guide.slug)) || isInvestmentMigrationGuide;
+  const topicOffer: ReactNode = showUaeProperty ? (
     <UaePropertyLeadCta placement="guide_article" content={guide.slug} />
   ) : isInvestmentMigrationGuide ? (
     <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7">
@@ -200,8 +202,20 @@ export default async function GuideArticlePage({ params }: { params: { slug: str
     <GuideWizardStart title={wizardEmbed.title} body={wizardEmbed.body} interest={wizardEmbed.interest} />
   ) : showRoleRadar ? (
     <RoleRadarPromo medium="guide_article" content={guide.slug} />
+  ) : null;
+  const assistCountry = getAssistCountryOptions().find((option) => option.value === guideAssistCountry);
+  const nextStep = ownRequest ? (
+    topicOffer
   ) : (
-    <RouteNextStep placement="ru_guide_end" source={`guide_${guide.slug}`} countrySegment={guideAssistCountry} />
+    <>
+      <GuideHelpForm
+        locale="ru"
+        slug={guide.slug}
+        title={guide.title}
+        country={assistCountry ? { segment: assistCountry.value, label: assistCountry.label } : undefined}
+      />
+      {topicOffer ? <div className="mt-6">{topicOffer}</div> : null}
+    </>
   );
   const hasMore =
     Boolean(cluster) || comparisonCrossLinks.length > 0 || showCorridorLive || relatedStoryCount > 0;
@@ -292,6 +306,7 @@ export default async function GuideArticlePage({ params }: { params: { slug: str
         sources={guide.official_sources}
         sourceNotes={guide.source_notes}
         nextStep={nextStep}
+        helpHref={ownRequest ? undefined : "#help"}
         related={relatedGuides.map((related) => ({ href: guidePath(related.slug), title: related.title }))}
         more={
           hasMore ? (

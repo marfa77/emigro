@@ -2,7 +2,7 @@
 slug: vnj-ispaniya-2026
 title: "Digital nomad Испания 2026 — все пути ВНЖ"
 seo_title: "Digital nomad ES 2026: 200% SMI teletrabajo"
-seo_description: "Digital nomad visa Испания 2026: 200% SMI mensual (≈ €2.442/мес, RD 126/2026), teletrabajo, Beckham, non-lucrative. Pillar для RU/BY/UA/KZ."
+seo_description: "Digital nomad в Испании: доход от €2.442/мес в 2026 и €2.572 с 1 января 2027. Семья, документы, сроки, Beckham и non-lucrative для RU/BY/UA/KZ."
 date_modified: 2026-12-15
 excerpt: "Испания — популярное направление для релокации из СНГ: Digital Nomad Visa, Non-lucrative и другие пути. (Golden Visa полностью закрыта с апреля 2025.) Разбираем все маршруты на 2026 год."
 quick_answer: |-

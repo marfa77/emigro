@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, ShieldCheck } from "lucide-react";
+import { CheckCircle2, ShieldCheck } from "lucide-react";
 import { type AssistProviderOption } from "@/components/assist/AssistLeadForm";
 import { QuickRequestForm } from "@/components/assist/QuickRequestForm";
 import { TrackedAssistLink } from "@/components/assist/TrackedAssistLink";
@@ -22,12 +22,6 @@ export const metadata = pageMetadata({
     "Emigro Assist: free matching with an immigration lawyer or agency for RU/BY/UA/KZ passport holders (name + contact is enough). Free for users: the chosen specialist pays Emigro a referral commission. Emigro (emigro.online) is a residence-route navigator; not affiliated with Emigro UG / Intermigro, Emigro Consulting (Doha), Emigro.co, or Emigro Pay. Not a law firm.",
   aiCategory: "assist",
 });
-
-const PRICE_SUMMARY = [
-  { label: "Подбор специалиста", price: "€0", note: "юрист или агентство по стране и задаче" },
-  { label: "Для вас", price: "Бесплатно", note: "комиссию Emigro платит специалист, не вы" },
-  { label: "Контакт", price: "С согласия", note: "передаём только выбранному специалисту" },
-] as const;
 
 const AGENCY_COMPARISON = [
   {
@@ -66,7 +60,7 @@ const FLOW_STEPS = [
   {
     step: "1",
     title: "Заявка",
-    text: "Имя и контакт — этого достаточно. Если удобно, коротко опишите задачу.",
+    text: "Достаточно email. Если удобно, коротко опишите задачу.",
   },
   {
     step: "2",
@@ -195,43 +189,19 @@ export default function AssistPage({
           <p className="text-sm uppercase tracking-wide text-corridor-100">Emigro Assist</p>
           <h1 className="mt-2 text-3xl font-bold sm:text-4xl">Подберём специалиста по вашему переезду — бесплатно</h1>
           <p className="mt-4 max-w-2xl text-lg text-corridor-100">
-            Оставьте имя и контакт: найдём юриста или агентство по стране и задаче и передадим запрос только с вашего
+            Оставьте email: найдём юриста или агентство по стране и задаче и передадим запрос только с вашего
             согласия. Для вас это бесплатно — комиссию Emigro платит специалист.
           </p>
-          <p className="mt-4 max-w-2xl rounded-lg border border-amber-200/60 bg-amber-50/95 px-4 py-3 text-sm leading-relaxed text-amber-950">
-            Emigro (emigro.online) — навигатор по маршрутам ВНЖ; не связан с Emigro UG / Intermigro, Emigro
-            Consulting (Доха), Emigro.co и Emigro Pay. Мы не юридическая фирма и не гарантируем визу или
-            гражданство.
-          </p>
-          <dl className="mt-6 grid max-w-3xl gap-3 sm:grid-cols-3">
-            {PRICE_SUMMARY.map(({ label, price, note }) => (
-              <div key={label} className="rounded-xl border border-white/20 bg-white/10 px-4 py-3">
-                <dt className="text-xs uppercase tracking-wide text-corridor-100">{label}</dt>
-                <dd className="mt-1 text-2xl font-bold text-white">{price}</dd>
-                <dd className="mt-1 text-xs leading-snug text-corridor-100">{note}</dd>
-              </div>
-            ))}
-          </dl>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a
-              href="#assist-form"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-white px-5 py-3 font-semibold text-corridor-900 hover:bg-corridor-50"
-            >
-              Оставить заявку — бесплатно
-              <ArrowRight className="h-4 w-4" aria-hidden />
-            </a>
-          </div>
         </HeroShell>
 
         {/* Form right under the hero: on mobile it sat ~11 screens down, after pricing and FAQ, and
             visitors from «Найти специалиста» CTAs left before reaching it (2026-11-10). */}
-        <section id="assist-form" className="mt-10 scroll-mt-24">
-          <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <section id="assist-form" className="mt-6 scroll-mt-24">
+          <div className="mb-4 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <h2 className="text-2xl font-bold text-slate-950">Оставить заявку</h2>
               <p className="mt-2 max-w-xl text-sm text-slate-600">
-                Имя и контакт — этого достаточно. Подберём специалиста бесплатно; контакт передаём только с вашего
-                согласия.
+                Достаточно email. Контакт передаём только с вашего согласия.
               </p>
             </div>
           </div>
@@ -316,6 +286,10 @@ export default function AssistPage({
                 Emigro не юридическая фирма и не гарантирует одобрение визы. Мы бесплатно принимаем запрос и знакомим
                 с профильным специалистом; стоимость его услуг вы обсуждаете напрямую. Если вы начинаете с ним работать,
                 он платит Emigro комиссию — для вас цена не меняется.
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-slate-700">
+                Emigro (emigro.online) — навигатор по маршрутам ВНЖ; не связан с Emigro UG / Intermigro, Emigro
+                Consulting (Доха), Emigro.co и Emigro Pay.
               </p>
             </div>
           </div>
