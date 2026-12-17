@@ -42,7 +42,7 @@ const RU_COUNTRY_SEO: Record<InvestCountrySlug, { title: string; description: st
     passportQuestion: "Даёт ли Golden Visa Португалии гражданство?",
   },
   italy: {
-    title: "Инвесторская виза Италии 2026: €250K/€500K/€2M",
+    title: "Виза инвестора Италии 2026: €250K, €500K, €2M",
     description:
       "Инвесторская виза Италии 2026: стартап €250K, компания €500K, облигации €2M. Для паспортов РФ и РБ программа приостановлена.",
     passportQuestion: "Даёт ли инвесторская виза Италии гражданство?",

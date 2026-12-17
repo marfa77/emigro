@@ -35,12 +35,14 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const url = portugalSatelliteUrl(`/calendar/${event.slug}`);
   // /api is served on every host; the main domain keeps the URL stable for crawlers.
   const ogImage = mainSiteUrl(`/api/og/event/${event.slug}`);
-  const past = Date.parse(event.start_at) < Date.now() - 6 * 60 * 60 * 1000;
   return withSatelliteAiMetadata(
     {
       title,
       description,
-      robots: past ? { index: false, follow: true } : { index: true, follow: true },
+      // Event detail pages are thin, short-lived listings (Meetup/Eventbrite/Luma imports):
+      // keep them out of the index so they do not dilute porto.emigro.online (GSC 17.12.2026).
+      // Links stay followable; canonical stays self.
+      robots: { index: false, follow: true },
       alternates: { canonical: url, languages: { "ru-RU": url, ru: url, "x-default": url } },
       openGraph: {
         title,

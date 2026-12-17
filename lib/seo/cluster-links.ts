@@ -92,6 +92,18 @@ export const SEO_CLUSTERS: Record<string, SeoCluster> = {
         external: true,
       },
       {
+        href: "https://porto.emigro.online/notes/kak-otkryt-bankovskiy-schet-portugalia-2026",
+        label: "Банковский счёт в Португалии",
+        description: "Документы для банка, NIF, первая карта — практика Porto",
+        external: true,
+      },
+      {
+        href: "https://porto.emigro.online/notes/zapis-v-konsulstvo-portugaliya-2026",
+        label: "Запись в консульство РФ в Португалии",
+        description: "Услуги, очередь и поездка в Lisboa из Porto",
+        external: true,
+      },
+      {
         href: "https://porto.emigro.online/calendar",
         label: "Афиша Порту — выходные",
         description: "Календарь событий Norte без нового маршрута",
