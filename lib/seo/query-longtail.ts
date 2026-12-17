@@ -137,7 +137,7 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
       "digital nomad виза европа 2026 доход налоги пмж",
       "какие digital nomad визы ведут к пмж",
     ],
-    seoTitle: "DN Европа 2026: налоги Италии, визы, ФЛП IT",
+    seoTitle: "Виза цифрового кочевника в Европе 2026: сравнение",
     seoDescription:
       "Digital nomad Европа 2026: налоги Италии, регистрация ФЛП IT, PT D8 vs ES teletrabajo. Сравнение порогов — RU/BY/UA/KZ.",
   },
@@ -1630,10 +1630,10 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
       "pay limit scheme дания",
       "siri pay limit dkk 552000",
     ],
-    seoTitle: "Denmark work permit 2026: Pay Limit, Fast-track",
+    seoTitle: "Denmark work permit 2026: рабочий ВНЖ Дании, SIRI",
     seoDescription:
-      "Denmark work permit (Pay Limit Scheme): DKK 552 000, Fast-track scheme, Supplementary Pay Limit, Positive List — SIRI, Danish employer offer. Fee DKK 6 810. Not remote work abroad.",
-    pageH1: "Denmark work permit: Pay Limit, Fast-track, Positive List (SIRI)",
+      "Рабочий ВНЖ Дании (Denmark work permit): Pay Limit от DKK 552 000 в 2026, Fast-track у сертифицированного работодателя, сбор DKK 6 810. Нужен оффер.",
+    pageH1: "Рабочий ВНЖ Дании (Denmark work permit): Pay Limit, Fast-track, Positive List",
   },
   {
     path: "/en/invest/malta",

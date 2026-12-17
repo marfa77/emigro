@@ -4,7 +4,6 @@ import { ARCHIVE_SLUGS } from "@/lib/community-notes/editorial-filter";
 import { normalizeHashtag } from "@/lib/community-notes/hashtags";
 import { MIN_TAG_NOTES_INDEXABLE } from "@/lib/seo/thin-content";
 import { COMO_GUIDES } from "@/lib/italy/como-guides";
-import { listPortugalEvents } from "@/lib/events/portugal-calendar";
 import { listParqueProjects } from "@/lib/properties/catalog";
 import { listHouseQuarters } from "@/lib/properties/house-catalog";
 import {
@@ -53,7 +52,7 @@ export async function buildSatelliteSitemapEntries(
           { url: publicUrl(country, "/calendar"), changeFrequency: "daily", priority: 0.9 },
           { url: publicUrl(country, "/calendar/porto"), changeFrequency: "daily", priority: 0.85 },
           { url: publicUrl(country, "/calendar/lisboa"), changeFrequency: "daily", priority: 0.85 },
-          ...(await upcomingCalendarUrls()),
+          // Event detail pages are noindex (thin, short-lived) — not listed in the sitemap.
           { url: publicUrl(country, "/novostroyki"), changeFrequency: "weekly", priority: 0.85 },
           ...listParqueProjects().map((project) => ({
             url: publicUrl(country, `/novostroyki/${project.slug}`),
@@ -127,16 +126,4 @@ export async function buildSatelliteSitemapEntries(
         priority: 0.65,
       })),
   ];
-}
-
-async function upcomingCalendarUrls(): Promise<MetadataRoute.Sitemap> {
-  const events = await listPortugalEvents();
-  const fresh = Date.now() - 6 * 60 * 60 * 1000;
-  return events
-    .filter((event) => Date.parse(event.start_at) >= fresh)
-    .map((event) => ({
-      url: portugalSatellitePublicUrl(`/calendar/${event.slug}`),
-      changeFrequency: "weekly" as const,
-      priority: 0.6,
-    }));
 }
