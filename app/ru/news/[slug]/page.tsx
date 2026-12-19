@@ -19,6 +19,7 @@ import {
   getPublishedNewsDigestBySlug,
   isNewsStory,
 } from "@/lib/news/digests";
+import { newsArticleIndexingRobots } from "@/lib/news/indexing-policy";
 import { applyNewsSeoOverrides } from "@/lib/news/seo-overrides";
 import { getNewsTopic, newsIndexPath } from "@/lib/news/topics";
 import {
@@ -83,6 +84,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     publishedTime: digest.published_at,
     modifiedTime: digest.updated_at,
     tags: digest.tags,
+    robots: newsArticleIndexingRobots(digest),
   });
 }
 

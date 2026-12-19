@@ -196,6 +196,7 @@ export function buildNewsArticleMetadata(input: {
   publishedTime?: string;
   modifiedTime?: string;
   tags?: string[];
+  robots?: Metadata["robots"];
 }): Metadata {
   const canonicalUrl = pageUrl(input.path);
   const base = pageMetadata({
@@ -210,6 +211,7 @@ export function buildNewsArticleMetadata(input: {
   return {
     ...base,
     ...(input.keywords?.length ? { keywords: input.keywords } : {}),
+    ...(input.robots ? { robots: input.robots } : {}),
     alternates: hreflangAlternates(input.path),
     openGraph: {
       ...base.openGraph,
