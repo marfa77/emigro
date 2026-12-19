@@ -1,4 +1,5 @@
 import { getPublishedNewsDigests } from "@/lib/news/digests";
+import { filterNewsDigestsForSitemap } from "@/lib/news/indexing-policy";
 import { newsArticleUrl } from "@/lib/site-url";
 
 export const revalidate = 3600;
@@ -9,7 +10,7 @@ const MAX_URLS = 500;
 /** Freshness feed for Google re-crawl (Barakhlo recent.xml pattern). */
 export async function GET() {
   const cutoff = Date.now() - RECENT_DAYS * 24 * 60 * 60 * 1000;
-  const digests = await getPublishedNewsDigests();
+  const digests = filterNewsDigestsForSitemap(await getPublishedNewsDigests());
   const recent = digests
     .filter((d) => {
       const ts = new Date(d.updated_at || d.published_at || 0).getTime();

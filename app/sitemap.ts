@@ -13,6 +13,7 @@ import {
 import { listStories } from "@/lib/stories/load";
 import { storyPath, STORIES_INDEX_PATH } from "@/lib/stories/paths";
 import { getPublishedNewsDigests } from "@/lib/news/digests";
+import { filterNewsDigestsForSitemap } from "@/lib/news/indexing-policy";
 import { getActiveNewsTopics } from "@/lib/news/topics";
 import {
   corridorDigestLastModified,
@@ -293,7 +294,7 @@ async function buildWwwSitemap(): Promise<MetadataRoute.Sitemap> {
     }
   }
 
-  const digests = await getPublishedNewsDigests();
+  const digests = filterNewsDigestsForSitemap(await getPublishedNewsDigests());
   const newsRoutes: MetadataRoute.Sitemap = digests.map((d) => ({
     url: newsArticleUrl(d.slug),
     lastModified: d.updated_at || d.published_at,
