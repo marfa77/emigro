@@ -1,5 +1,11 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import {
+  isPortoConsolidationHost,
+  isPortoRescuedGuideSlug,
+  wwwGuideUrl,
+} from "@/lib/porto-consolidation/constants";
+import { resolvePortoConsolidationAction } from "@/lib/porto-consolidation/redirect-map";
 import { PORTUGAL_HUB_HOST, PORTUGAL_SATELLITE_HOST } from "@/lib/satellite/portugal";
 import { SPAIN_SATELLITE_HOST } from "@/lib/satellite/spain";
 import { ITALY_SATELLITE_HOST } from "@/lib/satellite/italy";
@@ -34,7 +40,7 @@ function isPortugalCanonicalHost(host: string): boolean {
   return host === PORTUGAL_HUB_HOST;
 }
 
-/** Legacy portugal.emigro.online — wholesale 301 → porto. */
+/** Legacy portugal.emigro.online — same consolidation rules as porto (direct to www). */
 function isPortugalLegacyHost(host: string): boolean {
   return host === PORTUGAL_SATELLITE_HOST;
 }
@@ -115,6 +121,10 @@ function redirectMisplacedSatellitePaths(request: NextRequest): NextResponse | n
 
   const { pathname, search } = request.nextUrl;
   if (pathname.startsWith("/notes/")) {
+    const slug = pathname.slice("/notes/".length).replace(/\/$/, "");
+    if (isPortoRescuedGuideSlug(slug)) {
+      return NextResponse.redirect(`${wwwGuideUrl(slug)}${search}`, 301);
+    }
     const subpath = pathname;
     const destination = portugalSatelliteSubdomainEnabled()
       ? `${PORTUGAL_HUB_ORIGIN}${subpath}${search}`
@@ -226,40 +236,28 @@ function redirectSatelliteCorridorPaths(request: NextRequest): NextResponse | nu
   return null;
 }
 
-function rewritePortugalSatellite(request: NextRequest): NextResponse | null {
+/** porto.emigro.online + portugal.emigro.online → www (301/410 consolidation, Dec 2026). */
+function handlePortoConsolidation(request: NextRequest): NextResponse | null {
   const host = hostName(request);
-  if (!isPortugalSatelliteHost(host)) return null;
+  if (!isPortoConsolidationHost(host)) return null;
 
   const { pathname, search } = request.nextUrl;
+  const action = resolvePortoConsolidationAction(pathname);
 
-  // Legacy portugal.* → canonical porto.* (hub indexed Nov 2026).
-  if (isPortugalLegacyHost(host)) {
-    return NextResponse.redirect(`${PORTUGAL_HUB_ORIGIN}${pathname}${search}`, 301);
-  }
-
-  if (isSatelliteSharedPath(pathname)) return NextResponse.next();
-  if (pathname.startsWith("/satellite/portugal")) {
-    return NextResponse.next();
-  }
-  // Host-scoped Next routes — do not rewrite under /satellite/portugal/…
-  if (pathname === "/sitemap.xml" || pathname === "/robots.txt") {
+  if (action.kind === "next") {
+    if (pathname === "/llms.txt") {
+      const url = request.nextUrl.clone();
+      url.pathname = "/satellite/portugal/llms";
+      return NextResponse.rewrite(url);
+    }
     return NextResponse.next();
   }
 
-  // porto.emigro.online — full satellite (hub + notes + calendar + tags).
-  if (pathname === "/llms.txt") {
-    const url = request.nextUrl.clone();
-    url.pathname = "/satellite/portugal/llms";
-    return NextResponse.rewrite(url);
+  if (action.kind === "gone") {
+    return new NextResponse("Gone", { status: 410 });
   }
 
-  const url = request.nextUrl.clone();
-  url.pathname = `/satellite/portugal${pathname === "/" ? "" : pathname}`;
-  const res = NextResponse.rewrite(url);
-  if (pathname === "/" || pathname === "") {
-    res.headers.set("Link", `<${PORTUGAL_HUB_ORIGIN}>; rel="canonical"`);
-  }
-  return res;
+  return NextResponse.redirect(`${action.destination}${search}`, action.status);
 }
 
 function rewriteSpainSatellite(request: NextRequest): NextResponse | null {
@@ -370,8 +368,8 @@ export function middleware(request: NextRequest) {
   const satelliteCorridor = redirectSatelliteCorridorPaths(request);
   if (satelliteCorridor) return satelliteCorridor;
 
-  const satellite = rewritePortugalSatellite(request);
-  if (satellite) return satellite;
+  const portoConsolidation = handlePortoConsolidation(request);
+  if (portoConsolidation) return portoConsolidation;
 
   const spainSatellite = rewriteSpainSatellite(request);
   if (spainSatellite) return spainSatellite;
