@@ -10,7 +10,8 @@ export type RouteAction =
   | { type: "home"; hint?: string }
   | { type: "open"; link: BotDeepLink }
   | { type: "continue-session" }
-  | { type: "city-keyword"; countryKey: string };
+  | { type: "city-keyword"; countryKey: string }
+  | { type: "camino" };
 
 export function startPayloadFromText(text: string): string | null {
   const match = text.trim().match(/^\/start(?:@\w+)?(?:\s+(.+))?$/i);
@@ -38,6 +39,7 @@ export function isUserAppCallback(data: string): boolean {
     data.startsWith("iv:") ||
     data.startsWith("city:") ||
     data.startsWith("tx:") ||
+    data.startsWith("cm:") ||
     data.startsWith("home:") ||
     Boolean(parseNewsBotCallback(data))
   );
@@ -108,6 +110,7 @@ export function decideUserRoute(input: {
       const countryKey = data.slice("city:".length).replace(/[^a-z]/g, "");
       return { type: "open", link: { app: "city", countryKey: countryKey || undefined } };
     }
+    if (data.startsWith("cm:")) return { type: "camino" };
     if (data.startsWith("tx:")) return { type: "continue-session" };
     if (input.hasLiveSession) return { type: "continue-session" };
     if (data.startsWith("as:") || data.startsWith("pr:") || data.startsWith("iv:")) {
