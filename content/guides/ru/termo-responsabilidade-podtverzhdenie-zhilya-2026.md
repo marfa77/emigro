@@ -2,7 +2,7 @@
 slug: termo-responsabilidade-podtverzhdenie-zhilya-2026
 title: "Подтверждение жилья для AIMA 2026: comprovativo de alojamento, Declaração de Alojamento и Termo de Responsabilidade"
 seo_title: "Подтверждение жилья для AIMA 2026: что принимают"
-seo_description: "Comprovativo de alojamento для AIMA в 2026: Declaração de Alojamento, certidão predial, договор и recibo de renda, справка AT о domicílio fiscal; atestado Junta не принимают."
+seo_description: "Подтверждение жилья для AIMA в 2026: Declaração de Alojamento, certidão predial, договор аренды и recibo, справка AT о domicílio fiscal; atestado Junta не берут."
 date_modified: 2026-12-21
 review_tier: volatile
 excerpt: "Как подтвердить жильё для AIMA при выдаче и продлении ВНЖ в Португалии: что нужно собственнику, арендатору, жильцу по comodato и тому, кого нет в договоре, почему atestado da Junta de Freguesia больше не принимают и чем Termo de Responsabilidade отличается от подтверждения адреса."
@@ -45,10 +45,7 @@ official_sources:
 
 ## Если вашего имени нет в договоре аренды
 
-Частая ситуация у релокантов — жить в квартире, где договор оформлен на супруга, друга, работодателя или другого жильца. Для неё AIMA предусматривает отдельный путь. Если заявитель не указан в договоре аренды или comodato, в день приёма он дополнительно приносит:
-
-- **декларацию под честное слово и под уголовную ответственность** (по той же форме Minuta Declaração de Alojamento), где указано, что он фактически проживает по адресу, приведён номер описания объекта в реестре недвижимости (*número da descrição do registo predial*), основание проживания — аренда или comodato — и полное имя и NIF/NIPC собственника;
-- **справку Autoridade Tributária не старше 30 дней**, в которой чётко указан его *domicílio fiscal*.
+Частая ситуация у релокантов — жить в квартире, где договор оформлен на супруга, друга, работодателя или другого жильца. Для неё AIMA предусматривает отдельный путь. Если заявитель не указан в договоре аренды или comodato, в день приёма он дополнительно приносит. **Декларацию под честное слово и под уголовную ответственность** (по той же форме Minuta Declaração de Alojamento), где указано, что он фактически проживает по адресу, приведён номер описания объекта в реестре недвижимости (*número da descrição do registo predial*), основание проживания — аренда или comodato — и полное имя и NIF/NIPC собственника. **Справку Autoridade Tributária не старше 30 дней**, в которой чётко указан его *domicílio fiscal*.
 
 Практический вывод: адрес в Finanças должен совпадать с адресом, который вы подтверждаете в AIMA. Справку о domicílio fiscal заказывают в кабинете Portal das Finanças, и делать это стоит за несколько дней до визита, чтобы не выйти за 30-дневный срок.
 
@@ -86,13 +83,8 @@ Modelo 4 не отвечает на вопрос «где и на каком о�
 
 ## Официальные источники
 
-- [AIMA — ответы на частые вопросы, март 2026](https://aima.gov.pt/media/pages/documents/1300f86fd9-1775043957/respostas-perguntas-frequentes-informacoes-032026.pdf)
-- [AIMA — Comprovativo de Alojamento](https://aima.gov.pt/pt/noticias/hklkjl)
-- [Lei 23/2007, ст. 78](https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?nid=920&tabela=leis)
-- [Portal das Finanças — domicílio fiscal](https://www.portaldasfinancas.gov.pt/)
+[AIMA — ответы на частые вопросы, март 2026](https://aima.gov.pt/media/pages/documents/1300f86fd9-1775043957/respostas-perguntas-frequentes-informacoes-032026.pdf); [AIMA — Comprovativo de Alojamento](https://aima.gov.pt/pt/noticias/hklkjl); [Lei 23/2007, ст. 78](https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?nid=920&tabela=leis); [Portal das Finanças — domicílio fiscal](https://www.portaldasfinancas.gov.pt/).
 
 ## См. также
 
-- [Продление ВНЖ в Португалии](/ru/guides/prodlenie-vnzh-portugaliya-aima-2026) · [Recibos de renda и IRS](/ru/guides/arenda-recibos-irs-portugal-2026)
-- [Долгосрочная аренда Porto/Braga](/ru/guides/arenda-dolgosrok-porto-braga-2026)
-- [Коридор Португалия](https://www.emigro.online/ru/portugal) · [wizard](https://www.emigro.online/ru/portugal/wizard)
+[Продление ВНЖ в Португалии](/ru/guides/prodlenie-vnzh-portugaliya-aima-2026) · [Recibos de renda и IRS](/ru/guides/arenda-recibos-irs-portugal-2026); [Долгосрочная аренда Porto/Braga](/ru/guides/arenda-dolgosrok-porto-braga-2026); [Коридор Португалия](https://www.emigro.online/ru/portugal) · [wizard](https://www.emigro.online/ru/portugal/wizard).

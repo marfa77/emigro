@@ -39,12 +39,7 @@ official_sources:
 
 ## Какие документы нужны, чтобы SNS покрывал расходы
 
-Гайд gov.pt для мигрантов (обновлён **23 июня 2026 года**) перечисляет, какие сведения должны быть привязаны к вашему номеру, чтобы SNS брал расходы на себя:
-
-- **документ, удостоверяющий личность** (паспорт);
-- **португальский NIF**;
-- **полный адрес в Португалии**;
-- **действующее разрешение на проживание** (*autorização de residência*).
+Гайд gov.pt для мигрантов (обновлён **23 июня 2026 года**) перечисляет, какие сведения должны быть привязаны к вашему номеру, чтобы SNS брал расходы на себя: **документ, удостоверяющий личность** (паспорт); **португальский NIF**; **полный адрес в Португалии**; **действующее разрешение на проживание** (*autorização de residência*).
 
 Поэтому разумный порядок такой: получить NIF, оформить ВНЖ, а затем прийти в centro de saúde своего района с паспортом, NIF, подтверждением адреса и картой ВНЖ. Если на момент первого визита карты ещё нет, номер всё равно присвоят, но регистрацию придётся обновить после получения ВНЖ. В некоторых случаях, предусмотренных законом, SNS покрывает расходы и без этих данных — например, в экстренных ситуациях.
 
@@ -86,21 +81,12 @@ official_sources:
 
 ## Словарь
 
-- **utente** — пациент SNS; **número de utente** — его номер.
-- **RNU** — Registo Nacional de Utentes, национальный реестр пациентов.
-- **médico de família** — семейный врач.
-- **centro de saúde / USF** — районная поликлиника / семейная медицинская единица.
-- **ULS** — unidade local de saúde, местная система здравоохранения.
-- **consulta do dia** — приём дежурного врача без закрепления.
+**utente** — пациент SNS; **número de utente** — его номер; **RNU** — Registo Nacional de Utentes, национальный реестр пациентов; **médico de família** — семейный врач; **centro de saúde / USF** — районная поликлиника / семейная медицинская единица; **ULS** — unidade local de saúde, местная система здравоохранения; **consulta do dia** — приём дежурного врача без закрепления.
 
 ## Официальные источники
 
-- [gov.pt — Migrantes: cuidados de saúde em Portugal](https://www.gov.pt/guias/migrantes-cuidados-de-saude-em-portugal)
-- [gov.pt / ACSS — Pedir o número de utente do SNS](https://www.gov.pt/servicos/pedir-o-numero-de-utente-do-sns)
-- [Despacho n.º 1668/2023 (RNU)](https://diariodarepublica.pt/dr/detalhe/despacho/1668-2023-206847177)
-- [SNS 24](https://www.sns24.gov.pt/)
+[gov.pt — Migrantes: cuidados de saúde em Portugal](https://www.gov.pt/guias/migrantes-cuidados-de-saude-em-portugal); [gov.pt / ACSS — Pedir o número de utente do SNS](https://www.gov.pt/servicos/pedir-o-numero-de-utente-do-sns); [Despacho n.º 1668/2023 (RNU)](https://diariodarepublica.pt/dr/detalhe/despacho/1668-2023-206847177); [SNS 24](https://www.sns24.gov.pt/).
 
 ## См. также
 
-- [Первые 30 дней в Португалии](/ru/guides/pervye-30-dnej-v-portugalii-2026) · [NIF в Португалии](/ru/guides/nif-porto-kak-poluchit-2026)
-- [Коридор Португалия](https://www.emigro.online/ru/portugal) · [wizard](https://www.emigro.online/ru/portugal/wizard)
+[Первые 30 дней в Португалии](/ru/guides/pervye-30-dnej-v-portugalii-2026) · [NIF в Португалии](/ru/guides/nif-porto-kak-poluchit-2026); [Коридор Португалия](https://www.emigro.online/ru/portugal) · [wizard](https://www.emigro.online/ru/portugal/wizard).
