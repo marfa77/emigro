@@ -61,41 +61,73 @@ function yamlString(value: string): string {
   return `"${v.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"`;
 }
 
-function sectionsToMarkdown(sections: NoteBodySection[]): string {
+function polishLine(text: string, preserveVoice: boolean): string {
+  const rewritten = rewriteGuideLinks(text);
+  return preserveVoice ? rewritten : sanitizePersonalVoice(rewritten);
+}
+
+function sectionsToMarkdown(sections: NoteBodySection[], preserveVoice = false): string {
   const parts: string[] = [];
   for (const section of sections) {
     if (section.heading) {
-      parts.push(`## ${sanitizePersonalVoice(rewriteGuideLinks(section.heading))}`);
+      parts.push(`## ${polishLine(section.heading, preserveVoice)}`);
       parts.push("");
     }
     for (const p of section.paragraphs ?? []) {
-      const line = sanitizePersonalVoice(rewriteGuideLinks(p));
+      const line = polishLine(p, preserveVoice);
       if (line) {
         parts.push(line);
         parts.push("");
       }
     }
     for (const b of section.bullets ?? []) {
-      parts.push(`- ${sanitizePersonalVoice(rewriteGuideLinks(b))}`);
+      parts.push(`- ${polishLine(b, preserveVoice)}`);
     }
     if ((section.bullets?.length ?? 0) > 0) parts.push("");
+
+    const table = section.table;
+    if (table?.columns?.length && table.rows?.length) {
+      const cols = table.columns;
+      parts.push(`| ${cols.join(" | ")} |`);
+      parts.push(`| ${cols.map(() => "---").join(" | ")} |`);
+      for (const row of table.rows) {
+        parts.push(`| ${row.join(" | ")} |`);
+      }
+      parts.push("");
+    }
   }
   return parts.join("\n").trim();
 }
 
-export function rescuedGuideToMarkdown(draft: RescuedGuideDraft, dateModified = "2026-12-21"): string {
+export type RescuedGuideMarkdownOptions = {
+  dateModified?: string;
+  /** Keep first-person / diary wording (no sanitizePersonalVoice). */
+  preserveVoice?: boolean;
+};
+
+export function rescuedGuideToMarkdown(
+  draft: RescuedGuideDraft,
+  dateModifiedOrOptions: string | RescuedGuideMarkdownOptions = "2026-12-21",
+): string {
+  const options =
+    typeof dateModifiedOrOptions === "string"
+      ? { dateModified: dateModifiedOrOptions, preserveVoice: false }
+      : { dateModified: "2026-12-21", ...dateModifiedOrOptions };
+  const dateModified = options.dateModified ?? "2026-12-21";
+  const preserveVoice = options.preserveVoice ?? false;
+
   const reviewTier = draft.review_tier ?? "volatile";
   const topicKeys = draft.topic_keys ?? ["portugal"];
   const tags = draft.tags ?? ["Португалия", "практика"];
   const ctaPrimary = draft.cta_primary ?? "/ru/portugal/wizard";
   const ctaSecondary = draft.cta_secondary ?? "/ru/guides/vnj-portugaliya-d8-d7-grazhdanstvo-2026";
 
-  const body = sectionsToMarkdown(draft.body_sections);
+  const body = sectionsToMarkdown(draft.body_sections, preserveVoice);
 
   const faqBlock =
     (draft.faq?.length ?? 0) >= 5
       ? `\n\n## Частые вопросы\n\n${draft.faq!
-          .map((f) => `### ${sanitizePersonalVoice(f.q)}\n\n${sanitizePersonalVoice(rewriteGuideLinks(f.a))}`)
+          .map((f) => `### ${polishLine(f.q, preserveVoice)}\n\n${polishLine(f.a, preserveVoice)}`)
           .join("\n\n")}\n`
       : "";
 

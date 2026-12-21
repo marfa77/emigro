@@ -16,6 +16,7 @@ export const PORTO_RESCUED_GUIDE_SLUGS = [
   "tax-debt-portugal-what-to-know-2026",
   "polet-bez-karty-vnzh-aima-portugalia",
   "arenda-recibos-irs-portugal-2026",
+  "put-santyago-porto-camino-portugues-2026",
 ] as const;
 
 export type PortoRescuedGuideSlug = (typeof PORTO_RESCUED_GUIDE_SLUGS)[number];

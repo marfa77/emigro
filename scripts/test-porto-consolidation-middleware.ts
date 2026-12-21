@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { resolvePortoConsolidationAction } from "@/lib/porto-consolidation/redirect-map";
-import { wwwGuideUrl } from "@/lib/porto-consolidation/constants";
+import { PORTO_RESCUED_GUIDE_SLUGS, wwwGuideUrl } from "@/lib/porto-consolidation/constants";
+
+assert.equal(PORTO_RESCUED_GUIDE_SLUGS.length, 13);
 
 function redirect(path: string) {
   const a = resolvePortoConsolidationAction(path);
@@ -30,7 +32,10 @@ assert.equal(redirect("/guides"), "https://www.emigro.online/ru/portugal");
 gone("/doma/atlantic-villas");
 gone("/novostroyki/foo");
 gone("/calendar/some-event");
-gone("/notes/put-santyago-porto-camino-portugues-2026");
+assert.equal(
+  redirect("/notes/put-santyago-porto-camino-portugues-2026"),
+  wwwGuideUrl("put-santyago-porto-camino-portugues-2026"),
+);
 gone("/sitemap.xml");
 
 assert.equal(resolvePortoConsolidationAction("/_next/static/chunks/foo.js").kind, "next");

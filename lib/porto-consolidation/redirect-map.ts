@@ -26,7 +26,6 @@ const EXACT_REDIRECTS: Record<string, string> = {
 };
 
 const GONE_NOTE_SLUGS = new Set([
-  "put-santyago-porto-camino-portugues-2026",
   "estonia-russia-border-closure-impact-2026",
   "braga-cultural-life-guide",
   "kluby-portugalii-tehno-underground-2026",

@@ -88,6 +88,7 @@ export const GUIDE_REVIEW_TIER_BY_SLUG: Record<string, GuideReviewTier> = {
   "tax-debt-portugal-what-to-know-2026": "volatile",
   "polet-bez-karty-vnzh-aima-portugalia": "volatile",
   "arenda-recibos-irs-portugal-2026": "evergreen",
+  "put-santyago-porto-camino-portugues-2026": "evergreen",
   "vnj-serbiya-dlya-rossiyan-2026": "volatile",
   "vnj-skandinaviya-2026": "volatile",
   "vossoedinenie-semi-evropa-2026": "volatile",
