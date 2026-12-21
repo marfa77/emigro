@@ -23,8 +23,6 @@ official_sources:
     label: SNS24
   - url: https://diariodarepublica.pt/dr/detalhe/despacho/1668-2023-206847177
     label: Despacho n.º 1668/2023 (RNU)
-  - url: https://www.gov.pt/servicos/inscrever-se-no-servico-nacional-de-saude
-    label: gov.pt — inscrição no SNS
 ---
 
 > **Nota Emigro (fact-check, 2026-12-21):** пороги и тарифы сверяйте на день подачи в Finanças, AIMA, AT и на сайте консульства. Этот гайд — практический ориентир, не юридическая консультация.
@@ -57,7 +55,7 @@ Infarmed допускает личные лекарства в разумных 
 
 ## Расхождения: сайт и centro de saúde
 
-Порталы SNS и [gov.pt](https://www.gov.pt/servicos/inscrever-se-no-servico-nacional-de-saude) описывают минимальный пакет; на месте могут запросить **atestado de morada** или копию contrato. Карта ВНЖ ≠ автоматическое обновление morada в SNS — это разные системы.
+Порталы [SNS](https://www.sns.gov.pt/) и [SNS24](https://www.sns24.gov.pt/) описывают минимальный пакет; на месте могут запросить **atestado de morada** или копию contrato. Карта ВНЖ ≠ автоматическое обновление morada в SNS — это разные системы.
 
 ## Типичные ошибки
 
@@ -78,7 +76,6 @@ Infarmed допускает личные лекарства в разумных 
 
 - [SNS](https://www.sns.gov.pt/)
 - [SNS24](https://www.sns24.gov.pt/)
-- [gov.pt — inscrição no SNS](https://www.gov.pt/servicos/inscrever-se-no-servico-nacional-de-saude)
 - [Despacho n.º 1668/2023 (RNU)](https://diariodarepublica.pt/dr/detalhe/despacho/1668-2023-206847177)
 
 ## См. также
