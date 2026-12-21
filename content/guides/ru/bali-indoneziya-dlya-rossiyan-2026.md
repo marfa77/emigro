@@ -3,7 +3,7 @@ slug: bali-indoneziya-dlya-rossiyan-2026
 title: "Бали для россиян 2026 — E33G, B211A, удалённая работа"
 seo_title: "Бали для россиян 2026 — E33G Remote Worker, B211A"
 seo_description: "Бали для россиян 2026: E33G Remote Worker ($60k/год), B211A до 180 дней, Second Home отдельно. Стоимость жизни, налоги PER-23/PJ/2025 и путь в EU."
-date_modified: 2026-10-19
+date_modified: 2026-12-21
 excerpt: "Индонезия / Бали в 2026: VOA, B211A на 60 дней, Second Home Visa, KITAS через компанию — как легально жить на острове удалёнщику и готовить переезд в Европу."
 quick_answer: |-
   Бали в 2026 — lifestyle-хаб для удалёнщиков. Короткий заход: VOA на 30 дней с продлением или B211A до 180 дней. Долгий статус: Second Home при депозите около 2 млрд рупий (примерно $130 000) или KITAS через свою компанию PT PMA.
@@ -24,6 +24,8 @@ official_sources:
 estimated_minutes: 17
 date_published: 2026-06-26
 ---
+
+Переезд на Бали для россиян в 2026 году оформляют не туристической визой, а одним из долгосрочных статусов Индонезии — чаще всего визой удалённого работника **E33G** (Remote Worker KITAS) на год с подтверждённым доходом от $60 000 в год от иностранного работодателя. Ниже — какие визы подходят для жизни на Бали, требования и сборы, налоги, аренда, медицина и бюджет, а также ограничения для граждан России.
 
 ## Бали для россиян 2026: прямой ответ
 
@@ -83,16 +85,11 @@ date_published: 2026-06-26
 
 ### Visa on Arrival (VOA)
 
-- **30 дней**, продление **+30** через immigration office на Бali.
-- Стоимость ~500 000 IDR + сборы.
-- Подходит для «пробного» месяца, не для года.
+**30 дней**, продление **+30** через immigration office на Бali; стоимость ~500 000 IDR + сборы; подходит для «пробного» месяца, не для года.
 
 ### B211A (Visit Visa)
 
-- Оформляется **до въезда** через агента/sponsor.
-- До **60 дней**, продления до **180 дней** total (4× extension).
-- **Запрещена работа** на indonesian clients; удалёнка на зарубеж — серая зона на B211A; для legal remote work — **E33G**.
-- С 2024–2025 усилили контроль — overstay депортируют и банят на re-entry.
+Оформляется **до въезда** через агента/sponsor; до **60 дней**, продления до **180 дней** total (4× extension); **запрещена работа** на indonesian clients; удалёнка на зарубеж — серая зона на B211A; для legal remote work — **E33G**; с 2024–2025 усилили контроль — overstay депортируют и банят на re-entry.
 
 ---
 
@@ -100,10 +97,7 @@ date_published: 2026-06-26
 
 **PT PMA** — иностранная компания в Индонезии. После регистрации директор/commissioner получает **KITAS** (limited stay permit) на 1–2 года.
 
-- Стоимость setup: 3 000–8 000 USD «под ключ».
-- Нужен **local nominee/partner** (риски — проверяйте структуру).
-- Reporting: monthly tax, annual audit.
-- Популярно у consulting, IT, import/export.
+Стоимость setup: 3 000–8 000 USD «под ключ»; нужен **local nominee/partner** (риски — проверяйте структуру); Reporting: monthly tax, annual audit; популярно у consulting, IT, import/export.
 
 **Риск:** «paper company» без substance → проблемы при продлении и налоговые претензии.
 
@@ -130,29 +124,19 @@ Scooter ~800k IDR/мес, coworking 2–4 млн IDR, еда 3–6 млн IDR. �
 
 ## Налоги
 
-- **Нерезидент:** доход из-за рубежа — вне indonesian tax (при отсутствии local source).
-- **Налоговый резидент** (183+ дней): потенциально мировой доход — консультация обязательна.
-- **PT PMA:** corporate tax 22%, reporting обязателен.
+**Нерезидент:** доход из-за рубежа — вне indonesian tax (при отсутствии local source); **налоговый резидент** (183+ дней): потенциально мировой доход — консультация обязательна; **PT PMA:** corporate tax 22%, reporting обязателен.
 
 ---
 
 ## Риски
 
-1. **Overstay** — штрафы, депортация, re-entry ban.
-2. **Частые изменения правил** — B211A и VOA корректировались.
-3. **Землетрясения и сезонность** — wet season нояб–март.
-4. **Nominee риски** в PT PMA.
-5. **Нет EU-пути**.
+**Overstay** — штрафы, депортация, re-entry ban; **частые изменения правил** — B211A и VOA корректировались; **землетрясения и сезонность** — wet season нояб–март; **Nominee риски** в PT PMA; **нет EU-пути**.
 
 ---
 
 ## Путь в Европу
 
-Бali даёт:
-
-- Низкий burn rate для накопления.
-- Комьюнити релокантов и обмен опытом EU-виз.
-- Часовой пояс для async work на EU.
+Бali даёт: низкий burn rate для накопления; комьюнити релокантов и обмен опытом EU-виз; часовой пояс для async work на EU.
 
 Следующий шаг: [digital nomad визы Европы](/ru/guides/digital-nomad-vizy-evropy-sravnenie-2026), [Португалия D8](/ru/guides/vnj-portugaliya-d8-d7-grazhdanstvo-2026).
 
@@ -168,12 +152,7 @@ Scooter ~800k IDR/мес, coworking 2–4 млн IDR, еда 3–6 млн IDR. �
 
 ## Практические шаги на первый месяц
 
-1. VOA → TM28 registration у арендодателя (обязательно).
-2. SIM Telkomsel/ XL с data package.
-3. Scooter rental + international license или local permit.
-4. Coworking trial (Dojo, Hubud, Tropical Nomad).
-5. Telegram-группы expat для visa agent recommendations.
-6. Параллельно — сбор EU-documents через посольства в Jakarta.
+VOA → TM28 registration у арендодателя (обязательно); SIM Telkomsel/ XL с data package; Scooter rental + international license или local permit; Coworking trial (Dojo, Hubud, Tropical Nomad); Telegram-группы expat для visa agent recommendations; параллельно — сбор EU-documents через посольства в Jakarta.
 
 ---
 
@@ -281,16 +260,12 @@ Wet season Nov–Mar — heavy rain; many nomads move to Thailand or UAE tempora
 
 ## Источники
 
-- Imigrasi Indonesia: [imigrasi.go.id](https://www.imigrasi.go.id/)
-- e-VoA: [molina.imigrasi.go.id](https://molina.imigrasi.go.id/)
+Imigrasi Indonesia: [imigrasi.go.id](https://www.imigrasi.go.id/); e-VoA: [molina.imigrasi.go.id](https://molina.imigrasi.go.id/).
 
 ---
 
 ## Коротко для проверки маршрута
 
-- VOA 30+30 дней; B211A до 180 дней; Second Home ~130k USD депозит.
-- KITAS через PT PMA — для business, 3–8k USD setup.
-- Бали от 900 €/мес; overstay = депортация.
-- EU-маршрут: [/ru/wizard](/ru/wizard), хаб: [/ru/indonesia](/ru/indonesia).
+VOA 30+30 дней; B211A до 180 дней; Second Home ~130k USD депозит; KITAS через PT PMA — для business, 3–8k USD setup; бали от 900 €/мес; overstay = депортация; EU-маршрут: [/ru/wizard](/ru/wizard), хаб: [/ru/indonesia](/ru/indonesia).
 
 *Не юридическая консультация.*
