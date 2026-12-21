@@ -4,7 +4,7 @@ title: "Residencia en España para peruanos 2026"
 seo_title: "Emigrar a España desde Perú 2026"
 seo_description: "Residencia en España para peruanos 2026: emigrar desde Perú. Schengen ≠ residencia. Nómada 200% SMI, no lucrativa, consulado Lima, nacionalidad art. 22."
 excerpt: "Guía pillar: turista Schengen vs vivir en España con pasaporte PE. Rutas 2026, documentos desde Perú y horizonte de nacionalidad española a 2 años."
-quick_answer: "Perú suele entrar a Schengen sin visado (90/180), pero residir exige vía nacional: nómada digital (200% SMI mensual, ≈ €2.442/mes en 2026; UGE o consulado Lima), no lucrativa (consulado primero), trabajo, estudios o reagrupación. Art. 22: ~2 años de residencia legal para nacionalidad (CCSE; DELE suele exento). Convenio dualidad PE–ES 1960. Emigro: pilares + evaluador /es/wizard."
+quick_answer: "«Europa sin visa» vale para 90 días, no para vivir. Un peruano que quiere residir en España necesita visado nacional del consulado en Lima (calle Los Pinos 490) por nómada digital, no lucrativa, trabajo o estudios, con documentos apostillados por la Cancillería. Tras dos años de residencia legal puede solicitar la nacionalidad española y conservar la peruana por el convenio de 1959."
 corridor_slugs: [es-speaking-peru-to-spain, es-speaking-latam-to-europe]
 topic_keys: [spain, peru, visa, residence]
 tags: [España, Perú, residencia, nómada digital, no lucrativa, nacionalidad, 2026, pe]
@@ -35,11 +35,11 @@ date_published: 2026-08-10
 date_modified: 2026-12-21
 ---
 
-Emigrar a España desde Perú en 2026 exige un visado nacional o una autorización de residencia: la exención de visado Schengen solo permite estancias de 90 días en cualquier periodo de 180 y no autoriza a residir ni a trabajar. Las vías más usadas por los peruanos son el visado de nómada digital, con ingresos desde el 200% del SMI (unos €2.442 al mes en 2026), la residencia no lucrativa, con unos €2.400 al mes (400% del IPREM), el trabajo y la reagrupación familiar, que en la mayoría de los casos se tramitan en el consulado de España en Lima. Como nacional de un país iberoamericano, tras solo dos años de residencia legal y continuada puede solicitar la nacionalidad española (art. 22 del Código Civil). A continuación: requisitos, documentos, plazos y errores frecuentes.
+Desde el 15 de marzo de 2016 los peruanos entran al espacio Schengen sin visado, y eso hace que muchos piensen que mudarse a España es cuestión de comprar un pasaje. No lo es: la exención cubre 90 días de cada 180 y no permite trabajar ni residir. Para vivir en España en 2026 hace falta una vía de residencia — nómada digital, no lucrativa, trabajo, estudios o reagrupación —, documentos peruanos apostillados por la Cancillería y, casi siempre, una cita en el **Consulado General de España en Lima**. A cambio, el Perú tiene dos ventajas fuertes: la nacionalidad española se puede pedir tras **dos años** de residencia legal (art. 22 del Código Civil) y un convenio de doble nacionalidad de 1959 permite conservar la peruana.
 
-## Nota Emigro (fact-check agosto 2026)
+## Nota Emigro (fact-check agosto 2026, revisado en diciembre 2026)
 
-Tabla de verificación (oficial primero; overlays en el cuerpo):
+Afirmaciones revisadas para peruanos, con su estado y la fuente oficial:
 
 | Claim | Status | Fuente / corrección |
 |-------|--------|---------------------|
@@ -58,129 +58,27 @@ Tabla de verificación (oficial primero; overlays en el cuerpo):
 | Plazo legal nacionalidad 1 año | **OK** | RD 1004/2015 + silencio negativo; práctica 1–3+ años |
 | ETIAS | **Soft** | Puede llegar a exentos — confirme MAEUEC |
 
-*No es asesoría jurídica.* Hubs: [Perú](/es/peru) · [España](/es/spain) · [Nómada digital](/es/guides/visa-nomada-digital-espana-latam-2026) · [No lucrativa](/es/guides/visado-no-lucrativa-espana-latam-2026) · [Nacionalidad](/es/guides/nacionalidad-espanola-latam-2026) · [30 días](/es/guides/primeros-30-dias-en-espana-2026) · [Evaluador](/es/wizard).
+**Fixed (diciembre 2026):** la traducción jurada solo es necesaria para documentos que no estén redactados en español; la versión anterior decía que había que traducir todos los documentos apostillados.
 
-## Para quién es esto
+## Del «Europa sin visa» a la residencia
 
-Si tienes pasaporte peruano y estás pensando en vivir legalmente en España, este texto te dice qué visas puedes pedir, cuánto dinero necesitas, dónde tramitar y qué errores evitar.
+El Estado peruano promociona la exención como «Europa sin visa», y para viajes cortos es exactamente eso. Para quedarse, en cambio, hay que cambiar de estatus: el tiempo como turista no cuenta para la nacionalidad y quedarse más de 90 días sin permiso puede bloquear solicitudes futuras. Lo que sí permite la exención es entrar, conocer el país y — solo en la vía de nómada digital — presentar la solicitud ante la UGE-CE estando en situación regular. Cuando funcione ETIAS, también hará falta esa autorización previa.
 
-Como peruano, tienes una ventaja clave: **2 años de residencia legal en España te dan derecho a solicitar la nacionalidad española** (Art. 22.1 del Código Civil). No necesitas 10 años ni examen DELE A2. **No es automática:** CCSE, buena conducta y continuidad de la residencia legal.
+## Las vías más usadas por peruanos
 
----
+La mayoría de los peruanos que se mudan en 2026 lo hace por una de cuatro puertas. La **visa de nómada digital** es para quien trabaja en remoto para empresas o clientes fuera de España, con ingresos mínimos de unos €2.442 al mes en 2026 (200% del salario mínimo) y unos €916 y €305 adicionales por el primer familiar y los siguientes; desde Lima se concede normalmente por un año y desde España, ante la UGE, por hasta tres ([guía](/es/guides/visa-nomada-digital-espana-latam-2026)). La **no lucrativa** encaja con quien vive de rentas, alquileres o ahorros: unos €2.400 al mes más €600 por familiar, sin poder trabajar, y siempre empezando en el consulado de Lima ([guía](/es/guides/visado-no-lucrativa-espana-latam-2026)). La vía de **trabajo** depende de una oferta: la empresa pide la autorización y el visado se solicita en Lima. Y los **estudios** abren la puerta con matrícula y unos €7.200 al año, aunque ese tiempo no suma para la nacionalidad.
 
-## Respuesta rápida
+## Documentos peruanos
 
-| Pregunta | Respuesta |
-|---|---|
-| ¿Necesito visado para entrar a España? | **No** (corta estancia). Perú suele tener **sin visado** Schengen hasta **90 días** cada 180 |
-| ¿Puedo pedir residencia desde dentro de España? | **Depende de la vía.** **DN:** a menudo **UGE** si ya está legal. **NL:** **consulado Lima** primero — no planifique turista→NL |
-| ¿Cuánto tiempo hasta la nacionalidad? | **2 años** de residencia legal continuada (solicitud; no automática) |
-| ¿Necesito examen de español? | **No** (exento DELE A2). Sí necesitas **CCSE** |
-| ¿Dónde tramito? | Consulado General de España en **Lima** (visto D) o **UGE**/extranjería solo si la norma de su vía lo permite |
+El Perú aplica el Convenio de La Haya y la apostilla la emite el Ministerio de Relaciones Exteriores: las tasas orientativas son de unos S/18 en formato digital y S/31 presencial, aunque conviene confirmarlas en [gob.pe](https://www.gob.pe/) el día del trámite. Lo habitual es apostillar la partida de nacimiento, el certificado de antecedentes penales del Poder Judicial, los antecedentes policiales cuando el consulado los pide, los certificados de estado civil y los títulos universitarios. Al estar en español, no necesitan traducción jurada; solo los documentos en otro idioma la requieren.
 
----
+## El consulado de Lima
 
-## Tu pasaporte: qué te abre
+El Consulado General de España en Lima atiende en la calle Los Pinos 490, San Isidro (código postal 15073) — la dirección de la avenida Basadre 498 que aparece en algunos foros está desactualizada. Los visados nacionales se piden con cita previa por la [web del consulado](https://www.exteriores.gob.es/Consulados/lima). La Ley de Memoria Democrática, que permitió a muchos descendientes de españoles pedir la nacionalidad en Lima, dejó de admitir solicitudes el 22 de octubre de 2025 ([estado de la LMD](/es/guides/ley-memoria-democratica-latam-2026)).
 
-### Sin visado Schengen
+En España, por su parte, se gestionan la autorización de nómada digital ante la UGE y, tras la resolución, las huellas y la tarjeta TIE en la Policía Nacional.
 
-Perú tiene acuerdo de exención de visado Schengen desde 2016. Puedes entrar a España (y a cualquier país Schengen) como turista por hasta **90 días cada 180 días**.
-
-**Esto significa:** No necesitas visado de turista. Puedes entrar a España, alquilar, abrir cuenta bancaria (con limitaciones), y — **si tu vía lo permite** (p. ej. nómada digital ante UGE) — presentar solicitud **desde dentro** estando en situación regular. Pero no puedes trabajar ni residir más de 90 días sin cambiar tu estatus. **Residencia ≠ turista.**.
-
-### Nacionalidad en 2 años
-
-El **Artículo 22.1 del Código Civil español** reduce a **2 años** el plazo de residencia legal para obtener la nacionalidad española si eres de un país iberoamericano. Perú está en la lista.
-
-**Requisitos para los 2 años:** residencia legal y continuada en España; empadronamiento (padrón municipal) durante esos 2 años (prueba fuerte de vida en España); CCSE aprobado; antecedentes penales limpios; continuidad efectiva de la residencia legal (no confunda con los límites de ausencia de **larga duración** tipo «6/10 meses»).
-
-Detalle: [Nacionalidad española LATAM](/es/guides/nacionalidad-espanola-latam-2026).
-
----
-
-## Visas disponibles para peruanos
-
-### 1. Nómada Digital (DN)
-
-| Aspecto | Detalle |
-|---|---|
-| ¿Para quién? | Trabajadores remotos para empresas **fuera de España** |
-| Ingresos mínimos | **≈ €2.442/mes** (200% SMI mensual) titular (200% SMI 2026). Familia: ~**+€916** 1.º / ~**+€305** siguientes (75%/25% SMI) |
-| ¿Puedes trabajar en España? | Teletrabajo para el extranjero; límite habitual ≤**20%** ingresos de clientes españoles |
-| ¿Cuenta para los 2 años de nacionalidad? | **Sí** |
-| Duración | Consulado: ~**1 año**. UGE (desde España): a menudo hasta **3 años** |
-
-**Proceso (orientativo):** Confirme vía: **visto nacional en Lima** **o** autorización de teletrabajo internacional ante **UGE-CE** (si ya está legalmente en España, p. ej. como turista dentro de 90/180). Documentos típicos: contratos/relación remota (≥3 meses suele pedirse), extractos bancarios (últimos meses), seguro médico, alojamiento, pasaporte, antecedentes apostillados si piden, titulación o experiencia. Recibes resguardo / resolución según canal. No ancle un único calendario. Tras resolución favorable: huellas / **TIE**.
-
-Pillar compartido: [Visa nómada digital España LATAM](/es/guides/visa-nomada-digital-espana-latam-2026).
-
-### 2. No Lucrativa (NL)
-
-| Aspecto | Detalle |
-|---|---|
-| ¿Para quién? | Personas con ingresos pasivos (pensiones, alquileres, ahorros) |
-| Ingresos mínimos | **€2,400/mes** (400% IPREM) para el titular. **+€600/mes** por cada familiar (orientativo) |
-| ¿Puedes trabajar en España? | **No** |
-| ¿Cuenta para los 2 años? | **Sí** |
-| Duración | 1 año, renovable (condiciones de presencia/renovación — confirme norma vigente) |
-
-**Proceso:** **Consulado en Lima** con expediente de rentas pasivas / medios. **No** es el mismo camino in-country que un DN por UGE. No planifique «entro de turista y convierto a NL».
-
-Pillar: [Visado no lucrativa España LATAM](/es/guides/visado-no-lucrativa-espana-latam-2026).
-
-### 3. Trabajo por cuenta ajena
-
-Si tienes una oferta laboral de una empresa española, esta es la vía más segura.
-
-la empresa solicita la autorización de trabajo; Tú presentas la visa en el consulado (o el cambio desde dentro **solo si** la norma lo permite en tu caso); ingresos: según convenio colectivo (mínimo ~€1,221/mes SMI 2026).
-
-### 4. Estudiante
-
-Inscripción en centro educativo reconocido en España. Ingresos: ~€7,200/año (100% IPREM × 12) — oriente; confirme listado. Puedes trabajar hasta **30 horas/semana** (según autorización vigente). Los años de **estancia por estudios no computan** para la nacionalidad art. 22 (**0%**). El «50%» corresponde a **residencia de larga duración-UE**, no a nacionalidad. Ver [nacionalidad LATAM](/es/guides/nacionalidad-espanola-latam-2026).
-
-### 5. Emprendedor
-
-Proyecto de interés económico aprobado por ENISA o Dirección General de Comercio; requiere plan de negocio, inversión y creación de empleo.
-
----
-
-## Documentos desde Perú
-
-### Apostilla
-
-Perú es parte de la **Convención de La Haya de 1961**. Tus documentos peruanos necesitan **apostilla** para ser válidos en España.
-
-Documentos que normalmente necesitas apostillar: **Partida de nacimiento** (Registro Nacional de Identificación y Estado Civil — RENIEC); **certificado de antecedentes penales** (Policía Nacional del Perú o Ministerio Público); **certificado de estado civil** (soltería, matrimonio, divorcio); **títulos universitarios** (si aplica).
-
-**Dónde apostillar en Perú:** **Ministerio de Relaciones Exteriores (RREE)**: presencial en sede/MAC Lima y oficinas desconcentradas; también **apostilla digital** en el portal de servicios. Costo orientativo 2026: **~S/18 digital** / **~S/31 presencial** (grados/títulos con constancia SUNEDU suelen ser gratuitos — confirme gob.pe / RREE).
-
-### Traducción jurada
-
-Todos los documentos apostillados deben traducirse al español por un **traductor jurado** reconocido por el Ministerio de Asuntos Exteriores de España.
-
-en Perú: hay traductores jurados en Lima, Arequipa, Trujillo; en España: también puedes traducir aquí, pero es más caro.
-
-**Coste orientativo:** €30–60 por página.
-
----
-
-## Dónde tramitar
-
-### Desde Perú
-
-**Consulado General de España en Lima:** Dirección oficial (ago 2026): **Calle Los Pinos 490, San Isidro, 15073 Lima** (no use direcciones antiguas tipo Basadre); Web: [www.exteriores.gob.es/Consulados/lima](https://www.exteriores.gob.es/Consulados/lima); Cita previa obligatoria para visados nacionales (D).
-
-**Nota:** Algunos trámites de nacionalidad por la Ley de Memoria Democrática también se hacían en este consulado, pero esa ley **cerró el 22 de octubre de 2025**. Estado LMD: [Ley de Memoria Democrática LATAM](/es/guides/ley-memoria-democratica-latam-2026).
-
-### Desde España
-
-Desde España **solo** cuando la norma lo permita (p. ej. autorización de nómada digital ante **UGE-CE** estando en situación regular): **UGE / portal telemático** — DN teletrabajo internacional; **Oficina de Extranjería** — solo para procedimientos que admitan in-country; **Policía Nacional** — TIE tras resolución favorable; Cita previa / certificado digital según canal.
-
-Default seguro para **NL** y muchos casos desde Perú: **visto D en Lima**.
-
----
-
-## Costes orientativos 2026
+## Presupuesto orientativo 2026
 
 | Concepto | Importe |
 |---|---|
@@ -193,49 +91,15 @@ Default seguro para **NL** y muchos casos desde Perú: **visto D en Lima**.
 | Antecedentes penales (Perú) | Bajo costo o gratuito |
 | Gestor/abogado (opcional) | €500–2,000 |
 
----
+## Al llegar a España
 
-## Primeros 30 días en España
+En la primera semana conviene cerrar el alquiler y **empadronarse**: sin padrón se atascan el banco, la TIE y, más adelante, la nacionalidad. Luego vienen el seguro médico, la cita de huellas y TIE y la cuenta bancaria como residente. Guía detallada: [primeros 30 días en España](/es/guides/primeros-30-dias-en-espana-2026).
 
-Si entra con **visto D / autorización** (o ya presentó una vía in-country permitida): **Día 1–3:** Alquiler y empadronamiento en el Ayuntamiento; **Día 3–7:** Seguro médico privado contratado / activo; **Día 7–14:** Citas Policía / UGE / extranjería según su resolución (TIE, huellas); **Día 14–30:** Abrir cuenta bancaria como residente; organizar documentación.
+## Errores que se repiten entre peruanos
 
-Si aún es **turista** Schengen: use los 90 días para **preparar** el expediente correcto (p. ej. DN ante UGE), no para improvisar una NL. Ver guía detallada: [Primeros 30 días en España](/es/guides/primeros-30-dias-en-espana-2026).
+El más común es creer que «Europa sin visa» incluye vivir en Europa. Le siguen pedir la no lucrativa cuando el ingreso es trabajo remoto, presentar documentos sin apostilla, no empadronarse y llegar al segundo año sin el examen CCSE del Instituto Cervantes (25 preguntas, 15 aciertos). Otro mito frecuente es que los años de estudiante cuentan «al 50%» para la nacionalidad: ese porcentaje se aplica a la residencia de larga duración, no al plazo de dos años.
 
----
-
-## Errores frecuentes
-
-### 1. "Puedo quedarme más de 90 días como turista"
-
-**No.** Los 90 días son un límite estricto de Schengen. Si te quedas más sin cambiar a residencia, entras en situación irregular y eso puede inhabilitarte para futuras visas y nacionalidad.
-
-### 2. "Los años como turista cuentan para la nacionalidad"
-
-**No.** Solo cuenta la **residencia legal**. Turista no es residencia.
-
-### 3. "Puedo trabajar remoto en España con la No Lucrativa"
-
-Es una mala idea. La NL **prohíbe actividad laboral** en el sentido de la autorización. Si tu ingreso principal es trabajo remoto, pide la **Nómada Digital**.
-
-### 4. "No necesito empadronarme"
-
-El padrón es obligatorio en la práctica y es la prueba de que vives en España. Sin padrón, se atascan banco, TIE y el expediente de nacionalidad.
-
-### 5. "Puedo presentar documentos sin apostilla"
-
-**No.** Los documentos peruanos deben estar apostillados. Sin apostilla, Extranjería o el consulado no los aceptan.
-
-### 6. "El CCSE es fácil, lo dejo para el final"
-
-El CCSE tiene 25 preguntas y necesitas 15 aciertos. No es difícil, pero requiere estudiar. Sácalo antes de cumplir los 2 años de residencia para no retrasar la nacionalidad.
-
-### 7. "Turista → No Lucrativa en Extranjería"
-
-**No** como plan por defecto. NL inicial: **consulado**. DN: confirme **UGE** vs Lima.
-
----
-
-## Comparativa: España vs Portugal desde Perú
+## España frente a Portugal para un peruano
 
 | Aspecto | España | Portugal |
 |---|---|---|
@@ -248,52 +112,28 @@ El CCSE tiene 25 preguntas y necesitas 15 aciertos. No es difícil, pero requier
 | Coste de vida (capital) | €1,500–2,500/mes | €1,500–2,500/mes |
 | Reagrupación familiar | Según vía (confirme) | Confirme reglas AIMA / D8–D7 |
 
-Pillar PT: [Portugal D8/D7 LATAM](/es/guides/portugal-d8-d7-latam-2026).
-
----
+Portugal pide menos ingresos en la D7, pero para la nacionalidad un peruano necesita unos diez años allí frente a unos dos en España. Más en [Portugal D8 y D7](/es/guides/portugal-d8-d7-latam-2026).
 
 ## Preguntas frecuentes
 
-### ¿Puedo pedir la nacionalidad después de 2 años de estudiante?
+### ¿Pierdo la nacionalidad peruana al hacerme español?
 
-**No** vía el mito del «50%». La estancia por estudios **no computa** para nacionalidad art. 22. El 50% aplica a **larga duración-UE**. Para nacionalidad en ~2 años necesita **residencia legal** (DN, NL, trabajo, etc.).
+No: el convenio de doble nacionalidad entre España y el Perú (BOE-A-1960-5625) permite conservar ambas nacionalidades.
 
-### ¿Necesito renunciar a la nacionalidad peruana?
+### ¿Puedo llevar a mi familia?
 
-**No** en el esquema del **convenio de doble nacionalidad España–Perú** (BOE). Conservas el pasaporte peruano en la práctica habitual; confirme inscripción y efectos en Registro Civil / autoridades peruanas.
+Sí, según la vía. En la no lucrativa se suman unos €600 al mes por familiar; en nómada digital, unos €916 por el primero y €305 por cada siguiente.
 
-### ¿Puedo traer a mi familia desde el inicio?
+### ¿Cuánto demora la nacionalidad tras los dos años?
 
-**Sí, según vía.** NL: +**€600**/mes por familiar (100% IPREM). DN: orientativo **+75% SMI** (~€916) el primero y **+25%** (~€305) cada adicional — confirme UGE/consulado.
+El plazo legal es de un año con silencio negativo; en la práctica, de uno a tres años o más.
 
-### ¿Cuánto tarda el trámite de nacionalidad después de los 2 años?
+### ¿Con el SMI se puede vivir en Madrid?
 
-Plazo legal de resolución: **1 año** (con silencio negativo). En la práctica muchos expedientes tardan **1 a 3+ años**.
+Difícilmente: el SMI de 2026 son unos €1.221 al mes en 14 pagas y vivir en Madrid cuesta desde €1.500–2.000 al mes.
 
-### ¿Puedo abrir una empresa en España?
+## Fuentes y siguientes pasos
 
-Sí, pero necesita el marco migratorio correcto. Con la NL no puedes trabajar ni ser autónomo en España. Con la DN el teletrabajo es para fuera de España (límite clientes ES). Para autónomo/cuenta propia en España: vía específica de trabajo/emprendedor.
+[Ministerio de Asuntos Exteriores](https://www.exteriores.gob.es), [consulado de Lima](https://www.exteriores.gob.es/Consulados/lima), [extranjería](https://extranjeros.inclusion.gob.es/), Código Civil (art. 22), Instituto Cervantes y [gob.pe](https://www.gob.pe/). Para elegir la vía: el [evaluador de Emigro](/es/wizard) y la guía de [nacionalidad española para latinoamericanos](/es/guides/nacionalidad-espanola-latam-2026); otras guías: [Ecuador](/es/guides/residencia-espana-desde-ecuador-2026), [Chile](/es/guides/residencia-espana-desde-chile-2026).
 
-### ¿El SMI es suficiente para vivir en Madrid?
-
-El SMI 2026 es ~€1,221/mes (14 pagas). Vivir en Madrid cuesta €1,500–2,000/mes mínimo orientativo. El SMI no es un ingreso viable de plan de vida; es el mínimo legal de referencia laboral.
-
----
-
-## Fuentes oficiales
-
-**Ministerio de Asuntos Exteriores, Unión Europea y Cooperación (España):** [www.exteriores.gob.es](https://www.exteriores.gob.es); **consulado General de España en Lima:** [Consulados/lima](https://www.exteriores.gob.es/Consulados/lima); **Dirección General / Secretaría de Migraciones:** requisitos de visados y extranjería; **Código Civil, Artículo 22.1:** nacionalidad en 2 años para iberoamericanos; **convenio doble nacionalidad España–Perú:** [BOE-A-1960-5625](https://www.boe.es/buscar/doc.php?id=BOE-A-1960-5625); **Instituto Cervantes:** exámenes CCSE; **Ministerio de Relaciones Exteriores del Perú:** apostilla de documentos.
-
----
-
-## ¿Y ahora qué?
-
-**Decide tu visa:** [Nómada digital](/es/guides/visa-nomada-digital-espana-latam-2026), [No lucrativa](/es/guides/visado-no-lucrativa-espana-latam-2026), trabajo o estudios. **Prepara documentos:** apostilla y traducción jurada desde Perú. **Tramite bien el canal:** visto D en **Lima**, o **UGE** solo si su vía (p. ej. DN) lo permite in-country. **Empadrónate** en el primer mes. **Planifica la nacionalidad:** CCSE antes de cumplir 2 años — [nacionalidad LATAM](/es/guides/nacionalidad-espanola-latam-2026).
-
-Consulta también: [Primeros 30 días en España](/es/guides/primeros-30-dias-en-espana-2026); [Régimen Beckham e impuestos](/es/guides/impuestos-beckham-espana-latam-2026); [Portugal D8/D7](/es/guides/portugal-d8-d7-latam-2026); [Colombia](/es/guides/residencia-espana-desde-colombia-2026) · [Uruguay](/es/guides/residencia-espana-desde-uruguay-2026) · [Ecuador](/es/guides/residencia-espana-desde-ecuador-2026) · [Paraguay](/es/guides/residencia-espana-desde-paraguay-2026).
-
-¿No sabes qué visa te conviene? Usa el [evaluador](/es/wizard).
-
----
-
-*Última actualización: agosto 2026. Verifica siempre con fuentes oficiales antes de tomar decisiones. Emigro no es asesoría jurídica.*
+*Actualizado en diciembre de 2026. No es asesoría jurídica.*

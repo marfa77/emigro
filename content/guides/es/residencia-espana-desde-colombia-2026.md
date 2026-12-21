@@ -4,7 +4,7 @@ title: "Residencia en España para colombianos 2026"
 seo_title: "Residencia España colombianos 2026 — 2 años"
 seo_description: "Colombianos en España 2026: Schengen 90 días ≠ residencia. Nómada digital (200% SMI), no lucrativa, Bogotá/BLS, apostilla y nacionalidad en 2 años (art. 22)."
 excerpt: "Guía pillar: turista Schengen vs vivir en España con pasaporte CO. Rutas 2026, documentos desde Colombia y horizonte de nacionalidad española a 2 años."
-quick_answer: "Colombia suele entrar a Schengen sin visado (90/180), pero residir exige vía nacional: nómada digital (200% SMI mensual, ≈ €2.442/mes en 2026), no lucrativa, trabajo, estudios o reagrupación. Art. 22 CC: ~2 años de residencia legal continua para nacionalidad (CCSE; DELE suele exento por español oficial). NL se tramita en consulado/BLS — no planifique turista→NL. Emigro: rutas + fuentes oficiales + evaluador /es/wizard."
+quick_answer: "Sin visado solo se entra 90 días de cada 180; para vivir en España, el colombiano necesita visado nacional — normalmente presentado en Bogotá o en el centro BLS — por nómada digital (unos €2.442 al mes en 2026), no lucrativa (unos €2.400), trabajo, estudios o reagrupación. A los dos años de residencia legal se puede solicitar la nacionalidad española (art. 22 CC)."
 corridor_slugs: [es-speaking-colombia-to-spain, es-speaking-latam-to-europe]
 topic_keys: [spain, colombia, visa, residence]
 tags: [España, Colombia, residencia, nómada digital, no lucrativa, nacionalidad, 2026, co]
@@ -27,7 +27,7 @@ date_published: 2026-08-10
 date_modified: 2026-12-21
 ---
 
-Emigrar a España desde Colombia en 2026 exige un visado nacional o una autorización de residencia: la exención de visado Schengen solo permite estancias de 90 días en cualquier periodo de 180 y no autoriza a residir ni a trabajar. Las vías más usadas por los colombianos son el visado de nómada digital, con ingresos desde el 200% del SMI (unos €2.442 al mes en 2026), la residencia no lucrativa, con unos €2.400 al mes (400% del IPREM), el trabajo y la reagrupación familiar, que en la mayoría de los casos se tramitan en el consulado de España en Bogotá. Como nacional de un país iberoamericano, tras solo dos años de residencia legal y continuada puede solicitar la nacionalidad española (art. 22 del Código Civil). A continuación: requisitos, documentos, plazos y errores frecuentes.
+Desde diciembre de 2015 los colombianos viajan al espacio Schengen sin visado, y desde entonces España se ha convertido en uno de sus destinos preferidos para emigrar. Pero la exención solo cubre 90 días en cualquier periodo de 180: para vivir y trabajar en España en 2026 hace falta una vía de residencia — nómada digital desde unos €2.442 al mes, no lucrativa desde unos €2.400 al mes, trabajo, estudios o reagrupación — y, en la mayoría de los casos, presentar el visado nacional en Bogotá, donde muchos trámites pasan por el centro externo BLS. Tras dos años de residencia legal, un colombiano puede pedir la nacionalidad española (art. 22 del Código Civil).
 
 ## Nota Emigro (fact-check agosto 2026)
 
@@ -37,9 +37,9 @@ Colombia: **exención Schengen** corta 90/180 (desde ~2015). Eso **no** autoriza
 
 ## Para quién es esto
 
-Si tienes pasaporte colombiano y estás pensando en vivir legalmente en España, este texto te dice qué visas puedes pedir, cuánto dinero necesitas, dónde tramitar y qué errores evitar.
+Esta guía está pensada para colombianos que ya tienen decidido mudarse y necesitan ordenar el trámite: qué vía corresponde a sus ingresos, qué papeles pedir en Colombia, cómo se reparte el proceso entre el Consulado General de España en Bogotá, el centro BLS y las oficinas españolas, y qué errores retrasan la residencia.
 
-Como colombiano, tienes una ventaja clave: **2 años de residencia legal en España te dan derecho a la nacionalidad española** (Art. 22.1 del Código Civil). No necesitas 10 años ni examen DELE A2.
+El atractivo de fondo es el plazo de nacionalidad: **dos años de residencia legal** dan derecho a *solicitar* la nacionalidad española (art. 22.1 del Código Civil), sin examen de idioma, aunque sí con el examen CCSE del Instituto Cervantes y la continuidad de la residencia. No es automática: el expediente puede tardar de uno a tres años más.
 
 ---
 
