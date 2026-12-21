@@ -3,8 +3,7 @@ slug: mezhdunarodnye-shkoly-portugaliya-2026
 title: |-
   Международные школы в Португалии 2026: рейтинг, Google-отзывы и поступление
 seo_title: "Международные школы Португалии 2026"
-seo_description: |-
-  Рейтинг международных школ Португалии 2026: St Julian’s, CAISL, OBS, CLIP, CLIB. IB, Spear’s, Google-отзывы, стоимость и waiting list для релокантов Norte/Lisbo
+seo_description: "Школы PT 2026: St Julian’s, CAISL, OBS, CLIP, CLIB. IB, fees, waiting list, Google-отзывы — Norte и Lisboa для релокантов."
 date_modified: 2026-12-21
 review_tier: volatile
 excerpt: |-
@@ -68,7 +67,8 @@ date_published: 2026-12-21
 
 - **escola pública** — государственная школа, бесплатная при наличии места в agrupamento
 - **colégio privado** — частная школа с национальной программой MEC
-- **ensino básico** — обязательное школьное образование, примерно 6–15 лет
+- **escolaridade obrigatória** — обязательное обучение до **18 лет** (12.º ano) по Lei n.º 85/2009
+- **ensino básico** — первые **9 лет** (1.º–9.º класс), не вся обязательная школа
 - **agrupamento escolar** — объединение школ района; через него идёт matrícula в público
 - **matrícula** — зачисление ребёнка в школу
 - **comprovativo de morada** — подтверждение адреса проживания
@@ -133,7 +133,7 @@ date_published: 2026-12-21
 
 Зачем: аренда в Foz/Boavista ниже Cascais на 15–25%, но waiting list OBS/CLIP на Year 7 всё равно 6–12 месяцев.
 
-Районы и аренда T2 — в [Porto vs Braga для семьи со школой](https://www.emigro.online/ru/guides/porto-vs-braga-semya-mezhdunarodnaya-shkola-2026).
+Районы и аренда T2 — в [долгосрочной аренде Porto/Braga](https://www.emigro.online/ru/guides/arenda-dolgosrok-porto-braga-2026) и блоке **Norte vs Lisboa** выше.
 
 - Porto: OBS/LFIP/Deutsche в Foz; CLIP у Boavista — семьи селятся в Foz, Boavista, Matosinhos.
 - Braga: CLIB в Gualtar; иначе A3/A7 до Porto schools ~45–60 мин в пик.
