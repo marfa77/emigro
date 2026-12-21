@@ -1,15 +1,15 @@
 ---
 slug: kazahstantsy-v-evropu-vnj-2026
 title: "Казахстан → Европа 2026: ВНЖ для граждан KZ — визы, маршруты, консульства"
-seo_title: "ВНЖ в Европе для казахстанцев 2026"
-seo_description: "Граждане KZ: Шенген только по визе, безвиза нет. DE и PL из Алматы, национальная D Португалии — через Москву. Подбор маршрута и специалиста бесплатно."
+seo_title: "Казахстанцы ВНЖ Европа 2026 — виза, PT Москва"
+seo_description: "Казахстанцы: безвиза в Шенген нет. DE/PL из Алматы; PT D — Москва. Blue Card €45 934/€50 700; D8 €3 680; ES DNV €34 188/год — KZ."
 excerpt: "Граждане KZ въезжают в Шенген по визе — безвизового режима нет. Разбор маршрутов 2026 с разной консульской картой: DE/PL локально, PT D через Москву."
 quick_answer: |-
   Паспорт Казахстана не даёт безвиз в Шенген: нужна краткосрочная виза C или национальная D. Соглашение facilitation KZ–EU в 2026 ещё обсуждают и оно не действует.
 
   Blue Card в Германию и Польшу из Казахстана обычно через VisaMetric в Астане и Алматы. Национальную визу Португалии в Астане не выдают — только через Москву.
 
-  Ориентиры дохода: Германия около €45 934 / €50 700 в год, Португалия D8 около €3 680 в месяц, Испания digital nomad около ≈ €2.442/мес (200% SMI mensual). В wizard укажите паспорт KZ.
+  Ориентиры дохода: Германия около €45 934 / €50 700 в год; Португалия D8 около €3 680 в месяц; Испания digital nomad — **€34 188/год** (200% SMI = €2 849×12 / €2 442×14). В wizard укажите паспорт KZ.
 corridor_slugs: [ru-speaking-to-germany, ru-speaking-to-portugal, ru-speaking-to-spain, ru-speaking-to-poland]
 topic_keys: [kazakhstan, germany, portugal, spain, poland, europe, visa, work]
 tags: [Казахстан, KZ, ВНЖ, Европа, 2026, Blue Card, D8, Шенген, виза]
@@ -29,10 +29,10 @@ official_sources:
     label: Польша — Office for Foreigners (UDSC)
 estimated_minutes: 14
 date_published: 2026-06-27
-date_modified: 2026-10-16
+date_modified: 2026-12-21
 ---
 
-> **Nota Emigro (fact-check, сентябрь 2026).** **OK:** безвиза KZ→Шенген нет; facilitation 2026 ещё не режим; DE/PL часто из Алматы/Астаны; **PT D — Москва**, не Astana. Пороги: Blue Card €45 934 / €50 700; D8 €3 680; ES DNV ≈ €2.442/мес (200% SMI). C ≠ D ≠ ВНЖ.
+> **Nota Emigro (fact-check, 21.12.2026).** **OK:** безвиза KZ→Шенген нет; facilitation 2026 ещё не режим; DE/PL часто из Алматы/Астаны; **PT D — Москва**, не Astana ([PT Embassy Astana](https://astana.embaixadaportugal.mne.gov.pt/en/consular-section/general-information)). **OK:** DE Blue Card **€45 934 / €50 700**/год ([Make it in Germany](https://www.make-it-in-germany.com/en/visa-residence/types/eu-blue-card)); PT D8 **€3 680**/мес (4× RMMG €920); PL Type A от **PLN 4 806**/мес ([gov.pl](https://www.gov.pl/web/family/minimum-wage/)). **Fixed:** ES DNV hard floor = **€34 188/год** (200% SMI: €2 849×12 = €2 442×14; [RD 126/2026](https://www.boe.es/buscar/doc.php?id=BOE-A-2026-3815)) — не €2 442×12 (€29 304). C ≠ D ≠ ВНЖ.
 
 ## С чего начать
 
@@ -100,7 +100,7 @@ Emigro wizard учитывает `passport_iso2 = KZ` при оценке про
 
 ### 3. Испания — Digital Nomad (teletrabajo)
 
-**Порог 2026:** **200% SMI mensual** — **≈ €2.442/мес** (SMI €1.221, RD 126/2026; критерий UGE/консульств) ≈ **€29 304/год** при стабильном месячном доходе. С 1 января 2027 — **≈ €2.572/мес** (SMI €1.286, [RD 1013/2026](https://www.boe.es/eli/es/rd/2026/11/18/1013)). Часть консульств считает от годового SMI (14 выплат ÷ 12): ≈ €2.849 в 2026 и ≈ €3.001 в 2027.
+**Порог 2026:** **200% SMI** → hard floor **€34 188/год** (SMI €1 221 ×14 ×2, [RD 126/2026](https://www.boe.es/buscar/doc.php?id=BOE-A-2026-3815)). Тот же год в месячных выражениях: **€2 849×12** или консульский **€2 442×14** — **не** €2 442×12 (€29 304). С 1 января 2027 ориентир **€36 008/год** (SMI €1 286 ×14 ×2, [RD 1013/2026](https://www.boe.es/eli/es/rd/2026/11/18/1013)) ≈ €3 001×12 / €2 572×14.
 
 **Плюсы:** ниже порог дохода, чем PT D8; warm climate hubs (Valencia, Barcelona); супруг/дети — отдельные add-on требования к средствам.
 
@@ -144,7 +144,7 @@ Emigro wizard учитывает `passport_iso2 = KZ` при оценке про
 |--------|---------|---------------|-------------------|-------------|
 | Германия | Blue Card | Оффер €45 934+ | 1–3 мес | 5 лет (+ B1) |
 | Португалия | D8 | €3 680/мес remote | 2–4 мес | 10 лет |
-| Испания | DNV | ≈ €2.442/мес (200% SMI mensual) remote | 1–3 мес | ~10 лет |
+| Испания | DNV | **€34 188/год** (200% SMI; €2 849×12) remote | 1–3 мес | ~10 лет |
 | Польша | Work / Blue Card | Оффер / PLN 13 355+ (BC) | UoC до 3 мес. (Mazowieckie 12+ мес.) | ~8 лет (5+3 на ПМЖ) / 10 лет / 1 с Kartą Polaka |
 
 ---
@@ -182,7 +182,7 @@ Emigro wizard учитывает `passport_iso2 = KZ` при оценке про
 Для **DE / PL** — часто **да** (VisaMetric / консульство). Для **Portugal national D** — **нет в Астане**: маршрут через **Москву** ([PT Embassy Astana](https://astana.embaixadaportugal.mne.gov.pt/en/consular-section/general-information)). Не смешивайте страны в одном «из KZ удобно».
 
 **Какой порог дохода смотреть первым?**  
-Не смешивайте годовые и месячные цифры в одной строке расчёта. Germany Blue Card — годовой брутто (shortage/стандарт на make-it-in-germany). Portugal D8 и Spain DNV — месячные пороги в [гайде D8/D7](/ru/guides/vnj-portugaliya-d8-d7-grazhdanstvo-2026) и [DNV Европы](/ru/guides/digital-nomad-vizy-evropy-sravnenie-2026). Poland work permit — от PLN 4 806/мес. Сверьте профиль в [/ru/wizard](/ru/wizard).
+Не смешивайте годовые и месячные цифры в одном расчёте. Germany Blue Card — **€45 934 / €50 700**/год ([Make it in Germany](https://www.make-it-in-germany.com/en/visa-residence/types/eu-blue-card)). Portugal D8 — **€3 680**/мес. Spain DNV — **€34 188/год** (не €2 442×12). Poland work permit — от **PLN 4 806**/мес. Сверьте профиль в [/ru/wizard](/ru/wizard).
 
 **KZ лучше, чем RU для EU?**  
 Консульская доступность из KZ — **плюс**. Но **виза обязательна** для обоих, и пороги дохода программ **одинаковы** для всех паспортов.
@@ -202,8 +202,11 @@ Emigro wizard учитывает `passport_iso2 = KZ` при оценке про
 
 - Безвиза KZ→Шенген **нет**; facilitation 2026 — **ещё не режим**.  
 - Плюс vs RU: DE/PL часто **из Алматы/Астаны**; **PT D — Москва**, не Astana.  
-- Пороги: DE Blue Card **€45 934 / €50 700** год; PT D8 **€3 680**/мес; ES DNV **≈ €2.442/мес** (200% SMI) (~**€29 304**/год); PL work от **PLN 4 806**.  
+- DE Blue Card: **€45 934 / €50 700**/год.  
+- PT D8: **€3 680**/мес.  
+- ES DNV: **€34 188**/год (200% SMI).  
+- PL work: от **PLN 4 806**/мес.  
 - C ≠ D ≠ ВНЖ.  
 - Wizard: `passport_iso2=KZ` → [/ru/wizard](/ru/wizard).
 
-*Не юридическая консультация. Проверяйте актуальные правила на gov.pl, make-it-in-germany.com, AIMA, inclusion.gob.es и сайтах консульств. Актуально: 11 августа 2026.*
+*Не юридическая консультация. Проверяйте актуальные правила на gov.pl, make-it-in-germany.com, AIMA, inclusion.gob.es и сайтах консульств. Актуально: 21 декабря 2026.*
