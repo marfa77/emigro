@@ -74,6 +74,7 @@
     "telegram:set-ebot-webhook": "tsx scripts/set-ebot-webhook.ts",
     "telegram:set-commands": "tsx scripts/set-telegram-commands.ts",
     "telegram:test-bot-router": "tsx scripts/test-bot-router.ts",
+    "test:porto-consolidation": "tsx scripts/test-porto-consolidation-middleware.ts",
     "test:lead-contact": "tsx scripts/test-lead-contact-validation.ts",
     "test:onboarding-agent": "tsx scripts/test-onboarding-agent-flow.ts",
     "test:tax-day-math": "tsx scripts/test-tax-day-math.ts",
