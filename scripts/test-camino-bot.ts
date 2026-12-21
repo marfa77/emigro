@@ -1,0 +1,11 @@
+import assert from "node:assert/strict";
+import { decideUserRoute } from "../lib/telegram/bot/decide";
+import { parseBotStartPayload } from "../lib/telegram/deep-link";
+import { parseCaminoCallback } from "../lib/telegram/bot/apps/camino";
+assert.deepEqual(parseBotStartPayload("camino_apr2027"), { app: "camino" });
+assert.deepEqual(decideUserRoute({ text: "/start camino_apr2027", hasLiveSession: true }), { type: "open", link: { app: "camino" } });
+assert.deepEqual(decideUserRoute({ callbackData: "cm:full:alb:first", hasLiveSession: true }), { type: "camino" });
+assert.deepEqual(parseCaminoCallback("cm:part:room:exp"), { a1: "part", a2: "room", a3: "exp" });
+assert.equal(parseCaminoCallback("cm:bad"), null);
+assert.equal(decideUserRoute({ text: "/start tax_2026", hasLiveSession: false }).type, "open");
+console.log("CAMINO_OK");

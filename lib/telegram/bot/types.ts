@@ -42,7 +42,8 @@ export type BotDeepLink =
   | { app: "city"; countryKey?: string }
   | { app: "invest"; key: InvestPageKey; locale: InvestLocale }
   | { app: "wizard"; mode: "hub" | "corridor"; sessionId: string }
-  | { app: "tax"; year?: number };
+  | { app: "tax"; year?: number }
+  | { app: "camino" };
 
 export type TelegramMessage = {
   message_id?: number;

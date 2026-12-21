@@ -3,6 +3,7 @@ import { decideUserRoute } from "@/lib/telegram/bot/decide";
 import { sendHome } from "@/lib/telegram/bot/home";
 import { clearSession, getLiveSession } from "@/lib/telegram/bot/session";
 import { upsertBotUser } from "@/lib/telegram/bot/users";
+import { continueCamino, startCamino } from "@/lib/telegram/bot/apps/camino";
 import { continueCity, startCity } from "@/lib/telegram/bot/apps/city";
 import { continueRequest, startRequest } from "@/lib/telegram/bot/apps/request";
 import { continueTax, startTax } from "@/lib/telegram/bot/apps/tax";
@@ -97,6 +98,9 @@ async function openApp(ctx: BotUserCtx, link: BotDeepLink): Promise<void> {
     case "city":
       await startCity(ctx, link.countryKey);
       return;
+    case "camino":
+      await startCamino(ctx);
+      return;
     case "tax":
       // Not in the menu any more; still reachable from /ru/nalogi.
       await startTax(ctx, link.year);
@@ -180,6 +184,10 @@ export async function routeTelegramUpdate(update: TelegramUpdate): Promise<void>
   }
   if (action.type === "continue-session") {
     await continueApp(ctx, incoming);
+    return;
+  }
+  if (action.type === "camino") {
+    await continueCamino(ctx, incoming);
     return;
   }
   if (action.type === "city-keyword") {

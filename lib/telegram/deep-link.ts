@@ -217,6 +217,8 @@ export function parseBotStartPayload(payload: string): BotDeepLink | null {
   if (clean === "property_uae") return { app: "property", dest: "uae" };
   if (clean === "property_thailand" || clean === "property_th") return { app: "property", dest: "thailand" };
 
+  if (clean === "camino_apr2027" || clean === "camino") return { app: "camino" };
+
   if (clean === "tax") return { app: "tax" };
   const taxYear = clean.match(/^tax[_-](20\d{2})$/);
   if (taxYear) {
