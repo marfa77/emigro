@@ -8,6 +8,7 @@ import { WizardFunnelTracker } from "@/components/analytics/WizardFunnelTracker"
 import { SiteAnalytics } from "@/components/analytics/SiteAnalytics";
 import { YandexMetrika } from "@/components/analytics/YandexMetrika";
 import { MarketingScripts } from "@/components/analytics/MarketingScripts";
+import { MicrosoftClarity } from "@/components/analytics/MicrosoftClarity";
 
 export const metadata = rootMetadata();
 
@@ -22,6 +23,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <Suspense fallback={null}>
           <MarketingScripts />
+          <MicrosoftClarity />
           <SiteAnalytics />
           <YandexMetrika />
           <WizardFunnelTracker />
