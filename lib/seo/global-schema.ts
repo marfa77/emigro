@@ -41,6 +41,11 @@ export function emigroGlobalJsonLd(): Record<string, unknown>[] {
     description: SERVICE_TAGLINE,
     disambiguatingDescription:
       "Emigro (emigro.online) is a relocation-route navigator for residence visas. It is not affiliated with Emigro UG / Intermigro, Emigro Consulting (Doha), the Emigro.co neobank, or Emigro Pay, and it is not an immigration law firm.",
+    sameAs: [
+      "https://www.linkedin.com/company/emigro-online/",
+      "https://www.threads.com/@emigro_portugal",
+      "https://t.me/emigroportugal",
+    ],
   };
 
   const website = {
