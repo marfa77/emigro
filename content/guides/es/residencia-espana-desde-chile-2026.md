@@ -30,8 +30,10 @@ official_sources:
     label: ChileAtiende — apostilla / trámites
 estimated_minutes: 20
 date_published: 2026-08-10
-date_modified: 2026-11-26
+date_modified: 2026-12-21
 ---
+
+Emigrar a España desde Chile en 2026 exige un visado nacional o una autorización de residencia: la exención de visado Schengen solo permite estancias de 90 días en cualquier periodo de 180 y no autoriza a residir ni a trabajar. Las vías más usadas por los chilenos son el visado de nómada digital, con ingresos desde el 200% del SMI (unos €2.442 al mes en 2026), la residencia no lucrativa, con unos €2.400 al mes (400% del IPREM), el trabajo y la reagrupación familiar, que en la mayoría de los casos se tramitan en el consulado de España en Santiago. Como nacional de un país iberoamericano, tras solo dos años de residencia legal y continuada puede solicitar la nacionalidad española (art. 22 del Código Civil). A continuación: requisitos, documentos, plazos y errores frecuentes.
 
 ## Nota Emigro (fact-check agosto 2026)
 
@@ -90,9 +92,7 @@ Rutas habituales para **emigración chilena** hacia España: [nómada digital](/
 
 Para la mayoría de **visados nacionales** (no lucrativa, nómada desde Chile, trabajo, estudios) la primera presentación es en el **Consulado General de España en Santiago de Chile** ([exteriores.gob.es/Consulados/santiagodechile](https://www.exteriores.gob.es/Consulados/santiagodechile)).
 
-- **Cita previa:** obligatoria para visados; gestión en el portal de servicios consulares del MAEC (sección del consulado de Santiago).
-- **Dirección actual:** Avda. Nueva Providencia 2353, Piso 9º, Providencia — confirme en la ficha oficial el día de la cita.
-- **Documentos:** pasaporte chileno válido, formulario nacional, tasas, seguro, prueba económica y apostillas según la vía.
+**Cita previa:** obligatoria para visados; gestión en el portal de servicios consulares del MAEC (sección del consulado de Santiago). **Dirección actual:** Avda. Nueva Providencia 2353, Piso 9º, Providencia — confirme en la ficha oficial el día de la cita. **Documentos:** pasaporte chileno válido, formulario nacional, tasas, seguro, prueba económica y apostillas según la vía.
 
 No confundas cita consular (Chile) con cita de **TIE/NIE** en España (Policía Nacional / extranjería tras resolución favorable).
 
@@ -100,11 +100,7 @@ No confundas cita consular (Chile) con cita de **TIE/NIE** en España (Policía 
 
 ## Cómo sacar el NIE en España
 
-El **NIE** (Número de Identidad de Extranjero) es tu identificación fiscal y administrativa. Con un **visado D** o autorización de residencia aprobada:
-
-1. Entras a España con el visado o presentas ante **UGE** si tu vía lo permite in-country.
-2. Tras resolución favorable, pides cita para **huellas y TIE** (tarjeta de extranjero) — el NIE aparece en la TIE.
-3. En paralelo: **empadronamiento** en el ayuntamiento (prueba de domicilio).
+El **NIE** (Número de Identidad de Extranjero) es tu identificación fiscal y administrativa. Con un **visado D** o autorización de residencia aprobada. Entras a España con el visado o presentas ante **UGE** si tu vía lo permite in-country. Tras resolución favorable, pides cita para **huellas y TIE** (tarjeta de extranjero) — el NIE aparece en la TIE. En paralelo: **empadronamiento** en el ayuntamiento (prueba de domicilio).
 
 Guía operativa: [Primeros 30 días en España](/es/guides/primeros-30-dias-en-espana-2026) (Policía, UGE, padrón). El consulado en Santiago no sustituye este paso in-country.
 
@@ -124,21 +120,13 @@ Requisitos típicos: vivienda adecuada, medios económicos, seguro y vínculo ac
 
 Chile tiene **exención de visado Schengen** para corta estancia (vigente desde los años 2000s; algunas fuentes citan hitos en torno a 2011). Puedes entrar a España (y a cualquier país Schengen) como turista por hasta **90 días cada 180 días**.
 
-**Esto significa:**
-- No necesitas visado de turista (confirme ETIAS cuando entre en vigor para exentos).
-- Puedes entrar a España, alquilar, abrir cuenta bancaria (con limitaciones), y — **si tu vía lo permite** (p. ej. nómada digital ante UGE) — presentar solicitud **desde dentro** estando en situación regular.
-- Pero no puedes trabajar ni residir más de 90 días sin cambiar tu estatus. **Residencia ≠ turista.**
+**Esto significa:** No necesitas visado de turista (confirme ETIAS cuando entre en vigor para exentos). Puedes entrar a España, alquilar, abrir cuenta bancaria (con limitaciones), y — **si tu vía lo permite** (p. ej. nómada digital ante UGE) — presentar solicitud **desde dentro** estando en situación regular. Pero no puedes trabajar ni residir más de 90 días sin cambiar tu estatus. **Residencia ≠ turista.**.
 
 ### Nacionalidad en 2 años
 
 El **Artículo 22.1 del Código Civil español** reduce a **2 años** el plazo de residencia legal para obtener la nacionalidad española si eres de un país iberoamericano. Chile está en la lista.
 
-**Requisitos para los 2 años:**
-- Residencia legal y continuada en España.
-- Empadronamiento (padrón municipal) durante esos 2 años (prueba fuerte de vida en España).
-- CCSE aprobado.
-- Antecedentes penales limpios.
-- Continuidad efectiva de la residencia legal (no confunda con los límites de ausencia de **larga duración** tipo «6/10 meses»).
+**Requisitos para los 2 años:** residencia legal y continuada en España; empadronamiento (padrón municipal) durante esos 2 años (prueba fuerte de vida en España); CCSE aprobado; antecedentes penales limpios; continuidad efectiva de la residencia legal (no confunda con los límites de ausencia de **larga duración** tipo «6/10 meses»).
 
 Detalle: [Nacionalidad española LATAM](/es/guides/nacionalidad-espanola-latam-2026).
 
@@ -156,11 +144,7 @@ Detalle: [Nacionalidad española LATAM](/es/guides/nacionalidad-espanola-latam-2
 | ¿Cuenta para los 2 años de nacionalidad? | **Sí** |
 | Duración | Consulado: ~**1 año**. UGE (desde España): a menudo hasta **3 años** |
 
-**Proceso (orientativo):**
-1. Confirme vía: **visto nacional en Santiago** **o** autorización de teletrabajo internacional ante **UGE-CE** (si ya estás legalmente en España, p. ej. como turista dentro de 90/180).
-2. Documentos típicos: contratos/relación remota (≥3 meses suele pedirse), extractos bancarios (últimos meses), seguro médico, alojamiento, pasaporte, antecedentes apostillados si piden, titulación o experiencia.
-3. Recibes resguardo / resolución según canal. No ancles un único calendario.
-4. Tras resolución favorable: huellas / **TIE**.
+**Proceso (orientativo):** Confirme vía: **visto nacional en Santiago** **o** autorización de teletrabajo internacional ante **UGE-CE** (si ya estás legalmente en España, p. ej. como turista dentro de 90/180). Documentos típicos: contratos/relación remota (≥3 meses suele pedirse), extractos bancarios (últimos meses), seguro médico, alojamiento, pasaporte, antecedentes apostillados si piden, titulación o experiencia. Recibes resguardo / resolución según canal. No ancles un único calendario. Tras resolución favorable: huellas / **TIE**.
 
 Pillar compartido: [Visa nómada digital España LATAM](/es/guides/visa-nomada-digital-espana-latam-2026).
 
@@ -182,26 +166,19 @@ Pillar: [Visado no lucrativa España LATAM](/es/guides/visado-no-lucrativa-espan
 
 Si tienes una oferta laboral de una empresa española, esta es la vía más segura.
 
-- La empresa solicita la autorización de trabajo.
-- Tú presentas la visa en el consulado (o el cambio desde dentro **solo si** la norma lo permite en tu caso).
-- Ingresos: según convenio colectivo (mínimo ~€1,221/mes SMI 2026).
+la empresa solicita la autorización de trabajo; Tú presentas la visa en el consulado (o el cambio desde dentro **solo si** la norma lo permite en tu caso); ingresos: según convenio colectivo (mínimo ~€1,221/mes SMI 2026).
 
 ### 4. Estudiante
 
-- Inscripción en centro educativo reconocido en España.
-- Ingresos: ~€7,200/año (100% IPREM × 12) — oriente; confirme listado.
-- Puedes trabajar hasta **30 horas/semana** (según autorización vigente).
-- Los años de **estancia por estudios no computan** para la nacionalidad art. 22 (**0%**). El «50%» corresponde a **residencia de larga duración-UE**, no a nacionalidad. Ver [nacionalidad LATAM](/es/guides/nacionalidad-espanola-latam-2026).
+Inscripción en centro educativo reconocido en España. Ingresos: ~€7,200/año (100% IPREM × 12) — oriente; confirme listado. Puedes trabajar hasta **30 horas/semana** (según autorización vigente). Los años de **estancia por estudios no computan** para la nacionalidad art. 22 (**0%**). El «50%» corresponde a **residencia de larga duración-UE**, no a nacionalidad. Ver [nacionalidad LATAM](/es/guides/nacionalidad-espanola-latam-2026).
 
 ### 5. Emprendedor
 
-- Proyecto de interés económico aprobado por ENISA o Dirección General de Comercio.
-- Requiere plan de negocio, inversión y creación de empleo.
+Proyecto de interés económico aprobado por ENISA o Dirección General de Comercio; requiere plan de negocio, inversión y creación de empleo.
 
 ### 6. Reagrupación familiar
 
-- El residente legal en España inicia el procedimiento; el familiar en Chile tramita visado en Santiago.
-- Distinto de «arraigo social» (requiere años en situación irregular en España — no aplica a la mayoría de llegadas desde Chile con visado).
+El residente legal en España inicia el procedimiento; el familiar en Chile tramita visado en Santiago. Distinto de «arraigo social» (requiere años en situación irregular en España — no aplica a la mayoría de llegadas desde Chile con visado).
 
 ---
 
@@ -211,23 +188,15 @@ Si tienes una oferta laboral de una empresa española, esta es la vía más segu
 
 Chile es parte de la **Convención de La Haya de 1961**. Tus documentos chilenos necesitan **apostilla** para ser válidos en España.
 
-Documentos que normalmente necesitas apostillar:
+Documentos que normalmente necesitas apostillar: **certificado de nacimiento** (Registro Civil e Identificación); **certificado de antecedentes** (autoridad competente); **certificado de estado civil** (soltería, matrimonio, divorcio); **Títulos universitarios** (si aplica).
 
-- **Certificado de nacimiento** (Registro Civil e Identificación).
-- **Certificado de antecedentes** (autoridad competente).
-- **Certificado de estado civil** (soltería, matrimonio, divorcio).
-- **Títulos universitarios** (si aplica).
-
-**Dónde apostillar en Chile:**
-- Canales oficiales (a menudo referidos vía **ChileAtiende** / Ministerio de Relaciones Exteriores; sedes históricas en torno a **Teatinos**, Santiago — **verifique dirección y tasas vigentes** el día del trámite).
-- Portal de referencia: [chileatiende.gob.cl](https://www.chileatiende.gob.cl/).
+**Dónde apostillar en Chile:** Canales oficiales (a menudo referidos vía **ChileAtiende** / Ministerio de Relaciones Exteriores; sedes históricas en torno a **Teatinos**, Santiago — **verifique dirección y tasas vigentes** el día del trámite). Portal de referencia: [chileatiende.gob.cl](https://www.chileatiende.gob.cl/).
 
 ### Traducción jurada
 
 Todos los documentos apostillados deben traducirse al español por un **traductor jurado** reconocido por el Ministerio de Asuntos Exteriores de España.
 
-- En Chile: hay traductores jurados en Santiago, Valparaíso, Concepción.
-- En España: también puedes traducir aquí, pero suele ser más caro.
+en Chile: hay traductores jurados en Santiago, Valparaíso, Concepción; en España: también puedes traducir aquí, pero suele ser más caro.
 
 **Coste orientativo:** €30–60 por página.
 
@@ -237,22 +206,13 @@ Todos los documentos apostillados deben traducirse al español por un **traducto
 
 ### Desde Chile
 
-**Consulado General de España en Santiago de Chile**
-- Dirección oficial (ago 2026): **Avda. Nueva Providencia 2353, Piso 9º, Providencia, Santiago**.
-- **No uses** direcciones antiguas tipo **El Bosque Norte 0125**.
-- Web: [www.exteriores.gob.es/Consulados/santiagodechile](https://www.exteriores.gob.es/Consulados/santiagodechile)
-- Cita previa obligatoria para visados nacionales (D).
+**Consulado General de España en Santiago de Chile** Dirección oficial (ago 2026): **Avda. Nueva Providencia 2353, Piso 9º, Providencia, Santiago**. **No uses** direcciones antiguas tipo **El Bosque Norte 0125**. Web: [www.exteriores.gob.es/Consulados/santiagodechile](https://www.exteriores.gob.es/Consulados/santiagodechile). Cita previa obligatoria para visados nacionales (D).
 
 **Nota:** Algunos trámites de nacionalidad por la Ley de Memoria Democrática también se hacían en este consulado, pero esa ley **cerró el 22 de octubre de 2025**. Estado LMD: [Ley de Memoria Democrática LATAM](/es/guides/ley-memoria-democratica-latam-2026).
 
 ### Desde España
 
-Desde España **solo** cuando la norma lo permita (p. ej. autorización de nómada digital ante **UGE-CE** estando en situación regular):
-
-- **UGE / portal telemático** — DN teletrabajo internacional.
-- **Oficina de Extranjería** — solo para procedimientos que admitan in-country.
-- **Policía Nacional** — TIE tras resolución favorable.
-- Cita previa / certificado digital según canal.
+Desde España **solo** cuando la norma lo permita (p. ej. autorización de nómada digital ante **UGE-CE** estando en situación regular): **UGE / portal telemático** — DN teletrabajo internacional; **Oficina de Extranjería** — solo para procedimientos que admitan in-country; **Policía Nacional** — TIE tras resolución favorable; cita previa / certificado digital según canal.
 
 Default seguro para **NL** y muchos casos desde Chile: **visto D en Santiago**.
 
@@ -275,12 +235,7 @@ Default seguro para **NL** y muchos casos desde Chile: **visto D en Santiago**.
 
 ## Primeros 30 días en España
 
-Si entras con **visto D / autorización** (o ya presentaste una vía in-country permitida):
-
-1. **Día 1–3:** Alquiler y empadronamiento en el Ayuntamiento.
-2. **Día 3–7:** Seguro médico privado contratado / activo.
-3. **Día 7–14:** Citas Policía / UGE / extranjería según tu resolución (TIE, huellas).
-4. **Día 14–30:** Abrir cuenta bancaria como residente; organizar documentación.
+Si entras con **visto D / autorización** (o ya presentaste una vía in-country permitida): **día 1–3:** Alquiler y empadronamiento en el Ayuntamiento; **día 3–7:** Seguro médico privado contratado / activo; **día 7–14:** Citas Policía / UGE / extranjería según tu resolución (TIE, huellas); **día 14–30:** Abrir cuenta bancaria como residente; organizar documentación.
 
 Si aún eres **turista** Schengen: usa los 90 días para **preparar** el expediente correcto (p. ej. DN ante UGE), no para improvisar una NL. Ver guía detallada: [Primeros 30 días en España](/es/guides/primeros-30-dias-en-espana-2026).
 
@@ -381,29 +336,15 @@ El SMI 2026 es ~€1,221/mes (14 pagas). Vivir en Madrid cuesta €1,500–2,000
 
 ## Fuentes oficiales
 
-- **Ministerio de Asuntos Exteriores, Unión Europea y Cooperación (España):** [www.exteriores.gob.es](https://www.exteriores.gob.es)
-- **Consulado General de España en Santiago de Chile:** [Consulados/santiagodechile](https://www.exteriores.gob.es/Consulados/santiagodechile)
-- **Convenio doble nacionalidad España–Chile:** [BOE-A-1958-17089](https://www.boe.es/buscar/doc.php?id=BOE-A-1958-17089)
-- **Dirección General / Secretaría de Migraciones:** requisitos de visados y extranjería.
-- **Código Civil, Artículo 22.1:** nacionalidad en 2 años para iberoamericanos.
-- **Instituto Cervantes:** exámenes CCSE.
-- **ChileAtiende / RREE Chile:** apostilla de documentos.
+**Ministerio de Asuntos Exteriores, Unión Europea y Cooperación (España):** [www.exteriores.gob.es](https://www.exteriores.gob.es); **consulado General de España en Santiago de Chile:** [Consulados/santiagodechile](https://www.exteriores.gob.es/Consulados/santiagodechile); **convenio doble nacionalidad España–Chile:** [BOE-A-1958-17089](https://www.boe.es/buscar/doc.php?id=BOE-A-1958-17089); **dirección General / Secretaría de Migraciones:** requisitos de visados y extranjería; **Código Civil, Artículo 22.1:** nacionalidad en 2 años para iberoamericanos; **Instituto Cervantes:** exámenes CCSE; **chileAtiende / RREE Chile:** apostilla de documentos.
 
 ---
 
 ## ¿Y ahora qué?
 
-1. **Decide tu visa:** [Nómada digital](/es/guides/visa-nomada-digital-espana-latam-2026), [No lucrativa](/es/guides/visado-no-lucrativa-espana-latam-2026), trabajo o estudios.
-2. **Prepara documentos:** apostilla y traducción jurada desde Chile.
-3. **Tramite bien el canal:** visto D en **Santiago**, o **UGE** solo si tu vía (p. ej. DN) lo permite in-country.
-4. **Empadrónate** en el primer mes.
-5. **Planifica la nacionalidad:** CCSE antes de cumplir 2 años — [nacionalidad LATAM](/es/guides/nacionalidad-espanola-latam-2026).
+**Decide tu visa:** [Nómada digital](/es/guides/visa-nomada-digital-espana-latam-2026), [No lucrativa](/es/guides/visado-no-lucrativa-espana-latam-2026), trabajo o estudios. **Prepara documentos:** apostilla y traducción jurada desde Chile. **Tramite bien el canal:** visto D en **Santiago**, o **UGE** solo si tu vía (p. ej. DN) lo permite in-country. **Empadrónate** en el primer mes. **Planifica la nacionalidad:** CCSE antes de cumplir 2 años — [nacionalidad LATAM](/es/guides/nacionalidad-espanola-latam-2026).
 
-Consulta también:
-- [Primeros 30 días en España](/es/guides/primeros-30-dias-en-espana-2026)
-- [Régimen Beckham e impuestos](/es/guides/impuestos-beckham-espana-latam-2026)
-- [Portugal D8/D7](/es/guides/portugal-d8-d7-latam-2026)
-- [Uruguay](/es/guides/residencia-espana-desde-uruguay-2026) · [Paraguay](/es/guides/residencia-espana-desde-paraguay-2026) · [Perú](/es/guides/residencia-espana-desde-peru-2026) · [Ecuador](/es/guides/residencia-espana-desde-ecuador-2026)
+Consulta también: [Primeros 30 días en España](/es/guides/primeros-30-dias-en-espana-2026); [Régimen Beckham e impuestos](/es/guides/impuestos-beckham-espana-latam-2026); [Portugal D8/D7](/es/guides/portugal-d8-d7-latam-2026); [Uruguay](/es/guides/residencia-espana-desde-uruguay-2026) · [Paraguay](/es/guides/residencia-espana-desde-paraguay-2026) · [Perú](/es/guides/residencia-espana-desde-peru-2026) · [Ecuador](/es/guides/residencia-espana-desde-ecuador-2026).
 
 ¿No sabes qué visa te conviene? Usa el [evaluador](/es/wizard).
 

@@ -33,11 +33,7 @@ date_modified: 2026-09-19
 
 ## Nota Emigro (fact-check agosto 2026)
 
-- Nacionalidad PT tras reforma 2026: **7 años** para nacionales de países de lengua oficial portuguesa (p. ej. **Brasil**/CPLP) y UE; **10 años** para el resto de LATAM (UY, CO, EC…).
-- Vía estándar: **visto D en consulado** → entrada → cita **AIMA** → TAR. No use «turista → AIMA» como plan por defecto.
-- Separe **visto consular** (meses) de la **autorización/TAR** (a menudo ~2 años inicial en práctica reciente; confirme AIMA).
-- **Ecuador** suele necesitar visado Schengen corto; no diga «todos los iberoamericanos sin visado».
-- Familia: acompañamiento **en paralelo en consulado** ≠ reagrupación posterior (a menudo ~2 años, Lei 61/2025).
+Nacionalidad PT tras reforma 2026: **7 años** para nacionales de países de lengua oficial portuguesa (p. ej. **Brasil**/CPLP) y UE; **10 años** para el resto de LATAM (UY, CO, EC…). Vía estándar: **visto D en consulado** → entrada → cita **AIMA** → TAR. No use «turista → AIMA» como plan por defecto. Separe **visto consular** (meses) de la **autorización/TAR** (a menudo ~2 años inicial en práctica reciente; confirme AIMA). **Ecuador** suele necesitar visado Schengen corto; no diga «todos los iberoamericanos sin visado». Familia: acompañamiento **en paralelo en consulado** ≠ reagrupación posterior (a menudo ~2 años, Lei 61/2025).
 
 *No es asesoría jurídica.*
 
@@ -68,32 +64,19 @@ Si estás comparando Portugal con España como destino de residencia, este texto
 
 ### Requisitos
 
-- Contrato laboral o relación de trabajo con empresa **fuera de Portugal**.
-- Ingresos mínimos: **€3,680/mes brutos** (4× RMMG).
-- La empresa debe estar fuera de Portugal. Si tienes empresa propia, debe estar constituida fuera de Portugal.
-- Seguro médico privado con cobertura en Portugal.
-- Alojamiento en Portugal (contrato de alquiler o escritura).
+Contrato laboral o relación de trabajo con empresa **fuera de Portugal**. Ingresos mínimos: **€3,680/mes brutos** (4× RMMG). La empresa debe estar fuera de Portugal. Si tienes empresa propia, debe estar constituida fuera de Portugal. Seguro médico privado con cobertura en Portugal. Alojamiento en Portugal (contrato de alquiler o escritura).
 
 ### Proceso
 
-1. **Desde fuera:** Solicita visa D en el consulado portugués de tu país (o del país donde resides legalmente).
-2. **Entrada con visto D** y cita en **AIMA** para biometría / TAR. Iniciar D8/D7 «como turista» **no** es el plan Emigro por defecto (salvo vía legal explícita que confirme AIMA).
-3. **AIMA:** plazos variables en la práctica (biometría a menudo **8–24 meses** en iniciales; renovaciones online suelen ser más rápidas — medianas orientativas).
-4. **TAR:** tarjeta de residencia; la duración concreta la fija la autorización (no confunda con la validez del visto D de entrada).
+**Desde fuera:** Solicita visa D en el consulado portugués de tu país (o del país donde resides legalmente). **Entrada con visto D** y cita en **AIMA** para biometría / TAR. Iniciar D8/D7 «como turista» **no** es el plan Emigro por defecto (salvo vía legal explícita que confirme AIMA). **AIMA:** plazos variables en la práctica (biometría a menudo **8–24 meses** en iniciales; renovaciones online suelen ser más rápidas — medianas orientativas). **TAR:** tarjeta de residencia; la duración concreta la fija la autorización (no confunda con la validez del visto D de entrada).
 
 ### Renovación
 
-- Primera renovación: **2 años**.
-- Segunda renovación: **2 años**.
-- Total: 5 años de residencia legal.
-- Para renovar, debes acreditar que mantienes los ingresos y el seguro médico.
+Primera renovación: **2 años**; Segunda renovación: **2 años**; Total: 5 años de residencia legal; para renovar, debes acreditar que mantienes los ingresos y el seguro médico.
 
 ### Reagrupación familiar
 
-Desde la reforma de 2025 (Lei n.º 61/2025), para reagrupar a tu familia bajo la D8 necesitas:
-
-- **2 años de residencia** como titular de D8, **o**
-- **15 meses de convivencia** con tu pareja antes de la llegada a Portugal.
+Desde la reforma de 2025 (Lei n.º 61/2025), para reagrupar a tu familia bajo la D8 necesitas: **2 años de residencia** como titular de D8, **o**; **15 meses de convivencia** con tu pareja antes de la llegada a Portugal.
 
 Esto es más restrictivo que antes. Planifica con anticipación si viajas con familia.
 
@@ -103,11 +86,7 @@ Esto es más restrictivo que antes. Planifica con anticipación si viajas con fa
 
 ### Requisitos
 
-- Ingresos pasivos estables: **€920/mes** (1× RMMG) para el titular.
-- +50% (€460/mes) por cada familiar adulto.
-- +30% (€276/mes) por cada hijo menor.
-- Seguro médico privado.
-- Alojamiento en Portugal.
+ingresos pasivos estables: **€920/mes** (1× RMMG) para el titular; +50% (€460/mes) por cada familiar adulto; +30% (€276/mes) por cada hijo menor; seguro médico privado; Alojamiento en Portugal.
 
 ### Proceso
 
@@ -115,8 +94,7 @@ Igual que la D8: **visto D en consulado** → AIMA. No use turista como vía por
 
 ### Renovación
 
-- Primera renovación: **3 años**.
-- Posteriormente: renovable cada 3 años o camino a residencia de larga duración.
+Primera renovación: **3 años**; Posteriormente: renovable cada 3 años o camino a residencia de larga duración.
 
 ---
 
@@ -128,14 +106,11 @@ Igual que la D8: **visto D en consulado** → AIMA. No use turista como vía por
 
 ### IFICI (Incentivo Fiscal para o Conhecimento e a Inovação)
 
-- Para investigadores, docentes universitarios, profesionales de alta cualificación en sectores específicos.
-- No aplica a la mayoría de nómadas digitales ni rentistas.
-- Si eres científico o investigador, consulta con asesor.
+para investigadores, docentes universitarios, profesionales de alta cualificación en sectores específicos; no aplica a la mayoría de nómadas digitales ni rentistas; si eres científico o investigador, consulta con asesor.
 
 ### IRN (Imposto sobre o Rendimento das Pessoas Singulares)
 
-- Escalón progresivo: 14.5% a 48%.
-- Si no tienes NHR ni IFICI, tributas como residente fiscal normal.
+Escalón progresivo: 14.5% a 48%; si no tienes NHR ni IFICI, tributas como residente fiscal normal.
 
 ---
 
@@ -156,17 +131,11 @@ Igual que la D8: **visto D en consulado** → AIMA. No use turista como vía por
 
 ### Cuándo gana Portugal
 
-- **Tienes ingresos bajos pasivos** (D7 a €920/mes vs NL a €2,400/mes).
-- **Quieres un país más tranquilo** y menos burocrático que España (subjetivo, pero frecuentemente citado).
-- **No te importa esperar ~7–10 años** para la nacionalidad (según pasaporte).
-- **Tu familia puede ir en paralelo por consulado** o aceptas reagrupar después.
+**tienes ingresos bajos pasivos** (D7 a €920/mes vs NL a €2,400/mes); **quieres un país más tranquilo** y menos burocrático que España (subjetivo, pero frecuentemente citado); **no te importa esperar ~7–10 años** para la nacionalidad (según pasaporte); **tu familia puede ir en paralelo por consulado** o aceptas reagrupar después.
 
 ### Cuándo gana España
 
-- **Eres iberoamericano y quieres el pasaporte rápido** (2 años vs 10).
-- **Tienes ingresos altos de trabajo** y puedes beneficiarte de Beckham (24% flat).
-- **Necesitas traer a tu familia desde el primer día**.
-- **Prefieres no aprender otro idioma** para la nacionalidad (español ya lo hablas).
+**eres iberoamericano y quieres el pasaporte rápido** (2 años vs 10); **tienes ingresos altos de trabajo** y puedes beneficiarte de Beckham (24% flat); **necesitas traer a tu familia desde el primer día**; **prefieres no aprender otro idioma** para la nacionalidad (español ya lo hablas).
 
 ---
 
@@ -186,9 +155,7 @@ La D7 es para ingresos pasivos. Trabajar remoto en la D7 es una zona gris. Si tu
 
 ### 4. "Puedo traer a mi familia inmediatamente con D8"
 
-Desde 2025, necesitas **2 años de residencia** antes de reagrupar bajo D8. Si viajas con pareja e hijos, considera:
-- Que tu pareja solicite su propia D8 (si también trabaja remoto).
-- O elegir España, donde la reagrupación es más inmediata.
+Desde 2025, necesitas **2 años de residencia** antes de reagrupar bajo D8. Si viajas con pareja e hijos, considera: que tu pareja solicite su propia D8 (si también trabaja remoto); O elegir España, donde la reagrupación es más inmediata.
 
 ### 5. "La nacionalidad portuguesa sigue siendo en 5 años"
 
@@ -210,55 +177,33 @@ Muchos pasaportes LATAM suelen tener **sin visado** Schengen 90/180 (**Ecuador**
 
 ### Paso 2: Prepara documentos
 
-- Pasaporte vigente (mínimo 3 meses de validez).
-- Seguro médico privado (€30,000+ de cobertura).
-- Contrato de alquiler en Portugal (o carta de intención).
-- Extractos bancarios de los últimos 3–6 meses.
-- Para D8: contratos laborales o documentación de trabajo remoto.
-- Para D7: documentación de ingresos pasivos (pensiones, alquileres, dividendos).
+pasaporte vigente (mínimo 3 meses de validez); seguro médico privado (€30,000+ de cobertura); contrato de alquiler en Portugal (o carta de intención); Extractos bancarios de los últimos 3–6 meses; para D8: contratos laborales o documentación de trabajo remoto; para D7: documentación de ingresos pasivos (pensiones, alquileres, dividendos).
 
 ### Paso 3: Consulado → entrada → AIMA
 
-- Obtenga el **visto D**.
-- Entre en Portugal y cite en **AIMA** para biometría / TAR.
-- No use «turista → AIMA» como plan por defecto.
+Obtenga el **visto D**; entre en Portugal y cite en **AIMA** para biometría / TAR; no use «turista → AIMA» como plan por defecto.
 
 ### Paso 4: Espera la resolución
 
-- Iniciales: plazos variables en la práctica (a menudo **8–24 meses** hasta biometría/TAR según carga).
-- Durante este tiempo, cumpla las condiciones de su autorización/visto.
+iniciales: plazos variables en la práctica (a menudo **8–24 meses** hasta biometría/TAR según carga); Durante este tiempo, cumpla las condiciones de su autorización/visto.
 
 ### Paso 5: Recibe la TAR
 
-- Una vez aprobada, recibes la Tarjeta de Autorización de Residência.
-- La duración concreta la fija la autorización (confirme AIMA; no ancle «1 año D8 / 2 años D7» sin fuente).
+Una vez aprobada, recibes la Tarjeta de Autorización de Residência. La duración concreta la fija la autorización (confirme AIMA; no ancle «1 año D8 / 2 años D7» sin fuente).
 
 ---
 
 ## Fuentes oficiales
 
-- **Serviço de Estrangeiros e Fronteiras (SEF) → AIMA:** [aima.gov.pt](https://aima.gov.pt)
-- **RMMG 2026:** €920/mes. Publicado en Diário da República.
-- **Lei n.º 61/2025:** reforma de la reagrupación familiar.
-- **Lei da Nacionalidade:** reforma 2026 — **7 años** (CPLP/BR/UE) / **10 años** (resto).
-- **NHR:** cerrado desde enero 2024 (transitorio hasta marzo 2025 para quienes ya estaban en trámite).
+**Serviço de Estrangeiros e Fronteiras (SEF) → AIMA:** [aima.gov.pt](https://aima.gov.pt). **RMMG 2026:** €920/mes. Publicado en Diário da República. **Lei n.º 61/2025:** reforma de la reagrupación familiar. **Lei da Nacionalidade:** reforma 2026 — **7 años** (CPLP/BR/UE) / **10 años** (resto). **NHR:** cerrado desde enero 2024 (transitorio hasta marzo 2025 para quienes ya estaban en trámite).
 
 ---
 
 ## ¿Y ahora qué?
 
-Si Portugal te convence:
+Si Portugal te convence: Decide entre D7 (rentista) y D8 (nómada digital) según tu perfil de ingresos; Prepara documentos y seguro médico; solicite **visto D** en el consulado y cite en AIMA tras la entrada; Planifica los impuestos: sin NHR, tributarás como residente fiscal normal.
 
-1. Decide entre D7 (rentista) y D8 (nómada digital) según tu perfil de ingresos.
-2. Prepara documentos y seguro médico.
-3. Solicite **visto D** en el consulado y cite en AIMA tras la entrada.
-4. Planifica los impuestos: sin NHR, tributarás como residente fiscal normal.
-
-Si prefieres España:
-
-- [Nómada digital España](/es/guides/visa-nomada-digital-espana-latam-2026)
-- [No lucrativa España](/es/guides/visado-no-lucrativa-espana-latam-2026)
-- [Nacionalidad española en 2 años](/es/guides/nacionalidad-espanola-latam-2026)
+Si prefieres España: [Nómada digital España](/es/guides/visa-nomada-digital-espana-latam-2026); [No lucrativa España](/es/guides/visado-no-lucrativa-espana-latam-2026); [Nacionalidad española en 2 años](/es/guides/nacionalidad-espanola-latam-2026).
 
 ¿No sabes cuál elegir? Usa el [evaluador](/es/wizard).
 

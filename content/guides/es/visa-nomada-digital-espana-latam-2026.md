@@ -24,8 +24,12 @@ official_sources:
     label: Ministerio de Inclusión, Seguridad Social y Migraciones
 estimated_minutes: 14
 date_published: 2026-08-10
-date_modified: 2026-12-15
+date_modified: 2026-12-21
 ---
+
+El ingreso mínimo para el visado de nómada digital (teletrabajo de carácter internacional) en España es el 200% del salario mínimo interprofesional mensual: **€2.442 al mes en 2026** y **€2.572 desde el 1 de enero de 2027**. La solicitud se presenta ante la Unidad de Grandes Empresas y Colectivos Estratégicos (UGE-CE) si ya se está en España de forma regular, o en el consulado español del país de residencia. Abajo se explica de dónde salen las cifras de €2.849 y €3.001 que circulan en internet, cuánto se suma por cada familiar y qué vía conviene a cada perfil latinoamericano.
+
+> **Nota Emigro (fact-check, diciembre 2026).** **OK:** SMI 2026 — €1.221 al mes en 14 pagas ([Real Decreto 126/2026](https://www.boe.es/eli/es/rd/2026/02/18/126/con)), por tanto 200% = €2.442; SMI 2027 según [Real Decreto 1013/2026](https://www.boe.es/eli/es/rd/2026/11/18/1013) → 200% ≈ €2.572. **Explicado:** €2.849 y €3.001 resultan de prorratear las 14 pagas en 12 meses (€1.221 × 14 ÷ 12 × 2 y su equivalente para 2027); UGE y consulados suelen aplicar el SMI mensual. **Soft:** el criterio exacto puede variar entre consulados — confirme con la oficina donde presenta.
 
 ## Ingreso mínimo teletrabajo 2026 y 2027 (200% SMI)
 
@@ -56,17 +60,9 @@ Overview por pasaporte: [Residencia desde Uruguay](/es/guides/residencia-espana-
 
 ## ¿Encaja su perfil?
 
-**Sí, si:**
+**Sí, si:** es empleado de empresa extranjera (≥1 año de actividad suele pedirse al empleador) **o** freelance/autónomo con cartera exterior; puede acreditar ingresos estables al umbral vigente; no planea vivir de clientes españoles como fuente principal.
 
-- Es empleado de empresa extranjera (≥1 año de actividad suele pedirse al empleador) **o** freelance/autónomo con cartera exterior
-- Puede acreditar ingresos estables al umbral vigente
-- No planea vivir de clientes españoles como fuente principal
-
-**No es la vía si:**
-
-- Quiere trabajar para un empleador **español** en local → cuenta ajena
-- Solo tiene ahorros sin actividad remota → valore **no lucrativa**
-- Busca inversión inmobiliaria tipo Golden Visa → **cerrada** desde 2025
+**No es la vía si:** Quiere trabajar para un empleador **español** en local → cuenta ajena; solo tiene ahorros sin actividad remota → valore **no lucrativa**; Busca inversión inmobiliaria tipo Golden Visa → **cerrada** desde 2025.
 
 ---
 
@@ -107,13 +103,7 @@ Regla habitual: ingresos de clientes/entidades **en España** no deben superar a
 
 ## Documentación frecuente
 
-- Pasaporte (UY, EC u otro LATAM)
-- Contrato laboral extranjero **o** evidencia freelance (contratos, facturas, alta fiscal en origen)
-- Prueba de ingresos cubriendo el umbral
-- Antecedentes penales apostillados
-- Seguro médico
-- Titulación / CV según lista del consulado
-- Formularios oficiales de teletrabajo / nómada digital
+pasaporte (UY, EC u otro LATAM); Contrato laboral extranjero **o** evidencia freelance (contratos, facturas, alta fiscal en origen); Prueba de ingresos cubriendo el umbral; Antecedentes penales apostillados; seguro médico; Titulación / CV según lista del consulado; Formularios oficiales de teletrabajo / nómada digital.
 
 Lista exacta: página del **consulado español** competente para su país y domicilio.
 
@@ -121,11 +111,7 @@ Lista exacta: página del **consulado español** competente para su país y domi
 
 ## Pasos prácticos
 
-1. Validar umbral + % clientes ES
-2. Apostillar y traducir lo necesario
-3. Cita consular / presentación
-4. Viaje con visado nacional
-5. En España: [primeros 30 días](/es/guides/primeros-30-dias-en-espana-2026) (NIE, padrón, TIE)
+Validar umbral + % clientes ES; Apostillar y traducir lo necesario; cita consular / presentación; viaje con visado nacional; en España: [primeros 30 días](/es/guides/primeros-30-dias-en-espana-2026) (NIE, padrón, TIE).
 
 Horizonte (España): con residencia **legal** continua, muchos pasaportes LATAM pueden **solicitar** nacionalidad española tras **~2 años** (Código Civil art. 22). El visado de nómada digital no concede nacionalidad por sí solo — [pilar nacionalidad LATAM](/es/guides/nacionalidad-espanola-latam-2026) y pilares de origen (UY/EC/PE/PY/CO).
 
@@ -164,9 +150,4 @@ En las fichas de **visado de residencia para teletrabajo** de cada consulado en 
 
 ## Corto para verificar
 
-- Remoto + clientes fuera de ES
-- 200% SMI mensual titular (≈ €2.442/mes, 2026) + margen
-- ≤~20% ingresos de clientes españoles
-- Apostilla + seguro + cita en su consulado
-- Tras llegada: NIE / padrón / TIE
-- Si mira nacionalidad ES: ~2 años de residencia legal (art. 22), no automática
+remoto + clientes fuera de ES; 200% SMI mensual titular (≈ €2.442/mes, 2026) + margen; ≤~20% ingresos de clientes españoles; Apostilla + seguro + cita en su consulado; tras llegada: NIE / padrón / TIE; si mira nacionalidad ES: ~2 años de residencia legal (art. 22), no automática.

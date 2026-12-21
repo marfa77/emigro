@@ -28,8 +28,10 @@ official_sources:
     label: Portal oficial del Estado paraguayo
 estimated_minutes: 20
 date_published: 2026-08-10
-date_modified: 2026-08-10
+date_modified: 2026-12-21
 ---
+
+Emigrar a España desde Paraguay en 2026 exige un visado nacional o una autorización de residencia: la exención de visado Schengen solo permite estancias de 90 días en cualquier periodo de 180 y no autoriza a residir ni a trabajar. Las vías más usadas por los paraguayos son el visado de nómada digital, con ingresos desde el 200% del SMI (unos €2.442 al mes en 2026), la residencia no lucrativa, con unos €2.400 al mes (400% del IPREM), el trabajo y la reagrupación familiar, que en la mayoría de los casos se tramitan en el consulado de España en Asunción. Como nacional de un país iberoamericano, tras solo dos años de residencia legal y continuada puede solicitar la nacionalidad española (art. 22 del Código Civil). A continuación: requisitos, documentos, plazos y errores frecuentes.
 
 ## Nota Emigro (fact-check agosto 2026)
 
@@ -80,21 +82,13 @@ Como paraguayo, tenés una ventaja clave: **2 años de residencia legal en Espa�
 
 Paraguay suele figurar en el régimen de **exención de visado Schengen** (corta estancia). Podés entrar a España (y a cualquier país Schengen) como turista por hasta **90 días cada 180 días**.
 
-**Esto significa:**
-- No necesitás visado de turista (confirme ETIAS cuando entre en vigor para exentos).
-- Podés entrar a España, alquilar, abrir cuenta bancaria (con limitaciones), y — **si tu vía lo permite** (p. ej. nómada digital ante UGE) — presentar solicitud **desde dentro** estando en situación regular.
-- Pero no podés trabajar ni residir más de 90 días sin cambiar tu estatus. **Residencia ≠ turista.**
+**Esto significa:** No necesitás visado de turista (confirme ETIAS cuando entre en vigor para exentos). Podés entrar a España, alquilar, abrir cuenta bancaria (con limitaciones), y — **si tu vía lo permite** (p. ej. nómada digital ante UGE) — presentar solicitud **desde dentro** estando en situación regular. Pero no podés trabajar ni residir más de 90 días sin cambiar tu estatus. **Residencia ≠ turista.**.
 
 ### Nacionalidad en 2 años
 
 El **Artículo 22.1 del Código Civil español** reduce a **2 años** el plazo de residencia legal para obtener la nacionalidad española si sos de un país iberoamericano. Paraguay está en la lista.
 
-**Requisitos para los 2 años:**
-- Residencia legal y continuada en España.
-- Empadronamiento (padrón municipal) durante esos 2 años (prueba fuerte de vida en España).
-- CCSE aprobado.
-- Antecedentes penales limpios.
-- Continuidad efectiva de la residencia legal (no confundas con los límites de ausencia de **larga duración** tipo «6/10 meses»).
+**Requisitos para los 2 años:** residencia legal y continuada en España; empadronamiento (padrón municipal) durante esos 2 años (prueba fuerte de vida en España); CCSE aprobado; antecedentes penales limpios; continuidad efectiva de la residencia legal (no confundas con los límites de ausencia de **larga duración** tipo «6/10 meses»).
 
 Detalle: [Nacionalidad española LATAM](/es/guides/nacionalidad-espanola-latam-2026).
 
@@ -112,11 +106,7 @@ Detalle: [Nacionalidad española LATAM](/es/guides/nacionalidad-espanola-latam-2
 | ¿Cuenta para los 2 años de nacionalidad? | **Sí** |
 | Duración | Consulado: ~**1 año**. UGE (desde España): a menudo hasta **3 años** |
 
-**Proceso (orientativo):**
-1. Confirmá vía: **visto nacional en Asunción** **o** autorización de teletrabajo internacional ante **UGE-CE** (si ya estás legalmente en España, p. ej. como turista dentro de 90/180).
-2. Documentos típicos: contratos/relación remota (≥3 meses suele pedirse), extractos bancarios (últimos meses), seguro médico, alojamiento, pasaporte, antecedentes apostillados si piden, titulación o experiencia.
-3. Recibís resguardo / resolución según canal. No ancles un único calendario.
-4. Tras resolución favorable: huellas / **TIE**.
+**Proceso (orientativo):** Confirmá vía: **visto nacional en Asunción** **o** autorización de teletrabajo internacional ante **UGE-CE** (si ya estás legalmente en España, p. ej. como turista dentro de 90/180). Documentos típicos: contratos/relación remota (≥3 meses suele pedirse), extractos bancarios (últimos meses), seguro médico, alojamiento, pasaporte, antecedentes apostillados si piden, titulación o experiencia. Recibís resguardo / resolución según canal. No ancles un único calendario. Tras resolución favorable: huellas / **TIE**.
 
 Pillar compartido: [Visa nómada digital España LATAM](/es/guides/visa-nomada-digital-espana-latam-2026).
 
@@ -138,21 +128,15 @@ Pillar: [Visado no lucrativa España LATAM](/es/guides/visado-no-lucrativa-espan
 
 Si tenés una oferta laboral de una empresa española, esta es la vía más segura.
 
-- La empresa solicita la autorización de trabajo.
-- Vos presentás la visa en el consulado (o el cambio desde dentro **solo si** la norma lo permite en tu caso).
-- Ingresos: según convenio colectivo (mínimo ~€1,221/mes SMI 2026).
+la empresa solicita la autorización de trabajo; Vos presentás la visa en el consulado (o el cambio desde dentro **solo si** la norma lo permite en tu caso); ingresos: según convenio colectivo (mínimo ~€1,221/mes SMI 2026).
 
 ### 4. Estudiante
 
-- Inscripción en centro educativo reconocido en España.
-- Ingresos: ~€7,200/año (100% IPREM × 12) — oriente; confirme listado.
-- Podés trabajar hasta **30 horas/semana** (según autorización vigente).
-- Los años de **estancia por estudios no computan** para la nacionalidad art. 22 (**0%**). El «50%» corresponde a **residencia de larga duración-UE**, no a nacionalidad. Ver [nacionalidad LATAM](/es/guides/nacionalidad-espanola-latam-2026).
+Inscripción en centro educativo reconocido en España. Ingresos: ~€7,200/año (100% IPREM × 12) — oriente; confirme listado. Podés trabajar hasta **30 horas/semana** (según autorización vigente). Los años de **estancia por estudios no computan** para la nacionalidad art. 22 (**0%**). El «50%» corresponde a **residencia de larga duración-UE**, no a nacionalidad. Ver [nacionalidad LATAM](/es/guides/nacionalidad-espanola-latam-2026).
 
 ### 5. Emprendedor
 
-- Proyecto de interés económico aprobado por ENISA o Dirección General de Comercio.
-- Requiere plan de negocio, inversión y creación de empleo.
+Proyecto de interés económico aprobado por ENISA o Dirección General de Comercio; requiere plan de negocio, inversión y creación de empleo.
 
 ---
 
@@ -162,22 +146,15 @@ Si tenés una oferta laboral de una empresa española, esta es la vía más segu
 
 Paraguay es parte de la **Convención de La Haya de 1961**. Tus documentos paraguayos necesitan **apostilla** para ser válidos en España.
 
-Documentos que normalmente necesitás apostillar:
+Documentos que normalmente necesitás apostillar: **Partida de nacimiento** (Registro Civil / Identificaciones); **certificado de antecedentes penales** (Policía Nacional / autoridad competente); **certificado de estado civil** (soltería, matrimonio, divorcio); **Títulos universitarios** (si aplica).
 
-- **Partida de nacimiento** (Registro Civil / Identificaciones).
-- **Certificado de antecedentes penales** (Policía Nacional / autoridad competente).
-- **Certificado de estado civil** (soltería, matrimonio, divorcio).
-- **Títulos universitarios** (si aplica).
-
-**Dónde apostillar en Paraguay:**
-- Organismo competente de legalización/apostilla (RREE / portal del Estado) — confirme sede, tasas y plazos en [paraguay.gov.py](https://www.paraguay.gov.py/) el día del trámite.
+**Dónde apostillar en Paraguay:** Organismo competente de legalización/apostilla (RREE / portal del Estado) — confirme sede, tasas y plazos en [paraguay.gov.py](https://www.paraguay.gov.py/) el día del trámite.
 
 ### Traducción jurada
 
 Todos los documentos apostillados deben traducirse al español por un **traductor jurado** reconocido por el Ministerio de Asuntos Exteriores de España.
 
-- En Paraguay: buscá traductores jurados en Asunción (y otras ciudades si hay oferta).
-- En España: también podés traducir aquí, pero suele ser más caro.
+en Paraguay: buscá traductores jurados en Asunción (y otras ciudades si hay oferta); en España: también podés traducir aquí, pero suele ser más caro.
 
 **Coste orientativo:** €30–60 por página.
 
@@ -187,23 +164,13 @@ Todos los documentos apostillados deben traducirse al español por un **traducto
 
 ### Desde Paraguay
 
-**Embajada de España en Asunción — sección consular (visados)**
-- Dirección oficial (ago 2026): **Calle Papa Juan XXIII Nº 2581, Edificio Sky Park, Torre 2, Piso 17, Asunción**.
-- **No uses** direcciones antiguas tipo **Avda. España 1188**.
-- La **cancillería** en **Eligio Ayala 1779** es otra sede (no confundas con el trámite de visados en Sky Park).
-- Web: [www.exteriores.gob.es/Embajadas/asuncion](https://www.exteriores.gob.es/Embajadas/asuncion)
-- Cita previa obligatoria para visados nacionales (D).
+**Embajada de España en Asunción — sección consular (visados)** Dirección oficial (ago 2026): **Calle Papa Juan XXIII Nº 2581, Edificio Sky Park, Torre 2, Piso 17, Asunción**. **No uses** direcciones antiguas tipo **Avda. España 1188**. La **cancillería** en **Eligio Ayala 1779** es otra sede (no confundas con el trámite de visados en Sky Park). Web: [www.exteriores.gob.es/Embajadas/asuncion](https://www.exteriores.gob.es/Embajadas/asuncion). Cita previa obligatoria para visados nacionales (D).
 
 **Nota:** Algunos trámites de nacionalidad por la Ley de Memoria Democrática también se hacían en representaciones españolas, pero esa ley **cerró el 22 de octubre de 2025**. Estado LMD: [Ley de Memoria Democrática LATAM](/es/guides/ley-memoria-democratica-latam-2026).
 
 ### Desde España
 
-Desde España **solo** cuando la norma lo permita (p. ej. autorización de nómada digital ante **UGE-CE** estando en situación regular):
-
-- **UGE / portal telemático** — DN teletrabajo internacional.
-- **Oficina de Extranjería** — solo para procedimientos que admitan in-country.
-- **Policía Nacional** — TIE tras resolución favorable.
-- Cita previa / certificado digital según canal.
+Desde España **solo** cuando la norma lo permita (p. ej. autorización de nómada digital ante **UGE-CE** estando en situación regular): **UGE / portal telemático** — DN teletrabajo internacional; **Oficina de Extranjería** — solo para procedimientos que admitan in-country; **Policía Nacional** — TIE tras resolución favorable; Cita previa / certificado digital según canal.
 
 Default seguro para **NL** y muchos casos desde Paraguay: **visto D en Asunción**.
 
@@ -226,12 +193,7 @@ Default seguro para **NL** y muchos casos desde Paraguay: **visto D en Asunción
 
 ## Primeros 30 días en España
 
-Si entrás con **visto D / autorización** (o ya presentaste una vía in-country permitida):
-
-1. **Día 1–3:** Alquiler y empadronamiento en el Ayuntamiento.
-2. **Día 3–7:** Seguro médico privado contratado / activo.
-3. **Día 7–14:** Citas Policía / UGE / extranjería según tu resolución (TIE, huellas).
-4. **Día 14–30:** Abrir cuenta bancaria como residente; organizar documentación.
+Si entrás con **visto D / autorización** (o ya presentaste una vía in-country permitida): **día 1–3:** Alquiler y empadronamiento en el Ayuntamiento; **día 3–7:** Seguro médico privado contratado / activo; **día 7–14:** Citas Policía / UGE / extranjería según tu resolución (TIE, huellas); **día 14–30:** Abrir cuenta bancaria como residente; organizar documentación.
 
 Si aún sos **turista** Schengen: usá los 90 días para **preparar** el expediente correcto (p. ej. DN ante UGE), no para improvisar una NL. Ver guía detallada: [Primeros 30 días en España](/es/guides/primeros-30-dias-en-espana-2026).
 
@@ -316,29 +278,15 @@ El SMI 2026 es ~€1,221/mes (14 pagas). Vivir en Madrid cuesta €1,500–2,000
 
 ## Fuentes oficiales
 
-- **Ministerio de Asuntos Exteriores, Unión Europea y Cooperación (España):** [www.exteriores.gob.es](https://www.exteriores.gob.es)
-- **Embajada de España en Asunción:** [Embajadas/asuncion](https://www.exteriores.gob.es/Embajadas/asuncion)
-- **Dirección General / Secretaría de Migraciones:** requisitos de visados y extranjería.
-- **Código Civil, Artículo 22.1:** nacionalidad en 2 años para iberoamericanos.
-- **Código Civil, Artículo 23:** doble nacionalidad / iberoamericanos (confirme convenio bilateral si existe).
-- **Instituto Cervantes:** exámenes CCSE.
-- **Portal del Estado paraguayo:** apostilla / RREE.
+**Ministerio de Asuntos Exteriores, Unión Europea y Cooperación (España):** [www.exteriores.gob.es](https://www.exteriores.gob.es); **Embajada de España en Asunción:** [Embajadas/asuncion](https://www.exteriores.gob.es/Embajadas/asuncion); **Dirección General / Secretaría de Migraciones:** requisitos de visados y extranjería; **Código Civil, Artículo 22.1:** nacionalidad en 2 años para iberoamericanos; **Código Civil, Artículo 23:** doble nacionalidad / iberoamericanos (confirme convenio bilateral si existe); **Instituto Cervantes:** exámenes CCSE; **portal del Estado paraguayo:** apostilla / RREE.
 
 ---
 
 ## ¿Y ahora qué?
 
-1. **Decidí tu visa:** [Nómada digital](/es/guides/visa-nomada-digital-espana-latam-2026), [No lucrativa](/es/guides/visado-no-lucrativa-espana-latam-2026), trabajo o estudios.
-2. **Prepará documentos:** apostilla y traducción jurada desde Paraguay.
-3. **Tramitá bien el canal:** visto D en **Asunción (Sky Park)**, o **UGE** solo si tu vía (p. ej. DN) lo permite in-country.
-4. **Empadronate** en el primer mes.
-5. **Planificá la nacionalidad:** CCSE antes de cumplir 2 años — [nacionalidad LATAM](/es/guides/nacionalidad-espanola-latam-2026).
+**Decidí tu visa:** [Nómada digital](/es/guides/visa-nomada-digital-espana-latam-2026), [No lucrativa](/es/guides/visado-no-lucrativa-espana-latam-2026), trabajo o estudios. **Prepará documentos:** apostilla y traducción jurada desde Paraguay. **Tramitá bien el canal:** visto D en **Asunción (Sky Park)**, o **UGE** solo si tu vía (p. ej. DN) lo permite in-country. **Empadronate** en el primer mes. **Planificá la nacionalidad:** CCSE antes de cumplir 2 años — [nacionalidad LATAM](/es/guides/nacionalidad-espanola-latam-2026).
 
-Consulta también:
-- [Primeros 30 días en España](/es/guides/primeros-30-dias-en-espana-2026)
-- [Régimen Beckham e impuestos](/es/guides/impuestos-beckham-espana-latam-2026)
-- [Portugal D8/D7](/es/guides/portugal-d8-d7-latam-2026)
-- [Uruguay](/es/guides/residencia-espana-desde-uruguay-2026) · [Perú](/es/guides/residencia-espana-desde-peru-2026) · [Ecuador](/es/guides/residencia-espana-desde-ecuador-2026) · [Chile](/es/guides/residencia-espana-desde-chile-2026)
+Consulta también: [Primeros 30 días en España](/es/guides/primeros-30-dias-en-espana-2026); [Régimen Beckham e impuestos](/es/guides/impuestos-beckham-espana-latam-2026); [Portugal D8/D7](/es/guides/portugal-d8-d7-latam-2026); [Uruguay](/es/guides/residencia-espana-desde-uruguay-2026) · [Perú](/es/guides/residencia-espana-desde-peru-2026) · [Ecuador](/es/guides/residencia-espana-desde-ecuador-2026) · [Chile](/es/guides/residencia-espana-desde-chile-2026).
 
 ¿No sabés qué visa te conviene? Usá el [evaluador](/es/wizard).
 

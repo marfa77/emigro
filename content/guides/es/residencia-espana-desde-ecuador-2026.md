@@ -30,8 +30,10 @@ official_sources:
     label: Cancillería del Ecuador
 estimated_minutes: 20
 date_published: 2026-08-10
-date_modified: 2026-08-10
+date_modified: 2026-12-21
 ---
+
+Emigrar a España desde Ecuador en 2026 exige un visado nacional o una autorización de residencia: los ecuatorianos necesitan visado incluso para estancias cortas, y un visado Schengen no autoriza a residir ni a trabajar. Las vías más usadas por los ecuatorianos son el visado de nómada digital, con ingresos desde el 200% del SMI (unos €2.442 al mes en 2026), la residencia no lucrativa, con unos €2.400 al mes (400% del IPREM), el trabajo y la reagrupación familiar, que en la mayoría de los casos se tramitan en el consulado de España en Quito. Como nacional de un país iberoamericano, tras solo dos años de residencia legal y continuada puede solicitar la nacionalidad española (art. 22 del Código Civil). A continuación: requisitos, documentos, plazos y errores frecuentes.
 
 ## Nota Emigro (fact-check agosto 2026)
 
@@ -83,10 +85,7 @@ Como ecuatoriano, tienes una ventaja clave: **2 años de residencia legal en Esp
 
 A diferencia de muchos pasaportes LATAM (UY, PE, PY, CL, CO), **Ecuador figura en el Anexo I** del régimen de visados Schengen: para turismo/visitas cortas **suele necesitar visado Schengen tipo C** concedido por el consulado español (o BLS).
 
-**Esto significa:**
-- **No** planifiques «entro como turista sin papeles» — eso es **falso** para la mayoría de ciudadanos EC.
-- Opciones típicas: (1) **visado C** si solo visitas; (2) **visado nacional D** si tu plan es residir (DN, NL, trabajo, estudios, etc.).
-- Un visado C **no** te convierte en residente ni te autoriza a trabajar. **Residencia ≠ Schengen corto.**
+**Esto significa:** **No** planifiques «entro como turista sin papeles» — eso es **falso** para la mayoría de ciudadanos EC. Opciones típicas: (1) **visado C** si solo visitas; (2) **visado nacional D** si tu plan es residir (DN, NL, trabajo, estudios, etc.). Un visado C **no** te convierte en residente ni te autoriza a trabajar. **Residencia ≠ Schengen corto.**.
 
 Confirme siempre el listado vigente en MAEUEC / consulado el día de tu cita — las listas cambian.
 
@@ -94,12 +93,7 @@ Confirme siempre el listado vigente en MAEUEC / consulado el día de tu cita —
 
 El **Artículo 22.1 del Código Civil español** reduce a **2 años** el plazo de residencia legal para obtener la nacionalidad española si eres de un país iberoamericano. Ecuador está en la lista.
 
-**Requisitos para los 2 años:**
-- Residencia legal y continuada en España.
-- Empadronamiento (padrón municipal) durante esos 2 años (prueba fuerte de vida en España).
-- CCSE aprobado.
-- Antecedentes penales limpios.
-- Continuidad efectiva de la residencia legal (no confunda con los límites de ausencia de **larga duración** tipo «6/10 meses»).
+**Requisitos para los 2 años:** residencia legal y continuada en España; empadronamiento (padrón municipal) durante esos 2 años (prueba fuerte de vida en España); CCSE aprobado; antecedentes penales limpios; continuidad efectiva de la residencia legal (no confunda con los límites de ausencia de **larga duración** tipo «6/10 meses»).
 
 Detalle: [Nacionalidad española LATAM](/es/guides/nacionalidad-espanola-latam-2026).
 
@@ -117,11 +111,7 @@ Detalle: [Nacionalidad española LATAM](/es/guides/nacionalidad-espanola-latam-2
 | ¿Cuenta para los 2 años de nacionalidad? | **Sí** |
 | Duración | Consulado: ~**1 año**. UGE (desde España): a menudo hasta **3 años** |
 
-**Proceso (orientativo):**
-1. Confirme vía: **visto nacional D en Quito/Guayaquil (o BLS)** **o** autorización de teletrabajo internacional ante **UGE-CE** **solo si ya estás legalmente en España**.
-2. No asumas entrada turista sin visado + Extranjería genérica. Sin estancia legal previa, el canal seguro suele ser **visto D desde Ecuador**.
-3. Documentos típicos: contratos/relación remota (≥3 meses suele pedirse), extractos bancarios, seguro médico, alojamiento, pasaporte, antecedentes apostillados si piden, titulación o experiencia.
-4. Tras resolución favorable: huellas / **TIE**.
+**Proceso (orientativo):** Confirme vía: **visto nacional D en Quito/Guayaquil (o BLS)** **o** autorización de teletrabajo internacional ante **UGE-CE** **solo si ya estás legalmente en España**. No asumas entrada turista sin visado + Extranjería genérica. Sin estancia legal previa, el canal seguro suele ser **visto D desde Ecuador**. Documentos típicos: contratos/relación remota (≥3 meses suele pedirse), extractos bancarios, seguro médico, alojamiento, pasaporte, antecedentes apostillados si piden, titulación o experiencia. Tras resolución favorable: huellas / **TIE**.
 
 Pillar compartido: [Visa nómada digital España LATAM](/es/guides/visa-nomada-digital-espana-latam-2026).
 
@@ -143,21 +133,15 @@ Pillar: [Visado no lucrativa España LATAM](/es/guides/visado-no-lucrativa-espan
 
 Si tienes una oferta laboral de una empresa española, esta es la vía más segura.
 
-- La empresa solicita la autorización de trabajo.
-- Tú presentas la visa en el consulado / BLS (o el cambio desde dentro **solo si** la norma lo permite en tu caso).
-- Ingresos: según convenio colectivo (mínimo ~€1,221/mes SMI 2026).
+la empresa solicita la autorización de trabajo; Tú presentas la visa en el consulado / BLS (o el cambio desde dentro **solo si** la norma lo permite en tu caso); ingresos: según convenio colectivo (mínimo ~€1,221/mes SMI 2026).
 
 ### 4. Estudiante
 
-- Inscripción en centro educativo reconocido en España.
-- Ingresos: ~€7,200/año (100% IPREM × 12) — oriente; confirme listado.
-- Puedes trabajar hasta **30 horas/semana** (según autorización vigente).
-- Los años de **estancia por estudios no computan** para la nacionalidad art. 22 (**0%**). El «50%» corresponde a **residencia de larga duración-UE**, no a nacionalidad. Ver [nacionalidad LATAM](/es/guides/nacionalidad-espanola-latam-2026).
+Inscripción en centro educativo reconocido en España. Ingresos: ~€7,200/año (100% IPREM × 12) — oriente; confirme listado. Puedes trabajar hasta **30 horas/semana** (según autorización vigente). Los años de **estancia por estudios no computan** para la nacionalidad art. 22 (**0%**). El «50%» corresponde a **residencia de larga duración-UE**, no a nacionalidad. Ver [nacionalidad LATAM](/es/guides/nacionalidad-espanola-latam-2026).
 
 ### 5. Emprendedor
 
-- Proyecto de interés económico aprobado por ENISA o Dirección General de Comercio.
-- Requiere plan de negocio, inversión y creación de empleo.
+Proyecto de interés económico aprobado por ENISA o Dirección General de Comercio; requiere plan de negocio, inversión y creación de empleo.
 
 ---
 
@@ -167,22 +151,15 @@ Si tienes una oferta laboral de una empresa española, esta es la vía más segu
 
 Ecuador es parte de la **Convención de La Haya de 1961**. Tus documentos ecuatorianos necesitan **apostilla** para ser válidos en España.
 
-Documentos que normalmente necesitas apostillar:
+Documentos que normalmente necesitas apostillar: **Partida de nacimiento** (Registro Civil); **Certificado de antecedentes penales** (autoridad competente); **Certificado de estado civil** (soltería, matrimonio, divorcio); **Títulos universitarios** (si aplica).
 
-- **Partida de nacimiento** (Registro Civil).
-- **Certificado de antecedentes penales** (autoridad competente).
-- **Certificado de estado civil** (soltería, matrimonio, divorcio).
-- **Títulos universitarios** (si aplica).
-
-**Dónde apostillar en Ecuador:**
-- **Cancillería** / canales oficiales — confirme sede, tasas y plazos en [cancilleria.gob.ec](https://www.cancilleria.gob.ec/).
+**Dónde apostillar en Ecuador:** **Cancillería** / canales oficiales — confirme sede, tasas y plazos en [cancilleria.gob.ec](https://www.cancilleria.gob.ec/).
 
 ### Traducción jurada
 
 Todos los documentos apostillados deben traducirse al español por un **traductor jurado** reconocido por el Ministerio de Asuntos Exteriores de España.
 
-- En Ecuador: hay traductores jurados en Quito, Guayaquil, Cuenca.
-- En España: también puedes traducir aquí, pero suele ser más caro.
+en Ecuador: hay traductores jurados en Quito, Guayaquil, Cuenca; en España: también puedes traducir aquí, pero suele ser más caro.
 
 **Coste orientativo:** €30–60 por página.
 
@@ -192,13 +169,9 @@ Todos los documentos apostillados deben traducirse al español por un **traducto
 
 ### Desde Ecuador
 
-**Consulado General de España en Quito**
-- Dirección oficial (ago 2026): **Calle la Pinta E4-412 y Amazonas, Quito**.
-- Web: [www.exteriores.gob.es/Consulados/quito](https://www.exteriores.gob.es/Consulados/quito)
+**Consulado General de España en Quito:** dirección oficial (ago 2026): **Calle la Pinta E4-412 y Amazonas, Quito**; web: [www.exteriores.gob.es/Consulados/quito](https://www.exteriores.gob.es/Consulados/quito).
 
-**Consulado General de España en Guayaquil**
-- Dirección oficial (ago 2026): **Calles Tungurahua 614 y Vélez, Guayaquil**.
-- Web: [www.exteriores.gob.es/Consulados/guayaquil](https://www.exteriores.gob.es/Consulados/guayaquil)
+**Consulado General de España en Guayaquil:** dirección oficial (ago 2026): **Calles Tungurahua 614 y Vélez, Guayaquil**; web: [www.exteriores.gob.es/Consulados/guayaquil](https://www.exteriores.gob.es/Consulados/guayaquil).
 
 **BLS (soft):** muchos visados nacionales y Schengen se gestionan con cita en **BLS** (dirección distinta del consulado). Confirme el canal exacto en la web del consulado competente según tu domicilio en Ecuador.
 
@@ -208,11 +181,7 @@ Cita previa obligatoria para visados (C y D).
 
 ### Desde España
 
-Desde España **solo** cuando la norma lo permita y estés en **situación regular** (p. ej. autorización de nómada digital ante **UGE-CE**):
-
-- **UGE / portal telemático** — DN teletrabajo internacional.
-- **Oficina de Extranjería** — solo para procedimientos que admitan in-country.
-- **Policía Nacional** — TIE tras resolución favorable.
+Desde España **solo** cuando la norma lo permita y estés en **situación regular** (p. ej. autorización de nómada digital ante **UGE-CE**): **UGE / portal telemático** — DN teletrabajo internacional; **Oficina de Extranjería** — solo para procedimientos que admitan in-country; **Policía Nacional** — TIE tras resolución favorable.
 
 Default seguro para **NL** y para quien aún no tiene estancia legal en ES: **visto D en Quito/Guayaquil (o BLS)**.
 
@@ -235,12 +204,7 @@ Default seguro para **NL** y para quien aún no tiene estancia legal en ES: **vi
 
 ## Primeros 30 días en España
 
-Si entras con **visto nacional D / autorización** de residencia:
-
-1. **Día 1–3:** Alquiler y empadronamiento en el Ayuntamiento.
-2. **Día 3–7:** Seguro médico privado contratado / activo.
-3. **Día 7–14:** Citas Policía / UGE / extranjería según tu resolución (TIE, huellas).
-4. **Día 14–30:** Abrir cuenta bancaria como residente; organizar documentación.
+Si entras con **visto nacional D / autorización** de residencia: **día 1–3:** Alquiler y empadronamiento en el Ayuntamiento; **día 3–7:** Seguro médico privado contratado / activo; **día 7–14:** Citas Policía / UGE / extranjería según tu resolución (TIE, huellas); **día 14–30:** Abrir cuenta bancaria como residente; organizar documentación.
 
 Si entras solo con **visado Schengen C** (turismo): ese plazo es para visitar, **no** para improvisar una NL. Si tu plan es DN ante UGE, necesitas estar en situación regular y que la norma lo permita — no asumas el flujo «turista visa-free» de otros pasaportes LATAM.
 
@@ -331,29 +295,15 @@ Solo si tienes **visado/autorización que te permita estar legal** y tu vía adm
 
 ## Fuentes oficiales
 
-- **Ministerio de Asuntos Exteriores, Unión Europea y Cooperación (España):** [www.exteriores.gob.es](https://www.exteriores.gob.es)
-- **Consulado General de España en Quito:** [Consulados/quito](https://www.exteriores.gob.es/Consulados/quito)
-- **Consulado General de España en Guayaquil:** [Consulados/guayaquil](https://www.exteriores.gob.es/Consulados/guayaquil)
-- **Dirección General / Secretaría de Migraciones:** requisitos de visados y extranjería.
-- **Código Civil, Artículo 22.1:** nacionalidad en 2 años para iberoamericanos.
-- **Instituto Cervantes:** exámenes CCSE.
-- **Cancillería del Ecuador:** apostilla de documentos.
+**Ministerio de Asuntos Exteriores, Unión Europea y Cooperación (España):** [www.exteriores.gob.es](https://www.exteriores.gob.es); **consulado General de España en Quito:** [Consulados/quito](https://www.exteriores.gob.es/Consulados/quito); **consulado General de España en Guayaquil:** [Consulados/guayaquil](https://www.exteriores.gob.es/Consulados/guayaquil); **dirección General / Secretaría de Migraciones:** requisitos de visados y extranjería; **Código Civil, Artículo 22.1:** nacionalidad en 2 años para iberoamericanos; **Instituto Cervantes:** exámenes CCSE; **Cancillería del Ecuador:** apostilla de documentos.
 
 ---
 
 ## ¿Y ahora qué?
 
-1. **Decide tu visa:** [Nómada digital](/es/guides/visa-nomada-digital-espana-latam-2026), [No lucrativa](/es/guides/visado-no-lucrativa-espana-latam-2026), trabajo o estudios.
-2. **Separa Schengen C vs residencia D:** no asumas entrada sin visado.
-3. **Prepara documentos:** apostilla y traducción jurada desde Ecuador.
-4. **Tramite bien el canal:** visto D en **Quito/Guayaquil (o BLS)**, o **UGE** solo si ya estás legal y tu vía lo permite.
-5. **Empadrónate** en el primer mes y planifica CCSE — [nacionalidad LATAM](/es/guides/nacionalidad-espanola-latam-2026).
+**Decide tu visa:** [Nómada digital](/es/guides/visa-nomada-digital-espana-latam-2026), [No lucrativa](/es/guides/visado-no-lucrativa-espana-latam-2026), trabajo o estudios; **Separa Schengen C vs residencia D:** no asumas entrada sin visado; **Prepara documentos:** apostilla y traducción jurada desde Ecuador; **Tramite bien el canal:** visto D en **Quito/Guayaquil (o BLS)**, o **UGE** solo si ya estás legal y tu vía lo permite; **Empadrónate** en el primer mes y planifica CCSE — [nacionalidad LATAM](/es/guides/nacionalidad-espanola-latam-2026).
 
-Consulta también:
-- [Primeros 30 días en España](/es/guides/primeros-30-dias-en-espana-2026)
-- [Régimen Beckham e impuestos](/es/guides/impuestos-beckham-espana-latam-2026)
-- [Portugal D8/D7](/es/guides/portugal-d8-d7-latam-2026)
-- [Uruguay](/es/guides/residencia-espana-desde-uruguay-2026) · [Perú](/es/guides/residencia-espana-desde-peru-2026) · [Paraguay](/es/guides/residencia-espana-desde-paraguay-2026) · [Chile](/es/guides/residencia-espana-desde-chile-2026)
+Consulta también: [Primeros 30 días en España](/es/guides/primeros-30-dias-en-espana-2026); [Régimen Beckham e impuestos](/es/guides/impuestos-beckham-espana-latam-2026); [Portugal D8/D7](/es/guides/portugal-d8-d7-latam-2026); [Uruguay](/es/guides/residencia-espana-desde-uruguay-2026) · [Perú](/es/guides/residencia-espana-desde-peru-2026) · [Paraguay](/es/guides/residencia-espana-desde-paraguay-2026) · [Chile](/es/guides/residencia-espana-desde-chile-2026).
 
 ¿No sabes qué visa te conviene? Usa el [evaluador](/es/wizard).
 

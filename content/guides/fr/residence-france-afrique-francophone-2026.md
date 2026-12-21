@@ -2,7 +2,7 @@
 slug: residence-france-afrique-francophone-2026
 title: "Résidence en France depuis l'Afrique francophone 2026"
 seo_title: "Résidence France Afrique francophone 2026 — VLS-TS"
-seo_description: "MA/DZ/TN/SN → France 2026 : VLS-TS, Talent ~€39.582, naturalisation 5 ans + B2/civique. Visa court ≠ titre de séjour."
+seo_description: "Résidence en France 2026 depuis le Maroc, l’Algérie, la Tunisie et le Sénégal : VLS-TS, carte Talent dès 39 582 €, naturalisation en 5 ans avec B2 et examen civique."
 excerpt: "Overview Emigro FR : origines Maghreb + Sénégal, destination France."
 quick_answer: "Cadre partagé Afrique francophone → France : visa court ≠ titre. Piliers origin + Talent + naturalisation (~5 ans, B2, civique). Emigro : /fr."
 corridor_slugs: [fr-speaking-africa-to-europe, fr-speaking-africa-to-europe]
@@ -20,7 +20,7 @@ official_sources:
     label: service-public — naturalisation
 estimated_minutes: 14
 date_published: 2026-08-10
-date_modified: 2026-09-19
+date_modified: 2026-12-21
 ---
 
 ## Nota Emigro (fact-check août 2026)
@@ -126,11 +126,7 @@ Pour les personnes avec revenus passifs.
 
 ### Conditions générales
 
-- **5 ans** de résidence régulière en France (carte de séjour valide).
-- **B2** en français oral et écrit + **examen civique** (naturalisation depuis 01.01.2026).
-- Preuve d'intégration républicaine (entretien individuel).
-- Revenus suffisants (pas de seuil fixe, mais généralement > SMIC).
-- Pas de condamnation grave.
+**5 ans** de résidence régulière en France (carte de séjour valide); **B2** en français oral et écrit + **examen civique** (naturalisation depuis 01.01.2026); preuve d'intégration républicaine (entretien individuel); revenus suffisants (pas de seuil fixe, mais généralement > SMIC); pas de condamnation grave.
 
 ### Réductions du délai
 
@@ -189,26 +185,17 @@ Pour les personnes avec revenus passifs.
 
 ## Par pays d'origine
 
-Consultez nos guides spécifiques :
-
-- [Maroc → France](/fr/guides/residence-france-depuis-maroc-2026)
-- [Algérie → France](/fr/guides/residence-france-depuis-algerie-2026)
-- [Tunisie → France](/fr/guides/residence-france-depuis-tunisie-2026)
-- [Sénégal → France](/fr/guides/residence-france-depuis-senegal-2026)
+Consultez nos guides spécifiques : [Maroc → France](/fr/guides/residence-france-depuis-maroc-2026); [Algérie → France](/fr/guides/residence-france-depuis-algerie-2026); [Tunisie → France](/fr/guides/residence-france-depuis-tunisie-2026); [Sénégal → France](/fr/guides/residence-france-depuis-senegal-2026).
 
 ---
 
 ## Sources officielles
 
-- **France Visas** : [france-visas.gouv.fr](https://france-visas.gouv.fr)
-- **Direction de l'information légale et administrative (DILA)** : codes et lois
-- **Service-public.fr** : démarches administratives
-- **OFII** : intégration et validation des visas
+**france Visas** : [france-visas.gouv.fr](https://france-visas.gouv.fr); **Direction de l'information légale et administrative (DILA)** : codes et lois; **service-public.fr** : démarches administratives; **OFII** : intégration et validation des visas.
 
 ---
 
 *Dernière mise à jour : août 2026. Vérifiez toujours auprès des sources officielles avant de prendre des décisions.*
-
 
 ---
 
@@ -240,9 +227,6 @@ Non. Emigro est un navigateur. Vérifiez France-Visas, service-public et le cons
 
 ## Et maintenant ?
 
-1. Lisez le [hub France](/fr/france) et votre hub d'origine.
-2. Passeport Talent : [guide Talent](/fr/guides/passeport-talent-france-afrique-2026).
-3. Naturalisation : [guide naturalisation](/fr/guides/naturalisation-france-afrique-2026).
-4. Besoin d'un spécialiste : [Emigro Assist](/fr/assist), mise en relation gratuite.
+Lisez le [hub France](/fr/france) et votre hub d'origine; passeport Talent : [guide Talent](/fr/guides/passeport-talent-france-afrique-2026); naturalisation : [guide naturalisation](/fr/guides/naturalisation-france-afrique-2026); besoin d'un spécialiste : [Emigro Assist](/fr/assist), mise en relation gratuite.
 
 *Dernière mise à jour : août 2026. Vérifiez toujours les sources officielles.*

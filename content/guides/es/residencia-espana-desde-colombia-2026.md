@@ -24,18 +24,14 @@ official_sources:
     label: Justicia — nacionalidad
 estimated_minutes: 18
 date_published: 2026-08-10
-date_modified: 2026-08-10
+date_modified: 2026-12-21
 ---
+
+Emigrar a España desde Colombia en 2026 exige un visado nacional o una autorización de residencia: la exención de visado Schengen solo permite estancias de 90 días en cualquier periodo de 180 y no autoriza a residir ni a trabajar. Las vías más usadas por los colombianos son el visado de nómada digital, con ingresos desde el 200% del SMI (unos €2.442 al mes en 2026), la residencia no lucrativa, con unos €2.400 al mes (400% del IPREM), el trabajo y la reagrupación familiar, que en la mayoría de los casos se tramitan en el consulado de España en Bogotá. Como nacional de un país iberoamericano, tras solo dos años de residencia legal y continuada puede solicitar la nacionalidad española (art. 22 del Código Civil). A continuación: requisitos, documentos, plazos y errores frecuentes.
 
 ## Nota Emigro (fact-check agosto 2026)
 
-- Colombia: **exención Schengen** corta 90/180 (desde ~2015). Eso **no** autoriza residir/trabajar.
-- **No lucrativa inicial:** consulado / BLS — no «turista → NL» por defecto.
-- **Nómada digital:** confirme vía **UGE / Ley Startups** o visto nacional; no asuma cambio genérico en Extranjería para todos los casos.
-- Consulado General ES en Bogotá (oficial): **Calle 94A Nº 11A-70**. Visados nacionales a menudo vía **BLS** (dirección distinta) — verifique web.
-- Estancia por **estudios = 0%** para nacionalidad art. 22 (el 50% es larga duración-UE, no nacionalidad).
-- Ausencias: no use la regla «6/10 meses» de larga duración como si fuera art. 22; lo crítico es continuidad efectiva de la residencia legal.
-- Plazo legal nacionalidad: **1 año** para resolver (RD 1004/2015) + silencio negativo; práctica a menudo 1–3+ años.
+Colombia: **exención Schengen** corta 90/180 (desde ~2015). Eso **no** autoriza residir/trabajar. **No lucrativa inicial:** consulado / BLS — no «turista → NL» por defecto. **Nómada digital:** confirme vía **UGE / Ley Startups** o visto nacional; no asuma cambio genérico en Extranjería para todos los casos. Consulado General ES en Bogotá (oficial): **Calle 94A Nº 11A-70**. Visados nacionales a menudo vía **BLS** (dirección distinta) — verifique web. Estancia por **estudios = 0%** para nacionalidad art. 22 (el 50% es larga duración-UE, no nacionalidad). Ausencias: no use la regla «6/10 meses» de larga duración como si fuera art. 22; lo crítico es continuidad efectiva de la residencia legal. Plazo legal nacionalidad: **1 año** para resolver (RD 1004/2015) + silencio negativo; práctica a menudo 1–3+ años.
 
 *No es asesoría jurídica.*
 
@@ -65,21 +61,13 @@ Como colombiano, tienes una ventaja clave: **2 años de residencia legal en Espa
 
 Colombia tiene acuerdo de **exención de visado Schengen** desde 2015. Puedes entrar a España (y a cualquier país Schengen) como turista por hasta **90 días cada 180 días**.
 
-**Esto significa:**
-- No necesitas visado de turista.
-- Puedes visitar, y en la práctica a menudo alquilar / abrir cuenta con limitaciones.
-- **No** puedes trabajar ni residir más de 90 días sin autorización. Residencia = **visto D / vía correcta**, no el plan «turista arregla todo».
+**Esto significa:** No necesitas visado de turista. Puedes visitar, y en la práctica a menudo alquilar / abrir cuenta con limitaciones. **No** puedes trabajar ni residir más de 90 días sin autorización. Residencia = **visto D / vía correcta**, no el plan «turista arregla todo».
 
 ### Nacionalidad en 2 años
 
 El **Artículo 22.1 del Código Civil español** reduce a **2 años** el plazo de residencia legal para obtener la nacionalidad española si eres de un país iberoamericano. Colombia está en la lista.
 
-**Requisitos para los 2 años:**
-- Residencia legal y continuada en España.
-- Empadronamiento (padrón) como prueba fuerte de vida en España.
-- CCSE aprobado (y DELE si aplica; colombianos suelen exentos DELE).
-- Buena conducta / antecedentes.
-- Continuidad efectiva de la residencia legal (no confunda con los límites de ausencia de **larga duración**).
+**Requisitos para los 2 años:** residencia legal y continuada en España; empadronamiento (padrón) como prueba fuerte de vida en España; CCSE aprobado (y DELE si aplica; colombianos suelen exentos DELE); Buena conducta / antecedentes; continuidad efectiva de la residencia legal (no confunda con los límites de ausencia de **larga duración**).
 
 ---
 
@@ -95,11 +83,7 @@ El **Artículo 22.1 del Código Civil español** reduce a **2 años** el plazo d
 | ¿Cuenta para los 2 años de nacionalidad? | Sí |
 | Duración | 1 año, renovable por 2 años |
 
-**Proceso (orientativo):**
-1. Confirme si su caso es **visto nacional en Bogotá/BLS** o vía **UGE / Ley Startups** (teletrabajo internacional).
-2. Documentos típicos: contratos/relación remota, extractos (últimos meses), seguro médico, alojamiento, pasaporte, antecedentes apostillados si piden.
-3. Tras autorización favorable: cita Policía / **TIE**.
-4. Plazos: variables (consulado vs UGE). No ancle un único calendario.
+**Proceso (orientativo):** Confirme si su caso es **visto nacional en Bogotá/BLS** o vía **UGE / Ley Startups** (teletrabajo internacional). Documentos típicos: contratos/relación remota, extractos (últimos meses), seguro médico, alojamiento, pasaporte, antecedentes apostillados si piden. Tras autorización favorable: cita Policía / **TIE**. Plazos: variables (consulado vs UGE). No ancle un único calendario.
 
 ### 2. No Lucrativa (NL)
 
@@ -117,21 +101,15 @@ El **Artículo 22.1 del Código Civil español** reduce a **2 años** el plazo d
 
 Si tienes una oferta laboral de una empresa española, esta es la vía más segura.
 
-- La empresa solicita la autorización de trabajo.
-- Tú presentas la visa en el consulado (o el cambio desde dentro si ya estás en España).
-- Ingresos: según convenio colectivo (mínimo ~€1,221/mes SMI 2026, pero en la práctica las empresas ofrecen más para cumplir con requisitos de Extranjería).
+La empresa solicita la autorización de trabajo. Tú presentas la visa en el consulado (o el cambio desde dentro si ya estás en España). Ingresos: según convenio colectivo (mínimo ~€1,221/mes SMI 2026, pero en la práctica las empresas ofrecen más para cumplir con requisitos de Extranjería).
 
 ### 4. Estudiante
 
-- Inscripción en centro educativo reconocido en España.
-- Ingresos: ~€7,200/año (100% IPREM × 12).
-- Puedes trabajar hasta **30 horas/semana**.
-- Los años de **estancia por estudios no computan** para la nacionalidad art. 22 (0%). El «50%» corresponde a **larga duración-UE**, no a nacionalidad. Ver [nacionalidad LATAM](/es/guides/nacionalidad-espanola-latam-2026).
+Inscripción en centro educativo reconocido en España. Ingresos: ~€7,200/año (100% IPREM × 12). Puedes trabajar hasta **30 horas/semana**. Los años de **estancia por estudios no computan** para la nacionalidad art. 22 (0%). El «50%» corresponde a **larga duración-UE**, no a nacionalidad. Ver [nacionalidad LATAM](/es/guides/nacionalidad-espanola-latam-2026).
 
 ### 5. Emprendedor
 
-- Proyecto de interés económico aprobado por ENISA o Dirección General de Comercio.
-- Requiere plan de negocio, inversión y creación de empleo.
+Proyecto de interés económico aprobado por ENISA o Dirección General de Comercio; requiere plan de negocio, inversión y creación de empleo.
 
 ---
 
@@ -141,23 +119,15 @@ Si tienes una oferta laboral de una empresa española, esta es la vía más segu
 
 Colombia es parte de la **Convención de La Haya de 1961** desde 2001. Tus documentos colombianos necesitan **apostilla** para ser válidos en España.
 
-Documentos que normalmente necesitas apostillar:
+Documentos que normalmente necesitas apostillar: Partida de nacimiento (Registro Civil Nacional); Certificado de antecedentes penales (Policía Nacional o Fiscalía); Certificado de estado civil (soltería, matrimonio, divorcio); Títulos universitarios (si aplica).
 
-- Partida de nacimiento (Registro Civil Nacional).
-- Certificado de antecedentes penales (Policía Nacional o Fiscalía).
-- Certificado de estado civil (soltería, matrimonio, divorcio).
-- Títulos universitarios (si aplica).
-
-**Dónde apostillar:**
-- En Colombia: Ministerio de Relaciones Exteriores o gobernaciones autorizadas.
-- Online: algunos documentos se pueden apostillar por la plataforma del Ministerio.
+**Dónde apostillar:** en Colombia: Ministerio de Relaciones Exteriores o gobernaciones autorizadas; Online: algunos documentos se pueden apostillar por la plataforma del Ministerio.
 
 ### Traducción jurada
 
 Todos los documentos apostillados deben traducirse al español por un **traductor jurado** reconocido por el Ministerio de Asuntos Exteriores de España.
 
-- En Colombia: hay traductores jurados colegiados en Bogotá, Medellín, Cali.
-- En España: también puedes traducir aquí, pero es más caro.
+en Colombia: hay traductores jurados colegiados en Bogotá, Medellín, Cali; en España: también puedes traducir aquí, pero es más caro.
 
 **Coste orientativo:** €30–60 por página.
 
@@ -167,21 +137,13 @@ Todos los documentos apostillados deben traducirse al español por un **traducto
 
 ### Desde Colombia
 
-**Consulado General de España en Bogotá**
-- Dirección oficial: **Calle 94A Nº 11A-70**, Bogotá (verifique siempre la web).
-- Visados nacionales: a menudo vía centro externo **BLS** (dirección distinta a la del consulado).
-- Web: [www.exteriores.gob.es/Consulados/bogota](https://www.exteriores.gob.es/Consulados/bogota)
-- Cita previa obligatoria.
+**Consulado General de España en Bogotá:** dirección oficial: **Calle 94A Nº 11A-70**, Bogotá (verifique siempre la web); visados nacionales: a menudo vía centro externo **BLS** (dirección distinta a la del consulado); web: [www.exteriores.gob.es/Consulados/bogota](https://www.exteriores.gob.es/Consulados/bogota); cita previa obligatoria.
 
 **Nota:** Algunos trámites de nacionalidad por la Ley de Memoria Democrática también se hacían en este consulado, pero esa ley **cerró el 22 de octubre de 2025**.
 
 ### Desde España
 
-Desde España solo cuando la norma lo permita (p. ej. ciertas vías UGE / autorizaciones). En la práctica:
-
-- **Policía Nacional** — TIE tras resolución favorable.
-- **Extranjería / UGE** — solo si su tipo de autorización lo admite **in-country**.
-- Default seguro desde Colombia: **visto D en consulado/BLS**.
+Desde España solo cuando la norma lo permita (p. ej. ciertas vías UGE / autorizaciones). En la práctica: **Policía Nacional** — TIE tras resolución favorable; **extranjería / UGE** — solo si su tipo de autorización lo admite **in-country**; Default seguro desde Colombia: **visto D en consulado/BLS**.
 
 ---
 
@@ -202,12 +164,7 @@ Desde España solo cuando la norma lo permita (p. ej. ciertas vías UGE / autori
 
 ## Primeros 30 días en España
 
-Si ya tiene **visto D / autorización** y entra a instalarse (o una vía in-country expresamente permitida):
-
-1. **Día 1–3:** Alquiler y empadronamiento en el Ayuntamiento.
-2. **Día 3–7:** Seguro médico (si aún no lo tiene activo).
-3. **Día 7–14:** Citas Policía / extranjería / UGE según su resolución (TIE, huellas).
-4. **Día 14–30:** Abrir cuenta bancaria como residente; organizar documentación.
+Si ya tiene **visto D / autorización** y entra a instalarse (o una vía in-country expresamente permitida): **Día 1–3:** Alquiler y empadronamiento en el Ayuntamiento; **Día 3–7:** Seguro médico (si aún no lo tiene activo); **Día 7–14:** Citas Policía / extranjería / UGE según su resolución (TIE, huellas); **Día 14–30:** Abrir cuenta bancaria como residente; organizar documentación.
 
 Si aún es turista Schengen: use los 90 días para **preparar**, no para improvisar una NL. Ver guía detallada: [Primeros 30 días en España](/es/guides/primeros-30-dias-en-espana-2026).
 
@@ -286,27 +243,15 @@ El SMI 2026 es €1,221/mes (14 pagas). Vivir en Madrid cuesta €1,500–2,000/
 
 ## Fuentes oficiales
 
-- **Ministerio de Asuntos Exteriores, Unión Europea y Cooperación (España):** [www.exteriores.gob.es](https://www.exteriores.gob.es)
-- **Consulado General de España en Bogotá:** información específica para colombianos.
-- **Dirección General de Migraciones (España):** requisitos de visados.
-- **Código Civil, Artículo 22.1:** nacionalidad en 2 años para iberoamericanos.
-- **Instituto Cervantes:** exámenes CCSE.
-- **Ministerio de Relaciones Exteriores de Colombia:** apostilla de documentos.
+**Ministerio de Asuntos Exteriores, Unión Europea y Cooperación (España):** [www.exteriores.gob.es](https://www.exteriores.gob.es); **consulado General de España en Bogotá:** información específica para colombianos; **dirección General de Migraciones (España):** requisitos de visados; **Código Civil, Artículo 22.1:** nacionalidad en 2 años para iberoamericanos; **Instituto Cervantes:** exámenes CCSE; **Ministerio de Relaciones Exteriores de Colombia:** apostilla de documentos.
 
 ---
 
 ## ¿Y ahora qué?
 
-1. **Decide tu visa:** [Nómada digital](/es/guides/visa-nomada-digital-espana-latam-2026), [No lucrativa](/es/guides/visado-no-lucrativa-espana-latam-2026), trabajo o estudios.
-2. **Prepara documentos:** apostilla y traducción jurada desde Colombia.
-3. Solicita **visado D** en Bogotá/BLS (o la vía UGE si aplica) — no improvises NL como turista.
-4. **Empadronate** en el primer mes.
-5. **Planifica la nacionalidad:** CCSE antes de cumplir 2 años.
+**Decide tu visa:** [Nómada digital](/es/guides/visa-nomada-digital-espana-latam-2026), [No lucrativa](/es/guides/visado-no-lucrativa-espana-latam-2026), trabajo o estudios; **Prepara documentos:** apostilla y traducción jurada desde Colombia; solicita **visado D** en Bogotá/BLS (o la vía UGE si aplica) — no improvises NL como turista; **Empadronate** en el primer mes; **Planifica la nacionalidad:** CCSE antes de cumplir 2 años.
 
-Consulta también:
-- [Nacionalidad española en 2 años](/es/guides/nacionalidad-espanola-latam-2026)
-- [Primeros 30 días en España](/es/guides/primeros-30-dias-en-espana-2026)
-- [Régimen Beckham e impuestos](/es/guides/impuestos-beckham-espana-latam-2026)
+Consulta también: [Nacionalidad española en 2 años](/es/guides/nacionalidad-espanola-latam-2026); [Primeros 30 días en España](/es/guides/primeros-30-dias-en-espana-2026); [Régimen Beckham e impuestos](/es/guides/impuestos-beckham-espana-latam-2026).
 
 ¿No sabes qué visa te conviene? Usa el [evaluador](/es/wizard).
 
