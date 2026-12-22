@@ -44,7 +44,7 @@ export function emigroGlobalJsonLd(): Record<string, unknown>[] {
     sameAs: [
       "https://www.linkedin.com/company/emigro-online/",
       "https://www.threads.com/@emigro_portugal",
-      "https://t.me/emigroportugal",
+      "https://t.me/emigro_portugal",
     ],
   };
 
