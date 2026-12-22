@@ -27,7 +27,7 @@ export const metadata: Metadata = pageMetadata({
 const ROUTES = [
   {
     title: "Passeport Talent",
-    body: "Salarié qualifié et catégories Talent : seuils 2026 (référence ~€39.582 pour salarié qualifié — confirmez service-public).",
+    body: "Salarié qualifié et catégories Talent : 39 582 € par an avec un master français, 59 373 € avec un diplôme étranger (2026).",
     href: frGuidePath("passeport-talent-france-afrique-2026"),
   },
   {

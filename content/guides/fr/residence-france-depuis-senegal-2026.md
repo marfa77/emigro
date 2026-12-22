@@ -5,7 +5,7 @@ seo_title: "Résidence en France depuis le Sénégal 2026"
 seo_description: "Vivre en France quand on est sénégalais en 2026 : visa long séjour, métiers ouverts, études, carte de dix ans et nationalité sans attendre cinq ans."
 excerpt: "Un Sénégalais scolarisé en français n'a pas à attendre cinq ans pour demander la nationalité. Ce que les textes permettent, et leurs limites."
 quick_answer: |-
-  Un Sénégalais doit obtenir un visa de long séjour avant de s'installer en France. L'accord de 2006, modifié en 2008, ouvre une liste de métiers pour lesquels la situation de l'emploi n'est pas prise en compte. Les autres voies sont la carte Talent dès 39 582 euros bruts par an, les études avec 877,50 euros par mois et la famille.
+  Un Sénégalais doit obtenir un visa de long séjour avant de s'installer en France. L'accord de 2006, modifié en 2008, ouvre une liste de métiers pour lesquels la situation de l'emploi n'est pas prise en compte. Les autres voies sont la carte Talent (39 582 euros bruts par an avec un master français, 59 373 avec un diplôme étranger), les études avec 877,50 euros par mois et la famille.
 
   Le français étant langue officielle au Sénégal, l'article 21-20 du Code civil dispense de la condition de cinq ans de résidence, pour la naturalisation, les Sénégalais francophones de naissance ou scolarisés cinq ans en français. Le niveau B2, l'examen civique et l'insertion restent exigés.
 corridor_slugs: [fr-speaking-senegal-to-france, fr-speaking-africa-to-europe]
@@ -44,7 +44,7 @@ Deux textes jouent en votre faveur, et le premier s'adresse à votre futur emplo
 
 La France s'y engageait même à délivrer un millier de titres de ce type par an. Le texte reste peu connu des entreprises : joignez-le à votre candidature et montrez la ligne où figure votre métier. Le salaire doit atteindre au moins le SMIC, **1 897,35 euros bruts par mois depuis le 1er décembre 2026**.
 
-Pour un cadre ou une ingénieure, la **carte Talent** est plus confortable. Il faut un salaire d'au moins **39 582 euros bruts par an** ; elle peut durer quatre ans et la famille suit. Nous la détaillons dans [ce guide](/fr/guides/passeport-talent-france-afrique-2026).
+Pour un cadre ou une ingénieure, la **carte Talent** est plus confortable. Elle peut durer quatre ans et la famille suit. Le salaire exigé est de **39 582 euros bruts par an avec un master obtenu en France, mais de 59 373 avec un diplôme sénégalais**, par la carte bleue européenne. Nous la détaillons dans [ce guide](/fr/guides/passeport-talent-france-afrique-2026).
 
 ## Étudier en France : faire les comptes à deux
 
@@ -102,7 +102,7 @@ Non. Pour s'installer, il faut un visa de long séjour obtenu avant le départ.
 
 ### Quel salaire faut-il pour la carte Talent ?
 
-Au moins 39 582 euros bruts par an pour un salarié qualifié.
+39 582 euros bruts par an avec un master obtenu en France ou dans une entreprise innovante, 59 373 avec un diplôme étranger par la carte bleue européenne.
 
 ## Sources
 

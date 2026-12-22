@@ -1487,7 +1487,7 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
     ],
     seoTitle: "Passeport Talent France 2026: seuil €39.582",
     seoDescription:
-      "Passeport Talent France 2026 pour le Maghreb et le Sénégal: salarié qualifié souvent ≥ 39 582 € brut/an, catégories et VLS-TS. Confirmez sur service-public.",
+      "Passeport Talent France 2026 depuis le Maghreb ou le Sénégal : 39 582 € avec un master français, 59 373 € avec un diplôme étranger, famille et démarches.",
   },
   {
     path: "/fr/guides/naturalisation-france-afrique-2026",
@@ -1504,7 +1504,7 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
     ],
     seoTitle: "Naturalisation France 2026 — 5 ans, B2, civique",
     seoDescription:
-      "Naturalisation FR 2026 : 5 ans, B2, examen civique, timbre €255. Pas un « 2 ans Maghreb ». Sources F2213 / F11926.",
+      "Naturalisation française 2026 : 5 ans, B2, examen civique, timbre de 255 €. Qui est dispensé des 5 ans, dont le Sénégal, et pourquoi le Maghreb ne l'est pas.",
   },
   // —— Program pages ranking 30–75: RU query phrasing in titles (figures stay in the DB-backed body) ——
   {

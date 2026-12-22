@@ -5,7 +5,7 @@ seo_title: "Résidence en France depuis le Maroc 2026"
 seo_description: "Vivre en France quand on est marocain : visa long séjour, salarié, Talent, études, carte de dix ans après trois ans de travail et nationalité en 2026."
 excerpt: "L'accord de 1987 permet de demander un titre de dix ans après trois ans de salariat. Et vos actes marocains n'ont pas besoin d'apostille."
 quick_answer: |-
-  Un Marocain qui veut vivre en France doit obtenir un visa de long séjour avant de partir. Les voies principales sont le contrat de travail, la carte Talent à partir de 39 582 euros bruts par an, les études avec 877,50 euros par mois, le statut visiteur et la famille.
+  Un Marocain qui veut vivre en France doit obtenir un visa de long séjour avant de partir. Les voies principales sont le contrat de travail, la carte Talent (39 582 euros bruts par an avec un master français, 59 373 avec un diplôme marocain), les études avec 877,50 euros par mois, le statut visiteur et la famille.
 
   L'accord franco-marocain de 1987 permet au salarié de demander un titre de dix ans après trois ans de séjour, contre cinq en droit commun. Les actes d'état civil, casiers et diplômes marocains sont dispensés d'apostille pour la France. La naturalisation suppose en général cinq ans de résidence, le niveau B2 et un examen civique.
 corridor_slugs: [fr-speaking-maroc-to-france, fr-speaking-africa-to-europe]
@@ -44,7 +44,7 @@ La demande commence sur France-Visas, puis le dossier se dépose chez TLScontact
 
 C'est l'employeur qui bouge le premier : il demande l'autorisation de travail, et ce n'est qu'ensuite que vous déposez votre visa. Il doit en principe montrer qu'il n'a pas trouvé de candidat sur place, sauf pour les métiers en tension. Votre salaire ne peut descendre sous le SMIC, **1 897,35 euros bruts par mois depuis le 1er décembre 2026**.
 
-Si vous êtes ingénieure à Casablanca ou développeur à Rabat, visez plus haut. **La carte Talent est ouverte aux salariés qualifiés payés au moins 39 582 euros bruts par an**, elle dure jusqu'à quatre ans et la famille part en même temps que vous. Le détail est dans notre [guide de la carte Talent](/fr/guides/passeport-talent-france-afrique-2026).
+Si vous êtes ingénieure à Casablanca ou développeur à Rabat, regardez la carte Talent, qui dure jusqu'à quatre ans et permet de partir en famille. **Le seuil dépend de votre diplôme : 39 582 euros bruts par an avec un master obtenu en France, 59 373 par la carte bleue européenne avec un diplôme marocain.** Une entreprise reconnue innovante peut aussi recruter à 39 582 euros. Le détail est dans notre [guide de la carte Talent](/fr/guides/passeport-talent-france-afrique-2026).
 
 ### Vous partez étudier
 
@@ -102,7 +102,7 @@ Un salarié peut la demander après trois ans de séjour continu, sur le fondeme
 
 ### Quel salaire faut-il pour la carte Talent ?
 
-Au moins 39 582 euros bruts par an pour un salarié qualifié.
+39 582 euros bruts par an avec un master obtenu en France ou dans une entreprise innovante, 59 373 avec un diplôme étranger par la carte bleue européenne.
 
 ### Combien d'argent faut-il pour étudier en France depuis le Maroc ?
 

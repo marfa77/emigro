@@ -7,7 +7,7 @@ excerpt: "Une liste de métiers où l'employeur n'a pas à justifier son choix, 
 quick_answer: |-
   Pour vivre en France, un Tunisien doit demander un visa de long séjour avant le départ. Deux accords l'avantagent. Celui de 2008 ouvre une liste de métiers pour lesquels la situation de l'emploi n'est pas opposée. Celui de 1988 permet de demander un titre de dix ans après trois ans de séjour régulier.
 
-  Les autres voies sont la carte Talent à partir de 39 582 euros bruts par an, les études avec 877,50 euros par mois et la famille. Les actes d'état civil, casiers et diplômes tunisiens sont dispensés d'apostille pour la France. La naturalisation suppose en général cinq ans de résidence.
+  Les autres voies sont la carte Talent (39 582 euros bruts par an avec un master français, 59 373 avec un diplôme étranger), les études avec 877,50 euros par mois et la famille. Les actes d'état civil, casiers et diplômes tunisiens sont dispensés d'apostille pour la France. La naturalisation suppose en général cinq ans de résidence.
 corridor_slugs: [fr-speaking-tunisie-to-france, fr-speaking-africa-to-europe]
 topic_keys: [france, tunisie, visa, residence]
 tags: [France, Tunisie, résidence, Passeport Talent, 2026, tn]
@@ -50,7 +50,9 @@ Le contrat doit tout de même être visé par l'administration, et le salaire re
 
 ### La carte Talent pour les profils qualifiés
 
-Au-delà de **39 582 euros bruts par an**, l'informaticienne de l'Ariana a mieux à faire que de consulter la liste. La carte Talent peut durer jusqu'à quatre ans, sans cette fameuse justification de l'employeur, et la famille part avec elle. Voyez le [guide de la carte Talent](/fr/guides/passeport-talent-france-afrique-2026).
+L'informaticienne de l'Ariana, elle, doit d'abord regarder son diplôme. Avec un master obtenu en France, **39 582 euros bruts par an** suffisent. Avec un diplôme tunisien, il lui faut la carte bleue européenne et **59 373 euros**, sauf si l'employeur est reconnu comme entreprise innovante. Depuis un arrêté du 11 décembre 2026, trois ans d'expérience peuvent remplacer le diplôme dans six professions de l'informatique et des télécoms. Et si le salaire n'y est pas, la liste de 2008 reste ouverte : plusieurs métiers de l'informatique y figurent.
+
+La carte Talent peut durer jusqu'à quatre ans, sans cette fameuse justification de l'employeur, et la famille part avec elle. Voyez le [guide de la carte Talent](/fr/guides/passeport-talent-france-afrique-2026).
 
 ## Étudier en France depuis la Tunisie
 
@@ -96,7 +98,7 @@ Non pour l'état civil, les jugements, les casiers judiciaires et les diplômes.
 
 ### Quel visa demander pour travailler en France depuis la Tunisie ?
 
-Un visa de long séjour salarié, avec un contrat visé par l'administration, ou un visa Talent si le salaire atteint 39 582 euros bruts par an.
+Un visa de long séjour salarié, avec un contrat visé par l'administration, ou un visa Talent si le salaire atteint 39 582 euros bruts par an avec un master français, 59 373 avec un diplôme étranger.
 
 ### Combien faut-il pour un visa étudiant ?
 
