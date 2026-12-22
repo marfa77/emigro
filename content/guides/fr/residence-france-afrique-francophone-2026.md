@@ -1,10 +1,13 @@
 ---
 slug: residence-france-afrique-francophone-2026
-title: "Résidence en France depuis l'Afrique francophone 2026"
-seo_title: "Résidence France Afrique francophone 2026 — VLS-TS"
-seo_description: "Résidence en France 2026 depuis le Maroc, l’Algérie, la Tunisie et le Sénégal : VLS-TS, carte Talent dès 39 582 €, naturalisation en 5 ans avec B2 et examen civique."
-excerpt: "Overview Emigro FR : origines Maghreb + Sénégal, destination France."
-quick_answer: "Cadre partagé Afrique francophone → France : visa court ≠ titre. Piliers origin + Talent + naturalisation (~5 ans, B2, civique). Emigro : /fr."
+title: "S'installer en France depuis l'Afrique francophone : visas et nationalité 2026"
+seo_title: "Résidence en France depuis l'Afrique francophone 2026"
+seo_description: "S'installer en France depuis l'Afrique francophone en 2026 : visa long séjour, carte Talent à 39 582 €, études à 877,50 € par mois, tarifs et nationalité."
+excerpt: "Quel visa demander, combien prévoir depuis la hausse de mai 2026, et la règle de nationalité que beaucoup de Sénégalais, d'Ivoiriens ou de Camerounais ignorent."
+quick_answer: |-
+  Pour s'installer en France, un ressortissant d'Afrique francophone doit obtenir un visa de long séjour avant le départ. Les principales voies sont le contrat de travail, la carte Talent à partir de 39 582 euros bruts par an, les études avec 877,50 euros par mois depuis août 2026, et la famille.
+
+  La naturalisation demande en général cinq ans de résidence, le niveau B2 et un examen civique. L'article 21-20 du Code civil dispense toutefois de ce délai les ressortissants d'États où le français est langue officielle, s'ils sont francophones de naissance ou ont étudié cinq ans en français.
 corridor_slugs: [fr-speaking-africa-to-europe, fr-speaking-africa-to-europe]
 topic_keys: [france, africa, visa, residence]
 tags: [France, Afrique, résidence, Maghreb, 2026]
@@ -14,219 +17,118 @@ cta_secondary: /fr/france
 official_sources:
   - url: https://france-visas.gouv.fr/
     label: France-Visas
-  - url: https://www.service-public.fr/particuliers/vosdroits/N110
-    label: service-public — séjour
   - url: https://www.service-public.fr/particuliers/vosdroits/F2213
-    label: service-public — naturalisation
-estimated_minutes: 14
+    label: Service-Public — naturalisation
+  - url: https://www.rhone.gouv.fr/contenu/telechargement/15632/89727/file/ANNEXE1-21-20.pdf
+    label: Préfecture du Rhône — États concernés par l'article 21-20
+  - url: https://www.alpes-maritimes.gouv.fr/Demarches/Immigration-et-integration/Tarifs-des-titres-de-sejour
+    label: Services de l'État — tarifs des titres de séjour
+  - url: https://www.service-public.fr/particuliers/vosdroits/F16922
+    label: Service-Public — carte Talent
+estimated_minutes: 11
 date_published: 2026-08-10
-date_modified: 2026-12-21
+date_modified: 2026-12-22
 ---
 
-## Nota Emigro (fact-check août 2026)
+À Dakar, à Tunis ou à Douala, tout le monde connaît quelqu'un qui vit en France, et chacun a sa version de la marche à suivre. L'un jure qu'il suffit d'entrer avec un visa touristique, l'autre qu'il faut dix ans pour devenir français. Les deux se trompent. Voici ce qu'il faut savoir pour **s'installer en France depuis l'Afrique francophone en 2026** : le bon visa, le vrai budget depuis la hausse du printemps, et une règle de nationalité dont presque personne ne parle.
 
-| Claim | Status | Source / correction |
-|---|---|---|
-| Naturalisation générale ~5 ans | **OK** | [Code civil art. 21-17](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006419648) · [service-public F2213](https://www.service-public.fr/particuliers/vosdroits/F2213) — **pas** un « 2 ans Maghreb » type art. 22 ES |
-| Niveau français naturalisation | **Fixed** | Depuis **01.01.2026** : **B2** + **examen civique** ([F11926](https://www.service-public.fr/particuliers/vosdroits/F11926)) — **pas B1**. B1 = plutôt **carte de résident** ([F2208](https://www.service-public.fr/particuliers/vosdroits/F2208)) |
-| Visa court séjour MA/DZ/TN/SN | **OK** | Annex I Reg. (UE) 2018/1806 — confirmez [France-Visas](https://france-visas.gouv.fr/) |
-| VLS-TS avant départ (pas touriste→résidence) | **OK** | Séjour C ≠ s'installer ; >3 mois → visa long séjour consulat ([F16146](https://www.service-public.fr/particuliers/vosdroits/F16146)) — exceptions rares, ne pas inventer |
-| Talent salarié qualifié ~€39.582 | **OK** | Rémunération annuelle brute ≥ **39 582 €** ([F16922](https://www.service-public.fr/particuliers/vosdroits/F16922) ; arrêté août 2025). Soft : nom officiel souvent **« talent – salarié qualifié »** |
-| SMIC 2026 | **Soft** | **1 823,03 €** brut/mois au 1er janv. 2026 ; **1 867,02 €** au **1er juin 2026** ([F2300](https://www.service-public.fr/particuliers/vosdroits/F2300)) — dater le chiffre |
-| Années étudiant « 50 % » | **FAIL** | **Pas** de règle « 50 % » (style ES). Correct : stage réduit à **2 ans** après **2 années d'études supérieures réussies** vers un diplôme français ([art. 21-18](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000024197095) · F2213) |
-| « Ascendance → 2 ans » | **FAIL** | Ascendant de Français ≠ 2 ans : en pratique **65 ans + 25 ans** de résidence régulière (déclaration, [F34708](https://www.service-public.fr/particuliers/vosdroits/F34708)). Les **2 ans** = études (21-18), pas l'ascendance |
-| Mariage « naturalisation 4 ans » | **Soft** | Souvent une **déclaration** de nationalité par mariage (délais propres, [F2726](https://www.service-public.fr/particuliers/vosdroits/F2726)) — pas un simple « stage réduit » de naturalisation |
-| Apostille (La Haye) | **Fixed** | **MA** : Apostille en vigueur **14/08/2016** ([HCCH](https://www.hcch.net/)). **TN/SN** : parties. **DZ** : entrée en vigueur **9/07/2026**. Drafts « légalisation seule / pas d'apostille » (MA, SN, DZ pré-juillet) = **périmés** — corps conservé, suivre cette Nota. Confirmez bilatéral FR ↔ pays |
-| Adresses consulats | **Soft** | Vérifiez Ambassade / France Diplomatie avant le RDV |
+> **Nota Emigro (vérification, 22 décembre 2026).** La liste des États de l'article 21-20 et ses conditions ont été lues dans l'annexe publiée par la préfecture du Rhône. Les tarifs de mai 2026, le seuil étudiant d'août 2026 et le SMIC de décembre 2026 viennent des services de l'État, de Campus France et de sites spécialisés concordants ; vérifiez le montant exact sur Service-Public avant de payer. Ce n'est pas un conseil juridique.
 
-*Ce n'est pas un conseil juridique.* Hubs : [Emigro FR](/fr) · [France](/fr/france) · [Passeport Talent](/fr/guides/passeport-talent-france-afrique-2026) · [Naturalisation](/fr/guides/naturalisation-france-afrique-2026) · [Assist](/fr/assist).
+## Peut-on s'installer en France avec un visa touristique ?
 
----
+Non, et c'est l'erreur qui coûte le plus cher. Le visa Schengen de court séjour autorise 90 jours de visite. Il ne se transforme pas en titre de séjour parce qu'on a trouvé un employeur ou loué un studio à Montreuil. **Pour vivre en France plus de trois mois, il faut demander un visa de long séjour au consulat, depuis son pays, avant de partir.**
 
-# Résidence en France pour l'Afrique francophone 2026
+La plupart des nouveaux arrivants reçoivent un **VLS-TS**, un visa qui vaut titre de séjour la première année. Il doit être validé en ligne dans les trois mois qui suivent l'arrivée. Beaucoup l'oublient dans le tourbillon du logement et de la banque, puis découvrent qu'ils sont en situation irrégulière avec un visa pourtant tout neuf dans le passeport.
 
-## Pour qui est ce guide
+## Quel visa long séjour pour la France choisir
 
-Si vous avez un passeport d'un pays africain francophone et que vous envisagez de vivre légalement en France, ce texte vous explique quels visas vous pouvez demander, combien d'argent vous devez justifier, où déposer votre dossier et quelles erreurs éviter.
+Tout part d'une question simple : qui, ou quoi, vous attend là-bas ?
 
----
+### Un employeur
 
-## Réponse rapide
+Avec un contrat français, deux chemins existent, et ils ne se ressemblent pas. La **carte Talent** s'adresse aux salariés qualifiés, en général diplômés d'un master, dont le salaire atteint **39 582 euros bruts par an**. Elle peut durer jusqu'à quatre ans et la famille suit sans attendre. Nous lui consacrons [un guide entier](/fr/guides/passeport-talent-france-afrique-2026).
 
-| Question | Réponse |
-|---|---|
-| Ai-je besoin d'un visa pour entrer en France ? | **Oui** (sauf pour les pays bénéficiant d'une exemption, ce qui n'est pas le cas de l'Afrique francophone) |
-| Puis-je demander la résidence depuis la France ? | **Non** pour la plupart des visas. Vous devez demander un visa long séjour (VLS-TS) au consulat français de votre pays |
-| Combien de temps jusqu'à la nationalité ? | **5 ans** de résidence régulière (réduits dans certains cas : mariage, ascendance, service exceptionnel) |
-| Ai-je besoin d'un examen de français ? | Naturalisation : **B2** + examen civique (01.01.2026). Pour les visas, cela dépend |
-| Où déposer ? | Consulat français de votre pays de résidence |
+En dessous de ce seuil, l'employeur doit demander une autorisation de travail et montrer, sauf métier en tension, qu'il n'a pas trouvé sur place. Le salaire ne peut pas être inférieur au SMIC, **1 897,35 euros bruts par mois depuis le 1er décembre 2026**. C'est plus long, et tout dépend de la patience du patron.
 
----
+### Une université
 
-## Vos options principales
+La France reste la première destination de nombreux étudiants africains, mais l'addition a changé. **Depuis le 1er août 2026, il faut justifier de 877,50 euros par mois, contre 615 auparavant**, soit environ 10 530 euros pour une année. Un garant, une bourse ou un compte bloqué peuvent couvrir cette somme.
 
-### 1. Passeport Talent
+L'étudiant peut travailler 964 heures par an, à peu près un mi-temps. De quoi payer les courses, pas un loyer parisien.
 
-Pour les travailleurs hautement qualifiés, chercheurs, artistes, investisseurs.
+### Des revenus sans travailler
 
-| Aspect | Détail |
-|---|---|
-| Revenus minimum | **€39,582/an** brut (salaire selon la catégorie) |
-| Diplôme | Master ou équivalent (5 ans d'études supérieures) |
-| Contrat | CDI ou CDD > 12 mois avec entreprise française |
-| Durée | 4 ans (carte de séjour pluriannuelle) |
-| Famille | Rejoignement immédiat possible |
-| Naturalisation | Compte pour les 5 ans |
+Le statut **visiteur** convient aux retraités et à ceux qui vivent de loyers ou d'une épargne. On attend des ressources au moins égales au SMIC net, **environ 1 502 euros par mois** en décembre 2026, et l'on s'engage à n'exercer aucune activité en France. Y télétravailler pour une entreprise restée au pays est juridiquement risqué : mieux vaut ne pas bâtir un projet là-dessus.
 
-### 2. Carte de séjour salarié / travailleur temporaire
+### Une famille
 
-Pour les employés avec contrat français.
+Conjoint de Français, enfant, parent d'un enfant français : chaque lien a sa procédure. Quand c'est un étranger installé en France qui veut faire venir les siens, il doit en principe justifier de dix-huit mois de séjour, d'un logement suffisant et de ressources stables. Le logement est souvent l'obstacle, plus que l'argent.
 
-| Aspect | Détail |
-|---|---|
-| Contrat | CDI ou CDD > 12 mois |
-| Salaire | Selon la convention collective (minimum SMIC : **€1,867/mois** brut en 2026) |
-| LMTest | L'employeur doit prouver qu'aucun Européen ne peut faire le poste (sauf Passeport Talent) |
-| Durée | 1 an, renouvelable |
-| Famille | Rejoignement possible après 18 mois |
+### Le cas particulier des Algériens
 
-### 3. Visiteur (non-lucratif)
+**Les Algériens ne relèvent pas du droit commun, mais de l'accord franco-algérien de 1968.** Ils reçoivent un certificat de résidence et non une carte de séjour, avec leurs propres règles pour le travail, les études et la famille. Une renégociation est annoncée, mais l'accord s'appliquait toujours en 2026. Ne vous fiez donc pas au parcours d'un ami marocain : lisez [le guide pour les Algériens](/fr/guides/residence-france-depuis-algerie-2026).
 
-Pour les personnes avec revenus passifs.
+## Combien coûte un titre de séjour en 2026
 
-| Aspect | Détail |
-|---|---|
-| Revenus | **€1,500–2,000/mois** minimum (pas de seuil officiel fixe) |
-| Travail en France | **Interdit** |
-| Durée | 1 an, renouvelable |
-| Naturalité | Compte pour les 5 ans |
+Les chiffres qui circulent dans les groupes Facebook datent souvent d'avant le printemps. **Depuis le 1er mai 2026, la validation du VLS-TS coûte 300 euros au lieu de 200, et une première carte de séjour 350 euros au lieu de 225.** Le renouvellement passe à 250 euros. Des tarifs réduits existent, notamment pour les étudiants.
 
-### 4. Étudiant
+Ajoutez les frais de visa, 99 euros, les traductions, l'assurance et surtout la caution du premier logement. Pour un étudiant qui débarque à Lyon, ce n'est pas le visa qui pèse, c'est septembre.
 
-| Aspect | Détail |
-|---|---|
-| Inscription | Établissement reconnu en France |
-| Revenus | **€615/mois** minimum (taux des bourses 2026) |
-| Travail | Jusqu'à **964 heures/an** (≈20h/semaine) |
-| Naturalité | Compte à 50% (2 ans d'études = 1 an effectif) |
+Un détail peut éviter un aller-retour inutile : l'Algérie applique l'apostille depuis le 9 juillet 2026, comme le Maroc, la Tunisie et le Sénégal avant elle. Selon les accords passés avec la France, certains actes en sont même dispensés. Demandez au consulat avant de payer.
 
-> **Nota Emigro :** pas de « 50 % » — art. 21-18 (stage **2 ans** après études réussies), [F2213](https://www.service-public.fr/particuliers/vosdroits/F2213).
+## Nationalité française : cinq ans, ou aucun délai
 
-### 5. Entrepreneur / profession libérale
+La règle générale est connue : **cinq ans de résidence régulière, un niveau B2 à l'oral comme à l'écrit et, depuis le 1er janvier 2026, un examen civique.** Le délai tombe à deux ans après deux années d'études supérieures réussies en France.
 
-| Aspect | Détail |
-|---|---|
-| Projet | Plan d'affaires approuvé par la Direccte ou la chambre de commerce |
-| Investissement | Variable selon le projet |
-| Durée | 1 an, renouvelable |
+### L'article 21-20, la règle que l'on oublie
 
----
+Voici ce qu'on entend rarement. **L'article 21-20 du Code civil dispense de la durée de résidence les ressortissants d'un État dont le français est langue officielle, s'il est leur langue maternelle ou s'ils ont étudié au moins cinq ans dans un établissement enseignant en français.**
 
-## La naturalisation française
+La liste de l'administration comprend notamment **le Sénégal, la Côte d'Ivoire, le Cameroun, le Bénin, le Togo, le Gabon, le Congo, la République démocratique du Congo, la Guinée, Madagascar, Djibouti, les Comores, le Burundi, le Tchad et la Centrafrique**. Une institutrice de Thiès ou un ingénieur de Yaoundé scolarisés en français peuvent donc déposer leur demande sans attendre cinq ans.
 
-### Conditions générales
+Le Maroc, l'Algérie et la Tunisie n'y figurent pas, car le français n'y est pas langue officielle, même si l'on y a fait toute sa scolarité dans cette langue. Quant au Mali, au Burkina Faso et au Niger, ils apparaissent dans la liste que nous avons consultée, mais ces pays ont depuis modifié le statut du français : posez la question à la préfecture.
 
-**5 ans** de résidence régulière en France (carte de séjour valide); **B2** en français oral et écrit + **examen civique** (naturalisation depuis 01.01.2026); preuve d'intégration républicaine (entretien individuel); revenus suffisants (pas de seuil fixe, mais généralement > SMIC); pas de condamnation grave.
+Attention à ne pas y lire une promesse. La dispense supprime l'attente, pas le reste : il faut vivre en France, y avoir le centre de ses intérêts, un travail ou des revenus stables, le B2 et l'examen civique. **Depuis la circulaire du 2 mai 2025, les préfectures regardent de près l'insertion professionnelle**, et une demande trop précoce risque d'être ajournée. Le droit de demander n'est pas le droit d'obtenir.
 
-### Réductions du délai
+Le parcours complet se trouve dans notre [guide de la naturalisation](/fr/guides/naturalisation-france-afrique-2026).
 
-| Situation | Délai réduit |
-|---|---|
-| Mariage avec un Français | **4 ans** (si mariage depuis 4 ans et vie commune) |
-| Ascendance française (parent ou grand-parent français) | **2 ans** |
+## Par où commencer
 
-> **Nota Emigro :** ascendance ≠ 2 ans. Typiquement **65 ans + 25 ans** de résidence ([F34708](https://www.service-public.fr/particuliers/vosdroits/F34708)). Les **2 ans** = études (21-18).
-| Service exceptionnel rendu à la France | **2 ans** |
-| Réfugié politique | **5 ans** (mais le temps d'attente de la réponse à la demande d'asile compte) |
+Avant les formulaires, réglez la seule question qui décide de tout : le motif du séjour. Un dossier d'étudiant qui sent le projet de travail, ou un visiteur dont les revenus viennent d'un employeur, se fait refuser même avec des papiers impeccables. Un projet cohérent se défend en deux phrases.
 
-**Note pour les pays francophones :** Le **B2** (justifié) et l'examen civique restent la règle pour la naturalisation ; des dispenses/équivalences existent selon le parcours — confirmez [F11926](https://www.service-public.fr/particuliers/vosdroits/F11926).
+Ensuite, le pays de départ change bien des détails, des rendez-vous aux actes d'état civil. Nous les suivons pour le [Maroc](/fr/guides/residence-france-depuis-maroc-2026), l'[Algérie](/fr/guides/residence-france-depuis-algerie-2026), la [Tunisie](/fr/guides/residence-france-depuis-tunisie-2026) et le [Sénégal](/fr/guides/residence-france-depuis-senegal-2026). Pour comprendre la vie quotidienne avant d'y être plongé, l'[Emigro Academy](https://academy.emigro.online/france/) propose un parcours consacré à la France. Et si votre situation ne rentre dans aucune case, [demandez à être mis en relation avec un spécialiste](/fr/assist), gratuitement.
 
----
+## Questions fréquentes
 
-## Coûts indicatifs 2026
+### Peut-on changer un visa touristique en titre de séjour en France ?
 
-| Poste | Montant |
-|---|---|
-| Visa long séjour (VLS-TS) | **€99** |
-| Timbre fiscal carte de séjour | **€225** (salarie), **€200** (visiteur), **€269** (Passeport Talent) |
-| OFII (validation VLS-TS) | **€200** |
-| Sécurité sociale étudiante | **€100–300/an** |
-| Assurance santé privée | **€50–150/mois** |
-| Traduction assermentée | **€40–80/page** |
-| Légalisation/apostille | Variable selon le pays |
+En règle générale, non. Il faut demander un visa de long séjour au consulat avant le départ.
 
----
+### Quel salaire faut-il pour la carte Talent salarié qualifié ?
 
-## Erreurs fréquentes
+Au moins 39 582 euros bruts par an, seuil fixé par un arrêté d'août 2025.
 
-### 1. "Je peux entrer en France comme touriste et changer de statut"
+### Combien d'argent faut-il pour un visa étudiant en 2026 ?
 
-**Non.** Un visa de tourisme (court séjour Schengen) ne permet pas de changer de statut en France. Vous devez demander un **VLS-TS** (visa long séjour valant titre de séjour) avant de voyager.
+877,50 euros par mois depuis le 1er août 2026, soit environ 10 530 euros pour douze mois.
 
-### 2. "Je peux travailler avec un visa visiteur"
+### Un Sénégalais ou un Ivoirien doit-il attendre cinq ans pour demander la nationalité ?
 
-**Non.** Le visa visiteur interdit toute activité lucrative en France. Travailler en remote pour une entreprise étrangère est une zone grise, mais n'est pas le but de ce visa.
+Pas nécessairement. L'article 21-20 du Code civil supprime ce délai pour les ressortissants d'États où le français est langue officielle, s'il est leur langue maternelle ou après cinq ans d'études en français.
 
-### 3. "Les années d'étudiant comptent pleinement pour la nationalité"
+### Cette dispense vaut-elle pour les Marocains, les Algériens et les Tunisiens ?
 
-**Non.** Elles comptent à **50%**. 2 ans d'études = 1 an effectif. Il faut donc généralement 4 ans d'études + 3 ans de travail pour atteindre les 5 ans.
+Non, car le français n'est pas langue officielle dans ces pays. Le délai de cinq ans s'applique, sauf réduction après des études supérieures en France.
 
-> **Nota Emigro :** **FAIL** sur le « 50 % ». Art. 21-18 : stage réduit à **2 ans** après 2 années d'études réussies (diplôme FR) — pas un prorata 50 %.
+### Quel niveau de français faut-il pour la naturalisation ?
 
-### 4. "Je peux demander la nationalité après 2 ans comme en Espagne"
+Le niveau B2, à l'oral et à l'écrit, plus un examen civique, pour les demandes déposées depuis le 1er janvier 2026.
 
-**Non.** En France, le délai standard est de **5 ans** (sauf cas particuliers : mariage, ascendance, service exceptionnel). Il n'y a pas d'équivalent de l'article 22 espagnol pour les Africains.
+## Sources
 
-### 5. "Je n'ai pas besoin de parler français pour la naturalisation"
-
-**Faux.** Depuis 2026, le **B2** justifié et l'**examen civique** sont exigés pour la naturalisation par décret. Sans ces pièces, le dossier n'est pas recevable.
-
----
-
-## Par pays d'origine
-
-Consultez nos guides spécifiques : [Maroc → France](/fr/guides/residence-france-depuis-maroc-2026); [Algérie → France](/fr/guides/residence-france-depuis-algerie-2026); [Tunisie → France](/fr/guides/residence-france-depuis-tunisie-2026); [Sénégal → France](/fr/guides/residence-france-depuis-senegal-2026).
-
----
-
-## Sources officielles
-
-**france Visas** : [france-visas.gouv.fr](https://france-visas.gouv.fr); **Direction de l'information légale et administrative (DILA)** : codes et lois; **service-public.fr** : démarches administratives; **OFII** : intégration et validation des visas.
-
----
-
-*Dernière mise à jour : août 2026. Vérifiez toujours auprès des sources officielles avant de prendre des décisions.*
-
----
-
-## Foire aux questions
-
-### Ce guide Afrique francophone remplace-t-il les piliers pays ?
-
-Non. C’est le hub régional. Détail MA/DZ/TN/SN : guides origin. Naturalisation et Talent ont leurs piliers. Toujours : C ≠ VLS-TS ≠ carte de séjour.
-
-### Le séjour Schengen C suffit-il pour vivre en France ?
-
-Non. Un visa court séjour n’est pas un titre de séjour. Pour résider il faut un VLS-TS demandé au consulat **avant** le départ (salarié, Talent, étudiant, visiteur…). Touriste → résidence n’est pas le schéma.
-
-### La naturalisation française est-elle en 2 ans pour le Maghreb ?
-
-Non. Le délai général est **~5 ans** de résidence régulière ([F2213](https://www.service-public.fr/particuliers/vosdroits/F2213)). Les 2 ans art. 22 Espagne ne s’appliquent pas. Réduction possible après études en France (art. 21-18) — ce n’est pas un raccourci « Maghreb ».
-
-### Quel niveau de français pour la naturalisation en 2026 ?
-
-**B2** (oral + écrit) **et** examen civique depuis le **01.01.2026** ([F11926](https://www.service-public.fr/particuliers/vosdroits/F11926)). Le B1 concerne plutôt la carte de résident. Timbre nationalité **€255** ([F32952](https://www.service-public.fr/particuliers/vosdroits/F32952)).
-
-### Quel seuil pour Passeport Talent « salarié qualifié » ?
-
-Rémunération annuelle brute ≥ **€39 582** ([F16922](https://www.service-public.fr/particuliers/vosdroits/F16922), arrêté août 2025). Mandataires sociaux : seuil plus élevé (~€58 374). Un salaire de €35k ne suffit pas pour cette catégorie.
-
-### Emigro donne-t-il un conseil juridique ?
-
-Non. Emigro est un navigateur. Vérifiez France-Visas, service-public et le consulat. Trouver un spécialiste, gratuitement : [/fr/assist](/fr/assist).
-
-## Et maintenant ?
-
-Lisez le [hub France](/fr/france) et votre hub d'origine; passeport Talent : [guide Talent](/fr/guides/passeport-talent-france-afrique-2026); naturalisation : [guide naturalisation](/fr/guides/naturalisation-france-afrique-2026); besoin d'un spécialiste : [Emigro Assist](/fr/assist), mise en relation gratuite.
-
-*Dernière mise à jour : août 2026. Vérifiez toujours les sources officielles.*
+- [Article 21-20 du Code civil et liste des États](https://www.rhone.gouv.fr/contenu/telechargement/15632/89727/file/ANNEXE1-21-20.pdf) — préfecture du Rhône.
+- [Naturalisation](https://www.service-public.fr/particuliers/vosdroits/F2213) — Service-Public.
+- [Carte Talent](https://www.service-public.fr/particuliers/vosdroits/F16922) — Service-Public.
+- [Tarifs des titres de séjour](https://www.alpes-maritimes.gouv.fr/Demarches/Immigration-et-integration/Tarifs-des-titres-de-sejour) — services de l'État dans les Alpes-Maritimes.
+- [Ressources exigées pour le visa étudiant](https://www.japon.campusfrance.org/fr/modification-du-montant-des-ressources-exigees-pour-les-demandes-de-visa-etudiant-a-compter-du-1er) — Campus France.
+- [France-Visas](https://france-visas.gouv.fr/) — demande de visa.
