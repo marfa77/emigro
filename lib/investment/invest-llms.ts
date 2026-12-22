@@ -7,6 +7,13 @@ import {
   type GoldenVisaRow,
   type InvestLocale,
 } from "@/lib/investment/golden-visa-2026";
+import {
+  GREECE_L5355_BODY,
+  HUNGARY_T1123_BODY,
+  INVEST_LEGAL_COMPARE_BLURB,
+  INVEST_LEGAL_UPDATES_CHECKED,
+  PORTUGAL_OE2027_BODY,
+} from "@/lib/investment/invest-legal-updates-dec-2026";
 import { llmMarkdownLink } from "@/lib/seo/llm-meta";
 
 function rowFact(row: GoldenVisaRow, locale: InvestLocale): string {
@@ -33,6 +40,14 @@ export function buildInvestLlmsSection(): string {
     ...GOLDEN_VISA_ROWS.map(
       (row) => `- ${llmMarkdownLink(`${row.country.ru} — ${row.programme.ru}`, investPagePath("ru", row.slug))} — ${rowFact(row, "ru")}`
     ),
+    "",
+    `### Legal updates (${INVEST_LEGAL_UPDATES_CHECKED}) / Обновления законодательства`,
+    "",
+    `- **Hungary / Венгрия:** ${HUNGARY_T1123_BODY.en}`,
+    `- **Portugal / Португалия:** ${PORTUGAL_OE2027_BODY.en}`,
+    `- **Greece / Греция:** ${GREECE_L5355_BODY.en}`,
+    `- EN compare blurbs: ${INVEST_LEGAL_COMPARE_BLURB.hungary.en} | ${INVEST_LEGAL_COMPARE_BLURB.portugal.en} | ${INVEST_LEGAL_COMPARE_BLURB.greece.en}`,
+    `- ${llmMarkdownLink("HU invest page", investPagePath("en", "hungary"))} · ${llmMarkdownLink("PT invest page", investPagePath("en", "portugal"))} · ${llmMarkdownLink("GR invest page", investPagePath("en", "greece"))}`,
   ];
   return lines.join("\n");
 }

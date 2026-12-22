@@ -8,6 +8,7 @@ import {
   CompareAllLink,
   GoldenVisaSummaryTable,
   InvestAssistOffers,
+  InvestLegalUpdatesPanel,
 } from "@/components/investment/InvestPageBlocks";
 import { GOLDEN_VISA_ROWS, investPagePath } from "@/lib/investment/golden-visa-2026";
 import { INVEST_EN_COUNTRY, INVEST_EN_HUB, INVEST_EN_HUB_FAQ } from "@/lib/investment/invest-en-copy";
@@ -91,6 +92,7 @@ export default function EnInvestHubPage() {
 
         <div className="mx-auto max-w-5xl px-4 py-12">
           <GoldenVisaSummaryTable locale="en" />
+          <InvestLegalUpdatesPanel locale="en" variant="hub" />
 
           <section className="mt-12">
             <h2 className="text-2xl font-bold tracking-tight text-slate-950">Programme pages</h2>

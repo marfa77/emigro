@@ -7,7 +7,9 @@ import { InvestQuickLead } from "@/components/investment/InvestQuickLead";
 import {
   CompareAllLink,
   GoldenVisaFactTable,
+  HungaryGuestInvestorClosingCallout,
   PortugalCallout,
+  PortugalOe2027FundCallout,
   SpainAlternatives,
 } from "@/components/investment/InvestPageBlocks";
 import {
@@ -108,8 +110,15 @@ export default function EnInvestCountryPage({ params }: { params: { country: str
         </div>
 
         {slug === "portugal" ? (
-          <div className="mt-8">
+          <div className="mt-8 space-y-4">
             <PortugalCallout locale="en" />
+            <PortugalOe2027FundCallout locale="en" />
+          </div>
+        ) : null}
+
+        {slug === "hungary" ? (
+          <div className="mt-8">
+            <HungaryGuestInvestorClosingCallout locale="en" />
           </div>
         ) : null}
 
