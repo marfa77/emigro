@@ -76,6 +76,23 @@ export function SiteHeader({ locale = "ru" }: { locale?: UiLocale }) {
   );
 }
 
+/** Подпись студии-разработчика в футере. */
+function StudioCredit({ label }: { label: string }) {
+  return (
+    <>
+      {label}{" "}
+      <a
+        href="https://www.webmorp.art/"
+        className="text-corridor-600 hover:underline"
+        target="_blank"
+        rel="noopener"
+      >
+        webmorp.art
+      </a>
+    </>
+  );
+}
+
 function EsSiteFooter() {
   return (
     <footer className="mt-12 border-t border-slate-200 bg-slate-50 pb-20 md:pb-8">
@@ -145,6 +162,8 @@ function EsSiteFooter() {
           <a href={MAILTO_CONTACT} className="text-corridor-600 hover:underline">
             {CONTACT_EMAIL}
           </a>
+          {" · "}
+          <StudioCredit label="Hecho en" />
         </p>
       </div>
     </footer>
@@ -208,6 +227,8 @@ function FrSiteFooter() {
           <a href={MAILTO_CONTACT} className="text-corridor-600 hover:underline">
             {CONTACT_EMAIL}
           </a>
+          {" · "}
+          <StudioCredit label="Réalisé par" />
         </p>
       </div>
     </footer>
@@ -340,6 +361,8 @@ export function SiteFooter({ locale = "ru" }: { locale?: UiLocale }) {
           <a href={portoChatDeepLink("footer")} className="text-corridor-600 hover:underline" rel="noopener noreferrer">
             {locale === "ru" ? "Для своих · Порту" : "Porto chat"}
           </a>
+          {" · "}
+          <StudioCredit label={locale === "ru" ? "Сделано в" : "Made by"} />
         </p>
       </div>
     </footer>
