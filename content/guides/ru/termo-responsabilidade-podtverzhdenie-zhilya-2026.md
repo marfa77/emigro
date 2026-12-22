@@ -3,7 +3,7 @@ slug: termo-responsabilidade-podtverzhdenie-zhilya-2026
 title: "Подтверждение жилья для AIMA 2026: comprovativo de alojamento, Declaração de Alojamento и Termo de Responsabilidade"
 seo_title: "Подтверждение жилья для AIMA 2026: что принимают"
 seo_description: "Подтверждение жилья для AIMA в 2026: Declaração de Alojamento, certidão predial, договор аренды и recibo, справка AT о domicílio fiscal; atestado Junta не берут."
-date_modified: 2026-12-21
+date_modified: 2026-12-22
 review_tier: volatile
 excerpt: "Как подтвердить жильё для AIMA при выдаче и продлении ВНЖ в Португалии: что нужно собственнику, арендатору, жильцу по comodato и тому, кого нет в договоре, почему atestado da Junta de Freguesia больше не принимают и чем Termo de Responsabilidade отличается от подтверждения адреса."
 quick_answer: |-
@@ -29,7 +29,7 @@ official_sources:
 
 > **Nota Emigro (fact-check, 21 декабря 2026):** **OK:** перечень документов для подтверждения жилья — FAQ AIMA «Respostas às perguntas frequentes», версия 03/2026: декларация по форме «Minuta Declaração de Alojamento» + certidão predial / договор и recibo de renda за предыдущий месяц / договор comodato. **OK:** для тех, кого нет в договоре, — дополнительная декларация и справка AT о domicílio fiscal не старше 30 дней. **OK:** atestados Juntas de Freguesia не принимаются. **OK:** жильё — условие продления ВНЖ по ст. 78, п. 2, алинеа b) Lei 23/2007. **Soft:** требования к Modelo 4 — по разделу Impressos e Minutas AIMA; форму скачивайте в день подачи. Это не юридическая консультация.
 
-Подтверждение жилья — *comprovativo de alojamento* — один из документов, на которых чаще всего спотыкаются заявления на ВНЖ в Португалии. Закон об иностранцах прямо называет наличие жилья условием продления вида на жительство (ст. 78, п. 2, алинеа b) Lei 23/2007), и AIMA проверяет его и при первой выдаче, и при renovação. В 2026 году правила стали строже и формальнее: справка из Junta de Freguesia больше не работает, а набор документов зависит от того, на каком основании вы живёте по адресу. Ниже — что именно принимает AIMA, что делать, если вас нет в договоре аренды, и почему Termo de Responsabilidade не заменяет подтверждение адреса.
+**Подтверждение жилья для AIMA** (*comprovativo de alojamento*) нужно и для первого ВНЖ в Португалии, и для его продления. Закон об иностранцах прямо называет наличие жилья условием продления вида на жительство (ст. 78, п. 2, алинеа b) Lei 23/2007). Справку из районной управы (*Junta de Freguesia*) служба не принимает, а набор документов зависит от того, владеете вы жильём, снимаете его или живёте бесплатно. Ниже — что именно принимает AIMA, что делать, если вас нет в договоре аренды, и почему Termo de Responsabilidade не заменяет подтверждение адреса.
 
 ## Базовый принцип AIMA: декларация плюс документ-основание
 
@@ -45,9 +45,12 @@ official_sources:
 
 ## Если вашего имени нет в договоре аренды
 
-Частая ситуация у релокантов — жить в квартире, где договор оформлен на супруга, друга, работодателя или другого жильца. Для неё AIMA предусматривает отдельный путь. Если заявитель не указан в договоре аренды или comodato, в день приёма он дополнительно приносит. **Декларацию под честное слово и под уголовную ответственность** (по той же форме Minuta Declaração de Alojamento), где указано, что он фактически проживает по адресу, приведён номер описания объекта в реестре недвижимости (*número da descrição do registo predial*), основание проживания — аренда или comodato — и полное имя и NIF/NIPC собственника. **Справку Autoridade Tributária не старше 30 дней**, в которой чётко указан его *domicílio fiscal*.
+Часто договор оформлен на супруга, друга или работодателя. Тогда в день приёма заявитель приносит ещё два документа:
 
-Практический вывод: адрес в Finanças должен совпадать с адресом, который вы подтверждаете в AIMA. Справку о domicílio fiscal заказывают в кабинете Portal das Finanças, и делать это стоит за несколько дней до визита, чтобы не выйти за 30-дневный срок.
+1. **Декларацию о проживании** по той же форме *Minuta Declaração de Alojamento*. В ней указывают, что вы действительно живёте по этому адресу, номер объекта в реестре недвижимости (*número da descrição do registo predial*), основание — аренда или безвозмездное пользование, — а также полное имя и налоговый номер собственника. За ложные сведения предусмотрена уголовная ответственность.
+2. **Справку налоговой не старше 30 дней** с вашим налоговым адресом (*domicílio fiscal*).
+
+Адрес в Finanças должен совпадать с адресом, который вы подтверждаете в AIMA. Справку о domicílio fiscal заказывают в кабинете Portal das Finanças, и делать это стоит за несколько дней до визита, чтобы не выйти за 30-дневный срок.
 
 ## Студенты и университетские резиденции
 
@@ -81,10 +84,13 @@ Modelo 4 не отвечает на вопрос «где и на каком о�
 
 Нет. Termo de Responsabilidade (Modelo 4) — документ об ответственности за расходы, он не подтверждает адрес и не заменяет comprovativo de alojamento.
 
-## Официальные источники
+## Источники
 
-[AIMA — ответы на частые вопросы, март 2026](https://aima.gov.pt/media/pages/documents/1300f86fd9-1775043957/respostas-perguntas-frequentes-informacoes-032026.pdf); [AIMA — Comprovativo de Alojamento](https://aima.gov.pt/pt/noticias/hklkjl); [Lei 23/2007, ст. 78](https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?nid=920&tabela=leis); [Portal das Finanças — domicílio fiscal](https://www.portaldasfinancas.gov.pt/).
+- [AIMA: ответы на частые вопросы, март 2026 года](https://aima.gov.pt/media/pages/documents/1300f86fd9-1775043957/respostas-perguntas-frequentes-informacoes-032026.pdf).
+- [AIMA: подтверждение жилья](https://aima.gov.pt/pt/noticias/hklkjl).
+- [Lei 23/2007, статья 78](https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?nid=920&tabela=leis).
+- [Portal das Finanças](https://www.portaldasfinancas.gov.pt/) — справка о налоговом адресе.
 
-## См. также
+## Что дальше
 
-[Продление ВНЖ в Португалии](/ru/guides/prodlenie-vnzh-portugaliya-aima-2026) · [Recibos de renda и IRS](/ru/guides/arenda-recibos-irs-portugal-2026); [Долгосрочная аренда Porto/Braga](/ru/guides/arenda-dolgosrok-porto-braga-2026); [Коридор Португалия](https://www.emigro.online/ru/portugal) · [wizard](https://www.emigro.online/ru/portugal/wizard).
+Остальные документы для AIMA перечислены в гайде [о продлении ВНЖ в Португалии](/ru/guides/prodlenie-vnzh-portugaliya-aima-2026). Как проверить договор до подписания, рассказано в гайде [об аренде в Порту и Браге](/ru/guides/arenda-dolgosrok-porto-braga-2026).
