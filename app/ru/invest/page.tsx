@@ -31,7 +31,11 @@ import { investBotDeepLink } from "@/lib/telegram/deep-link";
 import { InvestTelegramMatch } from "@/components/investment/InvestTelegramMatch";
 import { investMetadata, investServiceSchema } from "@/lib/investment/invest-seo";
 import { InvestQuickLead } from "@/components/investment/InvestQuickLead";
-import { GoldenVisaSummaryTable, InvestAssistOffers } from "@/components/investment/InvestPageBlocks";
+import {
+  GoldenVisaSummaryTable,
+  InvestAssistOffers,
+  InvestLegalUpdatesPanel,
+} from "@/components/investment/InvestPageBlocks";
 
 export const metadata: Metadata = investMetadata({
   locale: "ru",
@@ -163,6 +167,7 @@ export default function InvestmentHubPage() {
 
         <div className="mx-auto max-w-5xl px-4 py-12">
           <GoldenVisaSummaryTable locale="ru" />
+          <InvestLegalUpdatesPanel locale="ru" variant="hub" />
 
           <section className="mt-14 grid gap-5 md:grid-cols-2">
             <article className="group relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-7 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">

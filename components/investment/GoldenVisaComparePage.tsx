@@ -4,6 +4,7 @@ import { InvestQuickLead } from "@/components/investment/InvestQuickLead";
 import {
   GoldenVisaCompareTable,
   InvestAssistOffers,
+  InvestLegalUpdatesPanel,
   LastCheckedLine,
 } from "@/components/investment/InvestPageBlocks";
 import { investPagePath, type InvestLocale } from "@/lib/investment/golden-visa-2026";
@@ -132,6 +133,7 @@ export function GoldenVisaComparePage({ locale }: { locale: InvestLocale }) {
         <LastCheckedLine locale={locale} className="mt-8 sm:hidden" />
         <section id="table" className="mt-4 scroll-mt-24 sm:mt-10">
           <GoldenVisaCompareTable locale={locale} />
+          <InvestLegalUpdatesPanel locale={locale} variant="compare" />
         </section>
 
         <section className="mt-10 rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-6">

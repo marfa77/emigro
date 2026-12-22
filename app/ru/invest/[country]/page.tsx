@@ -29,7 +29,9 @@ import { InvestTelegramMatch } from "@/components/investment/InvestTelegramMatch
 import { INVEST_RU_COUNTRY } from "@/lib/investment/invest-ru-copy";
 import {
   GoldenVisaFactTable,
+  HungaryGuestInvestorClosingCallout,
   PortugalCallout,
+  PortugalOe2027FundCallout,
   SpainAlternatives,
 } from "@/components/investment/InvestPageBlocks";
 import { buildFaqSchema } from "@/lib/seo/corridor-page-seo";
@@ -236,8 +238,15 @@ export default function InvestmentCountryPage({ params }: { params: { country: s
         </div>
 
         {route.country === "portugal" ? (
-          <div className="mt-8">
+          <div className="mt-8 space-y-4">
             <PortugalCallout locale="ru" />
+            <PortugalOe2027FundCallout locale="ru" />
+          </div>
+        ) : null}
+
+        {route.country === "hungary" ? (
+          <div className="mt-8">
+            <HungaryGuestInvestorClosingCallout locale="ru" />
           </div>
         ) : null}
 

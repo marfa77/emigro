@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import { AlertTriangle, ArrowRight, CalendarCheck, ExternalLink, Scale } from "lucide-react";
 import {
@@ -13,6 +14,19 @@ import {
   type InvestLocale,
   isVerifyOnly,
 } from "@/lib/investment/golden-visa-2026";
+import {
+  GREECE_L5355_BODY,
+  HUNGARY_T1123_BODY,
+  INVEST_LEGAL_COMPARE_BLURB,
+  INVEST_LEGAL_CTA,
+  INVEST_LEGAL_HUB_INTRO,
+  INVEST_LEGAL_HUB_TITLE,
+  INVEST_LEGAL_UPDATES_CHECKED,
+  INVEST_LEGAL_UPDATES_ORDER,
+  PORTUGAL_OE2027_BODY,
+  investLegalUpdateHref,
+  type InvestLegalUpdateKey,
+} from "@/lib/investment/invest-legal-updates-dec-2026";
 import { INVEST_ASSIST_OFFERS } from "@/lib/investment/invest-seo";
 import { INVEST_QUICK_ANCHOR } from "@/lib/investment/quick-lead";
 
@@ -145,12 +159,21 @@ export function GoldenVisaFactTable({ row, locale }: { row: GoldenVisaRow; local
         <caption className="sr-only">{t.factsTitle}</caption>
         <tbody>
           {items.map(([label, value]) => (
-            <tr key={label} className="border-t border-slate-100 align-top">
-              <th scope="row" className="w-1/3 py-2.5 pr-3 text-left font-medium text-slate-500 sm:w-1/4">
-                {label}
-              </th>
-              <td className="py-2.5 leading-relaxed text-slate-800">{value}</td>
-            </tr>
+            <Fragment key={label}>
+              <tr className="border-t border-slate-100 align-top">
+                <th scope="row" className="w-1/3 py-2.5 pr-3 text-left font-medium text-slate-500 sm:w-1/4">
+                  {label}
+                </th>
+                <td className="py-2.5 leading-relaxed text-slate-800">{value}</td>
+              </tr>
+              {row.slug === "greece" && label === t.minInvestment ? (
+                <tr className="border-t border-amber-100 bg-amber-50/80">
+                  <td colSpan={2} className="px-0 py-3 sm:py-3.5">
+                    <GreecePropertyTransferTaxInline locale={locale} />
+                  </td>
+                </tr>
+              ) : null}
+            </Fragment>
           ))}
         </tbody>
       </table>
@@ -255,6 +278,115 @@ export function GoldenVisaSummaryTable({ locale }: { locale: InvestLocale }) {
         </table>
       </div>
       <LastCheckedLine locale={locale} className="mt-4 border-t border-slate-100 pt-4" />
+    </section>
+  );
+}
+
+function InvestLegalUpdateCta({
+  locale,
+  ctaKey,
+  className = "",
+}: {
+  locale: InvestLocale;
+  ctaKey: keyof typeof INVEST_LEGAL_CTA;
+  className?: string;
+}) {
+  return (
+    <a
+      href={`#${INVEST_QUICK_ANCHOR}`}
+      className={`mt-4 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-corridor-700 px-5 py-3 text-sm font-semibold text-white hover:bg-corridor-800 sm:w-auto ${className}`}
+    >
+      {INVEST_LEGAL_CTA[ctaKey][locale]} <ArrowRight className="h-4 w-4" />
+    </a>
+  );
+}
+
+function LegalUpdateAside({
+  locale,
+  body,
+  ctaKey,
+  tone = "amber",
+}: {
+  locale: InvestLocale;
+  body: string;
+  ctaKey: keyof typeof INVEST_LEGAL_CTA;
+  tone?: "amber" | "rose";
+}) {
+  const border = tone === "rose" ? "border-rose-300 bg-rose-50 text-rose-950" : "border-amber-300 bg-amber-50 text-amber-950";
+  const icon = tone === "rose" ? "text-rose-600" : "text-amber-600";
+  return (
+    <aside className={`rounded-2xl border p-5 text-sm leading-relaxed sm:p-6 ${border}`}>
+      <p className="flex gap-2.5">
+        <AlertTriangle className={`mt-0.5 h-5 w-5 shrink-0 ${icon}`} />
+        <span>{body}</span>
+      </p>
+      <div className="pl-7">
+        <InvestLegalUpdateCta locale={locale} ctaKey={ctaKey} />
+      </div>
+    </aside>
+  );
+}
+
+/** Hungary Guest Investor — bill T/1123 (not yet enacted). */
+export function HungaryGuestInvestorClosingCallout({ locale }: { locale: InvestLocale }) {
+  return <LegalUpdateAside locale={locale} body={HUNGARY_T1123_BODY[locale]} ctaKey="hungaryAlt" tone="rose" />;
+}
+
+/** Portugal OE2027 fund-route threshold (awaiting promulgation). */
+export function PortugalOe2027FundCallout({ locale }: { locale: InvestLocale }) {
+  return <LegalUpdateAside locale={locale} body={PORTUGAL_OE2027_BODY[locale]} ctaKey="portugalDeadline" />;
+}
+
+/** Inline row under min-investment on Greece pages (Law 5355/2026 — enacted). */
+export function GreecePropertyTransferTaxInline({ locale }: { locale: InvestLocale }) {
+  return (
+    <div className="px-1 text-sm leading-relaxed text-amber-950 sm:px-2">
+      <p className="flex gap-2">
+        <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" aria-hidden />
+        <span>{GREECE_L5355_BODY[locale]}</span>
+      </p>
+      <InvestLegalUpdateCta locale={locale} ctaKey="greeceTax" className="ml-6" />
+    </div>
+  );
+}
+
+/** Hub + compare: three dated legal deltas with links to country pages. */
+export function InvestLegalUpdatesPanel({ locale, variant }: { locale: InvestLocale; variant: "hub" | "compare" }) {
+  const compact = variant === "compare";
+  return (
+    <section
+      className={`scroll-mt-24 rounded-2xl border border-slate-200 bg-white ${compact ? "mt-4 p-4 sm:p-5" : "mt-8 p-5 sm:p-6"}`}
+      aria-labelledby="invest-legal-updates-title"
+    >
+      <h2 id="invest-legal-updates-title" className="text-lg font-bold text-slate-950 sm:text-xl">
+        {INVEST_LEGAL_HUB_TITLE[locale]}
+      </h2>
+      <p className="mt-1 text-sm text-slate-600">
+        {INVEST_LEGAL_HUB_INTRO[locale]}{" "}
+        <time dateTime={INVEST_LEGAL_UPDATES_CHECKED} className="font-medium text-slate-800">
+          {INVEST_LEGAL_UPDATES_CHECKED}
+        </time>
+        .
+      </p>
+      <ul className="mt-4 space-y-3 text-sm leading-relaxed text-slate-800">
+        {INVEST_LEGAL_UPDATES_ORDER.map((key: InvestLegalUpdateKey) => (
+          <li key={key} className="flex flex-col gap-2 border-t border-slate-100 pt-3 first:border-t-0 first:pt-0 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+            <span>{INVEST_LEGAL_COMPARE_BLURB[key][locale]}</span>
+            <Link
+              href={investLegalUpdateHref(locale, key)}
+              className="inline-flex shrink-0 min-h-11 items-center gap-1 font-semibold text-corridor-700 hover:underline"
+            >
+              {locale === "en" ? "Details" : "Подробнее"} <ArrowRight className="h-4 w-4" />
+            </Link>
+          </li>
+        ))}
+      </ul>
+      {!compact ? (
+        <div className="mt-5 flex flex-col gap-2 border-t border-slate-100 pt-4 sm:flex-row sm:flex-wrap">
+          <InvestLegalUpdateCta locale={locale} ctaKey="hungaryAlt" className="mt-0" />
+          <InvestLegalUpdateCta locale={locale} ctaKey="portugalDeadline" className="mt-0 sm:ml-2" />
+        </div>
+      ) : null}
     </section>
   );
 }
