@@ -1,10 +1,13 @@
 ---
 slug: ley-memoria-democratica-latam-2026
-title: "Ley de Memoria Democrática 2026: estado para LATAM"
-seo_title: "LMD España 2026: plazo cerrado — qué sigue"
-seo_description: "LMD 2026: nacionalidad por ascendencia española para LATAM — plazos, quién califica y en qué se diferencia de la residencia (art. 22)."
-excerpt: "Estado LMD tras el cierre de octubre 2025: CSV vivos vs vías abiertas (residencia + art. 22)."
-quick_answer: "Nuevas citas/solicitudes LMD (DA 8ª Ley 20/2022) cerraron el 22 de octubre de 2025. Quien pidió cita antes y tiene justificante CSV sigue el proceso. Sin CSV: use residencia legal + nacionalidad art. 22 (~2 años para iberoamericanos) u otras vías abiertas. Emigro no gestiona expedientes LMD."
+title: "Ley de Nietos 2026: qué pasa con tu expediente y qué opciones quedan"
+seo_title: "Ley de Nietos 2026: estado, Supremo y alternativas"
+seo_description: "Ley de Nietos en 2026: plazo cerrado, 600.684 nacionalidades aprobadas, qué suspendió el Tribunal Supremo y qué vías quedan para hijos y nietos de españoles."
+excerpt: "El plazo cerró en octubre de 2025, pero cientos de miles de familias siguen esperando. Qué ha dicho el Supremo y qué puede hacer quien llegó tarde."
+quick_answer: |-
+  La Ley de Nietos ya no admite solicitudes nuevas: el plazo cerró el 22 de octubre de 2025. Quien pidió cita antes y conserva el justificante sigue en el proceso. A 31 de agosto de 2026 había 600.684 nacionalidades aprobadas y 716.424 solicitudes presentadas sin resolver.
+
+  En septiembre de 2026 el Tribunal Supremo suspendió de forma provisional el voto de parte de los nuevos españoles, pero no anuló la ley ni retiró nacionalidades. Si llegaste tarde, quedan otras vías: los hijos de español nacido en España pueden optar sin límite de edad, y los nietos pueden pedir la nacionalidad tras un año de residencia legal en España.
 corridor_slugs:
   [
     es-speaking-uruguay-to-spain,
@@ -21,204 +24,122 @@ cta_primary: /es/guides/nacionalidad-espanola-latam-2026
 cta_secondary: /es/wizard
 official_sources:
   - url: https://www.boe.es/buscar/act.php?id=BOE-A-2022-17099
-    label: Ley 20/2022 de Memoria Democrática (BOE)
-  - url: https://www.mjusticia.gob.es/
-    label: Ministerio de Justicia
+    label: BOE — Ley 20/2022 de Memoria Democrática
+  - url: https://www.boe.es/buscar/act.php?id=BOE-A-2022-17470
+    label: BOE — Instrucción de 25 de octubre de 2022
+  - url: https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763
+    label: BOE — Código Civil, artículos 20 y 22
   - url: https://www.exteriores.gob.es/
-    label: Exteriores — consulados / cierre LMD
-estimated_minutes: 14
+    label: Ministerio de Asuntos Exteriores — consulados
+estimated_minutes: 9
 date_published: 2026-08-10
-date_modified: 2026-08-10
+date_modified: 2026-12-22
 ---
 
-## Nota Emigro (fact-check agosto 2026)
+En muchas casas de Buenos Aires, La Habana o Montevideo hay una carpeta con la partida de nacimiento de un abuelo gallego, asturiano o canario. Durante tres años, esa carpeta valió un pasaporte. Hoy la pregunta es otra: ¿qué pasa con quienes ya entregaron los papeles, y qué puede hacer quien llegó tarde? Te contamos en qué punto está la **Ley de Nietos en 2026**, qué ha decidido de verdad el Tribunal Supremo y qué caminos siguen abiertos para los hijos y nietos de españoles.
 
-Ventana LMD **cerrada** para **nuevas** citas/solicitudes desde el **23 de octubre de 2025**. Quien tiene **CSV / justificante** previo sigue en cola; no es una prórroga abierta. Cifras de volumen («900k / 370k Argentina») varían según comunicados — use órdenes de magnitud, no anclas absolutas. Prueba de **exilio**: la Instrucción DGSJFP 25.10.2022 flexibilizó indicios/presunciones en ciertos periodos; no absolutice «sin papel de refugio = nunca».
+> **Nota Emigro (verificación, 22 de diciembre de 2026).** El cierre del plazo y los supuestos proceden de la Ley 20/2022 y de la [Instrucción de 25 de octubre de 2022](https://www.boe.es/buscar/act.php?id=BOE-A-2022-17470). Las cifras, a 31 de agosto de 2026, son de una respuesta del Gobierno a las Cortes recogida por la prensa y por despachos. El resumen de los autos del Supremo procede de [Cohen & Cohen](https://www.cohenycohen.es/ley-de-nietos-2026-supremo/) y de la prensa jurídica; no hemos encontrado sentencia sobre el fondo. No es asesoría jurídica.
 
-*No es asesoría jurídica.*
+## ¿Se puede pedir todavía la nacionalidad por la Ley de Nietos?
 
-## Respuesta rápida
+No. **El plazo para solicitar la nacionalidad española por la Ley de Memoria Democrática terminó el 22 de octubre de 2025.** Había empezado en octubre de 2022 con dos años de vigencia y el Gobierno lo prorrogó uno más. No existe lista de espera ni ventana especial, y tampoco hemos encontrado una ley nueva en vigor.
 
-**El plazo para solicitar la nacionalidad española por la Ley de Memoria Democrática (LMD) cerró el 22 de octubre de 2025.** Desde esa fecha, no se admiten nuevas solicitudes de cita ni nuevos expedientes.
+Conviene repetirlo porque el negocio no se ha enterado. Si alguien te ofrece «entrar en la Ley de Nietos» a cambio de un adelanto, te está vendiendo una puerta tapiada.
 
-Si solicitaste cita previa **antes del 23 de octubre de 2025** y recibiste justificante con firma electrónica (CSV), tu trámite sigue vivo. Te darán credenciales para elegir fecha de cita presencial. Si no solicitaste cita antes de esa fecha, esta vía ya no está disponible.
+La historia es distinta si pediste cita antes de esa fecha y guardas el justificante con su código seguro de verificación, el famoso **CSV**. Entonces tu turno existe, aunque todavía no tenga día.
 
----
+## Cuántas solicitudes hay y por qué tardan tanto
 
-## Qué era la LMD (para contexto)
+Nadie esperaba esta avalancha. **A 31 de agosto de 2026 los consulados habían recibido 1.317.108 solicitudes; 600.684 estaban aprobadas y 716.424 seguían sin resolver.** A ellas hay que sumar a quienes pidieron cita a tiempo y aún no han sido llamados: el Gobierno habló de unos 2,4 millones de personas interesadas.
 
-La **Ley 20/2022, de 19 de octubre**, de Memoria Democrática abrió una ventana excepcional para que descendientes de españoles exiliados pudieran recuperar la nacionalidad española sin necesidad de residir en España.
+Hay un detalle que explica muchas frustraciones. De las aprobadas, 369.017 estaban ya inscritas. Es decir, que te digan que sí no significa que tengas pasaporte: falta la inscripción en el Registro Civil del consulado, y solo después llega la cita para el documento.
 
-### Quién calificaba
+¿Cuánto falta en tu caso? Depende casi por completo del consulado. En Buenos Aires o La Habana la cola se mide en años; en una oficina pequeña puede ser mucho más corta.
 
-La **disposición adicional octava** de la ley reconocía el derecho a optar a la nacionalidad española a. **Nacidos fuera de España** cuyo **padre, madre, abuelo o abuela** fueran originariamente españoles y hubieran perdido o renunciado a la nacionalidad por **exilio** (razones políticas, ideológicas, de creencia o de orientación e identidad sexual).
+## Qué ha decidido el Tribunal Supremo sobre la Ley de Nietos
 
-**Hijos e hijas nacidos en el exterior de mujeres españolas** que perdieron su nacionalidad por casarse con extranjeros **antes de la entrada en vigor de la Constitución de 1978**.
+En septiembre saltaron las alarmas y los grupos de WhatsApp se llenaron de audios anunciando el fin de todo. No es eso lo que pasó.
 
-**Hijos e hijas mayores de edad** de aquellos españoles a quienes les fue reconocida su nacionalidad de origen en virtud de la Ley de Memoria Histórica (52/2007) o de la propia LMD.
+**El Supremo suspendió de forma provisional el derecho a votar de quienes obtuvieron la nacionalidad como descendientes de exiliados sin haber acreditado ese exilio. No anuló la ley, no retiró nacionalidades y no afecta a los pasaportes.** La medida alcanza a unas 162.000 personas. En noviembre, el tribunal rechazó ampliarla a los hijos mayores de edad de los nacionalizados.
 
-### Plazo original y prórrogas
+Lo que sigue en juego es el fondo, y merece la pena entenderlo. La ley habla de descendientes de españoles que perdieron la nacionalidad por el exilio. La Instrucción de 2022 la interpretó con generosidad: admitió a hijos y nietos de españoles de origen en general y presumió exiliado a todo el que salió de España **entre el 18 de julio de 1936 y el 31 de diciembre de 1955**. El Supremo duda de que una instrucción pueda llegar tan lejos, y aún no ha dictado sentencia.
 
-| Etapa | Fecha | Detalle |
-|---|---|---|
-| Entrada en vigor | 21 octubre 2022 | Inicio del plazo de 2 años |
-| Plazo original | Hasta 22 octubre 2024 | 2 años desde la entrada en vigor |
-| Prórroga aprobada | 9 julio 2024 | Consejo de Ministros amplía 1 año más |
-| Plazo extendido | Hasta **22 octubre 2025** | Fin definitivo de recepción de citas |
-| Cierre | **23 octubre 2025** | No se admiten más solicitudes |
+### Cómo puede afectarte según tu situación
 
-El cierre fue anunciado por múltiples consulados y confirmado por el Ministerio de Asuntos Exteriores: "El 22 de octubre de 2025 se cerró el plazo para recibir solicitudes de cita para optar a la nacionalidad española en virtud de la disposición adicional 8.ª de la Ley 20/2022 de Memoria Democrática. Desde el 23 de octubre ya no se admiten más solicitudes de citas."
+Si ya estás inscrito como español, los juristas consultados por la prensa consideran bajo el riesgo de perder la nacionalidad.
 
----
+Si tu expediente sigue pendiente y se apoya en un antepasado que emigró, busca desde ahora algo más que la partida: un pasaporte con sello de entrada, papeles de una asociación de refugiados, una carta, una pensión. Quizá no te lo pidan nunca. Pero si cambia el criterio, no querrás empezar la búsqueda ese día.
 
-## Estado actual: si ya estás dentro del proceso
+Si pediste la nacionalidad porque tu madre o tu abuela la perdió al casarse con un extranjero antes de la Constitución de 1978, o porque tu padre ya optó, tu caso no depende de esa presunción de exilio.
 
-### Si solicitaste cita antes del 23 de octubre de 2025
+## Tengo el justificante de cita: qué hacer mientras espero
 
-Si recibiste un **justificante de solicitud de cita con firma electrónica (CSV)**, tu lugar está reservado. El procedimiento es. Esperar las **credenciales** (usuario y clave) que te enviarán por correo electrónico. Con esas credenciales, entrar a la plataforma y **elegir fecha y hora** para la cita presencial en el consulado. Acudir al consulado con **originales y copia de TODO el expediente**. Si falta algún documento, te dan **30 días naturales** para subsanar. Si no lo haces, se da por desistida la solicitud.
+El consulado te enviará por correo un usuario y una clave para elegir día. Ese mensaje es el eslabón más débil de toda la cadena: llega una vez, a veces a la carpeta de spam y a veces a una dirección que ya no usas. Guarda el CSV en más de un sitio y, si cambias de correo, avisa al consulado por escrito.
 
-**Importante:** Mantén acceso al correo electrónico que usaste en la solicitud. Revisa spam. Si cambias de correo, contacta al consulado con tu CSV.
+Aprovecha la espera para releer la carpeta con ojos de funcionario. La línea entre tu antepasado y tú debe estar completa: su nacimiento en España, el de tu padre o madre, el tuyo y los matrimonios que expliquen cada cambio de apellido. Los nombres que se transformaron en el barco, de *Joseph* a *José* o de *Fernandes* a *Fernández*, conviene aclararlos antes. Si nunca se inscribió el nacimiento en España, sirve la partida de bautismo junto con el certificado negativo del Registro Civil.
 
-### Si recibiste rechazo de credenciales antes del cierre
+Si el día de la cita falta algo, normalmente te dan **30 días** para completarlo. Pasado ese plazo pueden archivar el expediente, así que no vayas a la cita «a ver qué dicen».
 
-Si tu solicitud de cita fue rechazada y no volviste a intentarlo antes del 22 de octubre de 2025, **ya no puedes reingresar**. Esta vía está cerrada para ti.
+### Si pasa el tiempo o te lo deniegan
 
-### Plazos de resolución (2026)
+Un expediente parado más de un año admite un escrito de impulso, y si no hay respuesta, un recurso ante la Dirección General de Seguridad Jurídica y Fe Pública. Una denegación también se recurre, normalmente en el plazo de un mes desde que te la notifican. Aquí sí compensa pagar a un abogado: la primera respuesta marca todo lo que viene después.
 
-No hay un plazo legal único de resolución. Con cientos de miles / más de un millón de expedientes según comunicados oficiales (las cifras exactas varían), los tiempos son largos. **Cita presencial:** de inmediato a 12+ meses después de recibir credenciales, dependiendo del consulado. **Resolución después de la cita:** de 6 meses a 3+ años, según la carga del Registro Civil consular.
+## Llegué tarde: opciones para hijos y nietos de españoles
 
-El gobierno español ha dicho que "todas las solicitudes serán atendidas", pero no ha comprometido plazos concretos.
+Esta es la parte que casi nadie cuenta, porque no cabe en un titular.
 
----
+### Hijos de español nacido en España: opción sin límite de edad
 
-## Alternativas si la LMD ya no aplica a ti
+**Si tu padre o tu madre fue español de origen y nació en España, puedes optar a la nacionalidad por el artículo 20.1.b del Código Civil, tengas la edad que tengas.** No hay plazo que venza ni obligación de vivir en España. No es la Ley de Nietos: existía antes y sigue ahí. La diferencia está en que se adquiere una nacionalidad «no de origen», lo que importa al transmitirla.
 
-### Opción A: Nacionalidad por residencia (Art. 22.1 Código Civil)
+Muchos hijos de emigrantes se pasaron tres años persiguiendo una cita de la Ley de Nietos sin saber que tenían esta puerta abierta.
 
-Si eres de un **país iberoamericano**, puedes pedir la nacionalidad española con solo **2 años de residencia legal** en España.
+### Nietos de español: un año de residencia en lugar de diez
 
-no necesitas vínculo de exilio; Sí necesitas vivir en España (no es opción a distancia); Exento de DELE A2 (eres hispanohablante); Sí necesitas CCSE; Ver guía completa: [Nacionalidad española para latinoamericanos](/es/guides/nacionalidad-espanola-latam-2026).
+El artículo 22 del Código Civil rebaja a **un año de residencia legal** el plazo para los nacidos fuera de España con padre, madre, abuelo o abuela originariamente españoles. Es la mitad de lo que se pide a cualquier otro latinoamericano. Tendrás que mudarte de verdad, pero la carpeta del abuelo vuelve a servir.
 
-### Opción B: Residencia no lucrativa
+### Sin abuelos españoles: dos años para iberoamericanos
 
-Si tienes ingresos pasivos y quieres vivir en España, la **visa no lucrativa** te permite residir legalmente. Después de 2 años, pides nacionalidad por residencia.
+Si eres nacional de origen de un país iberoamericano, el plazo es de **dos años de residencia legal**. No renuncias a tu nacionalidad y no haces examen de español, aunque sí la prueba CCSE sobre Constitución y cultura. Lo explicamos paso a paso en la [guía de nacionalidad para latinoamericanos](/es/guides/nacionalidad-espanola-latam-2026).
 
-Umbral: €2,400/mes (titular); no puedes trabajar en España; Ver guía: [Visado no lucrativa España](/es/guides/visado-no-lucrativa-espana-latam-2026).
+En los dos últimos casos necesitas primero una residencia. Las más habituales son la [visa de nómada digital](/es/guides/visa-nomada-digital-espana-latam-2026), para quien trabaja a distancia, y el [visado no lucrativo](/es/guides/visado-no-lucrativa-espana-latam-2026), para quien vive de rentas o ahorros. Ojo: la estancia por estudios no cuenta para ese plazo.
 
-### Opción C: Nómada digital
+## ¿Merece la pena esperar una nueva ley?
 
-Si trabajas en remoto para empresas fuera de España, la **visa de nómada digital** te permite residir y, tras 2 años, pedir nacionalidad.
+Tener esperanza no cuesta nada; organizar la vida alrededor de ella, sí. Ha habido declaraciones a favor de reabrir el plazo, pero una declaración no se puede presentar en ventanilla, y con el Supremo todavía pendiente de decidir es difícil que nadie se comprometa.
 
-Umbral titular: 200% SMI mensual (≈ €2.442/mes, RD 126/2026); puedes trabajar en remoto (máximo ~20% de clientes españoles); Ver guía: [Visa nómada digital España LATAM](/es/guides/visa-nomada-digital-espana-latam-2026).
-
-### Opción D: Trabajo por cuenta ajena
-
-Si encuentras un empleador español que te patrocine, la visa de trabajo te da residencia. Tras 2 años, nacionalidad.
-
-### Opción E: Esperar una nueva ley
-
-Ha habido presión política para abrir una nueva ventana (el ministro Ángel Víctor Torres dijo en octubre de 2025 que "no se cierra la puerta a que se amplíe el plazo"). Pero hasta agosto de 2026 **no hay nueva ley ni nueva prórroga aprobada**. No esperes sentado.
-
----
-
-## Documentos que se pedían en la LMD (para quienes están en trámite)
-
-Si ya tienes cita, estos son los documentos típicos que debes llevar:
-
-### Supuesto 1A: Padre/madre/abuelo/abuela originariamente español
-
-partida de nacimiento del ascendiente español (del Registro Civil español); si no hay inscripción de nacimiento: partida de bautismo del archivo parroquial + certificado negativo del Registro Civil; partida de nacimiento del solicitante (apostillada y traducida); Documentación que acredite la filiación (partidas de matrimonio, defunción, etc.); Pasaporte vigente; Formulario de solicitud cumplimentado.
-
-### Supuesto 1B: Exilio (pérdida/renuncia por exilio)
-
-todo lo del supuesto 1A, más:; Documentación que acredite el exilio (certificados de emigración, pasaportes de época, documentos de refugio, etc.); en muchos casos, esto requiere investigación genealógica.
-
-### Supuesto 2: Mujer española que perdió nacionalidad por matrimonio
-
-partida de nacimiento de la madre española; certificado de matrimonio que acredite que se casó con extranjero antes de 1978; Documentación que acredite la pérdida de nacionalidad (o certificación negativa de que no la recuperó).
-
-### Supuesto 3: Hijo mayor de edad de quien optó por la Ley de Memoria Histórica
-
-Documentación del padre/madre que ya obtuvo nacionalidad por la Ley 52/2007; partida de nacimiento del solicitante; Acreditación de que era mayor de edad cuando el padre/madre optó.
-
----
-
-## Errores frecuentes (para quienes aún están en trámite)
-
-### 1. No llevar todos los documentos el día de la cita
-
-Si falta algo, te dan 30 días para subsanar. Pero si no lo presentas en ese plazo, se archiva tu expediente. Lleva **originales y copias de todo**.
-
-### 2. Documentos vencidos
-
-Las partidas de nacimiento, antecedentes penales y otros documentos tienen validez limitada (normalmente 3–6 meses desde emisión). Si tu cita se retrasó y los documentos vencieron, renuevalos antes de ir.
-
-### 3. Filiación no probada
-
-Si no puedes demostrar que eres hijo/nieto del español con documentos oficiales, te pueden denegar. Investiga en el Registro Civil español antes de la cita.
-
-### 4. No aparecer en el Registro Civil español
-
-Muchos exiliados no registraron el nacimiento de sus hijos en el consulado español. Si no hay inscripción, puedes pedir una **inscripción de nacimiento fuera de plazo** o aportar partida de bautismo + certificado negativo.
-
-### 5. Cambiar de consulado
-
-Si pediste cita en un consulado y ahora vives en otro país, no siempre puedes transferir la solicitud. Contacta ambos consulados con tu CSV antes de hacer cualquier cambio.
-
----
+Nuestro consejo: averigua primero dónde nació tu padre o tu madre. Después, si puedes vivir un año en España. Con esas dos respuestas sabrás si tienes un camino propio o si necesitas otro, y para eso está el [evaluador de rutas](/es/wizard).
 
 ## Preguntas frecuentes
 
-### ¿Puedo todavía solicitar la LMD?
+### ¿Sigue abierta la Ley de Nietos en 2026?
 
-No. El plazo cerró el 22 de octubre de 2025. No hay excepciones ni "listas de espera".
+No. El plazo cerró el 22 de octubre de 2025. Solo continúan quienes pidieron cita antes y conservan el justificante.
 
-### ¿Y si mi abuelo era español pero no sufrió exilio formal?
+### ¿El Supremo ha anulado la Ley de Nietos?
 
-La LMD requería exilio documentado. Si no hay prueba de exilio, la LMD no aplicaba ni siquiera antes del cierre. Tu alternativa es la **nacionalidad por residencia** (2 años en España si eres iberoamericano).
+No. Ha suspendido de forma provisional el voto de parte de los nacionalizados. La ley sigue en vigor y nadie ha perdido la nacionalidad por esa decisión.
 
-### ¿Puedo pedir nacionalidad por opción en el artículo 20 del Código Civil?
+### ¿Hay que demostrar el exilio del abuelo?
 
-El artículo 20.1.b del Código Civil permite a los hijos de españoles de origen optar a la nacionalidad. Pero esto es distinto de la LMD: requiere que el padre/madre sea español de origen (no naturalizado) y que tú seas menor de edad o que cumplas otros requisitos específicos. Consulta con un abogado si crees que encajas aquí.
+La Instrucción de 2022 lo presume si salió de España entre el 18 de julio de 1936 y el 31 de diciembre de 1955 y se acredita la salida. El Supremo revisa ese criterio, por lo que conviene reunir pruebas adicionales.
 
-### ¿Cuánto tardarán en resolver mi expediente de LMD?
+### Mi padre nació en España y no pedí la Ley de Nietos. ¿Perdí mi derecho?
 
-No hay un plazo legal único de resolución. Con cientos de miles / más de un millón de expedientes según comunicados oficiales (las cifras exactas varían), el proceso puede llevar **de 1 a 5 años** desde la cita presencial. Declaraciones políticas de «todas serán atendidas» no son un compromiso jurídico de velocidad.
+No necesariamente. Si fue español de origen, puedes optar por el artículo 20.1.b del Código Civil sin límite de edad.
 
-### ¿Puedo ir a España mientras espero la resolución de la LMD?
+### ¿Cuánto tarda la nacionalidad para el nieto de un español?
 
-Sí, como turista (90 días). Pero la LMD no te da derecho a residir en España mientras esperas. Si quieres quedarte, necesitas otra visa.
+Fuera de la Ley de Nietos, se puede solicitar tras un año de residencia legal en España. A eso se suma el tiempo de tramitación.
 
-### ¿Qué pasa si me deniegan?
+### ¿Puedo vivir en España mientras se resuelve mi expediente?
 
-Puedes interponer **recurso** ante la Dirección General de Seguridad Jurídica y Fe Pública del Ministerio de la Presidencia, Justicia y Relaciones con las Cortes. Plazo: normalmente 1 mes desde la notificación.
+El expediente no da derecho a residir. Para quedarte más de 90 días necesitas un visado o una autorización de residencia.
 
-### ¿Hay alguna nueva ley de "nietos" en camino?
+## Fuentes
 
-Hasta agosto de 2026, **no hay nueva ley aprobada**. El gobierno ha dicho que "no cierra la puerta", pero eso es una declaración política, no una norma. No bases tu plan en promesas.
-
-### ¿Puedo acelerar mi trámite pagando más?
-
-No. No existe "trámite exprés" ni gestor que pueda saltar la cola. Quien te prometa eso, te está estafando.
-
----
-
-## Fuentes oficiales
-
-**Ley 20/2022, de 19 de octubre, de Memoria Democrática**: BOE. Disposición adicional octava. **Ministerio de Asuntos Exteriores, Unión Europea y Cooperación**: comunicados de cierre de plazo (2025). **Consulados Generales de España** en Argentina, Cuba, Miami, Lima, México y otros: páginas web con instrucciones específicas. **Dirección General de Seguridad Jurídica y Fe Pública**: recursos en caso de denegación.
-
-**Nota:** Si estás en trámite, verifica la información directamente en la web del consulado donde solicitaste cita. Las instrucciones varían ligeramente entre consulados.
-
----
-
-## ¿Y ahora qué?
-
-Si la LMD ya no es opción para ti, estas son tus rutas abiertas: **residencia en España** (no lucrativa, nómada digital, trabajo) → 2 años → nacionalidad por Art. 22.1; **nacionalidad por residencia** si ya llevas 2+ años legales en España; **Esperar** una futura ley (sin garantías ni plazos).
-
-Consulta nuestras guías: [Nacionalidad española por residencia (2 años)](/es/guides/nacionalidad-espanola-latam-2026); [Visado no lucrativa](/es/guides/visado-no-lucrativa-espana-latam-2026); [Nómada digital España](/es/guides/visa-nomada-digital-espana-latam-2026).
-
-¿No sabes por dónde empezar? Usa el [evaluador](/es/wizard).
-
----
-
-*Última actualización: agosto 2026. La LMD cerró el 22 de octubre de 2025. No hay nueva ventana abierta.*
+- [Ley 20/2022 de Memoria Democrática](https://www.boe.es/buscar/act.php?id=BOE-A-2022-17099) — BOE.
+- [Instrucción de 25 de octubre de 2022](https://www.boe.es/buscar/act.php?id=BOE-A-2022-17470) — BOE.
+- [Código Civil, artículos 20 y 22](https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763) — BOE.
+- [Estado de la Ley de Nietos y decisiones del Supremo](https://www.cohenycohen.es/ley-de-nietos-2026-supremo/) — Cohen & Cohen.
+- [El Constitucional y la suspensión del Supremo](https://www.servimedia.es/noticias/constitucional-ve-prematuro-analizar-suspension-ley-nietos-supremo/1413475573) — Servimedia.
