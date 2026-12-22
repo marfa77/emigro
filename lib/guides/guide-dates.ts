@@ -1,4 +1,4 @@
-const DATE_LOCALE = { ru: "ru-RU", es: "es-ES", fr: "fr-FR" } as const;
+const DATE_LOCALE = { ru: "ru-RU", es: "es-ES", fr: "fr-FR", en: "en-GB" } as const;
 
 export function formatGuideAsOfDateRu(iso: string | undefined | null): string | null {
   return formatGuideAsOfDate(iso, "ru");

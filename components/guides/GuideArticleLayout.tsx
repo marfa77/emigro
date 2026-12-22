@@ -41,6 +41,17 @@ const UI = {
     wizard: "Évaluer mon parcours",
     help: "Trouver un spécialiste",
   },
+  en: {
+    back: "All guides",
+    updated: "Updated",
+    minutes: (n: number) => `${n} min read`,
+    answer: "Quick answer",
+    toc: "Contents",
+    related: "Related guides",
+    more: "More on this topic",
+    wizard: "Check my route",
+    help: "Find a specialist",
+  },
 } as const;
 
 function GuideToc({ items, className }: { items: GuideTocItem[]; className?: string }) {
@@ -85,6 +96,8 @@ type Props = {
   wizardHref?: string;
   /** Anchor of the request form on this page. */
   helpHref?: string;
+  /** RU ↔ EN (or other) language link shown in the header. */
+  languageAlternate?: { href: string; label: string };
 };
 
 /** Shared reading frame of RU, ES and FR guides: answer, contents, text, sources, one next step, related. */
@@ -109,6 +122,7 @@ export function GuideArticleLayout({
   footer,
   wizardHref,
   helpHref,
+  languageAlternate,
 }: Props) {
   const t = UI[locale];
   return (
@@ -123,6 +137,11 @@ export function GuideArticleLayout({
               {hub ? (
                 <Link href={hub.href} className="hover:underline">
                   {hub.label}
+                </Link>
+              ) : null}
+              {languageAlternate ? (
+                <Link href={languageAlternate.href} className="hover:underline" hrefLang="alternate">
+                  {languageAlternate.label}
                 </Link>
               ) : null}
             </p>

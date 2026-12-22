@@ -18,6 +18,11 @@ const COPY = {
     body: "Laissez votre email : nous vous trouverons un avocat ou une agence. C'est gratuit pour vous, le spécialiste paie la commission.",
     note: "Заявка из французского гайда",
   },
+  en: {
+    heading: "Planning a move to Portugal or Spain?",
+    body: "Leave your email — we match you with a vetted immigration lawyer or agency. Free for you; the specialist pays Emigro’s commission.",
+    note: "Request from EN guide",
+  },
 } as const;
 
 type Props = {

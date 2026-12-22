@@ -236,15 +236,17 @@ export function buildGuideArticleMetadata(input: {
   modifiedTime?: string;
   aiDescription?: string;
   aiCategory?: string;
-  locale?: SiteLocale;
+  locale?: SiteLocale | "en";
   esHreflang?: { originIso?: string; destinationIso?: string };
   /** FR-only regional tags (fr-MA, fr-FR). Ignored for ru/es. */
   frHreflang?: { originIso?: string; destinationIso?: string };
+  /** When set, replaces default single-locale hreflang. */
+  alternates?: Metadata["alternates"];
 }): Metadata {
   const canonicalUrl = pageUrl(input.path);
   const locale =
     input.locale ??
-    (input.path.startsWith("/es") ? "es" : input.path.startsWith("/fr") ? "fr" : "ru");
+    (input.path.startsWith("/es") ? "es" : input.path.startsWith("/fr") ? "fr" : input.path.startsWith("/en") ? "en" : "ru");
   const base = pageMetadata({
     title: input.title,
     description: input.description,
@@ -260,11 +262,14 @@ export function buildGuideArticleMetadata(input: {
     ...base,
     ...(input.keywords?.length ? { keywords: input.keywords } : {}),
     alternates:
-      locale === "es"
+      input.alternates ??
+      (locale === "es"
         ? esHreflangAlternates(input.path, input.esHreflang)
         : locale === "fr"
           ? frHreflangAlternates(input.path, input.frHreflang)
-          : hreflangAlternates(input.path),
+          : locale === "en"
+            ? { canonical: canonicalUrl, languages: { en: canonicalUrl, "x-default": canonicalUrl } }
+            : hreflangAlternates(input.path)),
     openGraph: {
       ...base.openGraph,
       url: canonicalUrl,
@@ -298,8 +303,8 @@ export function pageMetadata(input: {
   aiCategory?: string;
   /** Corridor / transit urlSegment for ru-{country} hreflang. */
   countrySegment?: string;
-  /** Public locale surface. Defaults to ru; ES/FR use locale hreflang + OG locale. */
-  locale?: SiteLocale;
+  /** Public locale surface. Defaults to ru; ES/FR/EN use locale hreflang + OG locale. */
+  locale?: SiteLocale | "en";
   /** ES-only regional tags (es-UY, es-ES). Ignored for ru/fr. */
   esHreflang?: { originIso?: string; destinationIso?: string };
   /** FR-only regional tags (fr-MA, fr-FR). Ignored for ru/es. */
@@ -307,9 +312,9 @@ export function pageMetadata(input: {
 }): Metadata {
   const locale =
     input.locale ??
-    (input.path.startsWith("/es") ? "es" : input.path.startsWith("/fr") ? "fr" : "ru");
+    (input.path.startsWith("/es") ? "es" : input.path.startsWith("/fr") ? "fr" : input.path.startsWith("/en") ? "en" : "ru");
   const url = pageUrl(input.path);
-  const description = fitMetaDescription(input.description, 120, 160, locale);
+  const description = fitMetaDescription(input.description, 120, 160, locale === "en" ? "ru" : locale);
   const titleValue = input.titleAbsolute
     ? fitSeoTitleAbsolute(input.title)
     : fitSeoTitlePart(input.title);
@@ -320,7 +325,9 @@ export function pageMetadata(input: {
       ? esHreflangAlternates(input.path, input.esHreflang)
       : locale === "fr"
         ? frHreflangAlternates(input.path, input.frHreflang)
-        : hreflangAlternates(input.path, input.countrySegment);
+        : locale === "en"
+          ? { canonical: url, languages: { en: url, "x-default": url } }
+          : hreflangAlternates(input.path, input.countrySegment);
   const ogLocale =
     locale === "es"
       ? input.esHreflang?.originIso
@@ -330,7 +337,9 @@ export function pageMetadata(input: {
         ? input.frHreflang?.originIso
           ? `fr_${input.frHreflang.originIso.toUpperCase()}`
           : "fr_FR"
-        : "ru_RU";
+        : locale === "en"
+          ? "en_US"
+          : "ru_RU";
 
   const metadata = withSocialImages(
     {
