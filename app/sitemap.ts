@@ -4,6 +4,7 @@ import { getCorridorBySlug, getProgramsBySlugs } from "@/lib/corridor/queries";
 import { ES_PATHS, esGuidePath } from "@/lib/es/corridor";
 import { FR_PATHS, frGuidePath } from "@/lib/fr/corridor";
 import { guidePath, listGuides } from "@/lib/guides/load";
+import { enGuidePath } from "@/lib/guides/paths";
 import { uniqueInvestmentCountries } from "@/lib/investment/registry";
 import {
   GOLDEN_VISA_LAST_CHECKED,
@@ -133,6 +134,7 @@ async function buildWwwSitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${origin}/ru/wizard`, changeFrequency: "monthly", priority: 0.95 },
     { url: `${origin}${ORIGIN_HUB_PATH}`, changeFrequency: "weekly", priority: 0.92 },
     { url: `${origin}/ru/guides`, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${origin}/en/guides`, changeFrequency: "weekly", priority: 0.88 },
     { url: `${origin}/ru/invest`, changeFrequency: "weekly", priority: 0.92 },
     ...uniqueInvestmentCountries().map((route) => ({
       url: `${origin}/ru/invest/${route.country}`,
@@ -329,6 +331,14 @@ async function buildWwwSitemap(): Promise<MetadataRoute.Sitemap> {
         : {}),
       changeFrequency: "monthly" as const,
       priority: 0.87,
+    })),
+    ...listGuides("en").map((guide) => ({
+      url: `${origin}${enGuidePath(guide.slug)}`,
+      ...(guide.date_modified || guide.date_published
+        ? { lastModified: new Date((guide.date_modified || guide.date_published)!).toISOString() }
+        : {}),
+      changeFrequency: "monthly" as const,
+      priority: 0.86,
     })),
   ];
 

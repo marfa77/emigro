@@ -4,7 +4,8 @@ export type SiteLocale = "ru" | "es" | "fr";
 /** UI chrome that still accepts unused EN stubs in a few components. */
 export type UiLocale = SiteLocale | "en";
 
-export type GuideLocale = SiteLocale;
+/** Markdown guides on www: RU/ES/FR plus EN (international pillars). */
+export type GuideLocale = SiteLocale | "en";
 
 export function isSiteLocale(value: string): value is SiteLocale {
   return value === "ru" || value === "es" || value === "fr";

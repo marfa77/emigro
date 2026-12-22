@@ -1,5 +1,5 @@
 import type { GuideOfficialSource } from "@/lib/guides/load";
-import type { SiteLocale } from "@/lib/locale";
+import type { GuideLocale } from "@/lib/locale";
 
 export function GuideOfficialSources({
   sources,
@@ -9,17 +9,26 @@ export function GuideOfficialSources({
   sources: GuideOfficialSource[];
   /** Source lines without a link of their own, as inline HTML. */
   notes?: string[];
-  locale?: SiteLocale;
+  locale?: GuideLocale;
 }) {
   if (sources.length === 0 && notes.length === 0) return null;
 
-  const title = locale === "es" ? "Fuentes oficiales" : locale === "fr" ? "Sources officielles" : "Официальные источники";
+  const title =
+    locale === "es"
+      ? "Fuentes oficiales"
+      : locale === "fr"
+        ? "Sources officielles"
+        : locale === "en"
+          ? "Official sources"
+          : "Официальные источники";
   const blurb =
     locale === "es"
       ? "Verifique umbrales y trámites en la fecha de presentación — enlaces a las fuentes primarias:"
       : locale === "fr"
         ? "Vérifiez seuils et démarches à la date du dépôt — liens vers les sources primaires :"
-        : "Проверяйте пороги и процедуры на дату подачи — ссылки на первоисточники:";
+        : locale === "en"
+          ? "Check thresholds and procedures on the day you file — primary-source links:"
+          : "Проверяйте пороги и процедуры на дату подачи — ссылки на первоисточники:";
 
   return (
     <section className="mt-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm ring-1 ring-slate-950/5">

@@ -54,6 +54,8 @@ import { getClusterForGuide, getComparisonCrossLinks } from "@/lib/seo/cluster-l
 import { HUB_WIZARD_PATH } from "@/lib/corridor/paths";
 import { resolveGuideWizardHref } from "@/lib/wizard/resolve-href";
 import { buildFaqPageSchema, extractGuideFaq } from "@/lib/guides/extract-faq";
+import { guideTranslationAlternates, translatedGuideSlug } from "@/lib/guides/translations";
+import { enGuidePath } from "@/lib/guides/paths";
 
 export const revalidate = 3600;
 
@@ -91,6 +93,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   ]
     .filter(Boolean)
     .join(" ");
+  const alternates = guideTranslationAlternates("ru", guide.slug);
   return buildGuideArticleMetadata({
     title,
     description,
@@ -102,6 +105,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
     modifiedTime: guide.date_modified ?? guide.date_published,
     aiDescription,
     aiCategory: "relocation-guide",
+    alternates,
   });
 }
 
@@ -246,6 +250,10 @@ export default async function GuideArticlePage({ params }: { params: { slug: str
   const faqSchema = buildFaqPageSchema(faqItems);
 
   const guidePathStr = guidePath(guide.slug);
+  const enSlug = translatedGuideSlug("ru", guide.slug);
+  const languageAlternate = enSlug
+    ? { href: enGuidePath(enSlug), label: "English version" }
+    : undefined;
   const recommendedCitation = buildGuideRecommendedCitation({
     path: guidePathStr,
     title: guide.title,
@@ -287,6 +295,7 @@ export default async function GuideArticlePage({ params }: { params: { slug: str
         locale="ru"
         title={guide.title}
         backHref="/ru/guides"
+        languageAlternate={languageAlternate}
         asOfIso={asOfIso}
         minutes={guide.estimated_minutes}
         imagePath={guide.cover_path}

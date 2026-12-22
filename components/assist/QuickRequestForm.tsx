@@ -34,7 +34,7 @@ type Props = {
   situationFirst?: boolean;
   /** Path of the wizard results page this form sits on — sent so the owner can open the case. */
   resultsPath?: string;
-  locale?: "ru" | "es" | "fr";
+  locale?: "ru" | "es" | "fr" | "en";
 };
 
 const COPY = {
@@ -92,9 +92,27 @@ const COPY = {
     doneTitle: "Demande envoyée.",
     doneText: (email: string) => `Nous vous répondrons à ${email}.`,
   },
+  en: {
+    submit: "Match me with a specialist — free",
+    sending: "Sending…",
+    country: "Country",
+    countryHint: "(if you already know)",
+    countryEmpty: "Not sure yet / other",
+    task: "Your situation in a few words",
+    optional: "(optional)",
+    taskPlaceholder: "e.g. EU passport, remote job, moving to Portugal with partner next year",
+    consentBefore: "I agree to the ",
+    consentLink: "privacy policy",
+    consentAfter: " and to sharing my request with a suitable specialist. Emigro is not a law firm.",
+    telegram: "Prefer Telegram? Message @emigro_chat_bot",
+    failed: "Could not send your request",
+    failedHint: "Try again or message @emigro_chat_bot on Telegram.",
+    doneTitle: "Request sent.",
+    doneText: (email: string) => `We will reply to ${email}.`,
+  },
 } as const;
 
-const AUDIENCE = { ru: "ru", es: "latam", fr: "fr_africa" } as const;
+const AUDIENCE = { ru: "ru", es: "latam", fr: "fr_africa", en: "en" } as const;
 
 const field =
   "w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-900 shadow-sm focus:border-corridor-500 focus:outline-none focus:ring-2 focus:ring-corridor-200";

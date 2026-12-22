@@ -45,6 +45,7 @@ export function factcheckSummary(quoteText: string, locale: GuideLocale): string
   const date = /^\*\*[^*(]*\((?:[^),]*,\s*)?([^)]*\d{4}[^)]*)\)/.exec(quoteText)?.[1]?.replace(/^fact-check\s*/i, "").trim();
   if (locale === "es") return `Datos verificados${date ? `: ${date}` : ""}. Qué comprobamos`;
   if (locale === "fr") return `Données vérifiées${date ? ` : ${date}` : ""}. Ce que nous avons contrôlé`;
+  if (locale === "en") return `Facts checked${date ? ` (${date})` : ""}. What we verified`;
   return `Факты проверены${date ? `: ${date}` : ""}. Что сверили и исправили`;
 }
 

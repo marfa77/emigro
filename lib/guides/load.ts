@@ -351,7 +351,7 @@ function markdownToHtml(markdown: string, locale: GuideLocale = "ru"): string {
 export function listGuides(locale: GuideLocale = "ru"): GuideFrontmatter[] {
   const dir = guidesDir(locale);
   if (!fs.existsSync(dir)) return [];
-  const collatorLocale = locale === "es" ? "es" : locale === "fr" ? "fr" : "ru";
+  const collatorLocale = locale === "es" ? "es" : locale === "fr" ? "fr" : locale === "en" ? "en" : "ru";
   return fs
     .readdirSync(dir)
     .filter((f) => f.endsWith(".md"))
@@ -364,7 +364,8 @@ export function listGuides(locale: GuideLocale = "ru"): GuideFrontmatter[] {
     .sort((a, b) => a.title.localeCompare(b.title, collatorLocale));
 }
 
-const SOURCES_HEADING_RE = /^##\s+(?:официальные\s+)?источники|^##\s+fuentes(?:\s+oficiales)?|^##\s+sources(?:\s+officielles)?/i;
+const SOURCES_HEADING_RE =
+  /^##\s+(?:официальные\s+)?источники|^##\s+fuentes(?:\s+oficiales)?|^##\s+sources(?:\s+officielles)?(?:\s+officiels)?|^##\s+official\s+sources/i;
 
 function normalizeSourceUrl(url: string): string {
   return url.trim().replace(/^http:\/\//i, "https://").replace("://www.", "://").split("#")[0].replace(/\/+$/, "").toLowerCase();
@@ -413,7 +414,7 @@ function mergeSourcesSection(
 
 /** Public path for a guide slug in the locale where its file exists (ru, then es, then fr). */
 export function resolveGuidePath(slug: string): string | undefined {
-  const locale = (["ru", "es", "fr"] as const).find((candidate) =>
+  const locale = (["ru", "es", "fr", "en"] as const).find((candidate) =>
     fs.existsSync(path.join(guidesDir(candidate), `${slug}.md`)),
   );
   return locale ? guidePath(slug, locale) : undefined;
