@@ -1,10 +1,13 @@
 ---
 slug: residence-france-depuis-senegal-2026
-title: "Résidence en France depuis le Sénégal 2026"
+title: "S'installer en France depuis le Sénégal : visas, séjour et nationalité 2026"
 seo_title: "Résidence en France depuis le Sénégal 2026"
-seo_description: "Visa et VLS-TS pour vivre en France depuis le Sénégal: Talent, salarié, étudiant. Naturalisation ~5 ans + B2, sources service-public."
-excerpt: "Guide pillar : visa ≠ résidence pour passeport SN."
-quick_answer: "Visa généralement requis. VLS-TS pour résider (Talent, salarié, études…). Naturalisation ~5 ans + B2 + examen civique. Emigro : /fr."
+seo_description: "Vivre en France quand on est sénégalais en 2026 : visa long séjour, métiers ouverts, études, carte de dix ans et nationalité sans attendre cinq ans."
+excerpt: "Un Sénégalais scolarisé en français n'a pas à attendre cinq ans pour demander la nationalité. Ce que les textes permettent, et leurs limites."
+quick_answer: |-
+  Un Sénégalais doit obtenir un visa de long séjour avant de s'installer en France. L'accord de 2006, modifié en 2008, ouvre une liste de métiers pour lesquels la situation de l'emploi n'est pas prise en compte. Les autres voies sont la carte Talent dès 39 582 euros bruts par an, les études avec 877,50 euros par mois et la famille.
+
+  Le français étant langue officielle au Sénégal, l'article 21-20 du Code civil dispense de la condition de cinq ans de résidence, pour la naturalisation, les Sénégalais francophones de naissance ou scolarisés cinq ans en français. Le niveau B2, l'examen civique et l'insertion restent exigés.
 corridor_slugs: [fr-speaking-senegal-to-france, fr-speaking-africa-to-europe]
 topic_keys: [france, senegal, visa, residence]
 tags: [France, Sénégal, résidence, Passeport Talent, 2026, sn]
@@ -12,223 +15,99 @@ primary_intent: informational
 cta_primary: /fr/senegal
 cta_secondary: /fr/france
 official_sources:
+  - url: https://www.rhone.gouv.fr/contenu/telechargement/15632/89727/file/ANNEXE1-21-20.pdf
+    label: Préfecture du Rhône — article 21-20 et liste des États
+  - url: http://expat-elan.fr/images/10-textes-de-lois/accords/2008/accord_2008-02-25_avenant_flux-migratoires-senegal.pdf
+    label: Avenant franco-sénégalais du 25 février 2008, avec la liste des métiers
+  - url: https://www.diplomatie.gouv.fr/files/files/pdf/leg-tableau-recap-du-droit-conventionnel-09-07-26-2.pdf
+    label: Ministère de l'Europe et des Affaires étrangères — tableau des dispenses d'apostille
   - url: https://france-visas.gouv.fr/
     label: France-Visas
-  - url: https://www.service-public.fr/particuliers/vosdroits/F16922
-    label: service-public — Passeport talent
-  - url: https://sn.ambafrance.org/
-    label: Ambassade de France au Sénégal
-estimated_minutes: 14
+estimated_minutes: 10
 date_published: 2026-08-10
-date_modified: 2026-09-19
+date_modified: 2026-12-22
 ---
 
-## Nota Emigro (fact-check août 2026)
+Demandez à Dakar combien d'années il faut pour devenir français, et l'on vous répondra cinq, parfois dix. Pour beaucoup de Sénégalais, la bonne réponse est : aucune durée minimale. La règle existe depuis longtemps, elle est écrite dans le Code civil, et presque personne ne la cite. C'est l'une des surprises de ce guide, qui explique **comment s'installer en France depuis le Sénégal en 2026**, du visa au titre de séjour et jusqu'à la nationalité.
 
-| Claim | Status | Source / correction |
-|---|---|---|
-| Naturalisation générale ~5 ans | **OK** | [Code civil art. 21-17](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006419648) · [service-public F2213](https://www.service-public.fr/particuliers/vosdroits/F2213) — **pas** un « 2 ans Maghreb » type art. 22 ES |
-| Niveau français naturalisation | **Fixed** | Depuis **01.01.2026** : **B2** + **examen civique** ([F11926](https://www.service-public.fr/particuliers/vosdroits/F11926)) — **pas B1**. B1 = plutôt **carte de résident** ([F2208](https://www.service-public.fr/particuliers/vosdroits/F2208)) |
-| Visa court séjour MA/DZ/TN/SN | **OK** | Annex I Reg. (UE) 2018/1806 — confirmez [France-Visas](https://france-visas.gouv.fr/) |
-| VLS-TS avant départ (pas touriste→résidence) | **OK** | Séjour C ≠ s'installer ; >3 mois → visa long séjour consulat ([F16146](https://www.service-public.fr/particuliers/vosdroits/F16146)) — exceptions rares, ne pas inventer |
-| Talent salarié qualifié ~€39.582 | **OK** | Rémunération annuelle brute ≥ **39 582 €** ([F16922](https://www.service-public.fr/particuliers/vosdroits/F16922) ; arrêté août 2025). Soft : nom officiel souvent **« talent – salarié qualifié »** |
-| SMIC 2026 | **Soft** | **1 823,03 €** brut/mois au 1er janv. 2026 ; **1 867,02 €** au **1er juin 2026** ([F2300](https://www.service-public.fr/particuliers/vosdroits/F2300)) — dater le chiffre |
-| Années étudiant « 50 % » | **FAIL** | **Pas** de règle « 50 % » (style ES). Correct : stage réduit à **2 ans** après **2 années d'études supérieures réussies** vers un diplôme français ([art. 21-18](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000024197095) · F2213) |
-| « Ascendance → 2 ans » | **FAIL** | Ascendant de Français ≠ 2 ans : en pratique **65 ans + 25 ans** de résidence régulière (déclaration, [F34708](https://www.service-public.fr/particuliers/vosdroits/F34708)). Les **2 ans** = études (21-18), pas l'ascendance |
-| Mariage « naturalisation 4 ans » | **Soft** | Souvent une **déclaration** de nationalité par mariage (délais propres, [F2726](https://www.service-public.fr/particuliers/vosdroits/F2726)) — pas un simple « stage réduit » de naturalisation |
-| Apostille (La Haye) | **Fixed** | **MA** : Apostille en vigueur **14/08/2016** ([HCCH](https://www.hcch.net/)). **TN/SN** : parties. **DZ** : entrée en vigueur **9/07/2026**. Drafts « légalisation seule / pas d'apostille » (MA, SN, DZ pré-juillet) = **périmés** — corps conservé, suivre cette Nota. Confirmez bilatéral FR ↔ pays |
-| Adresses consulats | **Soft** | Vérifiez Ambassade / France Diplomatie avant le RDV |
+> **Nota Emigro (vérification, 22 décembre 2026).** L'article 21-20 et la présence du Sénégal dans la liste ont été lus dans l'[annexe de la préfecture du Rhône](https://www.rhone.gouv.fr/contenu/telechargement/15632/89727/file/ANNEXE1-21-20.pdf). Les métiers ouverts viennent de l'avenant du 25 février 2008, la dispense d'apostille du [tableau du ministère des Affaires étrangères](https://www.diplomatie.gouv.fr/files/files/pdf/leg-tableau-recap-du-droit-conventionnel-09-07-26-2.pdf). La carte de dix ans après trois ans repose sur une seule source secondaire : faites-la confirmer. Ce n'est pas un conseil juridique.
 
-*Ce n'est pas un conseil juridique.* Hubs : [Emigro FR](/fr) · [France](/fr/france) · [Passeport Talent](/fr/guides/passeport-talent-france-afrique-2026) · [Naturalisation](/fr/guides/naturalisation-france-afrique-2026) · [Assist](/fr/assist).
+## D'abord le visa, et le bon
 
----
+La France n'est pas un pays où l'on arrive « pour voir » avant de décider. **Un Sénégalais a besoin d'un visa pour tout séjour, et d'un visa de long séjour, demandé avant le départ, pour s'installer.** Le dossier commence sur France-Visas et se dépose à Dakar.
 
-# Résidence en France depuis le Sénégal 2026
+Le visa touristique transformé en vie parisienne est une histoire que l'on raconte volontiers au pays. On raconte moins la suite : des années à travailler sous le nom d'un autre, sans pouvoir rentrer pour la Tabaski. Si un projet honnête existe, un métier, une formation, un conjoint, il mérite un vrai visa.
 
-## Pour qui est ce guide
+## Travailler en France : la liste des métiers ouverts
 
-Si vous avez un passeport sénégalais et que vous envisagez de vivre légalement en France, ce texte vous explique quels visas vous pouvez demander, combien d'argent vous devez justifier, où déposer votre dossier et quelles erreurs éviter.
+Deux textes jouent en votre faveur, et le premier s'adresse à votre futur employeur. Normalement, il doit prouver qu'aucun candidat n'était disponible sur place. **L'accord franco-sénégalais de 2006, modifié en 2008, supprime cette étape pour les métiers de son annexe IV**, par exemple dans l'hôtellerie et la restauration, le bâtiment ou les services.
 
----
+La France s'y engageait même à délivrer un millier de titres de ce type par an. Le texte reste peu connu des entreprises : joignez-le à votre candidature et montrez la ligne où figure votre métier. Le salaire doit atteindre au moins le SMIC, **1 897,35 euros bruts par mois depuis le 1er décembre 2026**.
 
-## Réponse rapide
+Pour un cadre ou une ingénieure, la **carte Talent** est plus confortable. Il faut un salaire d'au moins **39 582 euros bruts par an** ; elle peut durer quatre ans et la famille suit. Nous la détaillons dans [ce guide](/fr/guides/passeport-talent-france-afrique-2026).
 
-| Question | Réponse |
-|---|---|
-| Ai-je besoin d'un visa pour entrer en France ? | **Oui**. Les Sénégalais ont besoin d'un visa pour la France |
-| Puis-je demander la résidence depuis la France ? | **Non** en règle générale. Visa long séjour obligatoire avant le voyage |
-| Combien de temps jusqu'à la nationalité ? | **5 ans** de résidence régulière |
-| Quel niveau de français ? | **B2** + examen civique pour la naturalisation (depuis 01.01.2026) |
-| Où déposer ? | Consulat français au Sénégal (Dakar) |
+## Étudier en France : faire les comptes à deux
 
----
+Partir étudier, au Sénégal, est rarement une affaire individuelle : un oncle, une tante, parfois tout un quartier participe. Autant leur donner les vrais chiffres. **Le visa étudiant demande 877,50 euros par mois depuis le 1er août 2026**, environ 6,9 millions de francs CFA pour l'année. Les droits universitaires peuvent s'y ajouter, jusqu'à **2 902 euros en licence et 3 950 en master**, sauf exonération.
 
-## Votre passeport : ce qu'il ouvre et ce qu'il ferme
+Le droit de travailler 964 heures par an aide, mais ne remplace pas ce budget. Un étudiant qui enchaîne les nuits de sécurité pour payer son loyer redouble souvent, et un redoublement se voit au renouvellement du titre. Demandez l'exonération dès la candidature, et regardez au-delà de Paris.
 
-### Visa obligatoire
+## Titre de séjour : ce que coûte la stabilité
 
-Les Sénégalais ont besoin d'un **visa** pour entrer en France, même pour un séjour touristique.
+À l'arrivée, le visa de long séjour se valide en ligne dans les trois mois, pour **300 euros depuis le 1er mai 2026**. La première carte coûte ensuite **350 euros**, le renouvellement **250**, avec des réductions pour les étudiants.
 
-**Cela signifie :**
-- Vous ne pouvez pas entrer en France comme touriste sans visa.
-- Vous ne pouvez pas changer de statut depuis l'intérieur de la France (sauf cas exceptionnels).
-- Vous devez obtenir votre visa long séjour **avant** de voyager.
+Vient alors l'envie de ne plus recommencer chaque année. Une convention de 1995 permettrait aux Sénégalais de demander la **carte de résident de dix ans après trois ans de séjour régulier**, au lieu de cinq ; les années d'études ne compteraient en général pas. Posez la question à la préfecture en citant l'article 11 de cette convention.
 
-### Légalisation des documents (pas d'apostille)
+La famille peut vous rejoindre, en principe après dix-huit mois, si vous avez un logement suffisant et des revenus stables. L'administration française ne reconnaît qu'un seul conjoint à ce titre.
 
-Le Sénégal **n'est pas partie** à la Convention de La Haya de 1961. Vos documents sénégalais doivent être **légalisés** selon la procédure classique :
+### Pas d'apostille pour les actes sénégalais
 
-> **Nota Emigro :** **FAIL** — le Sénégal **est** partie à l'Apostille. Pour la France : **apostille** (vérifiez bilatéral HCCH + consulat).
+**Les actes d'état civil, jugements, casiers judiciaires et diplômes sénégalais sont dispensés de légalisation et d'apostille en France**, grâce à une convention de 1974. Comme ils sont en français, vous économisez aussi la traduction.
 
-1. Légalisation par le **ministère sénégalais des Affaires étrangères**.
-2. Légalisation par le **consulat français au Sénégal**.
-3. Traduction assermentée en français.
+La vraie difficulté est ailleurs. L'administration vérifie souvent l'authenticité des actes de naissance, et une date qui change d'un document à l'autre peut bloquer un dossier pendant des mois. Si votre acte contient une erreur ou si votre naissance a été déclarée tard, faites-le corriger au Sénégal avant de partir.
 
----
+## Nationalité française : la dispense de l'article 21-20
 
-## Visas disponibles pour les Sénégalais
+Nous y voilà. **L'article 21-20 du Code civil dispense de la condition de durée de résidence toute personne ressortissante d'un État où le français est langue officielle, si elle l'a pour langue maternelle ou si elle a suivi au moins cinq ans de scolarité dans un établissement enseignant en français.** Le Sénégal figure dans la liste de l'administration.
 
-### 1. Passeport Talent
+Une grande partie des Sénégalais ayant fait leur collège remplissent cette condition. Rassemblez dès maintenant vos certificats de scolarité, année par année : ce sont eux, plus que vos bulletins de paie, qui prouveront votre droit. Les retrouver depuis Saint-Louis prend une semaine ; depuis Saint-Denis, des mois.
 
-| Aspect | Détail |
-|---|---|
-| Pour qui ? | Travailleurs hautement qualifiés avec un contrat français |
-| Revenus minimum | **€39,582/an** brut |
-| Diplôme | Master ou équivalent (Bac+5) |
-| Contrat | CDI ou CDD > 12 mois |
-| Durée | 4 ans (carte pluriannuelle) |
-| Famille | Rejoignement immédiat possible |
+La dispense n'est pourtant pas un raccourci magique. Vous devez vivre en France, y travailler ou y avoir des ressources stables, justifier d'un **niveau B2** et réussir **l'examen civique**. Les préfectures jugent sévèrement les dossiers sans insertion professionnelle, et rien ne les oblige à dire oui. Beaucoup ont intérêt à attendre un emploi durable plutôt qu'à déposer six mois après l'arrivée.
 
-### 2. Carte de séjour salarié / travailleur temporaire
+Notre [guide de la naturalisation](/fr/guides/naturalisation-france-afrique-2026) suit le dossier pas à pas. Pour l'examen civique, l'[Emigro Academy](https://academy.emigro.online/france/) propose un entraînement gratuit.
 
-| Aspect | Détail |
-|---|---|
-| Contrat | CDI ou CDD > 12 mois |
-| Salaire | Selon la convention collective (minimum SMIC : **€1,867/mois** brut en 2026) |
-| LMTest | L'employeur doit prouver qu'aucun Européen ne peut faire le poste |
-| Durée | 1 an, renouvelable |
-| Famille | Rejoignement possible après 18 mois |
+Tout ce qui concerne votre départ est rassemblé sur la page [Sénégal](/fr/senegal). Et si l'on vous répond « cinq ans » au guichet, [parlez-en à un spécialiste](/fr/assist) avant de repartir.
 
-### 3. Étudiant
+## Questions fréquentes
 
-| Aspect | Détail |
-|---|---|
-| Inscription | Établissement reconnu en France |
-| Revenus | **€615/mois** minimum |
-| Travail | Jusqu'à **964 heures/an** |
-| Naturalisation | Compte à 50% |
+### Un Sénégalais doit-il attendre cinq ans pour demander la nationalité française ?
 
-> **Nota Emigro :** pas de « 50 % » — art. 21-18 (stage **2 ans** après études réussies), [F2213](https://www.service-public.fr/particuliers/vosdroits/F2213).
+Pas s'il a le français pour langue maternelle ou au moins cinq ans de scolarité en français. L'article 21-20 du Code civil supprime alors la condition de durée, mais pas les autres.
 
-### 4. Visiteur (non-lucratif)
+### Quels métiers sont ouverts aux Sénégalais en France ?
 
-| Aspect | Détail |
-|---|---|
-| Revenus | **€1,500–2,000/mois** minimum |
-| Travail | **Interdit** |
-| Durée | 1 an, renouvelable |
+Ceux de l'annexe IV de l'accord de 2006 modifié en 2008, notamment dans l'hôtellerie, la restauration, le bâtiment et les services.
 
-### 5. Vie privée et familiale (VPF)
+### Les documents sénégalais doivent-ils être apostillés ?
 
-| Aspect | Détail |
-|---|---|
-| Pour qui ? | Conjoint de Français, parent d'enfant français |
-| Mariage | Depuis au moins 3 ans (pour le conjoint de Français) |
-| Durée | 1 an, puis 10 ans |
-| Travail | Autorisé |
-| Naturalisation | 4 ans de mariage + vie commune |
+Non pour l'état civil, les jugements, les casiers judiciaires et les diplômes présentés en France. Une convention de 1974 les en dispense.
 
----
+### Quel budget pour étudier en France depuis Dakar ?
 
-## Où déposer
+877,50 euros par mois pour le visa, soit environ 10 530 euros par an, plus les droits d'inscription.
 
-### Depuis le Sénégal
+### Peut-on rester en France avec un visa touristique ?
 
-**Consulat général de France à Dakar**
-- Adresse : Rue de Thiong, Dakar.
+Non. Pour s'installer, il faut un visa de long séjour obtenu avant le départ.
 
-Rendez-vous obligatoire sur France-Visas.
+### Quel salaire faut-il pour la carte Talent ?
 
----
+Au moins 39 582 euros bruts par an pour un salarié qualifié.
 
-## Coûts indicatifs 2026
+## Sources
 
-| Poste | Montant |
-|---|---|
-| Visa long séjour (VLS-TS) | **€99** |
-| Timbre fiscal carte de séjour | **€225** (salarié), **€200** (visiteur), **€269** (Passeport Talent) |
-| OFII (validation VLS-TS) | **€200** |
-| Assurance santé privée | **€50–150/mois** |
-| Traduction assermentée | **€40–80/page** |
-| Légalisation (Sénégal + consulat) | Variable |
-
----
-
-## Erreurs fréquentes
-
-### 1. "Je peux entrer en France comme touriste et changer de statut"
-
-**Non.** Les Sénégalais ont besoin d'un visa pour entrer en France. Le changement de statut depuis l'intérieur est très limité.
-
-### 2. "Je peux légaliser mes documents avec une apostille"
-
-**Non.** Le Sénégal n'est pas partie à la Convention de La Haya. Vos documents doivent être **légalisés** par le ministère des Affaires étrangères sénégalais, puis par le consulat français.
-
-> **Nota Emigro :** correction — le Sénégal **est** partie à l'Apostille ; la réponse « Non » du draft est **périmée**.
-
-### 3. "Je peux travailler avec un visa visiteur"
-
-**Non.** Le visa visiteur interdit toute activité lucrative en France.
-
-### 4. "Je peux demander la nationalité après 2 ans"
-
-**Non.** En France, le délai standard est de **5 ans**.
-
----
-
-## Sources officielles
-
-- **France Visas** : [france-visas.gouv.fr](https://france-visas.gouv.fr)
-- **Service-public.fr** : [service-public.fr](https://www.service-public.fr)
-
----
-
-*Dernière mise à jour : août 2026.*
-
-
----
-
-## Foire aux questions
-
-### Les Sénégalais ont-ils besoin d’un visa pour la France ?
-
-Oui. Passeport SN : visa. SN est partie à l’Apostille — confirmez le bilatéral. VLS-TS au consulat français au Sénégal avant de voyager.
-
-### Le séjour Schengen C suffit-il pour vivre en France ?
-
-Non. Un visa court séjour n’est pas un titre de séjour. Pour résider il faut un VLS-TS demandé au consulat **avant** le départ (salarié, Talent, étudiant, visiteur…). Touriste → résidence n’est pas le schéma.
-
-### La naturalisation française est-elle en 2 ans pour le Maghreb ?
-
-Non. Le délai général est **~5 ans** de résidence régulière ([F2213](https://www.service-public.fr/particuliers/vosdroits/F2213)). Les 2 ans art. 22 Espagne ne s’appliquent pas. Réduction possible après études en France (art. 21-18) — ce n’est pas un raccourci « Maghreb ».
-
-### Quel niveau de français pour la naturalisation en 2026 ?
-
-**B2** (oral + écrit) **et** examen civique depuis le **01.01.2026** ([F11926](https://www.service-public.fr/particuliers/vosdroits/F11926)). Le B1 concerne plutôt la carte de résident. Timbre nationalité **€255** ([F32952](https://www.service-public.fr/particuliers/vosdroits/F32952)).
-
-### Quel seuil pour Passeport Talent « salarié qualifié » ?
-
-Rémunération annuelle brute ≥ **€39 582** ([F16922](https://www.service-public.fr/particuliers/vosdroits/F16922), arrêté août 2025). Mandataires sociaux : seuil plus élevé (~€58 374). Un salaire de €35k ne suffit pas pour cette catégorie.
-
-### Emigro donne-t-il un conseil juridique ?
-
-Non. Emigro est un navigateur. Vérifiez France-Visas, service-public et le consulat. Trouver un spécialiste, gratuitement : [/fr/assist](/fr/assist).
-
-## Et maintenant ?
-
-1. Lisez le [hub France](/fr/france) et votre hub d'origine.
-2. Passeport Talent : [guide Talent](/fr/guides/passeport-talent-france-afrique-2026).
-3. Naturalisation : [guide naturalisation](/fr/guides/naturalisation-france-afrique-2026).
-4. Besoin d'un spécialiste : [Emigro Assist](/fr/assist), mise en relation gratuite.
-
-*Dernière mise à jour : août 2026. Vérifiez toujours les sources officielles.*
+- [Article 21-20 du Code civil et liste des États](https://www.rhone.gouv.fr/contenu/telechargement/15632/89727/file/ANNEXE1-21-20.pdf) — préfecture du Rhône.
+- [Avenant du 25 février 2008 et liste des métiers](http://expat-elan.fr/images/10-textes-de-lois/accords/2008/accord_2008-02-25_avenant_flux-migratoires-senegal.pdf) — texte de l'accord.
+- [Tableau des dispenses de légalisation et d'apostille](https://www.diplomatie.gouv.fr/files/files/pdf/leg-tableau-recap-du-droit-conventionnel-09-07-26-2.pdf) — ministère de l'Europe et des Affaires étrangères.
+- [Accords franco-sénégalais et carte de dix ans](https://demarchesetrangers.fr/nationalite/accord-franco-senegalais) — Démarches Étrangers.
+- [Carte Talent](https://www.service-public.fr/particuliers/vosdroits/F16922) et [naturalisation](https://www.service-public.fr/particuliers/vosdroits/F2213) — Service-Public.

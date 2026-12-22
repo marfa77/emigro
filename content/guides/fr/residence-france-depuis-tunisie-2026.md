@@ -1,10 +1,13 @@
 ---
 slug: residence-france-depuis-tunisie-2026
-title: "Résidence en France depuis la Tunisie 2026"
+title: "S'installer en France depuis la Tunisie : visas, métiers, carte de dix ans"
 seo_title: "Résidence en France depuis la Tunisie 2026"
-seo_description: "Visa et VLS-TS pour vivre en France depuis la Tunisie: Passeport Talent, salarié, étudiant. Naturalisation ~5 ans + B2 (service-public)."
-excerpt: "Guide pillar : visa ≠ résidence pour passeport TN."
-quick_answer: "Visa généralement requis. Résidence via VLS-TS (Talent, salarié, études…). Naturalisation ~5 ans + B2 + civique. Emigro : /fr."
+seo_description: "Vivre en France quand on est tunisien en 2026 : métiers ouverts par l'accord de 2008, carte Talent, études, titre de dix ans après trois ans et nationalité."
+excerpt: "Une liste de métiers où l'employeur n'a pas à justifier son choix, dix ans de séjour après trois ans : ce que les accords donnent aux Tunisiens."
+quick_answer: |-
+  Pour vivre en France, un Tunisien doit demander un visa de long séjour avant le départ. Deux accords l'avantagent. Celui de 2008 ouvre une liste de métiers pour lesquels la situation de l'emploi n'est pas opposée. Celui de 1988 permet de demander un titre de dix ans après trois ans de séjour régulier.
+
+  Les autres voies sont la carte Talent à partir de 39 582 euros bruts par an, les études avec 877,50 euros par mois et la famille. Les actes d'état civil, casiers et diplômes tunisiens sont dispensés d'apostille pour la France. La naturalisation suppose en général cinq ans de résidence.
 corridor_slugs: [fr-speaking-tunisie-to-france, fr-speaking-africa-to-europe]
 topic_keys: [france, tunisie, visa, residence]
 tags: [France, Tunisie, résidence, Passeport Talent, 2026, tn]
@@ -12,227 +15,101 @@ primary_intent: informational
 cta_primary: /fr/tunisie
 cta_secondary: /fr/france
 official_sources:
+  - url: https://www.gisti.org/IMG/pdf/norimim0900076c.pdf
+    label: Circulaire d'application des accords franco-tunisiens, avec la liste des métiers
+  - url: https://www.diplomatie.gouv.fr/files/files/pdf/leg-tableau-recap-du-droit-conventionnel-09-07-26-2.pdf
+    label: Ministère de l'Europe et des Affaires étrangères — tableau des dispenses d'apostille
   - url: https://france-visas.gouv.fr/
     label: France-Visas
   - url: https://www.service-public.fr/particuliers/vosdroits/F16922
-    label: service-public — Passeport talent
-  - url: https://tn.ambafrance.org/
-    label: Ambassade de France en Tunisie
-estimated_minutes: 14
+    label: Service-Public — carte Talent
+estimated_minutes: 10
 date_published: 2026-08-10
-date_modified: 2026-09-19
+date_modified: 2026-12-22
 ---
 
-## Nota Emigro (fact-check août 2026)
+Il y a le cuisinier de Sousse à qui un restaurant lyonnais a dit « viens quand tu veux », l'informaticienne de l'Ariana que les recruteurs français appellent chaque semaine, et l'étudiant de Sfax qui a déjà choisi sa ville. Tous les trois veulent la même chose et aucun n'a le même dossier. Voici **comment s'installer en France depuis la Tunisie en 2026**, avec deux accords franco-tunisiens que les employeurs ignorent presque toujours.
 
-| Claim | Status | Source / correction |
-|---|---|---|
-| Naturalisation générale ~5 ans | **OK** | [Code civil art. 21-17](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006419648) · [service-public F2213](https://www.service-public.fr/particuliers/vosdroits/F2213) — **pas** un « 2 ans Maghreb » type art. 22 ES |
-| Niveau français naturalisation | **Fixed** | Depuis **01.01.2026** : **B2** + **examen civique** ([F11926](https://www.service-public.fr/particuliers/vosdroits/F11926)) — **pas B1**. B1 = plutôt **carte de résident** ([F2208](https://www.service-public.fr/particuliers/vosdroits/F2208)) |
-| Visa court séjour MA/DZ/TN/SN | **OK** | Annex I Reg. (UE) 2018/1806 — confirmez [France-Visas](https://france-visas.gouv.fr/) |
-| VLS-TS avant départ (pas touriste→résidence) | **OK** | Séjour C ≠ s'installer ; >3 mois → visa long séjour consulat ([F16146](https://www.service-public.fr/particuliers/vosdroits/F16146)) — exceptions rares, ne pas inventer |
-| Talent salarié qualifié ~€39.582 | **OK** | Rémunération annuelle brute ≥ **39 582 €** ([F16922](https://www.service-public.fr/particuliers/vosdroits/F16922) ; arrêté août 2025). Soft : nom officiel souvent **« talent – salarié qualifié »** |
-| SMIC 2026 | **Soft** | **1 823,03 €** brut/mois au 1er janv. 2026 ; **1 867,02 €** au **1er juin 2026** ([F2300](https://www.service-public.fr/particuliers/vosdroits/F2300)) — dater le chiffre |
-| Années étudiant « 50 % » | **FAIL** | **Pas** de règle « 50 % » (style ES). Correct : stage réduit à **2 ans** après **2 années d'études supérieures réussies** vers un diplôme français ([art. 21-18](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000024197095) · F2213) |
-| « Ascendance → 2 ans » | **FAIL** | Ascendant de Français ≠ 2 ans : en pratique **65 ans + 25 ans** de résidence régulière (déclaration, [F34708](https://www.service-public.fr/particuliers/vosdroits/F34708)). Les **2 ans** = études (21-18), pas l'ascendance |
-| Mariage « naturalisation 4 ans » | **Soft** | Souvent une **déclaration** de nationalité par mariage (délais propres, [F2726](https://www.service-public.fr/particuliers/vosdroits/F2726)) — pas un simple « stage réduit » de naturalisation |
-| Apostille (La Haye) | **Fixed** | **MA** : Apostille en vigueur **14/08/2016** ([HCCH](https://www.hcch.net/)). **TN/SN** : parties. **DZ** : entrée en vigueur **9/07/2026**. Drafts « légalisation seule / pas d'apostille » (MA, SN, DZ pré-juillet) = **périmés** — corps conservé, suivre cette Nota. Confirmez bilatéral FR ↔ pays |
-| Adresses consulats | **Soft** | Vérifiez Ambassade / France Diplomatie avant le RDV |
+> **Nota Emigro (vérification, 22 décembre 2026).** Les règles sur les métiers ouverts ont été lues dans la [circulaire d'application de l'accord de 2008](https://www.gisti.org/IMG/pdf/norimim0900076c.pdf) ; la liste a pu être modifiée depuis, demandez la version en vigueur. Le titre de dix ans de l'accord de 1988 est décrit d'après des analyses juridiques. La dispense d'apostille figure dans le [tableau du ministère des Affaires étrangères](https://www.diplomatie.gouv.fr/files/files/pdf/leg-tableau-recap-du-droit-conventionnel-09-07-26-2.pdf). Ce n'est pas un conseil juridique.
 
-*Ce n'est pas un conseil juridique.* Hubs : [Emigro FR](/fr) · [France](/fr/france) · [Passeport Talent](/fr/guides/passeport-talent-france-afrique-2026) · [Naturalisation](/fr/guides/naturalisation-france-afrique-2026) · [Assist](/fr/assist).
+## Le départ se prépare à Tunis, pas à Paris
 
----
+Un visa Schengen permet d'aller voir sa sœur à Nice. Il ne permet pas d'y rester. **Au-delà de trois mois, il faut un visa de long séjour, demandé en Tunisie avant de voyager**, à partir du site France-Visas.
 
-# Résidence en France depuis la Tunisie 2026
+Cela paraît évident, et pourtant beaucoup acceptent la proposition d'un patron qui promet de « faire les papiers sur place ». Le risque n'est pas pour lui. Celui qui reste après l'expiration de son visa perd souvent, d'un coup, l'emploi, la possibilité de rentrer pour un enterrement et une bonne part de ses chances futures.
 
-## Pour qui est ce guide
+## Travailler en France quand on est tunisien
 
-Si vous avez un passeport tunisien et que vous envisagez de vivre légalement en France, ce texte vous explique quels visas vous pouvez demander, combien d'argent vous devez justifier, où déposer votre dossier et quelles erreurs éviter.
+### L'accord de 2008 et ses métiers ouverts
 
----
+D'habitude, un employeur français qui veut recruter hors d'Europe doit montrer qu'il n'a trouvé personne sur place. C'est là que la plupart renoncent. **Pour les Tunisiens, le protocole du 28 avril 2008 supprime cet obstacle dans une liste de métiers : la situation de l'emploi ne peut pas être opposée.**
 
-## Réponse rapide
+La circulaire d'application en compte 74, de la cuisine et du bâtiment à l'informatique. Notre cuisinier de Sousse y figure. Son futur patron, lui, ne le sait sans doute pas, et c'est à vous de le lui apprendre. Envoyez-lui le texte avec votre CV : vous passez du candidat compliqué au candidat simple.
 
-| Question | Réponse |
-|---|---|
-| Ai-je besoin d'un visa pour entrer en France ? | **Oui**. Les Tunisiens ont besoin d'un visa pour la France |
-| Puis-je demander la résidence depuis la France ? | **Non** en règle générale. Visa long séjour obligatoire avant le voyage |
-| Combien de temps jusqu'à la nationalité ? | **5 ans** de résidence régulière |
-| Quel niveau de français ? | **B2** + examen civique pour la naturalisation (depuis 01.01.2026) |
-| Où déposer ? | Consulat français en Tunisie (Tunis, Sfax) |
+Le contrat doit tout de même être visé par l'administration, et le salaire respecter la convention collective. Le minimum légal est de **1 897,35 euros bruts par mois depuis le 1er décembre 2026**. Un contrat d'au moins douze mois donne un titre « salarié ».
 
----
+### La carte Talent pour les profils qualifiés
 
-## Votre passeport : ce qu'il ouvre et ce qu'il ferme
+Au-delà de **39 582 euros bruts par an**, l'informaticienne de l'Ariana a mieux à faire que de consulter la liste. La carte Talent peut durer jusqu'à quatre ans, sans cette fameuse justification de l'employeur, et la famille part avec elle. Voyez le [guide de la carte Talent](/fr/guides/passeport-talent-france-afrique-2026).
 
-### Visa obligatoire
+## Étudier en France depuis la Tunisie
 
-Les Tunisiens ont besoin d'un **visa** pour entrer en France, même pour un séjour touristique.
+Notre étudiant de Sfax devra montrer **877,50 euros par mois, le montant exigé depuis le 1er août 2026**, soit environ 10 530 euros pour l'année. À l'université, les droits pour les étudiants non européens atteignent 2 902 euros en licence et 3 950 en master, sauf exonération. Un cursus dans une ville moyenne, avec une chambre à 350 euros, peut valoir mieux qu'une place prestigieuse à Paris qu'on abandonne en février.
 
-**Cela signifie :**
-- Vous ne pouvez pas entrer en France comme touriste sans visa.
-- Vous ne pouvez pas changer de statut depuis l'intérieur de la France (sauf cas exceptionnels).
-- Vous devez obtenir votre visa long séjour **avant** de voyager.
+Il pourra travailler jusqu'à 60 % d'un temps plein sur l'année. Et après un master ou une licence professionnelle, l'accord lui permet de demander une autorisation de six mois, renouvelable une fois, pour chercher un emploi : c'est souvent là, bien plus que depuis Tunis, que se décroche le premier vrai contrat.
 
-### Légalisation des documents (apostille possible depuis 2018)
+## Dix ans de séjour après trois ans : l'accord de 1988
 
-La Tunisie est devenue partie à la **Convention de La Haya de 1961** en 2018. Cela signifie que vos documents tunisiens peuvent être **apostillés** au lieu d'être légalisés par le consulat.
+La première année, on compte en mois. Ensuite, on commence à vouloir un prêt, un bail, une vie qui ne dépende pas d'un rendez-vous en préfecture. **L'accord franco-tunisien du 17 mars 1988 permet de demander un titre de séjour de dix ans après trois ans de séjour régulier**, au lieu de cinq pour la plupart des étrangers.
 
-**Procédure :**
-1. Apostille par le **ministère tunisien des Affaires étrangères** (ou l'autorité compétente).
-2. Traduction assermentée en français.
+La décision appartient au préfet, qui regarde votre activité et vos ressources. Pour le conjoint d'un Français, l'accord est plus généreux encore : **un an de mariage et de vie commune peut suffire, contre trois ans en droit commun.** Dans les deux cas, citez l'accord dans votre lettre. L'agent qui vous reçoit traite cinquante nationalités et n'a pas la vôtre en tête.
 
-**Documents concernés :**
-- Acte de naissance.
-- Casier judiciaire.
-- Acte de mariage, de divorce.
-- Diplômes.
+La famille restée au pays peut vous rejoindre par le regroupement familial, en principe après dix-huit mois, si le logement et les revenus suivent.
 
----
+## Documents tunisiens : l'apostille est inutile
 
-## Visas disponibles pour les Tunisiens
+La Tunisie délivre des apostilles, et beaucoup en commandent pour la France par précaution. **C'est de l'argent perdu : les actes d'état civil, jugements, casiers judiciaires et diplômes tunisiens en sont dispensés par une convention de 1972.** Les actes notariés, eux, en ont besoin. Si votre acte est en arabe, il faudra une traduction assermentée.
 
-### 1. Passeport Talent
+Gardez votre budget pour la suite. Depuis le 1er mai 2026, la validation du visa long séjour coûte **300 euros**, la première carte **350** et le renouvellement **250**. La validation en ligne se fait dans les trois mois qui suivent l'arrivée.
 
-| Aspect | Détail |
-|---|---|
-| Pour qui ? | Travailleurs hautement qualifiés avec un contrat français |
-| Revenus minimum | **€39,582/an** brut |
-| Diplôme | Master ou équivalent (Bac+5) |
-| Contrat | CDI ou CDD > 12 mois |
-| Durée | 4 ans (carte pluriannuelle) |
-| Famille | Rejoignement immédiat possible |
+## Et la nationalité française ?
 
-### 2. Carte de séjour salarié / travailleur temporaire
+Il faut en général **cinq ans de résidence régulière, un français de niveau B2 et la réussite d'un examen civique**. Deux années d'études supérieures réussies en France réduisent l'attente à deux ans, ce qui avantage notre étudiant.
 
-| Aspect | Détail |
-|---|---|
-| Contrat | CDI ou CDD > 12 mois |
-| Salaire | Selon la convention collective (minimum SMIC : **€1,867/mois** brut en 2026) |
-| LMTest | L'employeur doit prouver qu'aucun Européen ne peut faire le poste |
-| Durée | 1 an, renouvelable |
-| Famille | Rejoignement possible après 18 mois |
+La dispense réservée aux pays où le français est langue officielle ne joue pas pour la Tunisie. Mais un Tunisien scolarisé en partie en français part avec une longueur d'avance pour le B2. Le chemin est décrit dans notre [guide de la naturalisation](/fr/guides/naturalisation-france-afrique-2026) ; pour l'examen civique, entraînez-vous avec l'[Emigro Academy](https://academy.emigro.online/france/).
 
-### 3. Étudiant
+La page [Tunisie](/fr/tunisie) réunit les autres ressources. Si vous ne savez pas quel accord invoquer, [décrivez votre situation](/fr/assist) : la mise en relation avec un spécialiste est gratuite.
 
-| Aspect | Détail |
-|---|---|
-| Inscription | Établissement reconnu en France |
-| Revenus | **€615/mois** minimum |
-| Travail | Jusqu'à **964 heures/an** |
-| Naturalisation | Compte à 50% |
+## Questions fréquentes
 
-> **Nota Emigro :** pas de « 50 % » — art. 21-18 (stage **2 ans** après études réussies), [F2213](https://www.service-public.fr/particuliers/vosdroits/F2213).
+### Quels métiers sont ouverts aux Tunisiens en France ?
 
-### 4. Visiteur (non-lucratif)
+Le protocole de 2008 prévoit une liste de 74 métiers selon la circulaire d'application, dont cuisinier et informaticien. La situation de l'emploi n'y est pas opposée. Vérifiez la liste en vigueur auprès de la préfecture.
 
-| Aspect | Détail |
-|---|---|
-| Revenus | **€1,500–2,000/mois** minimum |
-| Travail | **Interdit** |
-| Durée | 1 an, renouvelable |
+### Un Tunisien peut-il avoir une carte de dix ans après trois ans ?
 
-### 5. Vie privée et familiale (VPF)
+Il peut la demander, sur le fondement de l'accord du 17 mars 1988. Le préfet examine l'activité et les ressources.
 
-| Aspect | Détail |
-|---|---|
-| Pour qui ? | Conjoint de Français, parent d'enfant français |
-| Mariage | Depuis au moins 3 ans (pour le conjoint de Français) |
-| Durée | 1 an, puis 10 ans |
-| Travail | Autorisé |
-| Naturalisation | 4 ans de mariage + vie commune |
+### Les documents tunisiens doivent-ils être apostillés pour la France ?
 
----
+Non pour l'état civil, les jugements, les casiers judiciaires et les diplômes. Oui, en principe, pour les actes notariés.
 
-## Où déposer
+### Quel visa demander pour travailler en France depuis la Tunisie ?
 
-### Depuis la Tunisie
+Un visa de long séjour salarié, avec un contrat visé par l'administration, ou un visa Talent si le salaire atteint 39 582 euros bruts par an.
 
-**Consulat général de France à Tunis**
-- Adresse : Place de l'Indépendance, Tunis.
+### Combien faut-il pour un visa étudiant ?
 
-**Consulat de France à Sfax**
+877,50 euros par mois depuis le 1er août 2026, sans compter les droits d'inscription.
 
-Rendez-vous obligatoire sur France-Visas.
+### Combien d'années avant de demander la nationalité française ?
 
----
+Cinq ans de résidence en général, deux après deux années d'études supérieures réussies en France.
 
-## Coûts indicatifs 2026
+## Sources
 
-| Poste | Montant |
-|---|---|
-| Visa long séjour (VLS-TS) | **€99** |
-| Timbre fiscal carte de séjour | **€225** (salarié), **€200** (visiteur), **€269** (Passeport Talent) |
-| OFII (validation VLS-TS) | **€200** |
-| Assurance santé privée | **€50–150/mois** |
-| Traduction assermentée | **€40–80/page** |
-| Apostille (Tunisie) | Variable |
-
----
-
-## Erreurs fréquentes
-
-### 1. "Je peux entrer en France comme touriste et changer de statut"
-
-**Non.** Les Tunisiens ont besoin d'un visa pour entrer en France. Le changement de statut depuis l'intérieur est très limité.
-
-### 2. "Je dois légaliser mes documents au consulat"
-
-**Non.** Depuis 2018, la Tunisie accepte l'**apostille**. Vous n'avez plus besoin de la légalisation consulaire pour les documents apostillés.
-
-### 3. "Je peux travailler avec un visa visiteur"
-
-**Non.** Le visa visiteur interdit toute activité lucrative en France.
-
-### 4. "Je peux demander la nationalité après 2 ans"
-
-**Non.** En France, le délai standard est de **5 ans**.
-
----
-
-## Sources officielles
-
-- **France Visas** : [france-visas.gouv.fr](https://france-visas.gouv.fr)
-- **Service-public.fr** : [service-public.fr](https://www.service-public.fr)
-
----
-
-*Dernière mise à jour : août 2026.*
-
-
----
-
-## Foire aux questions
-
-### Les Tunisiens ont-ils besoin d’un visa pour la France ?
-
-Oui. Passeport TN : visa. La Tunisie est partie à l’Apostille HCCH — confirmez le circuit actuel. Résidence = VLS-TS consulat, pas un séjour C.
-
-### Le séjour Schengen C suffit-il pour vivre en France ?
-
-Non. Un visa court séjour n’est pas un titre de séjour. Pour résider il faut un VLS-TS demandé au consulat **avant** le départ (salarié, Talent, étudiant, visiteur…). Touriste → résidence n’est pas le schéma.
-
-### La naturalisation française est-elle en 2 ans pour le Maghreb ?
-
-Non. Le délai général est **~5 ans** de résidence régulière ([F2213](https://www.service-public.fr/particuliers/vosdroits/F2213)). Les 2 ans art. 22 Espagne ne s’appliquent pas. Réduction possible après études en France (art. 21-18) — ce n’est pas un raccourci « Maghreb ».
-
-### Quel niveau de français pour la naturalisation en 2026 ?
-
-**B2** (oral + écrit) **et** examen civique depuis le **01.01.2026** ([F11926](https://www.service-public.fr/particuliers/vosdroits/F11926)). Le B1 concerne plutôt la carte de résident. Timbre nationalité **€255** ([F32952](https://www.service-public.fr/particuliers/vosdroits/F32952)).
-
-### Quel seuil pour Passeport Talent « salarié qualifié » ?
-
-Rémunération annuelle brute ≥ **€39 582** ([F16922](https://www.service-public.fr/particuliers/vosdroits/F16922), arrêté août 2025). Mandataires sociaux : seuil plus élevé (~€58 374). Un salaire de €35k ne suffit pas pour cette catégorie.
-
-### Emigro donne-t-il un conseil juridique ?
-
-Non. Emigro est un navigateur. Vérifiez France-Visas, service-public et le consulat. Trouver un spécialiste, gratuitement : [/fr/assist](/fr/assist).
-
-## Et maintenant ?
-
-1. Lisez le [hub France](/fr/france) et votre hub d'origine.
-2. Passeport Talent : [guide Talent](/fr/guides/passeport-talent-france-afrique-2026).
-3. Naturalisation : [guide naturalisation](/fr/guides/naturalisation-france-afrique-2026).
-4. Besoin d'un spécialiste : [Emigro Assist](/fr/assist), mise en relation gratuite.
-
-*Dernière mise à jour : août 2026. Vérifiez toujours les sources officielles.*
+- [Circulaire sur les accords franco-tunisiens et liste des métiers](https://www.gisti.org/IMG/pdf/norimim0900076c.pdf) — ministère de l'Immigration, publiée par le Gisti.
+- [Accord du 17 mars 1988 : titre de dix ans](https://kohenavocats.com/accord-franco-tunisien-titre-de-sejour-salarie-vie-privee-familiale-recours-ceseda/) — analyse d'avocat.
+- [Tableau des dispenses de légalisation et d'apostille](https://www.diplomatie.gouv.fr/files/files/pdf/leg-tableau-recap-du-droit-conventionnel-09-07-26-2.pdf) — ministère de l'Europe et des Affaires étrangères.
+- [Carte Talent](https://www.service-public.fr/particuliers/vosdroits/F16922) — Service-Public.
+- [Tarifs des titres de séjour](https://www.alpes-maritimes.gouv.fr/Demarches/Immigration-et-integration/Tarifs-des-titres-de-sejour) — services de l'État.

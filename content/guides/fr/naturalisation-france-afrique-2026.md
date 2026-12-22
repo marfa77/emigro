@@ -76,9 +76,10 @@ Vous devez avoir vécu en France de manière **régulière et continue** pendant
 
 **Ce qui compte :**
 - Carte de séjour valide (salarié, étudiant, visiteur, etc.).
-- Les années d'études comptent à **50%** (2 ans d'études = 1 an effectif).
 
-> **Nota Emigro :** il n'existe **pas** de règle « 50 % ». Correct : réduction du stage à **2 ans** après **2 années d'études supérieures réussies** vers un diplôme français ([art. 21-18](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000024197095) · [F2213](https://www.service-public.fr/particuliers/vosdroits/F2213)).
+Les années d'études comptent normalement. Mieux, le délai tombe à **2 ans** après **2 années d'études supérieures réussies** vers un diplôme français ([art. 21-18](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000024197095) · [F2213](https://www.service-public.fr/particuliers/vosdroits/F2213)).
+
+**Pays où le français est langue officielle.** L'[article 21-20 du Code civil](https://www.rhone.gouv.fr/contenu/telechargement/15632/89727/file/ANNEXE1-21-20.pdf) dispense de la condition de durée les ressortissants de ces États, dont le Sénégal, s'ils ont le français pour langue maternelle ou au moins cinq ans de scolarité en français. Le Maroc, l'Algérie et la Tunisie ne sont pas dans la liste. Le niveau B2, l'examen civique et l'insertion restent exigés.
 
 **Ce qui ne compte pas :**
 - Le séjour comme touriste (visa court séjour).

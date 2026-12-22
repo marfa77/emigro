@@ -46,7 +46,7 @@ Tout part d'une question simple : qui, ou quoi, vous attend là-bas ?
 
 ### Un employeur
 
-Avec un contrat français, deux chemins existent, et ils ne se ressemblent pas. La **carte Talent** s'adresse aux salariés qualifiés, en général diplômés d'un master, dont le salaire atteint **39 582 euros bruts par an**. Elle peut durer jusqu'à quatre ans et la famille suit sans attendre. Nous lui consacrons [un guide entier](/fr/guides/passeport-talent-france-afrique-2026).
+Avec un contrat français, deux chemins existent, et ils ne se ressemblent pas. La **carte Talent**, fermée aux Algériens, s'adresse aux salariés qualifiés, en général diplômés d'un master, dont le salaire atteint **39 582 euros bruts par an**. Elle peut durer jusqu'à quatre ans et la famille suit sans attendre. Nous lui consacrons [un guide entier](/fr/guides/passeport-talent-france-afrique-2026).
 
 En dessous de ce seuil, l'employeur doit demander une autorisation de travail et montrer, sauf métier en tension, qu'il n'a pas trouvé sur place. Le salaire ne peut pas être inférieur au SMIC, **1 897,35 euros bruts par mois depuis le 1er décembre 2026**. C'est plus long, et tout dépend de la patience du patron.
 
@@ -74,7 +74,7 @@ Les chiffres qui circulent dans les groupes Facebook datent souvent d'avant le p
 
 Ajoutez les frais de visa, 99 euros, les traductions, l'assurance et surtout la caution du premier logement. Pour un étudiant qui débarque à Lyon, ce n'est pas le visa qui pèse, c'est septembre.
 
-Un détail peut éviter un aller-retour inutile : l'Algérie applique l'apostille depuis le 9 juillet 2026, comme le Maroc, la Tunisie et le Sénégal avant elle. Selon les accords passés avec la France, certains actes en sont même dispensés. Demandez au consulat avant de payer.
+Un détail peut éviter une dépense inutile : **les actes d'état civil, casiers judiciaires et diplômes du Maroc, d'Algérie, de Tunisie et du Sénégal sont dispensés d'apostille et de légalisation en France**, selon le [tableau du ministère des Affaires étrangères](https://www.diplomatie.gouv.fr/files/files/pdf/leg-tableau-recap-du-droit-conventionnel-09-07-26-2.pdf). Pour les autres pays, consultez la même liste avant de payer un tampon.
 
 ## Nationalité française : cinq ans, ou aucun délai
 

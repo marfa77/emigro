@@ -49,6 +49,8 @@ date_modified: 2026-09-19
 
 Si vous avez un diplôme de master (ou 5 ans d'études supérieures) et une offre d'emploi ou un projet en France, le Passeport Talent est probablement votre meilleure voie. Ce texte explique les seuils 2026, le processus et les pièges à éviter.
 
+> **Vous êtes algérien ?** La carte Talent n'est pas ouverte aux ressortissants algériens : leur séjour relève de l'accord de 1968, qui prévoit un certificat de résidence « salarié », « scientifique » ou de commerçant. Voir le [guide pour l'Algérie](/fr/guides/residence-france-depuis-algerie-2026).
+
 ---
 
 ## Réponse rapide

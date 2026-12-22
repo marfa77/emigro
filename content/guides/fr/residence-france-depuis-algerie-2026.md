@@ -1,10 +1,13 @@
 ---
 slug: residence-france-depuis-algerie-2026
-title: "Résidence en France depuis l'Algérie 2026"
+title: "S'installer en France depuis l'Algérie : certificat de résidence 2026"
 seo_title: "Résidence en France depuis l'Algérie 2026"
-seo_description: "Algérie → France 2026: VLS-TS, Passeport Talent, apostille. Naturalisation ~5 ans + B2 — pas un raccourci de 2 ans. Sources service-public."
-excerpt: "Guide pillar : visa ≠ résidence pour passeport DZ. VLS-TS, Talent et naturalisation."
-quick_answer: "Les Algériens ont généralement besoin d'un visa. Résider exige un titre (VLS-TS / procédures adaptées). Naturalisation : ~5 ans + B2 + examen civique. Emigro : /fr."
+seo_description: "Vivre en France quand on est algérien en 2026 : certificat de résidence, accord de 1968, dix ans après trois ans, études, famille et pourquoi pas de carte Talent."
+excerpt: "Les Algériens ne reçoivent ni carte de séjour ni carte Talent, mais un certificat de résidence. Ce que l'accord de 1968 donne, et ce qu'il refuse."
+quick_answer: |-
+  Les Algériens qui s'installent en France relèvent de l'accord du 27 décembre 1968. Ils reçoivent un certificat de résidence d'un an ou de dix ans, et non une carte de séjour. La carte Talent ne leur est pas ouverte. Pour plus de trois mois, un visa de long séjour est nécessaire avant le départ.
+
+  L'accord permet de demander le certificat de dix ans après trois ans de résidence ininterrompue et de faire venir sa famille après un an de présence. Une renégociation a été annoncée en juin 2026, mais nous n'avons trouvé aucun nouveau texte signé au 22 décembre 2026.
 corridor_slugs: [fr-speaking-algerie-to-france, fr-speaking-africa-to-europe]
 topic_keys: [france, algerie, visa, residence]
 tags: [France, Algérie, résidence, Passeport Talent, VLS-TS, 2026, dz]
@@ -12,239 +15,110 @@ primary_intent: informational
 cta_primary: /fr/algerie
 cta_secondary: /fr/france
 official_sources:
+  - url: https://www.info-droits-etrangers.org/wp-content/uploads/2017/12/accord-franco-algerien-27-dce-1.pdf
+    label: Accord franco-algérien du 27 décembre 1968, version consolidée
+  - url: https://www.diplomatie.gouv.fr/files/files/pdf/leg-tableau-recap-du-droit-conventionnel-09-07-26-2.pdf
+    label: Ministère de l'Europe et des Affaires étrangères — tableau des dispenses d'apostille
   - url: https://france-visas.gouv.fr/
     label: France-Visas
-  - url: https://www.service-public.fr/particuliers/vosdroits/F16922
-    label: service-public — Passeport talent
-  - url: https://dz.ambafrance.org/
-    label: Ambassade de France en Algérie
-estimated_minutes: 14
+  - url: https://www.service-public.fr/particuliers/vosdroits/F2213
+    label: Service-Public — naturalisation
+estimated_minutes: 11
 date_published: 2026-08-10
-date_modified: 2026-09-19
+date_modified: 2026-12-22
 ---
 
-## Nota Emigro (fact-check août 2026)
+Cherchez « titre de séjour France » sur internet, et presque tout ce que vous lirez sera faux pour vous. Pas mal écrit : simplement destiné aux autres. Les Algériens ont leur propre règle du jeu depuis plus d'un demi-siècle, avec ses faveurs et ses portes fermées. Ce guide raconte **comment s'installer en France depuis l'Algérie en 2026**, en partant du seul texte qui compte pour vous, l'accord de 1968.
 
-| Claim | Status | Source / correction |
-|---|---|---|
-| Naturalisation générale ~5 ans | **OK** | [Code civil art. 21-17](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006419648) · [service-public F2213](https://www.service-public.fr/particuliers/vosdroits/F2213) — **pas** un « 2 ans Maghreb » type art. 22 ES |
-| Niveau français naturalisation | **Fixed** | Depuis **01.01.2026** : **B2** + **examen civique** ([F11926](https://www.service-public.fr/particuliers/vosdroits/F11926)) — **pas B1**. B1 = plutôt **carte de résident** ([F2208](https://www.service-public.fr/particuliers/vosdroits/F2208)) |
-| Visa court séjour MA/DZ/TN/SN | **OK** | Annex I Reg. (UE) 2018/1806 — confirmez [France-Visas](https://france-visas.gouv.fr/) |
-| VLS-TS avant départ (pas touriste→résidence) | **OK** | Séjour C ≠ s'installer ; >3 mois → visa long séjour consulat ([F16146](https://www.service-public.fr/particuliers/vosdroits/F16146)) — exceptions rares, ne pas inventer |
-| Talent salarié qualifié ~€39.582 | **OK** | Rémunération annuelle brute ≥ **39 582 €** ([F16922](https://www.service-public.fr/particuliers/vosdroits/F16922) ; arrêté août 2025). Soft : nom officiel souvent **« talent – salarié qualifié »** |
-| SMIC 2026 | **Soft** | **1 823,03 €** brut/mois au 1er janv. 2026 ; **1 867,02 €** au **1er juin 2026** ([F2300](https://www.service-public.fr/particuliers/vosdroits/F2300)) — dater le chiffre |
-| Années étudiant « 50 % » | **FAIL** | **Pas** de règle « 50 % » (style ES). Correct : stage réduit à **2 ans** après **2 années d'études supérieures réussies** vers un diplôme français ([art. 21-18](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000024197095) · F2213) |
-| « Ascendance → 2 ans » | **FAIL** | Ascendant de Français ≠ 2 ans : en pratique **65 ans + 25 ans** de résidence régulière (déclaration, [F34708](https://www.service-public.fr/particuliers/vosdroits/F34708)). Les **2 ans** = études (21-18), pas l'ascendance |
-| Mariage « naturalisation 4 ans » | **Soft** | Souvent une **déclaration** de nationalité par mariage (délais propres, [F2726](https://www.service-public.fr/particuliers/vosdroits/F2726)) — pas un simple « stage réduit » de naturalisation |
-| Apostille (La Haye) | **Fixed** | **MA** : Apostille en vigueur **14/08/2016** ([HCCH](https://www.hcch.net/)). **TN/SN** : parties. **DZ** : entrée en vigueur **9/07/2026**. Drafts « légalisation seule / pas d'apostille » (MA, SN, DZ pré-juillet) = **périmés** — corps conservé, suivre cette Nota. Confirmez bilatéral FR ↔ pays |
-| Adresses consulats | **Soft** | Vérifiez Ambassade / France Diplomatie avant le RDV |
+> **Nota Emigro (vérification, 22 décembre 2026).** Les règles sur les certificats d'un an et de dix ans, la famille et le visa ont été lues dans la [version consolidée de l'accord](https://www.info-droits-etrangers.org/wp-content/uploads/2017/12/accord-franco-algerien-27-dce-1.pdf). L'exclusion de la carte Talent et l'état de la renégociation viennent d'avocats et de la presse spécialisée. Le sujet est politique et peut changer vite : vérifiez avant tout dépôt. Ce n'est pas un conseil juridique.
 
-*Ce n'est pas un conseil juridique.* Hubs : [Emigro FR](/fr) · [France](/fr/france) · [Passeport Talent](/fr/guides/passeport-talent-france-afrique-2026) · [Naturalisation](/fr/guides/naturalisation-france-afrique-2026) · [Assist](/fr/assist).
+## Accord franco-algérien de 1968 : est-il toujours en vigueur ?
 
----
+Oui. On annonce sa fin à chaque campagne électorale, et 2026 n'a pas fait exception. En juin, Paris et Alger ont accepté de rouvrir la discussion. **À notre connaissance, aucun avenant n'était signé au 22 décembre 2026 : l'accord de 1968 continue de s'appliquer.**
 
-# Résidence en France depuis l'Algérie 2026
+Concrètement, cela signifie que les lois françaises sur l'immigration, celles que commentent les télévisions, ne vous concernent souvent pas, ou pas de la même façon. C'est tantôt une chance, tantôt une frustration.
 
-## Pour qui est ce guide
+## Certificat de résidence algérien : comment ça marche
 
-Si vous avez un passeport algérien et que vous envisagez de vivre légalement en France, ce texte vous explique quels visas vous pouvez demander, les avantages spécifiques de l'accord France-Algérie 1968, et les erreurs à éviter.
+Votre titre ne s'appelle pas carte de séjour, mais **certificat de résidence**. Il dure un an ou dix ans, rien entre les deux : les cartes de quatre ans que reçoivent d'autres étrangers n'existent pas pour vous.
 
----
+L'entrée, elle, ne change pas. **Pour rester plus de trois mois, l'accord exige un visa de long séjour**, demandé en Algérie. Un visa touristique ne suffit pas. Une fois arrivé, vous demandez votre certificat à la préfecture.
 
-## Réponse rapide
+### Travailler : un contrat visé, mais pas de passe-droit
 
-| Question | Réponse |
-|---|---|
-| Ai-je besoin d'un visa pour entrer en France ? | **Oui**. Les Algériens ont besoin d'un visa pour la France |
-| Puis-je demander la résidence depuis la France ? | **Non** en règle générale. Visa long séjour obligatoire avant le voyage |
-| Y a-t-il des avantages spécifiques ? | **Oui**. L'accord France-Algérie 1968 facilite l'accès au travail |
-| Combien de temps jusqu'à la nationalité ? | **5 ans** de résidence régulière |
-| Quel niveau de français ? | **B2** + examen civique pour la naturalisation (depuis 01.01.2026) |
-| Où déposer ? | Consulat français en Algérie (Alger, Oran, Annaba) |
+Une légende tenace veut que l'accord dispense les Algériens d'autorisation de travail. Le texte dit autre chose. **Le certificat « salarié » est délivré sur présentation d'un contrat de travail visé par les services de l'emploi.** L'employeur a donc bien une démarche à faire, et l'administration peut la refuser.
 
----
+L'avantage vient après : ce certificat vaut pour toutes les professions et toutes les régions. Un salarié d'autres nationalités est souvent lié à un métier ; vous pouvez changer de voie plus librement. Commerçants et artisans ont leur propre certificat, sur preuve de leur immatriculation.
 
-## Votre passeport : l'avantage de l'accord France-Algérie 1968
+### Pourquoi les Algériens n'ont pas la carte Talent
 
-### L'accord de 1968
+C'est la mauvaise surprise des ingénieurs et des médecins. **La carte Talent, créée par une loi française après l'accord, n'est pas ouverte aux ressortissants algériens**, même avec un salaire de 60 000 euros. Le cadre très qualifié passe par le certificat « salarié », le chercheur par la mention « scientifique », l'entrepreneur par le certificat de commerçant. Méfiez-vous donc de tout cabinet qui vous vend un « passeport talent ».
 
-L'**accord de coopération technique, économique et culturelle entre la France et l'Algérie du 27 décembre 1968** (et ses avenants) accorde aux ressortissants algériens un **statut privilégié** pour l'accès au marché du travail français.
+### Étudier en France
 
-**Ce que cela signifie concrètement :**
+L'étudiant algérien reçoit un certificat d'un an, renouvelé chaque année au vu des résultats. Il peut travailler, mais dans une limite plus basse que ses camarades : **50 % de la durée annuelle de travail, contre 60 % pour les autres étudiants, et avec une autorisation provisoire que l'employeur doit obtenir avant le premier jour.** Beaucoup de jobs d'été se perdent là.
 
-| Avantage | Détail |
-|---|---|
-| **Pas d'autorisation de travail** pour les contrats de plus de 12 mois dans certains secteurs | L'employeur français n'a pas besoin de prouver qu'aucun Européen ne peut faire le poste (LMTest) |
-| **Carte de séjour "travailleur"** délivrée directement | Après obtention du visa, la carte de séjour est délivrée plus facilement |
-| **Accès à la fonction publique** | Certains postes de la fonction publique sont ouverts aux Algériens |
-| **Régime de sécurité sociale** | Cotisation à la sécurité sociale française comme tout salarié |
+Côté budget, il faut justifier de **877,50 euros par mois depuis août 2026**. Les droits universitaires peuvent atteindre 2 902 euros en licence et 3 950 en master, sauf exonération.
 
-**Note :** Ces avantages s'appliquent principalement aux contrats de travail de plus de 12 mois. Pour les contrats courts ou les emplois saisonniers, des règles spécifiques s'appliquent.
+## Le certificat de dix ans après trois ans
 
-### Légalisation des documents (pas d'apostille)
+Voici l'une des vraies faveurs du texte. **L'article 7 bis permet de demander un certificat de dix ans après trois années de résidence ininterrompue**, là où la règle générale en demande cinq. Il est délivré gratuitement, renouvelé automatiquement et permet d'exercer la profession de son choix.
 
-L'Algérie **n'est pas partie** à la Convention de La Haya de 1961. Vos documents algériens doivent être **légalisés** selon la procédure classique :
+La préfecture regarde vos moyens d'existence : c'est un droit de demander, pas un cadeau d'anniversaire. Dans d'autres cas, en revanche, il est dû. C'est ce que prévoit l'accord, notamment pour **l'Algérien marié depuis au moins un an avec une Française ou un Français**, sous conditions de séjour régulier et de vie commune.
 
-> **Nota Emigro :** Apostille en vigueur pour l'Algérie depuis le **9 juillet 2026** ([HCCH](https://www.hcch.net/)). Après cette date, privilégiez l'apostille (vérifiez bilatéral + consulat).
+Une chose à ne pas oublier quand on garde une maison à Oran ou à Béjaïa : un départ de plus de trois ans d'affilée fait perdre le certificat.
 
-1. Légalisation par le **ministère algérien des Affaires étrangères**.
-2. Légalisation par le **consulat français en Algérie**.
-3. Traduction assermentée en français.
+## Faire venir sa famille
 
----
+**L'accord ouvre le regroupement familial après un an de présence en France**, au lieu de dix-huit mois en droit commun. Vos ressources doivent atteindre le SMIC, soit environ 1 502 euros nets par mois fin 2026, sans compter les prestations familiales, et le logement doit être jugé normal pour votre famille.
 
-## Visas disponibles pour les Algériens
+Vos proches reçoivent alors un certificat de même durée que le vôtre. Autrement dit, avoir obtenu ses dix ans avant de faire la demande change la vie de tout le monde.
 
-### 1. Salarié (avantage accord 1968)
+## Apostille : l'Algérie l'a adoptée, la France ne vous la demande pas
 
-| Aspect | Détail |
-|---|---|
-| Contrat | CDI ou CDD > 12 mois |
-| LMTest | **Non requis** pour la plupart des secteurs (grâce à l'accord 1968) |
-| Salaire | Selon la convention collective (minimum SMIC : **€1,867/mois** brut en 2026) |
-| Durée | 1 an, renouvelable |
-| Famille | Rejoignement possible après 18 mois |
+L'été 2026 a semé la confusion. L'Algérie a rejoint la convention de l'apostille le 9 juillet, et des guichets se sont mis à en exiger une. **Pour la France, les actes d'état civil, jugements, casiers et diplômes algériens restent dispensés de légalisation et d'apostille**, grâce à un protocole judiciaire de 1962. Le tableau du ministère des Affaires étrangères, daté du même 9 juillet, le confirme. Imprimez-le, il convainc mieux qu'un long discours.
 
-**Processus :**
-1. L'employeur français vous envoie une promesse d'embauche ou un contrat.
-2. Vous déposez votre demande de visa au consulat français en Algérie.
-3. Le consulat vérifie que l'accord 1968 s'applique à votre situation.
-4. Si favorable, vous recevez un visa long séjour "salarié".
-5. En France, vous obtenez une carte de séjour "travailleur".
+Pour certains certificats d'un an, la taxe est montée à **350 euros depuis le 1er mai 2026**. Celui de dix ans reste gratuit.
 
-### 2. Passeport Talent
+## Devenir français quand on est algérien
 
-| Aspect | Détail |
-|---|---|
-| Revenus minimum | **€39,582/an** brut |
-| Diplôme | Master ou équivalent (Bac+5) |
-| Contrat | CDI ou CDD > 12 mois |
-| Durée | 4 ans (carte pluriannuelle) |
-| Famille | Rejoignement immédiat possible |
+L'accord s'arrête à la porte de la nationalité. Pour la naturalisation, vous suivez la règle commune : **cinq ans de résidence, le niveau B2, un examen civique**, deux ans seulement après deux années d'études supérieures réussies en France. L'examen civique ne vous est pas demandé pour le certificat de résidence, mais il l'est ici.
 
-### 3. Étudiant
+Avant de vous lancer, vérifiez l'histoire de votre famille. Si un parent ou un grand-parent était de nationalité française, il est possible que vous le soyez déjà : cela s'établit par un certificat de nationalité, pas par une naturalisation. Le reste est dans notre [guide de la naturalisation](/fr/guides/naturalisation-france-afrique-2026), et l'[Emigro Academy](https://academy.emigro.online/france/) prépare à l'examen.
 
-| Aspect | Détail |
-|---|---|
-| Inscription | Établissement reconnu en France |
-| Revenus | **€615/mois** minimum |
-| Travail | Jusqu'à **964 heures/an** |
-| Naturalisation | Compte à 50% |
+Pour une vue d'ensemble, voyez la page [Algérie](/fr/algerie). Et si une préfecture vous oppose une règle qui ne figure pas dans l'accord, ne restez pas seul : [un spécialiste peut regarder votre dossier](/fr/assist).
 
-> **Nota Emigro :** pas de « 50 % » — art. 21-18 (stage **2 ans** après études réussies), [F2213](https://www.service-public.fr/particuliers/vosdroits/F2213).
+## Questions fréquentes
 
-### 4. Vie privée et familiale (VPF)
+### L'accord franco-algérien de 1968 existe-t-il encore en 2026 ?
 
-| Aspect | Détail |
-|---|---|
-| Pour qui ? | Conjoint de Français, parent d'enfant français |
-| Mariage | Depuis au moins 3 ans (pour le conjoint de Français) |
-| Durée | 1 an, puis 10 ans |
-| Travail | Autorisé |
-| Naturalisation | 4 ans de mariage + vie commune |
+Oui. Une renégociation a été annoncée en juin 2026, mais nous n'avons trouvé aucun nouvel avenant signé au 22 décembre 2026.
 
-### 5. Visiteur (non-lucratif)
+### Un Algérien peut-il avoir la carte Talent ?
 
-| Aspect | Détail |
-|---|---|
-| Revenus | **€1,500–2,000/mois** minimum |
-| Travail | **Interdit** |
-| Durée | 1 an, renouvelable |
+Non. Selon son activité, il demande un certificat de résidence « salarié », « scientifique » ou de commerçant.
 
----
+### Quand peut-on demander le certificat de résidence de dix ans ?
 
-## Où déposer
+Après trois ans de résidence ininterrompue, ou plus tôt dans certains cas, par exemple après un an de mariage avec un conjoint français.
 
-### Depuis l'Algérie
+### Un étudiant algérien peut-il travailler en France ?
 
-**Consulat général de France à Alger**
-- Adresse : 25, chemin Abdoun, Hydra, Alger.
+Oui, jusqu'à 50 % de la durée annuelle de travail, avec une autorisation provisoire de travail obtenue par l'employeur.
 
-**Autres consulats français en Algérie :**
-- **Oran**
-- **Annaba**
+### Les documents algériens ont-ils besoin d'une apostille pour la France ?
 
-Rendez-vous obligatoire sur France-Visas.
+Non pour l'état civil, les jugements, les casiers judiciaires et les diplômes. La dispense de 1962 s'applique toujours.
 
----
+### Combien de temps faut-il attendre pour faire venir sa famille ?
 
-## Coûts indicatifs 2026
+Un an de présence en France, avec un certificat d'au moins un an, des ressources au niveau du SMIC et un logement adapté.
 
-| Poste | Montant |
-|---|---|
-| Visa long séjour (VLS-TS) | **€99** |
-| Timbre fiscal carte de séjour | **€225** (salarié), **€200** (visiteur), **€269** (Passeport Talent) |
-| OFII (validation VLS-TS) | **€200** |
-| Assurance santé privée | **€50–150/mois** |
-| Traduction assermentée | **€40–80/page** |
-| Légalisation (Algérie + consulat) | Variable |
+## Sources
 
----
-
-## Erreurs fréquentes
-
-### 1. "Je n'ai pas besoin de visa grâce à l'accord 1968"
-
-**Faux.** L'accord 1968 facilite l'accès au **travail**, mais vous avez toujours besoin d'un **visa** pour entrer en France.
-
-### 2. "Je peux entrer en France comme touriste et changer de statut"
-
-**Non.** Les Algériens ont besoin d'un visa pour entrer en France. Le changement de statut depuis l'intérieur est très limité.
-
-### 3. "L'accord 1968 s'applique à tous les emplois"
-
-**Non.** L'accord s'applique principalement aux contrats de **plus de 12 mois**. Pour les contrats courts, les emplois saisonniers ou certaines professions réglementées, des règles différentes s'appliquent.
-
-### 4. "Je peux demander la nationalité après 2 ans"
-
-**Non.** Le délai standard est de **5 ans** (sauf cas particuliers : mariage, ascendance, service exceptionnel).
-
----
-
-## Sources officielles
-
-- **France Visas** : [france-visas.gouv.fr](https://france-visas.gouv.fr)
-- **Accord France-Algérie 1968** : texte disponible sur Légifrance
-- **Service-public.fr** : [service-public.fr](https://www.service-public.fr)
-
----
-
-*Dernière mise à jour : août 2026.*
-
-
----
-
-## Foire aux questions
-
-### Les Algériens ont-ils besoin d’un visa pour la France ?
-
-Oui. Passeport DZ : visa obligatoire. Apostille : entrée en vigueur **9/07/2026** (HCCH) — les drafts « légalisation seule » sont périmés. VLS-TS au consulat en Algérie avant le départ.
-
-### Le séjour Schengen C suffit-il pour vivre en France ?
-
-Non. Un visa court séjour n’est pas un titre de séjour. Pour résider il faut un VLS-TS demandé au consulat **avant** le départ (salarié, Talent, étudiant, visiteur…). Touriste → résidence n’est pas le schéma.
-
-### La naturalisation française est-elle en 2 ans pour le Maghreb ?
-
-Non. Le délai général est **~5 ans** de résidence régulière ([F2213](https://www.service-public.fr/particuliers/vosdroits/F2213)). Les 2 ans art. 22 Espagne ne s’appliquent pas. Réduction possible après études en France (art. 21-18) — ce n’est pas un raccourci « Maghreb ».
-
-### Quel niveau de français pour la naturalisation en 2026 ?
-
-**B2** (oral + écrit) **et** examen civique depuis le **01.01.2026** ([F11926](https://www.service-public.fr/particuliers/vosdroits/F11926)). Le B1 concerne plutôt la carte de résident. Timbre nationalité **€255** ([F32952](https://www.service-public.fr/particuliers/vosdroits/F32952)).
-
-### Quel seuil pour Passeport Talent « salarié qualifié » ?
-
-Rémunération annuelle brute ≥ **€39 582** ([F16922](https://www.service-public.fr/particuliers/vosdroits/F16922), arrêté août 2025). Mandataires sociaux : seuil plus élevé (~€58 374). Un salaire de €35k ne suffit pas pour cette catégorie.
-
-### Emigro donne-t-il un conseil juridique ?
-
-Non. Emigro est un navigateur. Vérifiez France-Visas, service-public et le consulat. Trouver un spécialiste, gratuitement : [/fr/assist](/fr/assist).
-
-## Et maintenant ?
-
-1. Lisez le [hub France](/fr/france) et votre hub d'origine.
-2. Passeport Talent : [guide Talent](/fr/guides/passeport-talent-france-afrique-2026).
-3. Naturalisation : [guide naturalisation](/fr/guides/naturalisation-france-afrique-2026).
-4. Besoin d'un spécialiste : [Emigro Assist](/fr/assist), mise en relation gratuite.
-
-*Dernière mise à jour : août 2026. Vérifiez toujours les sources officielles.*
+- [Accord franco-algérien du 27 décembre 1968 consolidé](https://www.info-droits-etrangers.org/wp-content/uploads/2017/12/accord-franco-algerien-27-dce-1.pdf) — articles 4 à 9.
+- [Tableau des dispenses de légalisation et d'apostille](https://www.diplomatie.gouv.fr/files/files/pdf/leg-tableau-recap-du-droit-conventionnel-09-07-26-2.pdf) — ministère de l'Europe et des Affaires étrangères.
+- [Carte Talent et chercheurs algériens](https://kohenavocats.com/passeport-talent-chercheur-algerien-certificat-residence-scientifique-refus-recours/) — analyse d'avocat.
+- [Accord franco-algérien et travail des étudiants](https://immigration.interieur.gouv.fr/fr/Europe-et-International/Les-accords-bilateraux/Les-accords-bilateraux-en-matiere-de-circulation-de-sejour-et-d-emploi/L-accord-franco-algerien) — ministère de l'Intérieur.
+- [Renégociation de 2026](https://zoomalgerie.com/accord-franco-algerien-1968-renegociation-2026/) — ZoomAlgérie.
+- [Naturalisation](https://www.service-public.fr/particuliers/vosdroits/F2213) — Service-Public.
