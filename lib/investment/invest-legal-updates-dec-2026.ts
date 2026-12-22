@@ -30,7 +30,7 @@ export const INVEST_LEGAL_CTA: Record<
     en: "Check if you qualify under current rules",
   },
   greeceTax: {
-    ru: "Уточить бюджет с учётом налога",
+    ru: "Уточнить бюджет с учётом налога",
     en: "Clarify budget with the new tax",
   },
 };
@@ -59,8 +59,8 @@ export const INVEST_LEGAL_COMPARE_BLURB: Record<InvestLegalUpdateKey, Record<Inv
     en: "Portugal: OE2027 approved by parliament, not in force; from 1 May 2027 fund-route ARI would require 70% new/quasi-capital in PT companies (60% today).",
   },
   greece: {
-    ru: "Греция: Закон 5355/2026 в силе; с 01.07.2027 для нерезидентов ЕС/ЕЭЗ налог на жилую недвижимость 15% на окончательных договорах.",
-    en: "Greece: Law 5355/2026 in force; from 1 Jul 2027 non-EU/EEA tax residents pay 15% transfer tax on residential deeds.",
+    ru: "Греция: Закон 5355/2026 в силе; с 01.07.2027 для физлиц — налоговых резидентов стран вне ЕС/ЕЭЗ налог на жилую недвижимость 15% на окончательных договорах.",
+    en: "Greece: Law 5355/2026 in force; from 1 Jul 2027 non-EU/EEA individual tax residents pay 15% transfer tax on residential deeds.",
   },
 };
 
