@@ -7,6 +7,19 @@ export type UiLocale = SiteLocale | "en";
 /** Markdown guides on www: RU/ES/FR plus EN (international pillars). */
 export type GuideLocale = SiteLocale | "en";
 
+/** Value for root `<html lang>` and middleware request header. */
+export type HtmlUiLocale = GuideLocale;
+
+export const HTML_UI_LOCALE_HEADER = "x-emigro-ui-locale";
+
+export function htmlUiLocaleFromPathname(pathname: string | null | undefined): HtmlUiLocale {
+  const path = (pathname || "").split("?")[0];
+  if (path === "/en" || path.startsWith("/en/")) return "en";
+  if (path === "/es" || path.startsWith("/es/")) return "es";
+  if (path === "/fr" || path.startsWith("/fr/")) return "fr";
+  return "ru";
+}
+
 export function isSiteLocale(value: string): value is SiteLocale {
   return value === "ru" || value === "es" || value === "fr";
 }

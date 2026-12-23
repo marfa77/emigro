@@ -356,18 +356,6 @@ export const UNIPREP_OFFERS_BY_TOPIC: Record<string, UniPrepOffer> = {
       blurbRu: "Norskprøve A2",
     },
   },
-  finland: {
-    topicKey: "finland",
-    countryRu: "Финляндия",
-    examLabelRu: "Finnish A2",
-    headlineRu: "Finnish A2 — Anki-колода",
-    bodyRu: "Для интеграции / гражданства в Финляндии — языковая A2 колода на UniPrep2Go.",
-    deck: {
-      path: "/decks/finnish-a2-anki-deck",
-      titleRu: "Finnish A2 Anki",
-      blurbRu: "Finnish A2",
-    },
-  },
   denmark: {
     topicKey: "denmark",
     countryRu: "Дания",

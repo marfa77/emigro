@@ -10,7 +10,7 @@ export default function FrLayout({ children }: { children: ReactNode }) {
         }}
       />
       <FrDocumentLang />
-      {/* Raw HTML carries the language too (root <html> stays ru): crawlers and screen readers use the nearest lang. */}
+      {/* Inner lang=fr complements root html lang set by middleware for client navigations. */}
       <div lang="fr" className="contents">
         {children}
       </div>

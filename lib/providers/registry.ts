@@ -178,7 +178,6 @@ const PROVIDERS: ServiceProvider[] = [
       "greece",
       "sweden",
       "norway",
-      "finland",
       "denmark",
     ],
     examsRu: [
@@ -193,7 +192,6 @@ const PROVIDERS: ServiceProvider[] = [
       { topicKey: "greece", label: "Ellinomatheia A2" },
       { topicKey: "sweden", label: "Swedish A2 SFI Anki" },
       { topicKey: "norway", label: "Norwegian A2 Anki" },
-      { topicKey: "finland", label: "Finnish A2 Anki" },
       { topicKey: "denmark", label: "Danish A2 Anki" },
     ],
     ctaLabelRu: "Моки и колоды",

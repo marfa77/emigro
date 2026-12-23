@@ -16,8 +16,22 @@ import {
   italySatelliteSubdomainEnabled,
   thailandSatelliteSubdomainEnabled,
 } from "@/lib/site-url";
+import { HTML_UI_LOCALE_HEADER, htmlUiLocaleFromPathname } from "@/lib/locale";
 
 const CANONICAL_HOST = "www.emigro.online";
+
+function requestHeadersWithUiLocale(request: NextRequest): Headers {
+  const requestHeaders = new Headers(request.headers);
+  requestHeaders.set(HTML_UI_LOCALE_HEADER, htmlUiLocaleFromPathname(request.nextUrl.pathname));
+  return requestHeaders;
+}
+
+function applyContentLanguage(response: NextResponse, pathname: string): void {
+  const lang = htmlUiLocaleFromPathname(pathname);
+  if (lang !== "ru") {
+    response.headers.set("Content-Language", lang);
+  }
+}
 const PORTUGAL_HUB_ORIGIN = `https://${PORTUGAL_HUB_HOST}`;
 const SPAIN_SATELLITE_ORIGIN = `https://${SPAIN_SATELLITE_HOST}`;
 const ITALY_SATELLITE_ORIGIN = `https://${ITALY_SATELLITE_HOST}`;
@@ -303,10 +317,10 @@ function rewriteItalySatellite(request: NextRequest): NextResponse | null {
 
   const url = request.nextUrl.clone();
   url.pathname = `/satellite/italy${pathname === "/" ? "" : pathname}`;
-  const res = NextResponse.rewrite(url);
-  if (pathname === "/en" || pathname.startsWith("/en/")) {
-    res.headers.set("Content-Language", "en");
-  }
+  const res = NextResponse.rewrite(url, {
+    request: { headers: requestHeadersWithUiLocale(request) },
+  });
+  applyContentLanguage(res, pathname);
   if (pathname === "/") {
     res.headers.set("Link", `<https://${ITALY_SATELLITE_HOST}>; rel="canonical"`);
   }
@@ -386,20 +400,12 @@ export function middleware(request: NextRequest) {
   }
 
   const { pathname } = request.nextUrl;
-  const isEs = pathname === "/es" || pathname.startsWith("/es/");
-  const isFr = pathname === "/fr" || pathname.startsWith("/fr/");
-  const isEn = pathname === "/en" || pathname.startsWith("/en/");
 
   function nextWithLocaleHints(): NextResponse {
-    const res = NextResponse.next();
-    if (isEs) {
-      // Crawl signal without forcing root layout into dynamic rendering via headers().
-      res.headers.set("Content-Language", "es");
-    } else if (isFr) {
-      res.headers.set("Content-Language", "fr");
-    } else if (isEn) {
-      res.headers.set("Content-Language", "en");
-    }
+    const res = NextResponse.next({
+      request: { headers: requestHeadersWithUiLocale(request) },
+    });
+    applyContentLanguage(res, pathname);
     return res;
   }
 

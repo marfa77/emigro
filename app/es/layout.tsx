@@ -3,8 +3,7 @@ import { EsDocumentLang } from "@/components/es/EsDocumentLang";
 
 /**
  * ES segment: flip document language as early as possible for browsers/a11y.
- * Root html stays lang="ru" (avoids dynamizing the whole app via headers()).
- * Middleware also sends Content-Language: es on /es responses.
+ * Middleware sets root html lang via x-emigro-ui-locale and Content-Language: es.
  */
 export default function EsLayout({ children }: { children: ReactNode }) {
   return (
@@ -15,7 +14,7 @@ export default function EsLayout({ children }: { children: ReactNode }) {
         }}
       />
       <EsDocumentLang />
-      {/* Raw HTML carries the language too (root <html> stays ru): crawlers and screen readers use the nearest lang. */}
+      {/* Inner lang=es complements root html lang set by middleware. */}
       <div lang="es" className="contents">
         {children}
       </div>
