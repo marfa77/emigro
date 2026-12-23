@@ -103,6 +103,26 @@ Tus documentos están en español, así que **no necesitan traducción jurada**.
 
 Los antecedentes caducan pronto. Reúne primero lo que no vence y déjalos para cuando tengas cita.
 
+## Cuánto cuesta el camino desde Ecuador
+
+| Gasto por persona | Orientación |
+|---|---|
+| Visa nacional | 80–160 € |
+| Primera TIE | 16,08 € |
+| Seguro médico privado, un año | 600–1.800 € |
+| Apostilla ecuatoriana | 30 dólares, tarifa anunciada |
+| Certificado médico | 50–100 € |
+| Traducción jurada, solo si hace falta | 30–60 € por página |
+| Abogado o gestor, opcional | 500–2.000 € |
+
+Multiplica por cada miembro de la familia. Cuatro personas con tres documentos cada una son ya **360 dólares solo en apostillas**. Por eso conviene pedir la lista de tu visado antes de ir a la Cancillería, y no apostillar hasta el carné de vacunas del perro.
+
+El otro gasto serio es la llegada: fianza, primer alquiler y un mes sin sueldo. Si te recibe la familia en Murcia o Madrid, esa ayuda vale más que cualquier descuento.
+
+## Errores frecuentes desde Ecuador
+
+El primero es sacar cita de turista para un visado nacional: es otra agenda. El segundo, presentar el expediente en Quito viviendo en Manabí. El tercero, confiar en un contrato que nadie en España ha registrado. Y el cuarto, dar por hecho que la exención Schengen llegará el mes que viene. Lleva años llegando el mes que viene.
+
 ## Primeras semanas en España
 
 Pide cita para la **TIE** al llegar, tienes un mes. Luego el **empadronamiento**, el banco y el médico. Si te recibe un familiar, puedes empadronarte en su casa con su autorización. El plan entero está en los [primeros 30 días en España](/es/guides/primeros-30-dias-en-espana-2026).
@@ -122,6 +142,13 @@ La respuesta tarda: la ley da un año a la administración y muchos expedientes 
 ## ¿Y Portugal?
 
 También pide visado a los ecuatorianos. Su residencia para rentistas parte de 920 euros al mes, mucho menos que la española, pero la nacionalidad tarda diez años. Lo comparamos en [Portugal desde Latinoamérica](/es/guides/portugal-d8-d7-latam-2026).
+
+| | España | Portugal |
+|---|---|---|
+| Vivir de rentas | 2.400 € al mes | 920 € al mes |
+| Trabajo remoto | 2.442 € al mes | 3.680 € al mes |
+| Residencia antes de la nacionalidad | **2 años** | 10 años |
+| Idioma | Español, sin examen | Portugués A2 |
 
 ## Preguntas frecuentes
 
@@ -148,6 +175,10 @@ Sí, tienen un convenio firmado en 1964.
 ### ¿Cuántos años de residencia pide España a un ecuatoriano?
 
 Dos años legales y continuados para solicitar la nacionalidad.
+
+### ¿Cuánto tarda la nacionalidad después de los dos años?
+
+La ley da un año a la administración. Muchos expedientes tardan más.
 
 ## Para seguir
 

@@ -99,6 +99,24 @@ El certificado de nacimiento, el de matrimonio, los antecedentes y el título ll
 
 Sacá los antecedentes al final, porque vencen antes que el resto. Y revisá que tu nombre esté escrito igual en todos lados. Una letra de diferencia entre la cédula y el certificado de nacimiento da para varias semanas de conversación.
 
+## Cuánto cuesta mudarse de Paraguay a España
+
+| Gasto por persona | Orientación |
+|---|---|
+| Visa nacional | 80–160 € |
+| Primera TIE | 16,08 € |
+| Seguro médico privado, un año | 600–1.800 € |
+| Apostilla paraguaya | consultar la tarifa del día |
+| Certificado médico | 50–100 € |
+| Traducción jurada, solo si hace falta | 30–60 € por página |
+| Abogado o gestor, opcional | 500–2.000 € |
+
+Sumá el pasaje y, sobre todo, la llegada. Para el primer mes en Madrid calculamos entre 3.650 y 6.900 euros para una persona, con la fianza incluida. En Valencia, entre 2.400 y 4.850. Málaga y Madrid tienen comunidad paraguaya, y un sofá conocido durante dos semanas ahorra más que cualquier planilla.
+
+## Lo que más se equivoca
+
+Mandar al consulado un correo sin el documento principal. Pedir una sola cita para toda la familia. Creer que la no lucrativa sirve para abrir un negocio: **no permite trabajar, tampoco por cuenta propia**. Y viajar con el pasaporte a punto de vencer. Para la visa de residencia tiene que tener al menos un año de vigencia.
+
 ## El primer mes allá
 
 Tenés **un mes para pedir la TIE**, la tarjeta de extranjero. Después vienen el padrón, el banco y el médico. El orden y los costos están en los [primeros 30 días en España](/es/guides/primeros-30-dias-en-espana-2026).
@@ -118,6 +136,13 @@ El **convenio de 1959** permite tener las dos nacionalidades. Después de presen
 ## ¿España o Portugal desde Paraguay?
 
 Portugal pide solo 920 euros al mes para vivir de rentas. España pide 2.400. Pero la nacionalidad portuguesa tarda diez años para un paraguayo y exige el idioma. Si la jubilación es modesta, Portugal puede ser la opción realista. Si trabajás y pensás en el pasaporte, España gana. Comparación completa en [Portugal desde Latinoamérica](/es/guides/portugal-d8-d7-latam-2026).
+
+| | España | Portugal |
+|---|---|---|
+| Vivir de rentas | 2.400 € al mes | 920 € al mes |
+| Trabajo remoto | 2.442 € al mes | 3.680 € al mes |
+| Residencia antes de la nacionalidad | **2 años** | 10 años |
+| Idioma | Español, sin examen | Portugués A2 |
 
 ## Preguntas frecuentes
 
@@ -144,6 +169,14 @@ No, tampoco a distancia. Para eso está la visa de nómada digital.
 ### ¿Tengo que traducir mis documentos?
 
 Solo los que no estén en español.
+
+### ¿Mi familia puede venir desde el principio?
+
+Con la nómada digital y la no lucrativa, sí, si demostrás ingresos para todos. Con un contrato de trabajo suele venir después, por reagrupación.
+
+### ¿Cuánto tarda la nacionalidad?
+
+La administración tiene un año para responder y puede tardar más. Contalo aparte de los dos años de residencia.
 
 ## Para seguir
 

@@ -99,6 +99,26 @@ Los antecedentes penales, la partida de nacimiento y la de matrimonio necesitan 
 
 Como están en español, **no requieren traducción jurada**. Solo se traduce lo que esté en otro idioma, por ejemplo el contrato en inglés de tu empresa. Pide los antecedentes al final, cuando ya tengas fecha: son los que primero envejecen.
 
+## Cuánto cuesta mudarse de Perú a España
+
+| Gasto por persona | Orientación |
+|---|---|
+| Visa nacional | 80–160 € |
+| Primera TIE | 16,08 € |
+| Seguro médico privado, un año | 600–1.800 € |
+| Apostilla peruana | 18 soles digital, 31 presencial |
+| Certificado médico | 50–100 € |
+| Traducción jurada, solo si hace falta | 30–60 € por página |
+| Abogado o gestor, opcional | 500–2.000 € |
+
+Las tasas cambian y la de la visa depende del tipo, así que confírmalas al pedir la cita. El gasto grande no aparece aquí: es **el primer mes de alquiler con fianza**, entre 3.650 y 6.900 euros con comida y transporte en Madrid.
+
+¿Y con el salario mínimo? En Madrid se vive, pero en una habitación. En Murcia, Zaragoza o Valencia el mismo sueldo respira mejor. La colonia peruana de Madrid y Barcelona es grande y el ají amarillo se encuentra. El piso barato, menos.
+
+## Errores que se repiten entre peruanos
+
+Comprar el pasaje antes de tener la visa. Pedir los antecedentes con cinco meses de ventaja y presentarlos vencidos. Llevar la no lucrativa a BLS. Trabajar «mientras tanto» con los 90 días de turista. Y pagar a un tramitador por una cita que se reserva gratis.
+
 ## Al llegar a España
 
 Tienes **un mes para solicitar la TIE**, la tarjeta de extranjero. Empadrónate en cuanto tengas casa y no pagues por un NIE que ya viene en tu visado. Lo contamos con presupuesto incluido en los [primeros 30 días en España](/es/guides/primeros-30-dias-en-espana-2026).
@@ -116,6 +136,13 @@ A los dos años puedes pedirla, no recogerla. La administración tiene un año p
 ## ¿España o Portugal?
 
 Portugal pide 920 euros al mes a quien vive de rentas, bastante menos que España. A cambio, un peruano espera diez años para la nacionalidad y necesita portugués. Con una pensión modesta puede ganar Portugal. Con la vista puesta en el pasaporte, España. Lo comparamos en [Portugal desde Latinoamérica](/es/guides/portugal-d8-d7-latam-2026).
+
+| | España | Portugal |
+|---|---|---|
+| Vivir de rentas | 2.400 € al mes | 920 € al mes |
+| Trabajo remoto | 2.442 € al mes | 3.680 € al mes |
+| Residencia antes de la nacionalidad | **2 años** | 10 años |
+| Idioma | Español, sin examen | Portugués A2 |
 
 ## Preguntas frecuentes
 
@@ -142,6 +169,14 @@ No. El convenio de 1959 permite conservarla.
 ### ¿Cuántos años necesita un peruano para pedir la nacionalidad?
 
 Dos de residencia legal, continuada e inmediatamente anterior a la solicitud.
+
+### ¿Puedo llevar a mi familia?
+
+Sí. Con la nómada digital y la no lucrativa pueden solicitarlo contigo si acreditas ingresos para todos. Con otros permisos se usa la reagrupación.
+
+### ¿Cuánto demora la nacionalidad después de los dos años?
+
+El plazo legal es de un año. En la práctica varía mucho y puede superarlo.
 
 ## Para seguir
 

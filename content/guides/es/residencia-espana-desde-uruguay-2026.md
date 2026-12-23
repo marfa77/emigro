@@ -92,6 +92,24 @@ La partida de nacimiento, la de matrimonio, los antecedentes judiciales y el tí
 
 Primero reuní lo que no vence. Los antecedentes, al final. Y contá los documentos por persona: una familia de cuatro junta una carpeta con más hojas que algunos programas de gobierno.
 
+## Cuánto cuesta el trámite desde Uruguay
+
+| Gasto por persona | Orientación |
+|---|---|
+| Visa nacional | 80–160 € |
+| Primera TIE | 16,08 € |
+| Seguro médico privado, un año | 600–1.800 € |
+| Apostilla uruguaya | 777 pesos por documento |
+| Certificado médico | 50–100 € |
+| Traducción jurada, solo si hace falta | 30–60 € por página |
+| Abogado o gestor, opcional | 500–2.000 € |
+
+Los importes en euros son orientativos y la tasa de la visa la confirma el consulado. Reservá más para la llegada: el primer mes en Madrid, con fianza, sale entre 3.650 y 6.900 euros para una persona. En Valencia, entre 2.400 y 4.850. La rambla de Valencia no es la de Montevideo, pero cumple.
+
+## Tropiezos típicos de los uruguayos
+
+Pedir una visa teniendo derecho a un pasaporte europeo. Contar los años de máster para la nacionalidad. Entrar como turista con el plan de pedir la no lucrativa allá, algo que no está previsto. Y olvidarse de un documento apostillado en Montevideo. Desde Alicante, esa hoja queda lejísimos.
+
 ## Llegar y no quedarse parado
 
 Tenés **un mes para pedir la TIE**. Mientras tanto, padrón, banco y médico. El plan, con presupuesto de Madrid y Valencia, está en los [primeros 30 días en España](/es/guides/primeros-30-dias-en-espana-2026).
@@ -144,6 +162,14 @@ No. Cuentan los años con autorización de residencia.
 ### ¿Puedo pedir la nómada digital estando en España?
 
 Sí, si estás de forma regular y cumplís los requisitos. La solicitud va a la UGE.
+
+### ¿Me alcanza el salario mínimo para vivir en Madrid?
+
+Para una habitación y una vida ajustada, sí. Para alquilar solo, difícilmente. En ciudades medianas rinde más.
+
+### ¿Cuánto tarda la nacionalidad después de los dos años?
+
+El plazo legal es de un año, y muchos expedientes tardan más.
 
 ## Para seguir
 

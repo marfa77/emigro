@@ -1196,9 +1196,9 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
       "medios económicos no lucrativa LATAM",
       "visa no lucrativa consulado primero",
     ],
-    seoTitle: "No lucrativa España 2026 — LATAM",
+    seoTitle: "Visa no lucrativa España 2026: requisitos y dinero",
     seoDescription:
-      "Residencia no lucrativa España 2026: ~€2.400/mes (400% IPREM). Consulado primero — no planificar turista→NL.",
+      "Visa no lucrativa de España en 2026: 2.400 euros al mes o 28.800 en ahorros, familia, seguro, consulado, renovación con más de 183 días y nacionalidad.",
   },
   {
     path: "/es/guides/nacionalidad-espanola-latam-2026",
@@ -1212,9 +1212,9 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
       "estudios cuentan para nacionalidad española",
       "cuántos años para nacionalidad española colombianos",
     ],
-    seoTitle: "Nacionalidad española LATAM: 2 años, art. 22",
+    seoTitle: "Nacionalidad española latinos 2026: 2 años y CCSE",
     seoDescription:
-      "Nacionalidad española para iberoamericanos: 2 años de residencia legal continuada (art. 22). CCSE; DELE A2 suele no exigirse. Los estudios no computan.",
+      "Nacionalidad española para latinoamericanos en 2026: dos años de residencia legal, uno si tu abuelo era español, fechas del CCSE 2027, tasa de 104,05 euros.",
   },
   {
     path: "/es/guides/ley-memoria-democratica-latam-2026",
@@ -1242,9 +1242,9 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
       "impuestos nómada digital España",
       "IRNR vs residente fiscal España",
     ],
-    seoTitle: "Impuestos Beckham España 2026 — LATAM",
+    seoTitle: "Ley Beckham España 2026: 24%, plazos y requisitos",
     seoDescription:
-      "Régimen de impatriados (Beckham) España 2026: quién califica, plazos, interacción con nómada digital.",
+      "Ley Beckham en España 2026: 24% sobre el sueldo hasta 600.000 euros, seis años, Modelo 149 en seis meses, nómadas digitales, familia y desde qué sueldo ayuda.",
   },
   {
     path: "/es/guides/portugal-d8-d7-latam-2026",

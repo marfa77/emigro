@@ -90,6 +90,26 @@ Los certificados de nacimiento y matrimonio, los antecedentes y los títulos se 
 
 Deja los antecedentes para el final. Vencen antes que tus ganas.
 
+## Cuánto cuesta mudarse de Chile a España
+
+| Gasto por persona | Orientación |
+|---|---|
+| Visa nacional | 80–160 € |
+| Primera TIE | 16,08 € |
+| Seguro médico privado, un año | 600–1.800 € |
+| Apostilla chilena | gratis |
+| Certificado médico | 50–100 € |
+| Traducción jurada, solo si hace falta | 30–60 € por página |
+| Abogado o gestor, opcional | 500–2.000 € |
+
+Confirma la tasa de la visa cuando reserves. A estas cifras añade el aterrizaje: en Madrid, entre 3.650 y 6.900 euros para el primer mes de una persona con fianza, y en Valencia entre 2.400 y 4.850.
+
+El sueldo mínimo español alcanza para una habitación en Madrid, no para un departamento propio. Un santiaguino reconocerá la sensación.
+
+## Errores habituales entre chilenos
+
+Buscar un Working Holiday que no existe. Creer que el NIE da derecho a trabajar. Pedir la no lucrativa y seguir con el empleo remoto de Santiago. Llegar a la cita con un pasaporte distinto del que se usó en la reserva. Y dejar para el final la homologación del título, que es justo lo que debería ir primero.
+
 ## Cómo sacar el NIE siendo chileno
 
 Normalmente **no lo sacas, te lo dan**. El NIE es tu número de extranjero y suele venir en la visa nacional. Lo que pides en España es la **TIE**, la tarjeta, y tienes un mes desde que entras.
@@ -109,6 +129,13 @@ La administración tiene un año para resolver y a menudo tarda más. El proceso
 ## ¿España o Portugal para un chileno?
 
 Portugal pide 920 euros al mes a quien vive de rentas y tiene Working Holiday con Chile, así que es una buena puerta para probar Europa. Para quedarse, la nacionalidad tarda diez años y pide portugués. España exige más dinero al principio y mucho menos tiempo después. Los números están en [Portugal desde Latinoamérica](/es/guides/portugal-d8-d7-latam-2026).
+
+| | España | Portugal |
+|---|---|---|
+| Vivir de rentas | 2.400 € al mes | 920 € al mes |
+| Trabajo remoto | 2.442 € al mes | 3.680 € al mes |
+| Residencia antes de la nacionalidad | **2 años** | 10 años |
+| Idioma | Español, sin examen | Portugués A2 |
 
 ## Preguntas frecuentes
 
@@ -135,6 +162,14 @@ Suele venir con la visa nacional. En España pides la TIE durante el primer mes.
 ### ¿Pierdo la nacionalidad chilena al hacerme español?
 
 No. El convenio de 1958 permite tener las dos.
+
+### ¿Cuánto tarda la nacionalidad tras los dos años?
+
+La ley da un año para resolver. En la práctica puede tardar más.
+
+### ¿Puedo llevar a mi familia?
+
+Sí. En la nómada digital y la no lucrativa pueden pedirlo a la vez, con más ingresos demostrados. En otros casos se usa la reagrupación.
 
 ## Para seguir
 

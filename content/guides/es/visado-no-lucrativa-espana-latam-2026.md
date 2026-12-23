@@ -1,10 +1,15 @@
 ---
 slug: visado-no-lucrativa-espana-latam-2026
-title: "Visado no lucrativa España 2026 para latinoamericanos"
-seo_title: "No lucrativa España 2026 — IPREM LATAM"
-seo_description: "Residencia no lucrativa España 2026 para LATAM: ~€2.400/mes (400% IPREM), consulado primero, renovación >183 días, familia y camino a nacionalidad en 2 años."
-excerpt: "Vivir en España con rentas pasivas sin trabajar: umbrales IPREM, documentos, consulado y error crítico (no turista→NL)."
-quick_answer: "La no lucrativa permite residir sin actividad laboral. Orientativo 2026: ~€2.400/mes titular (400% IPREM) + ~€600/mes por familiar. Inicial: consulado (visado D) — no use la estancia turística para “convertir” a NL. No es la vía de teletrabajo (use nómada digital). Computa para nacionalidad art. 22 (~2 años iberoamericanos)."
+title: "Visado no lucrativo de España para latinoamericanos 2026: cuánto dinero y qué no puedes hacer"
+seo_title: "Visa no lucrativa España 2026: requisitos y dinero"
+seo_description: "Visa no lucrativa de España en 2026: 2.400 euros al mes o 28.800 en ahorros, familia, seguro, consulado, renovación con más de 183 días y nacionalidad."
+excerpt: "Es la visa de quien ya no necesita que le paguen. Cuánto hay que demostrar, por qué la renovación cuesta el doble y qué ocurre si abres el portátil del trabajo."
+quick_answer: |-
+  La visa no lucrativa permite vivir en España sin trabajar. En 2026 el titular debe acreditar 2.400 euros al mes, el 400% del IPREM, o 28.800 euros para el primer año. Por cada familiar se suman 600 euros al mes, 7.200 al año.
+
+  Se pide en el consulado español de tu país. No se puede transformar una estancia de turista en no lucrativa, y no autoriza ningún trabajo, tampoco en remoto. Para eso existe la visa de nómada digital.
+
+  La primera autorización dura un año y la renovación, dos. Para renovar hay que haber vivido en España más de 183 días del año natural. El tiempo cuenta para la nacionalidad, que un iberoamericano puede pedir a los dos años.
 corridor_slugs:
   [
     es-speaking-uruguay-to-spain,
@@ -20,348 +25,185 @@ primary_intent: how-to
 cta_primary: /es/wizard
 cta_secondary: /es/spain
 official_sources:
-  - url: https://www.boe.es/
-    label: BOE — RD 1155/2024 (extranjería) e IPREM
-  - url: https://www.inclusion.gob.es/
-    label: Ministerio de Inclusión — Migraciones
+  - url: https://www.boe.es/buscar/act.php?id=BOE-A-2024-24099
+    label: "BOE: Reglamento de Extranjería, artículos 38 y 61 a 64"
+  - url: https://www.inclusion.gob.es/documents/d/unidadgrandesempresas/nomadas-digitales-faqs-espanol
+    label: "UGE: preguntas frecuentes sobre teletrabajo"
   - url: https://www.exteriores.gob.es/
-    label: Exteriores — consulados / visados
-  - url: https://www.mjusticia.gob.es/
-    label: Justicia — nacionalidad (art. 22)
+    label: "Ministerio de Asuntos Exteriores: consulados"
+  - url: https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763
+    label: "BOE: Código Civil, artículos 22 a 24"
 estimated_minutes: 20
 date_published: 2026-08-10
-date_modified: 2026-08-10
+date_modified: "2026-12-23"
 ---
 
-## Nota Emigro (fact-check agosto 2026)
+Hay una visa que España concede a cambio de una promesa curiosa: **no hacer nada**. Al menos, nada por lo que alguien te pague. Puedes pasear por Cádiz un martes, aprender a hacer paella y discutir con un valenciano sobre si eso es paella. Lo que no puedes es trabajar, y eso incluye el portátil que pensabas esconder en la maleta.
 
-- La **no lucrativa inicial** se solicita, como regla general, en el **consulado** del país de residencia habitual. **No** planifique «entrar de turista y cambiar a NL en Extranjería» salvo excepción legal explícita (RD 1155/2024 / práctica consular).
-- **Teletrabajo remoto** no es el propósito de la NL: si su ingreso principal es remote, use [nómada digital](/es/guides/visa-nomada-digital-espana-latam-2026).
-- **Ecuador** (y otros Anexo I) suelen necesitar **visado Schengen** corto; UY/PE/PY/CO/AR/CL/MX/BR suelen estar exentos (ETIAS más adelante).
-- Renovación NL: acreditar residencia real **>183 días** por año natural (no confunda con límites de larga duración).
-- Base normativa vigente: **RD 1155/2024** (sustituye el régimen anterior del RD 557/2011 en esta materia).
+La visa no lucrativa está hecha para pensiones, alquileres, dividendos y ahorros. Si es tu caso, es una de las rutas más tranquilas a España. Si lo que tienes es un sueldo en remoto, esta no es tu visa, por mucho que un foro diga que «todo el mundo lo hace».
 
-*No es asesoría jurídica. Verifique siempre en consulado / Inclusión / BOE.*
+> **Nota Emigro (verificación, 23 de diciembre de 2026).** Los requisitos se han leído en los artículos 38 y 61 a 64 del [Reglamento de Extranjería](https://www.boe.es/buscar/act.php?id=BOE-A-2024-24099). Hemos corregido tres puntos de la versión anterior: la vivienda no figura en esos artículos aunque un consulado pueda pedirla, los documentos en español no se traducen y pasar a nómada digital no es una opción que la administración acepte. El IPREM de 2027 no está publicado. No es asesoría jurídica.
 
-## Para quién es esto
+## Cuánto dinero pide la visa no lucrativa en 2026
 
-Si tienes ingresos pasivos — pensión, alquileres, dividendos, ahorros — y quieres vivir en España **sin trabajar para un empleador español**, esta es tu vía. No es para quienes buscan trabajo local ni para freelancers con clientes en España.
+La cuenta se hace con el **IPREM**, un índice público que en 2026 es de 600 euros al mes. Tú necesitas cuatro veces esa cifra y cada familiar, una.
 
-Diferencia clave con otras vías:
-
-| Vía | ¿Trabajo en España? | ¿Trabajo remoto para el extranjero? | Ingresos mínimos 2026 |
-|---|---|---|---|
-| **No lucrativa (NL)** | ❌ No | ❌ No (no es la vía; use DN) | €2,400/mes titular |
-| Nómada digital (DN) | ❌ No | ✅ Sí, es el propósito | ≈ €2.442/mes (200% SMI mensual) titular |
-| Trabajo por cuenta ajena | ✅ Sí, con contrato español | No aplica | Según convenio colectivo |
-| Trabajo autónomo | ✅ Sí, alta en RETA | Depende | Según actividad |
-
----
-
-## Respuesta rápida
-
-| Pregunta | Respuesta |
-|---|---|
-| ¿Cuánto dinero necesito? | **€2,400/mes** (€28,800/año) para el titular. +€600/mes por cada familiar |
-| ¿Puedo trabajar en España? | **No**. Ni por cuenta ajena ni autónomo. Es residencia sin actividad lucrativa |
-| ¿Puedo trabajar en remoto para el extranjero? | **No es la vía.** La NL no autoriza actividad laboral/profesional. Si su ingreso es remote, pida **nómada digital** |
-| ¿Cuánto dura? | **1 año**, renovable por períodos de **2 años** |
-| ¿Puedo traer familia? | Sí. Cónyuge, pareja de hecho registrada, hijos menores de 18 (o mayores dependientes) |
-| ¿Lleva a nacionalidad? | Sí. **2 años** para iberoamericanos, 10 para el resto |
-| ¿Necesito visado Schengen antes? | Depende del pasaporte: UY/PE/PY/CO… suelen 90/180 sin visado; **Ecuador** (y Anexo I) suelen **necesitar** visado Schengen corto. La NL en sí es **visado nacional D** en consulado |
-
----
-
-## Medios económicos 2026: cifras oficiales
-
-La base legal es el **IPREM (Indicador Público de Renta de Efectos Múltiples)**. Para 2026, el IPREM mensual es **€600** (BOE, enero 2026).
-
-| Concepto | Cálculo | Cifra 2026 |
+| Quién viaja | Al mes | Primer año |
 |---|---|---|
-| Titular | 400% IPREM × 12 meses | **€28,800/año** = **€2,400/mes** |
-| Primer familiar | +100% IPREM × 12 | +€7,200/año = +€600/mes |
-| Cada familiar adicional | +100% IPREM × 12 | +€7,200/año = +€600/mes |
+| Una persona | **2.400 €** | **28.800 €** |
+| Pareja | 3.000 € | 36.000 € |
+| Pareja y un hijo | 3.600 € | 43.200 € |
+| Pareja y dos hijos | 4.200 € | 50.400 € |
 
-**Ejemplos:**
+Puedes demostrarlo de dos maneras: con **ingresos periódicos** o con **el total disponible** para todo el periodo. El reglamento admite cualquier prueba válida en Derecho. Si las cuentas están fuera de España, pide el saldo a 31 de diciembre y el saldo medio del último año. Un depósito enorme de la semana pasada impresiona menos de lo que crees.
 
-- **Solo titular:** €2,400/mes
-- **Pareja:** €3,000/mes
-- **Pareja + 1 hijo:** €3,600/mes
-- **Pareja + 2 hijos:** €4,200/mes
+Los ingresos deben existir sin tu trabajo. Una pensión, el alquiler del departamento en Lima o unos dividendos encajan. Un sueldo, no.
 
-### ¿Qué ingresos valen?
+### La renovación cuesta el doble
 
-- Pensiones (pública o privada)
-- Alquileres de propiedades
-- Dividendos e intereses
-- Ahorros en cuenta (algunos consulados aceptan si demuestras que te alcanzan para varios años)
-- Ingresos de trabajo remoto como fuente principal (**no** encajan en NL; use [nómada digital](/es/guides/visa-nomada-digital-espana-latam-2026))
+Muy poca gente lo calcula al empezar. La renovación dura dos años, así que hay que cubrir dos años. **Una persona que vive de ahorros necesita 57.600 euros al renovar**, con el IPREM actual, además de lo que ya haya gastado. Quien cobra una pensión lo tiene más fácil: muestra que sigue llegando.
 
-### ¿Qué NO vale?
+## ¿Se puede trabajar en remoto con la no lucrativa?
 
-- Ingresos de trabajo en España (es el punto de la visa: no lucrativa)
-- Promesas de trabajo futuro
-- Aportes informales de familiares sin documentación bancaria
+**No.** El reglamento habla de residir *sin realizar actividades laborales o profesionales*, y no hace una excepción para las que caben en una videollamada.
 
----
+Tampoco funciona el plan de «entro con esta y luego cambio». La unidad que tramita los permisos de teletrabajo [rechaza el paso de no lucrativa a nómada digital](https://www.inclusion.gob.es/documents/d/unidadgrandesempresas/nomadas-digitales-faqs-espanol). El razonamiento es impecable: si pruebas que trabajabas en remoto, acabas de probar que incumplías tu permiso.
 
-## Requisitos concretos
+Si vives de un trabajo a distancia, empieza directamente por la [visa de nómada digital](/es/guides/visa-nomada-digital-espana-latam-2026). Pide una cantidad parecida, 2.442 euros al mes en 2026 y 2.572 desde enero de 2027.
 
-### 1. Medios económicos probados
+Sí puedes estudiar y administrar tu propio patrimonio.
 
-- Extractos bancarios de los últimos **6–12 meses**
-- Si los ingresos vienen de alquileres: contratos de arrendamiento + extractos
-- Si vienen de pensiones: certificado de la entidad pagadora
-- Si vienen de ahorros: certificado bancario con saldo medio
+## Se pide en el consulado, no desde la playa
 
-**Consejo:** Que el dinero esté en una cuenta a tu nombre. Cuentas conjuntas con cónyuge se aceptan, pero presenta también certificado de matrimonio o pareja de hecho.
+La solicitud empieza en el **consulado español del lugar donde vives**. Entrar como turista y pedirla allí no está previsto. El consulado revisa el dinero y el seguro, y la oficina de extranjería comprueba lo demás. Esta tiene un mes para resolver, y el silencio significa no.
 
-### 2. Seguro médico privado
+El reglamento exige:
 
-- Cobertura **completa en España** (no solo de viaje)
-- Sin copagos ni carencias importantes
-- Que cubra hospitalización, cirugía y repatriación
-- Precio orientativo: **€50–150/mes** por persona según edad y cobertura
+- pasaporte con al menos un año de vigencia;
+- medios económicos;
+- seguro de enfermedad;
+- antecedentes penales de los países donde viviste **los últimos cinco años**;
+- certificado médico;
+- la tasa y el formulario.
 
-**No vale:** seguro de viaje turístico, seguro con franquicia alta, seguro que no cubra España.
+Los antecedentes y los certificados familiares van con **apostilla**. Si están en español, **no pagues traducción jurada**.
 
-### 3. Vivienda en España
+### ¿Hace falta alquilar un piso antes?
 
-- Contrato de alquiler **registrado** (no vale Airbnb para la solicitud inicial)
-- O escritura de propiedad
-- O carta de invitación + compromiso de alojamiento de un residente
+En los artículos sobre esta residencia no aparece. Aun así, algún consulado puede preguntar dónde vas a vivir. Mira la lista del tuyo antes de firmar un contrato de un año por videollamada. Un mes de alojamiento reservado deja más margen para descubrir que el barrio encantador tiene tres discotecas.
 
-**Nota:** Algunos consulados piden que el contrato sea de **mínimo 1 año**. Otros aceptan 6 meses. Verifica con tu consulado.
+### Qué seguro sirve
 
-### 4. Antecedentes penales
+Un seguro que cubra tu vida en España, no un viaje de quince días. Los consulados suelen pedir una compañía autorizada en España, sin copagos ni carencias. Pide el certificado con esas palabras. El precio depende sobre todo de la edad, así que solicita ofertas antes de hacer el presupuesto.
 
-- Certificado de antecedentes penales de tu país de origen y de los países donde hayas vivido los últimos 5 años
-- **Apostilla de La Haya** + traducción jurada al español
-- Validez: normalmente **3 meses** desde emisión
+## Cuánto cuesta y cuánto tarda
 
-### 5. Certificado médico
-
-- Que acredite que **no padeces enfermedades con repercusión grave para la salud pública** (tuberculosis activa, enfermedades de notificación obligatoria)
-- Formato: hay modelos oficiales en algunos consulados
-
-### 6. Pasaporte vigente
-
-- Mínimo **1 año** de validez recomendado
-- Al menos 2 páginas en blanco
-
----
-
-## Proceso paso a paso
-
-### Paso 1: Preparar documentos en tu país (1–2 meses)
-
-- Antecedentes penales + apostilla
-- Traducciones juradas
-- Seguro médico contratado (algunos consulados piden póliza ya activa; otros aceptan reserva)
-- Contrato de alquiler en España (o carta de invitación)
-- Extractos bancarios
-
-### Paso 2: Pedir cita en el consulado español (2–8 semanas)
-
-- Cita previa obligatoria en la web del consulado correspondiente a tu domicilio
-- Algunos consulados en LATAM tienen lista de espera. Pide cita con anticipación
-
-### Paso 3: Entregar documentos en el consulado (día de la cita)
-
-- Formulario de solicitud cumplimentado
-- Toda la documentación en original + copia
-- Pago de la tasa consular
-
-### Paso 4: Esperar resolución (1–3 meses)
-
-- El consulado envía la solicitud a la Dirección General de Migraciones en España
-- No hay plazo legal máximo, pero la práctica habitual es **1 a 3 meses**
-- Pueden pedirte documentación adicional (requerimiento)
-
-### Paso 5: Recoger el visado (1 semana)
-
-- Si es favorable, te pegan el visado en el pasaporte
-- Tienes **90 días** para entrar a España desde la fecha de emisión del visado
-
-### Paso 6: Entrar a España y tramitar TIE (primer mes)
-
-- Entra con el visado D (nacional) en el pasaporte
-- Dentro de los **30 días** de llegada, pide cita en la Policía Nacional para la huella
-- Documentos para la TIE: formulario EX-17, pasaporte, visado, 3 fotos, justificante de pago de la tasa
-- Recibes la TIE (Tarjeta de Identidad de Extranjero) en **30–45 días**
-
-### Paso 7: Empadronamiento (primer mes)
-
-- Ve al Ayuntamiento de tu municipio con pasaporte, TIE y contrato de alquiler
-- El padrón es **gratuito** y obligatorio para residir
-- Renueva cada 2 años (o cuando te mudes)
-
----
-
-## Costes orientativos 2026
-
-| Concepto | Importe |
+| Gasto por persona | Orientación |
 |---|---|
-| Tasa consular (visado D) | €80–€160 (varía por consulado y país) |
-| Tasa TIE (tarjeta) | €15–€20 |
-| Seguro médico privado | €600–1,800/año por persona |
-| Traducción jurada | €30–60/página |
-| Apostilla | €10–50 por documento (varía por país) |
-| Antecedentes penales | €10–30 |
-| Certificado médico | €50–100 |
-| Gestor/abogado (opcional) | €500–2,000 |
+| Visado nacional | 80–160 €, según consulado |
+| Primera TIE | 16,08 € |
+| Seguro médico, un año | 600–1.800 € |
+| Certificado médico | 50–100 € |
+| Apostillas | gratis en Chile, 777 pesos en Uruguay, 18 soles digital en Perú |
+| Abogado, opcional | 500–2.000 € |
 
----
+El calendario realista tiene cuatro tramos. Uno o dos meses para reunir papeles. Varias semanas para la cita, según la ciudad. De uno a tres meses para la respuesta. Y el viaje. **Cuenta con cuatro a seis meses** desde que abres la primera carpeta. No entregues tu casa hasta tener el visado en la mano.
 
-## Renovación
+El orden también importa: primero lo que no caduca, después el dinero y el seguro, y al final los antecedentes penales, que suelen valer tres meses.
 
-| Aspecto | Detalle |
-|---|---|
-| Cuándo | Entre **60 días antes** y **90 días después** del vencimiento |
-| Duración | **2 años** |
-| Requisitos económicos | Los mismos: 400% IPREM titular + 100% por familiar |
-| Empadronamiento | Debe estar vigente y continuado |
-| Seguro médico | Debe seguir activo |
-| Residencia real (renovación NL) | Acreditar presencia efectiva **>183 días** por año natural (RD 1155/2024). Los límites de ausencia de **larga duración** son otra figura |
+## Los errores que más se repiten
 
----
+Enseñar nóminas de un trabajo remoto y llamarlas rentas. Contratar un seguro de viaje. Mover ahorros de un primo la víspera. Calcular solo el primer año. Pasar medio invierno en casa y descubrir en la renovación que faltan días.
 
-## Camino a larga duración y nacionalidad
+## Dónde presentarla según tu país
 
-### Larga duración (permanente)
+- **Perú:** en el Consulado de Lima, no en BLS. [Vivir en España desde Perú](/es/guides/residencia-espana-desde-peru-2026)
+- **Ecuador:** cita por correo con BLS en Quito o Guayaquil, según la provincia. [Desde Ecuador](/es/guides/residencia-espana-desde-ecuador-2026)
+- **Colombia:** los detalles de Bogotá están en la [guía para colombianos](/es/guides/residencia-espana-desde-colombia-2026)
+- **Chile:** en Santiago, con cita. [Desde Chile](/es/guides/residencia-espana-desde-chile-2026)
+- **Uruguay:** en Montevideo. [Desde Uruguay](/es/guides/residencia-espana-desde-uruguay-2026)
+- **Argentina, México y Brasil:** en el consulado español de tu demarcación. Si tus documentos están en portugués, esos sí se traducen
+- **Venezuela:** en el consulado español que te corresponda por domicilio
 
-- Después de **5 años** legales y continuados en España
-- Debes acreditar que has vivido realmente en España (padrón, TIE renovada, no ausencias largas)
-- Te dan una tarjeta de **larga duración** (indefinida, renovable cada 5 años)
+- **Paraguay:** se empieza por correo con la embajada. [Desde Paraguay](/es/guides/residencia-espana-desde-paraguay-2026)
 
-### Nacionalidad
+## Puedes traer a tu familia
 
-- **Iberoamericanos: 2 años** de residencia legal continuada (Art. 22.1 Código Civil)
-- Exento de DELE A2 (eres hispanohablante)
-- Obligatorio: CCSE + empadronamiento + antecedentes limpios
-- Ver guía completa: [Nacionalidad española para latinoamericanos](/es/guides/nacionalidad-espanola-latam-2026)
+Cuentan el cónyuge, la pareja registrada y también la **pareja estable**, si pruebas un año de convivencia o tienen hijos en común. Entran los hijos menores, los tuyos o los de tu pareja, y los mayores que no pueden valerse por sí mismos debido a su salud o una discapacidad.
 
----
+La regla del trabajo se aplica a todos. Tu pareja tampoco podrá aceptar un empleo con este permiso. Es la diferencia más dolorosa con la visa de nómada digital, donde la familia sí puede trabajar.
 
-## Errores frecuentes
+Los niños en edad obligatoria tienen que ir al colegio. Al renovar, lo comprueban.
 
-### 1. Creer que "no lucrativa" = "no puedo ganar dinero"
+## Médico y colegio
 
-La visa prohíbe **actividad lucrativa** en España. Recibir rentas pasivas del extranjero es el encaje típico. Si tu única fuente es trabajo remoto, **no es la vía NL**: presenta **nómada digital**. No intentes «maquillar» remote como rentista.
+La no lucrativa no te da por sí sola sanidad pública, y por eso el seguro privado es obligatorio durante toda la autorización. Mantenlo sin huecos: lo revisan al renovar.
 
-### 2. Presentar ahorros sin ingresos recurrentes
+Los hijos sí van al **colegio público** en las mismas condiciones que sus compañeros. En un mes traerán a casa un acento nuevo y la palabra «mola».
 
-Algunos consulados aceptan ahorros si son muy altos (€100k+). Otros rechazan si no hay ingresos mensuales recurrentes. **Lo más seguro:** demostrar ingresos pasivos estables todos los meses.
+## Los primeros meses y la renovación
 
-### 3. Contrato de alquiler no registrado
+Al llegar tienes **un mes para pedir la TIE**. Después vienen el padrón y el banco, en el orden que contamos en los [primeros 30 días](/es/guides/primeros-30-dias-en-espana-2026).
 
-Airbnb, subarriendos informales o contratos de 3 meses no valen. Necesitas un contrato **formal**, preferiblemente registrado o con firma de ambas partes, y de duración razonable.
+La renovación se solicita en los **dos meses anteriores** al vencimiento. Hasta tres meses después todavía se admite, pero con riesgo de sanción. Te pedirán:
 
-### 4. No empadronarse
+- haber vivido en España **más de 183 días del año natural**;
+- dinero para los dos años siguientes;
+- seguro mantenido sin interrupciones;
+- hijos escolarizados.
 
-Muchos creen que el padrón "es solo para votar". **Falso.** El padrón es la prueba oficial de que vives en España. Sin padrón, no puedes renovar la TIE ni acreditar residencia para la nacionalidad.
+Si la oficina no contesta en tres meses, esta vez el silencio juega a tu favor: **se entiende concedida**.
 
-### 5. No acreditar residencia real en la renovación
+Los 183 días tienen una consecuencia más. Quien pasa más de la mitad del año en España suele convertirse en **residente fiscal** y declara también las rentas de fuera. Habla con un asesor antes de mudarte, no en abril. El [régimen Beckham](/es/guides/impuestos-beckham-espana-latam-2026) no está pensado para quien no trabaja.
 
-Para renovar la NL debe demostrar que ha residido de forma efectiva en España (**>183 días**/año natural). Ausencias largas ponen en riesgo la renovación. Para la nacionalidad (art. 22) lo crítico es la **continuidad de la residencia legal** — no hay una cifra BOE fija «6/10 meses» como en larga duración.
+## ¿Sirve para la nacionalidad?
 
-### 6. Dejar vencer el seguro médico
+Sí. La no lucrativa es una residencia legal y sus años cuentan. **Un iberoamericano de origen puede pedir la nacionalidad a los dos años**, y con un abuelo originariamente español, al cumplir uno. Cuidado con los viajes: 183 días bastan para renovar, pero una ausencia larga puede romper la continuidad que pide el Código Civil. Más en la [guía de nacionalidad](/es/guides/nacionalidad-espanola-latam-2026).
 
-Si el consulado o Migraciones piden tu póliza vigente y está vencida, te pueden denegar la renovación. Mantén el seguro **sin interrupciones**.
+A los cinco años existe la residencia de larga duración, que permite trabajar.
 
-### 7. Confundir "no lucrativa" con "nómada digital"
+## ¿No lucrativa en España o D7 en Portugal?
 
-Son visas distintas. La no lucrativa no te permite trabajar en remoto como propósito principal. La nómada digital sí. Si tu perfil es 100% remote worker, **pide la nómada digital**, no la no lucrativa.
-
----
-
-## Tabla: tu país de origen y la no lucrativa
-
-| País | Schengen corto (orientativo) | Dónde pedir NL inicial |
-|---|---|---|
-| Uruguay | Suele **sin visado** 90/180 | **Consulado** ES competente |
-| Ecuador | Suele **necesitar visado** Schengen | **Consulado** ES (no plan «turista → NL») |
-| Perú | Suele sin visado 90/180 | **Consulado** |
-| Paraguay | Suele sin visado 90/180 | **Consulado** |
-| Colombia | Suele sin visado 90/180 | **Consulado** / BLS según demarcación |
-| Argentina | Suele sin visado 90/180 | **Consulado** |
-| Chile | Suele sin visado 90/180 | **Consulado** |
-| México | Suele sin visado 90/180 | **Consulado** |
-| Brasil | Suele sin visado 90/180 | **Consulado** |
-| Venezuela | Suele **necesitar visado** Schengen | **Consulado** ES en Venezuela |
-
-**Importante (Emigro):** la NL **inicial** se tramita en el **consulado** del lugar de residencia habitual. Entrar como turista Schengen **no** convierte automáticamente la estancia en residencia no lucrativa. Confirme siempre la instrucción vigente del consulado y el RD 1155/2024.
-
----
+Portugal pide 920 euros al mes a quien vive de rentas. España, 2.400. A cambio, la nacionalidad portuguesa tarda diez años para la mayoría de latinoamericanos y la española, dos. Con una pensión de 1.500 euros, la decisión está tomada. Con más margen, compara en [Portugal desde Latinoamérica](/es/guides/portugal-d8-d7-latam-2026).
 
 ## Preguntas frecuentes
 
-### ¿Puedo estudiar con la no lucrativa?
+### ¿Cuánto dinero necesito para la no lucrativa en 2026?
 
-Sí. Estudiar no es "actividad lucrativa". Puedes hacer cursos, másters, idiomas. Si es un grado universitario oficial, considera si te conviene más la visa de estudiante (permite trabajar 30h/semana).
+2.400 euros al mes o 28.800 para el primer año, y 7.200 más al año por cada familiar.
+
+### ¿Se puede pedir con ahorros?
+
+Sí. El reglamento permite acreditar el total para el periodo o una fuente periódica de ingresos.
+
+### ¿Puedo pedirla estando en España como turista?
+
+No. Se solicita en el consulado de tu lugar de residencia.
+
+### ¿Puedo trabajar para una empresa extranjera desde casa?
+
+No. Para el trabajo en remoto está la visa de nómada digital.
+
+### ¿Cuántos días tengo que vivir en España?
+
+Más de 183 días del año natural para renovar.
+
+### ¿La no lucrativa cuenta para la nacionalidad española?
+
+Sí. Es residencia legal y suma para los dos años de los iberoamericanos.
 
 ### ¿Puedo comprar una casa y vivir de alquileres?
 
-Sí. Los ingresos por alquiler de propiedades (tuyas o en el extranjero) son ingresos pasivos válidos para la NL.
+Los alquileres pueden servir como ingreso si gestionas tu patrimonio y no montas un negocio. Comprar una casa, por sí solo, ya no da residencia en España.
+
+### ¿Puedo pasar a un permiso de trabajo?
+
+Es un trámite nuevo, con un empleador que lo solicite o un proyecto propio. No empieces a trabajar hasta tener la autorización.
 
 ### ¿Qué pasa si me quedo sin dinero?
 
-Si no puedes acreditar los medios en la renovación, te deniegan. No hay ayudas públicas para titulares de NL. Planifica con margen.
+Puedes perder la renovación, porque los medios se vuelven a comprobar. Deja un margen para imprevistos y cambios de moneda.
 
-### ¿Puedo cambiar a nómada digital después?
+El [evaluador de Emigro](/es/wizard) te dice si encajas mejor aquí, en la visa de nómada digital o al otro lado de la frontera. Para conocer [España](/es/spain) por dentro, pasa por [Emigro Academy](https://academy.emigro.online/spain/).
 
-Sí, desde dentro de España. Pero es un trámite nuevo, no una renovación automática. Necesitas cumplir los requisitos de la DN (ingresos, contratos, etc.).
-
-### ¿Puedo cambiar a trabajo por cuenta ajena?
-
-Sí, si encuentras un empleador español que te patrocine. El empleador debe solicitar la autorización de trabajo; tú no puedes trabajar mientras tanto.
-
-### ¿Mis hijos pueden ir al colegio público?
-
-Sí. Con la TIE de residencia, tus hijos tienen derecho a educación pública obligatoria (hasta los 16 años) en igualdad con los españoles.
-
-### ¿Tengo acceso a la sanidad pública?
-
-Con la NL **no** tienes derecho a sanidad pública gratuita (a menos que haya convenio bilateral, que con LATAM no suele haber). Por eso el seguro privado es obligatorio.
-
-### ¿Puedo empezar la NL estando ya de turista en España?
-
-Como regla general, **no**. Prepare el expediente y solicite el **visado nacional D** en el consulado. Si cree que existe una excepción concreta en su caso, confírmela por escrito con extranjería/consulado antes de viajar.
-
----
-
-## Fuentes oficiales
-
-- **Real Decreto 1155/2024**: reglamento de extranjería vigente (autorizaciones de residencia, renovación NL / >183 días). BOE.
-- **IPREM** vigente: confirme el importe mensual en BOE (orientativo €600/mes en 2026).
-- **Ministerio de Inclusión, Seguridad Social y Migraciones**: requisitos y formularios. [www.inclusion.gob.es](https://www.inclusion.gob.es)
-- **Ministerio de Asuntos Exteriores**: consulados y visados nacionales. [www.exteriores.gob.es](https://www.exteriores.gob.es)
-
-**Nota:** Las cifras de IPREM y tasas pueden actualizarse anualmente. Verifica en el BOE o en la web del Ministerio antes de presentar tu solicitud.
-
----
-
-## ¿Y ahora qué?
-
-Si la no lucrativa no te encaja, revisa otras opciones:
-
-- **Nómada digital** → si trabajas en remoto para empresas fuera de España
-- **Trabajo por cuenta ajena** → si tienes una oferta laboral española
-- **Nacionalidad por residencia** → si ya llevas tiempo en España y quieres el pasaporte
-
-Consulta nuestros hubs de origen:
-
-- [Uruguay → España](/es/guides/residencia-espana-desde-uruguay-2026)
-- [Ecuador → España](/es/guides/residencia-espana-desde-ecuador-2026)
-- [Perú → España](/es/guides/residencia-espana-desde-peru-2026)
-- [Paraguay → España](/es/guides/residencia-espana-desde-paraguay-2026)
-- [Colombia → España](/es/guides/residencia-espana-desde-colombia-2026)
-- [Chile → España](/es/guides/residencia-espana-desde-chile-2026)
-- [Nómada digital LATAM](/es/guides/visa-nomada-digital-espana-latam-2026)
-- [Primeros 30 días en España](/es/guides/primeros-30-dias-en-espana-2026)
-
-¿No sabes qué visa te conviene? Usa el [evaluador](/es/wizard).
-
----
-
-*Última actualización: agosto 2026. Verifica siempre con fuentes oficiales antes de tomar decisiones.*
+*Datos verificados el 23 de diciembre de 2026.*
