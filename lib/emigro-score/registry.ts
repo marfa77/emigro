@@ -318,7 +318,7 @@ export const EMIGRO_SCORE_REGISTRY: Record<string, EmigroCountryScore> = {
   ),
   hungary: score(
     "hungary",
-    "White Card и Guest Investor — узкие, но рабочие; банки осторожны.",
+    "White Card — узкий, но рабочий путь на два года; Guest Investor закрывают с 2027 года; банки осторожны.",
     [50, 60, 40, 60, 70],
     [
       "Виза / подача по программе; безвиз не заменяет ВНЖ.",

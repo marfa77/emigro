@@ -6,8 +6,8 @@ import { investPagePath } from "@/lib/investment/golden-visa-2026";
 export const INVEST_LEGAL_UPDATES_CHECKED = "2026-12-22";
 
 export const HUNGARY_T1123_BODY: Record<InvestLocale, string> = {
-  ru: "Обновление (22.12.2026): В парламенте Венгрии на финальном рассмотрении находится правительственный законопроект T/1123 о закрытии программы Guest Investor Program (визы и ВНЖ гостя-инвестора) с 01.01.2027. По проекту заявки, не рассмотренные до 31.12.2026, продолжат рассматриваться по текущим правилам только при подаче и оплате административного сбора до 31.12.2026; ранее выданные ВНЖ останутся действительными до конца срока, но без права продления. До принятия, подписания президентом и публикации в Magyar Közlöny закон не вступил в силу.",
-  en: "Update (22 Dec 2026): Hungary's parliament is in final reading of government bill T/1123 to close the Guest Investor Program (guest-investor visa and residence) from 1 Jan 2027. Under the bill, applications not decided by 31 Dec 2026 would continue under current rules only if filed and the administrative fee is paid by 31 Dec 2026; permits already issued remain valid until expiry but cannot be renewed (including family permits). Until the bill is enacted, signed by the President and published in Magyar Közlöny, it is not in force.",
+  ru: "Обновление (22.12.2026): Парламент Венгрии 22 декабря 2026 года проголосовал за закрытие программы Guest Investor Program (визы и ВНЖ гостя-инвестора) с 01.01.2027 (законопроект T/1123). По проекту заявки, не рассмотренные до 31.12.2026, продолжат рассматриваться по текущим правилам только при подаче и оплате административного сбора до 31.12.2026; ранее выданные ВНЖ останутся действительными до конца срока, но без права продления. До подписания президентом и публикации в Magyar Közlöny закон не вступил в силу.",
+  en: "Update (22 Dec 2026): Hungary's parliament voted on 22 December 2026 to close the Guest Investor Program (guest-investor visa and residence) from 1 Jan 2027 (bill T/1123). Under the bill, applications not decided by 31 Dec 2026 would continue under current rules only if filed and the administrative fee is paid by 31 Dec 2026; permits already issued remain valid until expiry but cannot be renewed (including family permits). Until it is signed by the President and published in Magyar Közlöny, it is not in force.",
 };
 
 export const PORTUGAL_OE2027_BODY: Record<InvestLocale, string> = {
@@ -52,7 +52,7 @@ export const INVEST_LEGAL_UPDATES_ORDER: InvestLegalUpdateKey[] = ["hungary", "p
 export const INVEST_LEGAL_COMPARE_BLURB: Record<InvestLegalUpdateKey, Record<InvestLocale, string>> = {
   hungary: {
     ru: "Венгрия: законопроект T/1123 (финальное чтение) — закрытие Guest Investor с 01.01.2027, не в силе до публикации.",
-    en: "Hungary: bill T/1123 (final reading) would close the Guest Investor Program from 1 Jan 2027; not in force until published.",
+    en: "Hungary: parliament voted on 22 Dec 2026 to close the Guest Investor Program from 1 Jan 2027; not in force until published.",
   },
   portugal: {
     ru: "Португалия: OE2027 одобрен парламентом, не в силе; с 01.05.2027 для фондового ARI — 70% нового/квазикапитала в PT-компаниях (сейчас 60%).",

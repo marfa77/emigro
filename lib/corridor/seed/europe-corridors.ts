@@ -906,7 +906,7 @@ export const EUROPE_CORRIDORS: CorridorSeed[] = [
         rule: { and: [{ "==": [{ var: "passport_iso2" }, "RU"] }, { "==": [{ var: "has_family_in_de" }, "yes"] }] },
         requirements: [
           { type: "family", labelEn: "Sponsor in Germany", labelRu: "Спонсор в Германии", value: "Spouse, minor child, or qualifying relative" },
-          { type: "documents", labelEn: "Basic German (spouses)", labelRu: "Базовый немецкий (супруги)", value: "A1 certificate often required for spouse reunification" },
+          { type: "documents", labelEn: "Basic German (spouses)", labelRu: "Базовый немецкий (супруги)", value: "A1 usually required; spouses of EU Blue Card and §18a, §18b, §19c(2), §21 permit holders are exempt" },
         ],
         costs: [{ labelEn: "Visa & permit fees", labelRu: "Виза и ВНЖ", amount: "€75 + €100" }],
         timeline: [

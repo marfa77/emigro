@@ -283,12 +283,12 @@ export const SEO_CLUSTERS: Record<string, SeoCluster> = {
       {
         href: guidePath("vnj-estoniya-2026-digital-nomad-e-residency"),
         label: "Эстония 2026: DNV и e-Residency",
-        description: "€4 500/мес; e-Residency ≠ ВНЖ",
+        description: "€3 960/мес; e-Residency ≠ ВНЖ",
       },
       {
         href: "/ru/estonia/programs/estonia-digital-nomad",
         label: "Digital Nomad Visa",
-        description: "D до 365 дн., €4 500/мес",
+        description: "D до 365 дн., €3 960/мес",
       },
       {
         href: "/ru/estonia/programs/estonia-e-residency-ou",

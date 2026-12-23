@@ -78,7 +78,7 @@ date_modified: 2026-12-21
 
 *Цифры ориентировочные на сентябрь 2026; сверяйте с консульством и [карточкой PT ARI](/ru/portugal/programs/portugal-golden-visa).*
 
-Ниже порог капитала в ЕС (фонд €250k, карта 10 лет): [Guest Investor Венгрия](/ru/guides/vnj-vengriya-2026-white-card-guest-investor). Сразу permanent residence (аренда €14k/год или покупка €375k + ~€99k fees): [MPRP Мальта](/ru/guides/vnj-malta-2026-nomad-mprp-non-dom). Греция по недвижимости — отдельные пороги €250k / €400k / €800k, не «любая квартира за €250k»: [ВНЖ Греция](/ru/guides/vnj-gretsiya-2026-digital-nomad-fip-golden-visa).
+Ниже порог капитала в ЕС (фонд €250k, карта 10 лет): [Guest Investor Венгрия](/ru/guides/vnj-vengriya-2026-white-card-guest-investor), но программу закрывают с 1 января 2027 года. Сразу permanent residence (аренда €14k/год или покупка €375k + ~€99k fees): [MPRP Мальта](/ru/guides/vnj-malta-2026-nomad-mprp-non-dom). Греция по недвижимости — отдельные пороги €250k / €400k / €800k, не «любая квартира за €250k»: [ВНЖ Греция](/ru/guides/vnj-gretsiya-2026-digital-nomad-fip-golden-visa).
 
 ---
 

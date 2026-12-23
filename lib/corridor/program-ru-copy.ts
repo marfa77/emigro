@@ -63,7 +63,8 @@ const VALUE_RU: Record<string, string> = {
   "Binding offer meeting Blue Card criteria": "Обязывающий оффер по критериям Blue Card",
   "Binding job offer with German employer": "Обязывающий оффер от немецкого работодателя",
   "Binding employment meeting Blue Card criteria": "Трудоустройство по критериям Blue Card",
-  "A1 certificate often required for spouse reunification": "Для воссоединения супругов часто нужен сертификат A1",
+  "A1 usually required; spouses of EU Blue Card and §18a, §18b, §19c(2), §21 permit holders are exempt":
+    "Обычно нужен A1. Без него обходятся супруги держателей Blue Card и разрешений по § 18a, § 18b, § 19c (2) и § 21 AufenthG",
   "CDI or qualifying CDD with French employer": "CDI или подходящий CDD с французским работодателем",
   "Full coverage in France for entire stay": "Полная страховка во Франции на весь срок пребывания",
   "French social security enrollment after arrival": "Регистрация во французской системе соцстрахования после приезда",

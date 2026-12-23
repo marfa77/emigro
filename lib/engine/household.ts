@@ -222,17 +222,17 @@ const INCOME_THRESHOLDS: Record<string, ThresholdSpec> = {
   },
   "slovenia-digital-nomad": {
     field: "monthly_income_eur",
-    solo: 3200,
+    solo: 3420,
     adultAddon: 0,
     childAddon: 0,
-    labelRu: "месячные средства DN Словения (~€3 200 = 2× avg net, индексируется)",
+    labelRu: "месячный доход кочевника в Словении (около €3 420, две средние чистые зарплаты)",
   },
   "estonia-digital-nomad": {
     field: "monthly_income_eur",
-    solo: 4500,
+    solo: 3960,
     adultAddon: 0,
     childAddon: 0,
-    labelRu: "месячный доход DNV Эстония (€4 500, FAQ: gross; РФ/BY почти закрыты)",
+    labelRu: "месячный доход для визы кочевника в Эстонии (€3 960; для РФ и Беларуси закрыта)",
   },
 };
 

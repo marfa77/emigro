@@ -23,7 +23,7 @@ export const WIZARD_CORRIDOR_DESCRIPTIONS: Record<string, string> = {
   cyprus:
     "Wizard Emigro по Кипру: Digital Nomad €3 500/мес net (до ~3 лет), Category F от €9 568/год, Non-Dom контекст. Кипрский ВНЖ ≠ Шенген — для паспортов RU/BY/UA/KZ.",
   hungary:
-    "Wizard Emigro по Венгрии: White Card €3 000/мес net (макс. 2 года, без семьи и ПМЖ), Guest Investor от €250k. Enter Hungary / OIF — для паспортов RU/BY/UA/KZ.",
+    "Wizard Emigro по Венгрии: White Card €3 000/мес net (макс. 2 года, без семьи и ПМЖ), Guest Investor закрывают с 01.01.2027. Enter Hungary / OIF — для паспортов RU/BY/UA/KZ.",
   malta:
     "Wizard Emigro по Мальте: NRP €42 000/год (закрыт для РФ/BY), MPRP permanent residence (€99k fees + недвижимость), Non-Dom контекст — для паспортов RU/BY/UA/KZ.",
   bulgaria:
@@ -31,9 +31,9 @@ export const WIZARD_CORRIDOR_DESCRIPTIONS: Record<string, string> = {
   croatia:
     "Wizard Emigro по Хорватии: Digital Nomad €3 622,50/мес, до 18 мес, без налога на зарплату от иностранного работодателя. Семья, MUP — для паспортов RU/BY/UA/KZ.",
   slovenia:
-    "Wizard Emigro по Словении: Digital Nomad ~€3 200/мес (2× avg net, макс. 12 мес), s.p. self-employment, семья. GOV.SI с 21.11.2025 — для паспортов RU/BY/UA/KZ.",
+    "Wizard Emigro по Словении: Digital Nomad ~€3 420/мес (2× avg net, макс. 12 мес), s.p. self-employment, семья. GOV.SI с 21.11.2025 — для паспортов RU/BY/UA/KZ.",
   estonia:
-    "Wizard Emigro по Эстонии: Digital Nomad Visa €4 500/мес (РФ/BY почти закрыты по MFA), e-Residency + OÜ (€150, не ВНЖ). Для паспортов RU/BY/UA/KZ.",
+    "Wizard Emigro по Эстонии: Digital Nomad Visa €3 960/мес (РФ/BY почти закрыты по MFA), e-Residency + OÜ (€150, не ВНЖ). Для паспортов RU/BY/UA/KZ.",
   sweden:
     "Wizard Emigro по Швеции: work permit SEK 34 470, EU Blue Card, воссоединение семьи. Пороги Migrationsverket и сроки для паспортов RU/BY/UA/KZ.",
   norway:

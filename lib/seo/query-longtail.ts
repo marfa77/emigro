@@ -387,9 +387,9 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
       "пмж сербия 3 года",
       "white card сербия банк",
     ],
-    seoTitle: "ВНЖ Сербии для россиян 2026: ИП, DOO",
+    seoTitle: "ВНЖ в Сербии для россиян 2026: ИП, DOO, ПМЖ",
     seoDescription:
-      "ВНЖ Сербии 2026 для россиян: через ИП-паушал, DOO или работу, подача в eStranci, ПМЖ через 3 года. Подбор маршрута бесплатный.",
+      "ВНЖ в Сербии для россиян: без визы 30 дней, ИП на паушале за €200–250 в месяц, ПМЖ через три года. Что не так с гражданством и как подать на визу в ЕС.",
   },
   {
     path: "/ru/netherlands",
@@ -627,7 +627,7 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
     ],
     seoTitle: "Венгрия White Card 2026",
     seoDescription:
-      "Коридор Венгрия: White Card, Guest Investor. Пороги 2026 для паспортов RU/BY/UA/KZ.",
+      "Коридор Венгрия: White Card от €3 000 в месяц, закрытие Guest Investor с 2027 года. Для паспортов RU/BY/UA/KZ.",
   },
   {
     path: "/ru/guides/vnj-vengriya-2026-white-card-guest-investor",
@@ -639,9 +639,9 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
       "guest investor program hungary",
       "внж венгрия удалёнка",
     ],
-    seoTitle: "Guest Investor Венгрия 2026 — €250 000",
+    seoTitle: "ВНЖ Венгрия 2026–2027: White Card и Guest Investor",
     seoDescription:
-      "Guest Investor Венгрия 2026: фонд MNB от €250 000 от 5 лет или донейшн €1 млн, карта 10+10 лет. White Card: удалёнка от €3 000 чистыми за 6 месяцев.",
+      "ВНЖ в Венгрии: White Card от €3 000 чистыми в месяц на срок до двух лет, без семьи и ПМЖ. Программу Guest Investor закрывают с 1 января 2027 года.",
   },
   {
     path: "/ru/cyprus",
@@ -733,9 +733,9 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
       "внж хорватия 18 месяцев",
       "хорватия дн для россиян",
     ],
-    seoTitle: "Digital Nomad Хорватия 2026: €3 622/мес, 18 мес",
+    seoTitle: "ВНЖ Хорватия 2026: виза цифрового кочевника",
     seoDescription:
-      "Digital Nomad Хорватия 2026: €3 622,50/мес или €43 470 сбережений, до 18 мес, 0% налога на доход от иностранного работодателя. Нюансы визы для RU/BY/UA/KZ.",
+      "Digital nomad в Хорватии: доход от €3 622,50 в месяц, срок до 18 месяцев, 0% налога с работы на иностранную компанию. Как подать с паспортом РФ и что почём.",
   },
   {
     path: "/ru/bulgaria",
