@@ -136,8 +136,8 @@ export async function PortugalCalendarPage({
               <h1 className="text-[36px] font-bold leading-[1.04] tracking-[-0.03em] sm:text-[52px]">{COPY.h1}</h1>
               <p className="mt-3 max-w-[34rem] text-[17px] leading-relaxed text-granite-700 sm:text-[19px]">
                 Ужины с новыми людьми, языковая практика, митапы, выставки и походы.
-                {events.length && until ? ` ${ruCount(events.length, "событие", "события", "событий")} до ${until}` : ""}
-                {todayCount ? `, сегодня ${todayCount}.` : "."}<span className="hidden sm:inline"> У каждого указано, на каком языке говорят.</span>
+                {events.length && until ? ` ${ruCount(events.length, "событие", "события", "событий").replace(" ", "\u00a0")} до ${until.replace(" ", "\u00a0")}` : ""}
+                {todayCount ? `, сегодня\u00a0${todayCount}.` : "."}<span className="hidden sm:inline">{" У\u00a0каждого указано, на каком языке говорят."}</span>
               </p>
               <div className="mt-4 sm:mt-6">
                 <a

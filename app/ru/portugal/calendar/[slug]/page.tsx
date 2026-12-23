@@ -237,7 +237,7 @@ export default async function PortugalEventPage({ params, searchParams }: Params
           <div className="mt-2 grid gap-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start lg:gap-12">
             <article className="min-w-0">
               <EventPicture src={photo} className="mb-6 aspect-[16/9] w-full overflow-hidden rounded-3xl bg-granite-100" />
-              <h1 className="text-[30px] font-bold leading-[1.12] tracking-[-0.025em] [overflow-wrap:anywhere] sm:text-[40px]">{title}</h1>
+              <h1 className="text-[30px] font-bold leading-[1.12] tracking-[-0.025em] [overflow-wrap:anywhere] [text-wrap:balance] sm:text-[40px]">{title}</h1>
               <p className="mt-4 flex flex-wrap gap-2 text-[14px] font-medium">
                 {planned.intents.map((intent) => (
                   <Link key={intent} href={`${portugalCalendarPath()}?kind=${intent}`} className="rounded-full bg-azulejo-50 px-3 py-1 text-azulejo-700 hover:bg-azulejo-100">
@@ -261,7 +261,7 @@ export default async function PortugalEventPage({ params, searchParams }: Params
               <dl className="mt-5 space-y-3.5 text-[16px]">
                 <Fact label={ui.when}>{clock ? clock.replace("–", " до ") : ui.atOrganizer}</Fact>
                 <Fact label={ui.where}>
-                  {event.location}
+                  {planned.place || event.location}
                   {event.address && event.address !== event.location ? <span className="block text-[15px] font-normal text-granite-500">{event.address}</span> : null}
                 </Fact>
                 {event.lang ? <Fact label={ui.language}>{languageName(event.lang, lang)}</Fact> : null}

@@ -221,7 +221,7 @@ export function CalendarPlanner({
         </div>
 
         <div className={`flex flex-wrap items-center justify-between gap-x-6 gap-y-3 ${compact ? "mt-4" : "mt-5 lg:mt-0"}`}>
-          <div role="group" aria-label={words.days} className="-mx-2 flex sm:gap-1">
+          <div role="group" aria-label={words.days} className="flex sm:gap-1">
             {presets.map(([value, label]) => (
               <button
                 key={value || "all"}
@@ -423,7 +423,7 @@ function DayBlock({
   const near = day === today ? words.today : day === shift(today, 1) ? words.tomorrow : null;
   const month = dayName(day, locale, { day: "numeric", month: "long" }).replace(/^\d+\s*(?:de\s+)?/, "");
   return (
-    <section id={`d-${day}`} className={`scroll-mt-4 pt-8 ${compact ? "" : "lg:grid lg:grid-cols-[112px_minmax(0,1fr)] lg:gap-6 lg:pt-10"}`}>
+    <section id={`d-${day}`} className={`scroll-mt-4 pt-8 first:pt-5 ${compact ? "" : "lg:grid lg:grid-cols-[112px_minmax(0,1fr)] lg:gap-6 lg:pt-10 lg:first:pt-6"}`}>
       <h2 className={`flex items-baseline gap-2.5 ${compact ? "" : "lg:sticky lg:top-6 lg:block lg:self-start"}`}>
         <span className={`font-cal-display text-[40px] font-medium leading-none tracking-tight text-granite-900 ${compact ? "" : "lg:block lg:text-[56px]"}`}>{Number(day.slice(-2))}</span>
         <span className="text-[16px] font-medium leading-snug text-granite-900 lg:mt-2 lg:block">
@@ -447,7 +447,7 @@ function Row({ event, title, href, words }: { event: PlannerEvent; title: string
   const photo = broken ? null : event.photo;
   const spoken = spokenLang(event.lang, lang);
   return (
-    <li className="group relative flex items-start gap-4 py-4 lg:gap-6 lg:py-5">
+    <li className="group relative flex items-start gap-4 py-4 lg:gap-6 lg:py-5 lg:first:pt-1">
       <div className="min-w-0 flex-1">
         <p className="text-[15px] font-semibold tabular-nums text-azulejo-600">
           {event.start || words.allDay}
