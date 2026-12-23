@@ -39,6 +39,7 @@ export const GUIDE_REVIEW_TIER_BY_SLUG: Record<string, GuideReviewTier> = {
   "kuda-pereehat-iz-rossii-2026-evropa-vnj": "volatile",
   "kuda-uehat-iz-rossii-srochno-2026-evropa-bezviz-haby": "volatile",
   "kupit-nedvizhimost-dubaj-rossiyane-2026-visa-banki-dld": "volatile",
+  "kupit-avto-portugaliya-2026": "volatile",
   "nalogi-pri-pereezde-v-evropu-2026": "volatile",
   "nalogovye-spetsrezhimy-es-2026": "volatile",
   "oae-dlya-rossiyan-2026": "volatile",

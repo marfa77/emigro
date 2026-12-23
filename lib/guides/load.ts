@@ -241,6 +241,28 @@ function markdownToHtml(markdown: string, locale: GuideLocale = "ru"): string {
 
     closeBlockquote();
 
+    const mdImage = trimmed.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
+    if (mdImage) {
+      closeList();
+      closeTable();
+      closeBlockquote();
+      const alt = escapeAttr(mdImage[1]);
+      const src = escapeAttr(mdImage[2]);
+      let captionHtml = "";
+      const maybeCaption = lines[i + 1]?.trim();
+      if (maybeCaption && /^\*[^*]+\*$/.test(maybeCaption)) {
+        captionHtml = `<figcaption class="border-t border-slate-200 bg-white px-4 py-3 text-sm leading-relaxed text-slate-600">${italics(inlineMarkdown(maybeCaption))}</figcaption>`;
+        i += 1;
+      }
+      html.push(
+        `<figure class="not-prose my-8 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50">` +
+          `<img src="${src}" alt="${alt}" width="1200" height="901" class="h-auto w-full object-cover" loading="lazy" decoding="async" />` +
+          captionHtml +
+          `</figure>`,
+      );
+      continue;
+    }
+
     const faqQuestion = trimmed.match(/^\*\*([^*]+)\*\*$/);
     if (faqQuestion) {
       closeList();
