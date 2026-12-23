@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { EnDocumentLang } from "@/components/en/EnDocumentLang";
 
-/** EN segment: flip document language early (root html stays lang="ru"); middleware sends Content-Language: en. */
+/** EN segment: middleware sets root html lang via x-emigro-ui-locale; scripts below keep lang on client navigations. */
 export default function EnLayout({ children }: { children: ReactNode }) {
   return (
     <>
@@ -11,7 +11,7 @@ export default function EnLayout({ children }: { children: ReactNode }) {
         }}
       />
       <EnDocumentLang />
-      {/* Raw HTML carries the language too (root <html> stays ru): crawlers and screen readers use the nearest lang. */}
+      {/* Inner lang=en complements root html lang set by middleware. */}
       <div lang="en" className="contents">
         {children}
       </div>
