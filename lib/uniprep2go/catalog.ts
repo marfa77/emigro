@@ -114,9 +114,9 @@ export const UNIPREP_OFFERS_BY_TOPIC: Record<string, UniPrepOffer> = {
     headlineRu: "CIPLE A2 для русскоязычных: Anki + timed mock",
     headlineEs: "CIPLE A2: mazo Anki + mock en Prep2Go",
     bodyRu:
-      "Для гражданства PT нужен португальский A2 — языковую часть закрывает CIPLE. С 19.05.2026 закон требует ещё знания культуры, истории и устройства государства; формат этой проверки пока не утверждён. Anki-колода Portuguese A2 (CIPLE) for Russian speakers — на Gumroad; timed mock — на Prep2Go: сначала mock, потом словарный ремонт в Anki, затем retest.",
+      "Для гражданства PT нужен португальский A2 — языковую часть закрывает CIPLE. С 19.05.2026 закон требует ещё знания культуры, истории и устройства государства; регламент действует с 1 января 2027 года, но программу этой проверки пока не утвердили. Anki-колода Portuguese A2 (CIPLE) for Russian speakers — на Gumroad; timed mock — на Prep2Go: сначала mock, потом словарный ремонт в Anki, затем retest.",
     bodyEs:
-      "Para la nacionalidad portuguesa hace falta portugués A2 (CIPLE cubre la parte lingüística). Desde el 19.05.2026 la ley exige además conocer la cultura, la historia y la organización del Estado; el formato de esa prueba aún no está regulado. Mazo CIPLE for Russian speakers en Gumroad + mock timed en Prep2Go. Plazos PT (7/10 años) ≠ art. 22 España (~2 años).",
+      "Para la nacionalidad portuguesa hace falta portugués A2 (CIPLE cubre la parte lingüística). Desde el 19.05.2026 la ley exige además conocer la cultura, la historia y la organización del Estado; el reglamento rige desde el 1 de enero de 2027, pero el temario de esa prueba aún no está aprobado. Mazo CIPLE for Russian speakers en Gumroad + mock timed en Prep2Go. Plazos PT (7/10 años) ≠ art. 22 España (~2 años).",
     /** Live Gumroad SKU — not the generic Prep2Go /shop/ciple-a2-anki-deck. */
     deck: {
       path: CIPLE_A2_RU_GUMROAD_URL,
