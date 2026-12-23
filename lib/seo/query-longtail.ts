@@ -544,9 +544,9 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
       "италия внж без работы пассивный доход",
       "visto residenza elettiva россияне",
     ],
-    seoTitle: "Италия Elective Residency 2026 — €31k, не Golden Visa",
+    seoTitle: "ВНЖ в Италии 2026: Elective Residence от €31 000",
     seoDescription:
-      "Residenza elettiva ~€31k/год, без локальной работы. Investor Visa для РФ/РБ приостановлена. ПМЖ 5 лет, паспорт 10. Для RU/BY.",
+      "ВНЖ в Италии: Elective Residence от €31 000 в год без права работать, рабочие квоты Decreto Flussi на 2027 год, налог IRPEF, ПМЖ через 5 лет, паспорт через 10.",
   },
   {
     path: "/ru/france",
@@ -680,9 +680,9 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
       "non dom cyprus 17 years",
       "внж кипр удалённая работа",
     ],
-    seoTitle: "Кипр DN / FIP / Non-Dom 2026",
+    seoTitle: "ВНЖ на Кипре 2026: кочевник, Pink Slip, non-dom",
     seoDescription:
-      "Кипр 2026: Digital Nomad, FIP/Category F, Non-Dom — пороги и налоговая рамка.",
+      "ВНЖ на Кипре: виза цифрового кочевника от €3 500, Pink Slip от €24 000 в год, ПМЖ от €300 000, налоговый статус non-dom, гражданство и вступление в Шенген.",
   },
   {
     path: "/ru/malta",
@@ -707,9 +707,9 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
       "mprp malta investment",
       "внж мальта digital nomad",
     ],
-    seoTitle: "Мальта Nomad / MPRP / Non-Dom 2026",
+    seoTitle: "ВНЖ на Мальте 2026: кочевник, MPRP и non-dom",
     seoDescription:
-      "Мальта 2026: Nomad Residence, MPRP, Non-Dom — доход, инвестиции, документы.",
+      "ВНЖ на Мальте: виза кочевника от €42 000 в год, постоянный ВНЖ MPRP от €99 000 сборов и жильё, налоги non-dom. Для граждан РФ и Беларуси программы закрыты.",
   },
   {
     path: "/ru/croatia",
@@ -787,9 +787,9 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
       "živnostenský list иностранец",
       "чехия blue card зарплата",
     ],
-    seoTitle: "ВНЖ Чехия 2026: Employee Card CZK 22 400",
+    seoTitle: "ВНЖ в Чехии 2026: рабочая карта, живность, учёба",
     seoDescription:
-      "Employee Card от CZK 22 400 брутто; Blue Card CZK 73 823 с 01.05.2026. Почему посольства не принимают заявления граждан РФ и Беларуси.",
+      "ВНЖ в Чехии: рабочая карта от CZK 22 400, с января 24 900, Blue Card от CZK 73 823, живность, учёба и ПМЖ через 5 лет. Что доступно россиянам и белорусам.",
   },
   {
     path: "/ru/austria",
@@ -814,9 +814,9 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
       "австрия blue card порог",
       "внж австрия без работы сложно",
     ],
-    seoTitle: "ВНЖ Австрия 2026: RWR, семья, MA 35",
+    seoTitle: "ВНЖ в Австрии 2026: Red-White-Red Card, зарплаты",
     seoDescription:
-      "ВНЖ Австрия 2026: RWR Card (оффер, AMS, баллы) и Blue Card. Воссоединение семьи: доход, жильё, сроки часто 4–9 мес. В Вене — MA 35, в землях — BH.",
+      "ВНЖ в Австрии: Red-White-Red Card от €3 465 в месяц и 55 баллов, Blue Card от €55 678 в год, стартап от €30 000, жизнь без работы по квоте. Визы кочевника нет.",
   },
   {
     path: "/ru/invest/compare",
