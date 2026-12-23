@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Mail } from "lucide-react";
 import { SiteFooter, SiteHeader } from "@/components/SiteLayout";
+import { ContactWhatsAppCard } from "@/components/contact/ContactWhatsAppCard";
 import { CONTACT_EMAIL, MAILTO_CONTACT } from "@/lib/site-contact";
 import { buildBreadcrumbSchema } from "@/lib/seo/corridor-page-seo";
 import { pageMetadata, pageUrl } from "@/lib/seo";
@@ -59,6 +60,8 @@ export default function ContactPage() {
             </div>
           </div>
         </div>
+
+        <ContactWhatsAppCard locale="ru" />
 
         <p className="mt-8 text-sm text-slate-500">
           Emigro не оказывает юридические услуги. По вопросам ВНЖ и гражданства обращайтесь к лицензированным
