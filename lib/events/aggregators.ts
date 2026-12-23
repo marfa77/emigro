@@ -302,7 +302,7 @@ type Ru = { title: string; description: string | null };
  * Gemini, the model the project already uses. Titles become natural Russian, names of
  * venues, brands and series stay in Latin. One request per 20 events.
  */
-async function translateToRussian(items: Array<{ key: string; title: string; description: string | null }>): Promise<Map<string, Ru>> {
+export async function translateToRussian(items: Array<{ key: string; title: string; description: string | null }>): Promise<Map<string, Ru>> {
   const out = new Map<string, Ru>();
   const key = process.env.GEMINI_API_KEY?.trim();
   if (!key || !items.length) return out;

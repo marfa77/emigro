@@ -25,7 +25,7 @@ const PORTO_PHOTO = "/images/corridor-portugal.webp";
 const COPY = {
   title: "Куда пойти в Порту: события и встречи",
   h1: "Куда пойти в Порту",
-  lede: "Куда пойти в Порту: встречи и знакомства, языковая практика, митапы, выставки, концерты и походы на север. Час, место, цена и язык каждого события. Для тех, кто живёт в Порту.",
+  lede: "Куда пойти в Порту: встречи и знакомства, языковая практика, митапы, выставки, концерты, матчи, забеги и походы на север. Час, место, цена и язык каждого события. Для тех, кто живёт в Порту.",
 } as const;
 
 function ruCount(count: number, one: string, few: string, many: string): string {
@@ -135,7 +135,7 @@ export async function PortugalCalendarPage({
             <div className="order-2 md:order-1">
               <h1 className="text-[36px] font-bold leading-[1.04] tracking-[-0.03em] sm:text-[52px]">{COPY.h1}</h1>
               <p className="mt-3 max-w-[34rem] text-[17px] leading-relaxed text-granite-700 sm:text-[19px]">
-                Ужины с новыми людьми, языковая практика, митапы, выставки и походы.
+                Ужины с новыми людьми, языковая практика, митапы, выставки, матчи, забеги и походы.
                 {events.length && until ? ` ${ruCount(events.length, "событие", "события", "событий").replace(" ", "\u00a0")} до ${until.replace(" ", "\u00a0")}` : ""}
                 {todayCount ? `, сегодня\u00a0${todayCount}.` : "."}<span className="hidden sm:inline">{" У\u00a0каждого указано, на каком языке говорят."}</span>
               </p>

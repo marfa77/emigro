@@ -78,6 +78,7 @@ export function eventTags(ev: {
   sourceId?: string | null;
   tags?: string[] | null;
 }): EventTag[] {
+  if (ev.sourceId === "running" || ev.sourceId === "fcporto") return ["sport"];
   const tags = new Set<EventTag>();
   for (const raw of ev.tags || []) {
     if (isEventTag(raw)) tags.add(raw);
@@ -108,7 +109,7 @@ export function eventTheme(ev: {
   sourceId?: string | null;
 }): EventTheme {
   if (ev.sourceId === "shotgun") return "night";
-  if (ev.sourceId === "liga") return "sport";
+  if (ev.sourceId === "liga" || ev.sourceId === "running" || ev.sourceId === "fcporto") return "sport";
   if (ev.sourceId === "agendalx" || ev.sourceId === "casamusica") return "culture";
   const text = `${ev.title}\n${ev.description || ""}\n${ev.organizer || ""}`;
   if (FOOD.test(text)) return "food";

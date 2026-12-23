@@ -40,7 +40,7 @@ function tagsFor(ev: OutdoorEvent): string[] {
   return [...tags];
 }
 
-function rowFromEvent(ev: OutdoorEvent) {
+export function rowFromEvent(ev: OutdoorEvent) {
   return {
     source_key: ev.key,
     slug: eventSlug(ev.key),
@@ -131,7 +131,7 @@ export async function listUpcomingOutdoorEvents(): Promise<OutdoorEvent[]> {
       .lte("start_at", until)
       .not("image_url", "is", null)
       // Hand-picked and aggregator rows are for the site calendar, not the channel.
-      .not("source_id", "in", "(manual,luma,meetup,eventbrite,gancio)")
+      .not("source_id", "in", "(manual,luma,meetup,eventbrite,gancio,running,fcporto)")
       .order("start_at", { ascending: true })
       .limit(400);
     if (error || !data) {

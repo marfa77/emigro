@@ -32,6 +32,10 @@
       "schedule": "40 5 * * *"
     },
     {
+      "path": "/api/cron/portugal-local-import",
+      "schedule": "10 5 * * *"
+    },
+    {
       "path": "/api/cron/event-reminders",
       "schedule": "15 * * * *"
     },

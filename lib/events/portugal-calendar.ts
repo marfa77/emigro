@@ -192,6 +192,10 @@ export function formatEventWhen(iso: string, endIso?: string | null): string {
   return `${day}, ${clock}`;
 }
 
+/** Re-read from their sites every day: a row left untouched for a week was cancelled or moved. */
+const REFRESHED_DAILY = "liga,fcporto,running,geo2go,trekkin,hikeland,trekkingroots,montanhas,arouca,geres,casamusica,shotgun,agendalx";
+const STALE_MS = 7 * 24 * 60 * 60 * 1000;
+
 export async function listPortugalEvents(filter?: {
   city?: string;
   theme?: string;
@@ -199,12 +203,13 @@ export async function listPortugalEvents(filter?: {
   const db = client();
   if (!db) return [];
   const from = new Date(Date.now() - 6 * 60 * 60 * 1000).toISOString();
-  const to = new Date(Date.now() + 45 * 24 * 60 * 60 * 1000).toISOString();
+  const to = new Date(Date.now() + 118 * 24 * 60 * 60 * 1000).toISOString();
   let query = db
     .from("outdoor_events")
     .select(LIST_COLUMNS)
     .gte("start_at", from)
     .lte("start_at", to)
+    .or(`source_id.not.in.(${REFRESHED_DAILY}),updated_at.gte.${new Date(Date.now() - STALE_MS).toISOString()}`)
     .order("start_at", { ascending: true })
     .limit(400);
   if (filter?.city) query = query.eq("city", filter.city);

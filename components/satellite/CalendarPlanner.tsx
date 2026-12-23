@@ -15,7 +15,7 @@ type Words = {
   all: string; today: string; tomorrow: string; weekend: string;
   topics: string; anything: string; noPortuguese: string; free: string; mine: string;
   intents: Record<Intent, string>;
-  nothing: string; nothingSaved: string; reset: string; until: string; allDay: string;
+  nothing: string; nothingSaved: string; reset: string; until: string; allDay: string; timeLater: string;
   prev: string; next: string; days: string; found: (n: number) => string; more: (n: number) => string;
 };
 
@@ -29,7 +29,7 @@ const RU: Words = {
   topics: "Что интересно", anything: "Всё подряд", noPortuguese: "Можно без португальского", free: "Бесплатно", mine: "Сохранённые",
   intents: { people: "Знакомства", language: "Языковая практика", work: "Работа и IT", culture: "Культура", music: "Музыка и вечеринки", sport: "Спорт", hike: "Походы", kids: "С детьми" },
   nothing: "С такими условиями на эти дни ничего нет.", nothingSaved: "Вы ещё ничего не сохранили. Нажмите сердечко у события.",
-  reset: "Показать все события", until: "до", allDay: "Весь день", prev: "Предыдущий месяц", next: "Следующий месяц", days: "Дни",
+  reset: "Показать все события", until: "до", allDay: "Весь день", timeLater: "Время уточняется", prev: "Предыдущий месяц", next: "Следующий месяц", days: "Дни",
   found: (n) => `${n} ${ruEvents(n)}`, more: (n) => `Показать ещё ${n}`,
 };
 const EN: Words = {
@@ -37,7 +37,7 @@ const EN: Words = {
   topics: "What you're into", anything: "Everything", noPortuguese: "No Portuguese needed", free: "Free", mine: "Saved",
   intents: { people: "Meeting people", language: "Language practice", work: "Work and tech", culture: "Culture", music: "Music and parties", sport: "Sport", hike: "Hikes", kids: "With kids" },
   nothing: "Nothing matches on these days.", nothingSaved: "Nothing saved yet. Tap the heart on an event.",
-  reset: "Show all events", until: "until", allDay: "All day", prev: "Previous month", next: "Next month", days: "Days",
+  reset: "Show all events", until: "until", allDay: "All day", timeLater: "Time to be confirmed", prev: "Previous month", next: "Next month", days: "Days",
   found: (n) => `${n} ${n === 1 ? "event" : "events"}`, more: (n) => `Show ${n} more`,
 };
 const PT: Words = {
@@ -45,7 +45,7 @@ const PT: Words = {
   topics: "O que interessa", anything: "Tudo", noPortuguese: "Sem português", free: "Grátis", mine: "Guardados",
   intents: { people: "Conhecer pessoas", language: "Praticar línguas", work: "Trabalho e tech", culture: "Cultura", music: "Música e festas", sport: "Desporto", hike: "Caminhadas", kids: "Com crianças" },
   nothing: "Não há nada assim nestes dias.", nothingSaved: "Ainda não guardou nada. Toque no coração de um evento.",
-  reset: "Mostrar todos", until: "até", allDay: "Todo o dia", prev: "Mês anterior", next: "Mês seguinte", days: "Dias",
+  reset: "Mostrar todos", until: "até", allDay: "Todo o dia", timeLater: "Hora a confirmar", prev: "Mês anterior", next: "Mês seguinte", days: "Dias",
   found: (n) => `${n} ${n === 1 ? "evento" : "eventos"}`, more: (n) => `Mostrar mais ${n}`,
 };
 const WORDS: Record<CalendarLang, Words> = { ru: RU, en: EN, pt: PT, orig: EN };
@@ -450,7 +450,7 @@ function Row({ event, title, href, words }: { event: PlannerEvent; title: string
     <li className="group relative flex items-start gap-4 py-4 lg:gap-6 lg:py-5 lg:first:pt-1">
       <div className="min-w-0 flex-1">
         <p className="text-[15px] font-semibold tabular-nums text-azulejo-600">
-          {event.start || words.allDay}
+          {event.start || (event.intents.includes("sport") ? words.timeLater : words.allDay)}
           {event.end ? <span className="font-normal text-granite-500"> {words.until} {event.end}</span> : null}
         </p>
         <Link

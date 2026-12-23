@@ -49,7 +49,7 @@ export function curatePortoEvents(events: CalendarEvent[]): CalendarEvent[] {
   const out: CalendarEvent[] = [];
   const seen = new Map<string, number>();
   for (const event of events) {
-    if (event.city === "Lisboa" || FAR.test(`${event.title} ${event.location}`)) continue;
+    if (event.city === "Lisboa" || FAR.test(event.source_id === "liga" ? event.location : `${event.title} ${event.location}`)) continue;
     const name = event.title.toLowerCase().replace(/[^a-zа-яё0-9]+/gi, " ").trim().split(" ").slice(0, 2).join(" ");
     const key = `${lisbonDay(event.start_at)}|${event.start_at}|${name}`;
     const at = seen.get(key);
