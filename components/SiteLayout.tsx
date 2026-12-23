@@ -7,7 +7,7 @@ import { HUB_WIZARD_PATH } from "@/lib/corridor/paths";
 import { ES_PATHS } from "@/lib/es/corridor";
 import { FR_PATHS } from "@/lib/fr/corridor";
 import type { UiLocale } from "@/lib/locale";
-import { CONTACT_EMAIL, MAILTO_CONTACT } from "@/lib/site-contact";
+import { FooterContactLinks } from "@/components/contact/FooterContactLinks";
 import { getHeaderNavLinks } from "@/lib/site-nav";
 import { COMMUNITY_PATH } from "@/lib/community";
 import { portoChatDeepLink } from "@/lib/telegram/deep-link";
@@ -158,12 +158,7 @@ function EsSiteFooter() {
         </nav>
         <Disclaimer locale="es" />
         <p className="text-xs text-slate-500">
-          © {new Date().getFullYear()} Emigro ·{" "}
-          <a href={MAILTO_CONTACT} className="text-corridor-600 hover:underline">
-            {CONTACT_EMAIL}
-          </a>
-          {" · "}
-          <StudioCredit label="Hecho en" />
+          © {new Date().getFullYear()} Emigro · <FooterContactLinks /> · <StudioCredit label="Hecho en" />
         </p>
       </div>
     </footer>
@@ -223,12 +218,7 @@ function FrSiteFooter() {
         </nav>
         <Disclaimer locale="fr" />
         <p className="text-xs text-slate-500">
-          © {new Date().getFullYear()} Emigro ·{" "}
-          <a href={MAILTO_CONTACT} className="text-corridor-600 hover:underline">
-            {CONTACT_EMAIL}
-          </a>
-          {" · "}
-          <StudioCredit label="Réalisé par" />
+          © {new Date().getFullYear()} Emigro · <FooterContactLinks /> · <StudioCredit label="Réalisé par" />
         </p>
       </div>
     </footer>
@@ -354,15 +344,13 @@ export function SiteFooter({ locale = "ru" }: { locale?: UiLocale }) {
         <Disclaimer locale={locale} />
         <p className="text-xs text-slate-500">
           © {new Date().getFullYear()} Emigro ·{" "}
-          <a href={MAILTO_CONTACT} className="text-corridor-600 hover:underline">
-            {CONTACT_EMAIL}
-          </a>
-          {" · "}
-          <a href={portoChatDeepLink("footer")} className="text-corridor-600 hover:underline" rel="noopener noreferrer">
-            {locale === "ru" ? "Для своих · Порту" : "Porto chat"}
-          </a>
-          {" · "}
-          <StudioCredit label={locale === "ru" ? "Сделано в" : "Made by"} />
+          <FooterContactLinks>
+            {" · "}
+            <a href={portoChatDeepLink("footer")} className="text-corridor-600 hover:underline" rel="noopener noreferrer">
+              {locale === "ru" ? "Для своих · Порту" : "Porto chat"}
+            </a>
+          </FooterContactLinks>{" "}
+          · <StudioCredit label={locale === "ru" ? "Сделано в" : "Made by"} />
         </p>
       </div>
     </footer>

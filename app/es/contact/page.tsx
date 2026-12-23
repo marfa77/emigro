@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Mail } from "lucide-react";
 import { SiteFooter, SiteHeader } from "@/components/SiteLayout";
 import { ES_PATHS } from "@/lib/es/corridor";
+import { ContactWhatsAppCard } from "@/components/contact/ContactWhatsAppCard";
 import { CONTACT_EMAIL, MAILTO_CONTACT } from "@/lib/site-contact";
 import { buildBreadcrumbSchema } from "@/lib/seo/corridor-page-seo";
 import { pageMetadata, pageUrl } from "@/lib/seo";
@@ -58,6 +59,8 @@ export default function EsContactPage() {
             </div>
           </div>
         </div>
+
+        <ContactWhatsAppCard locale="es" />
 
         <p className="mt-8 text-sm text-slate-500">
           Emigro no presta servicios jurídicos. Para trámites de residencia consulte a profesionales

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Mail } from "lucide-react";
 import { SiteFooter, SiteHeader } from "@/components/SiteLayout";
 import { FR_PATHS } from "@/lib/fr/corridor";
+import { ContactWhatsAppCard } from "@/components/contact/ContactWhatsAppCard";
 import { CONTACT_EMAIL, MAILTO_CONTACT } from "@/lib/site-contact";
 import { buildBreadcrumbSchema } from "@/lib/seo/corridor-page-seo";
 import { pageMetadata, pageUrl } from "@/lib/seo";
@@ -62,6 +63,8 @@ export default function FrContactPage() {
             </div>
           </div>
         </div>
+
+        <ContactWhatsAppCard locale="fr" />
       </main>
       <SiteFooter locale="fr" />
     </>
