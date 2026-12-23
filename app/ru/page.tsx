@@ -260,7 +260,7 @@ export default async function RuHubPage() {
               <span className="text-2xl" aria-hidden>🇧🇾</span>
               <div>
                 <p className="font-semibold text-slate-900">Беларусь</p>
-                <p className="mt-0.5 text-xs text-slate-500">ВНЖ без TP — Польша, Чехия, D7/D8</p>
+                <p className="mt-0.5 text-xs text-slate-500">ВНЖ без TP — Польша, Германия, D7/D8</p>
               </div>
             </Link>
             <Link

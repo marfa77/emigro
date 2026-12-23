@@ -199,6 +199,35 @@ const scenarios: Scenario[] = [
     },
   },
 
+  // ── Czech embassies do not accept RU/BY work applications (regulation 55/2024) ──
+  ...(["RU", "BY"] as const).flatMap((passport) =>
+    ["czechia-employee-card", "czechia-eu-blue-card", "czechia-zivnost-freelancer"].map((programSlug) => ({
+      id: `czechia-ban-${passport}-${programSlug}`,
+      scope: "hub" as const,
+      answers: {
+        passport_iso2: passport,
+        relocation_goal: "residency",
+        has_job_offer: "yes",
+        annual_salary_eur: 60000,
+        remote_income: "yes",
+        monthly_income_eur: 5000,
+      },
+      expect: { programSlug, outcome: "unlikely" as Outcome, mustReason: [/С этим паспортом/] },
+    }))
+  ),
+  {
+    id: "czechia-open-KZ-employee-card",
+    scope: "hub",
+    answers: { passport_iso2: "KZ", has_job_offer: "yes", annual_salary_eur: 60000, monthly_income_eur: 5000 },
+    expect: { programSlug: "czechia-employee-card", outcome: "needs_review" },
+  },
+  {
+    id: "czechia-family-RU",
+    scope: "hub",
+    answers: { passport_iso2: "RU", relocation_goal: "residency", family_countries: ["CZ"] },
+    expect: { programSlug: "czechia-family-reunification", outcome: "likely_eligible" },
+  },
+
   // ── Passport matrix ──
   ...(["RU", "BY", "UA"] as const).flatMap((passport) => [
     {

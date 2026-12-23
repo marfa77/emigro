@@ -15,7 +15,7 @@ export const WIZARD_CORRIDOR_DESCRIPTIONS: Record<string, string> = {
   poland:
     "Wizard Emigro по Польше: work permit, EU Blue Card, B2B IT, студенческий pobyt. Пороги зарплаты и сроки для паспортов RU/BY/UA/KZ — ключевой маршрут для BY.",
   czechia:
-    "Wizard Emigro по Чехии: employee card, EU Blue Card, živnost IT, учёба. Пороги дохода и сроки pobyt для паспортов RU/BY/UA/KZ.",
+    "Wizard Emigro по Чехии: employee card, EU Blue Card, živnost IT, учёба, семья. Пороги для граждан Украины и Казахстана; россиянам и белорусам посольства Чехии открывают в основном только семейный маршрут.",
   austria:
     "Wizard Emigro по Австрии: Red-White-Red Card, EU Blue Card, самозанятость, учёба. Пороги зарплаты AMS и сроки для паспортов RU/BY/UA/KZ.",
   greece:

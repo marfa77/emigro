@@ -113,7 +113,7 @@ const ORIGIN_CORRIDORS: OriginCorridorEntry[] = [
     programPath: "/ru/czechia/programs/czechia-zivnost-freelancer",
     programTitle: "Živnostenský list",
     threshold: "Employee card от CZK 22 400; Blue Card CZK 73 823 (с 01.05.2026)",
-    consulateNote: "Консульство CZ / MOI Prague; employee card и Blue Card через IPC/MOI",
+    consulateNote: "Посольства Чехии не принимают заявления граждан РФ и Беларуси на рабочие визы и ВНЖ (постановление 55/2024), кроме семейных и редких исключений; UA и KZ подают в консульстве, решает МВД",
     disambiguation: "Employee card ≠ Blue Card ≠ živnost (фриланс) — разные основания и пороги",
   },
   {

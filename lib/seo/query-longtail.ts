@@ -775,7 +775,7 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
     ],
     seoTitle: "Чехия ВНЖ 2026 — Employee Card / živnost",
     seoDescription:
-      "Коридор Чехия: Employee Card, EU Blue Card, živnost IT. Для RU/BY/UA/KZ 2026.",
+      "ВНЖ в Чехии в 2026 году: Employee Card, EU Blue Card, živnost для граждан Украины и Казахстана. Россиянам и белорусам открыт в основном семейный маршрут.",
   },
   {
     path: "/ru/guides/vnj-chehiya-2026",
@@ -1706,7 +1706,7 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
     queries: ["eu blue card чехия 2026", "blue card зарплата чехия czk"],
     seoTitle: "EU Blue Card Чехия 2026 — порог CZK",
     seoDescription:
-      "EU Blue Card Чехия 2026: диплом, pracovní smlouva, порог ~150% средней (~CZK 67 500/мес брутто на странице). Zaměstnanecká karta + pobyt.",
+      "EU Blue Card Чехия 2026: диплом, pracovní smlouva, порог CZK 73 823 в месяц брутто с 1 мая 2026 года. Заявления граждан РФ и Беларуси посольства не принимают.",
   },
   {
     path: "/ru/austria/programs/austria-eu-blue-card",
