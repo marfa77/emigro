@@ -31,7 +31,7 @@ official_sources:
     label: Хорватия — МВД
   - url: https://nomad.residencymalta.gov.mt/
     label: Мальта — Nomad Residence Permit
-  - url: https://oif.gov.hu/factsheets/white-card-residency-for-digital-nomads
+  - url: https://oif.gov.hu/feher-kartya-digitalis-nomad-tartozkodas
     label: Венгрия — White Card (OIF)
 estimated_minutes: 22
 date_published: 2026-06-25
@@ -348,7 +348,7 @@ date_modified: 2026-12-23
 - [МВД Хорватии](https://mup.gov.hr/)
 - [Правительство Словении: ВНЖ для кочевников](https://www.gov.si/en/news/2025-11-21-temporary-residence-permit-for-digital-nomads/)
 - [Residency Malta: Nomad Residence Permit](https://nomad.residencymalta.gov.mt/)
-- [Венгрия, OIF: White Card](https://oif.gov.hu/factsheets/white-card-residency-for-digital-nomads)
+- [Венгрия, OIF: White Card](https://oif.gov.hu/feher-kartya-digitalis-nomad-tartozkodas)
 - [МИД Эстонии: ограничения на приём заявлений](https://vm.ee/en/consular-visa-and-travel-information/visa-information/restrictions-accepting-visa-applications)
 - [Еврокомиссия: Кипр и Шенген](https://home-affairs.ec.europa.eu/news/commission-concludes-cyprus-ready-fully-integrate-schengen-area-2026-12-01_en)
 

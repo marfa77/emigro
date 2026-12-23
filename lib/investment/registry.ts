@@ -221,7 +221,7 @@ export const INVESTMENT_ROUTES: readonly InvestmentRoute[] = [
     publicPath: "/ru/hungary/programs/hungary-guest-investor",
     summary: "Инвестиционный фонд или пожертвование по правилам Guest Investor Programme.",
     caveat: "Фонд и посредник должны соответствовать венгерским требованиям; обычный ETF не подходит автоматически.",
-    officialUrl: "https://oif.gov.hu/factsheets/residence-permit-for-guest-investor",
+    officialUrl: "https://oif.gov.hu/en/residence-permit-for-guest-investor",
     propertyLinked: false,
     capitalFate: "partially_consumed",
     expenseKind: "combination",

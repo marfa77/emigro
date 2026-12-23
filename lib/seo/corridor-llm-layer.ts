@@ -69,7 +69,7 @@ const ORIGIN_CORRIDORS: OriginCorridorEntry[] = [
     landingPath: "/ru/france",
     wizardPath: "/ru/france/wizard",
     guidePath: guidePath("vnj-frantsiya-2026-passeport-talent"),
-    consulateNote: "Консульство Франции: Москва; VLS-TS через visa-france — отдельная процедура от Schengen C",
+    consulateNote: "Франция: 18 центров VFS Global в России, решает Генконсульство в Москве; долгосрочная виза — отдельная процедура от шенгенской C",
     disambiguation: "Passeport talent / VLS-TS ≠ tourist Schengen — подача на long-stay visa D",
   },
   {

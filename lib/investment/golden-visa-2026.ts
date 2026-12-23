@@ -238,7 +238,7 @@ export const GOLDEN_VISA_ROWS: readonly GoldenVisaRow[] = [
       en: "OIF does not exclude RU or BY citizens: the permit is for third-country nationals. EU sanctions on listed persons still apply",
     },
     sources: [
-      { label: "oif.gov.hu — Guest Investor", url: "https://oif.gov.hu/factsheets/residence-permit-for-guest-investor" },
+      { label: "oif.gov.hu — Guest Investor", url: "https://oif.gov.hu/en/residence-permit-for-guest-investor" },
       {
         label: "Act LV of 1993 — Hungarian citizenship",
         url: "https://njt.jog.gov.hu/jogszabaly/en/1993-55-00-00",

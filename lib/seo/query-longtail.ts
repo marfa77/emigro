@@ -215,9 +215,9 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
       "d7 или digital nomad португалия",
       "d7 vs digital nomad visa сравнение",
     ],
-    seoTitle: "D7 vs D8 Португалия 2026 — что выбрать",
+    seoTitle: "D7 или D8 Португалия 2026: чем отличаются и что выбрать",
     seoDescription:
-      "D7 (~€920/мес) или D8 (~€3 680/мес): чем отличаются, кому подходит каждый маршрут. Налоги, право на работу — для граждан РФ, BY, KZ в 2026.",
+      "D7 от €920 в месяц для пассивного дохода, D8 от €3 680 для удалённой работы: отличия, пороги 2027 года, налоги, семья и очередь в AIMA.",
   },
   {
     path: "/ru/guides/portugaliya-vs-ispaniya-vnj-2026",
@@ -370,9 +370,9 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
       "facilitation казахстан ес 2026",
       "национальная виза pt из казахстана",
     ],
-    seoTitle: "ВНЖ в Европе для казахстанцев 2026",
+    seoTitle: "ВНЖ в Европе для казахстанцев 2026: страны и пороги",
     seoDescription:
-      "ВНЖ в Европе для граждан Казахстана 2026: безвизового Шенгена нет. Германия и Польша — из Алматы; национальная виза D Португалии обычно через Москву.",
+      "ВНЖ в Европе для граждан Казахстана 2026: Германия, Польша, Испания, Португалия, пороги дохода, подача в Астане, Алматы и Москве, сроки гражданства.",
   },
   {
     path: "/ru/guides/vnj-serbiya-dlya-rossiyan-2026",
@@ -502,9 +502,9 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
       "польша it b2b внж",
       "очередь urzędu mazowieckie",
     ],
-    seoTitle: "ВНЖ Польша 2026 — гайд Emigro",
+    seoTitle: "ВНЖ Польша 2026: пороги, сроки, виза D для россиян",
     seoDescription:
-      "Польша 2026: Type A, oświadczenie, Blue Card, карта побыту, очереди Mazowieckie. Для RU/BY/UA/KZ.",
+      "ВНЖ Польши 2026: разрешение на работу от PLN 4 806, Blue Card от PLN 13 355,34, B2B, учёба, виза D для россиян и белорусов, сроки в Варшаве и паспорт.",
   },
   {
     path: "/ru/italy",
@@ -530,9 +530,9 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
       "внж италия удалённая работа",
       "италия дн виза из россии",
     ],
-    seoTitle: "Италия Digital Nomad 2026",
+    seoTitle: "Digital Nomad Италия 2026: доход €28 500, документы, налоги",
     seoDescription:
-      "Italian Digital Nomad Visa 2026: порог дохода, документы, консульство. Для паспортов RU/BY/UA/KZ.",
+      "Виза Digital Nomad в Италию 2026: какой доход ждут консульства (€28 000–28 500), документы, permesso за 8 дней, IRPEF, льгота impatriati, семья.",
   },
   {
     path: "/ru/guides/vnj-italiya-2026-elective-residency",
@@ -568,12 +568,12 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
     queries: [
       "passeport talent франция порог зарплаты 2026",
       "talent passport france россияне",
-      "внж франция через работу офер",
+      "внж франция через работу",
       "carte de séjour talent salarié",
     ],
-    seoTitle: "Passeport Talent Франция 2026",
+    seoTitle: "Passeport Talent Франция 2026: порог €39 582 или €59 373",
     seoDescription:
-      "Passeport Talent / salarié qualifié Франция 2026: зарплата, офер, VLS-TS. Гайд Emigro.",
+      "ВНЖ Франции по карте Talent в 2026: €39 582 с французским дипломом, €59 373 с российским, карта €350, где подать россиянам, язык и гражданство.",
   },
   {
     path: "/ru/guides/vnj-niderlandy-2026-highly-skilled",
