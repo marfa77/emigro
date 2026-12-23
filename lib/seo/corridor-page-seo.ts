@@ -147,12 +147,12 @@ export function buildProgramQuickAnswer(program: ProgramDetail, topic: NewsTopic
   if (isDenmarkEmploymentSlug(program.slug)) {
     const lead =
       program.slug === "denmark-work-permit"
-        ? "Denmark work permit при оффере датского работодателя: Pay Limit Scheme — зарплата не ниже DKK 552 000 в 2026 году (SIRI). Тот же маршрут возможен как Fast-track scheme у сертифицированного работодателя; при нижнем пороге — Supplementary Pay Limit; при должности в списке дефицита — Positive List."
+        ? "Denmark work permit при оффере датского работодателя: Pay Limit Scheme — зарплата не ниже DKK 552 000 в 2026 году и DKK 571 000 с 1 января 2027 года (SIRI). Тот же маршрут возможен как Fast-track scheme у сертифицированного работодателя; при нижнем пороге — Supplementary Pay Limit; при должности в списке дефицита — Positive List."
         : program.summary_ru;
     const siblings =
       program.slug === "denmark-work-permit"
-        ? "Fast-track, Supplementary Pay Limit (DKK 446 000) и Positive List — отдельные схемы SIRI; удалённая работа на иностранную компанию их не открывает."
-        : "Pay Limit (DKK 552 000), Supplementary Pay Limit, Positive List и Fast-track — разные схемы SIRI.";
+        ? "Fast-track, Supplementary Pay Limit (DKK 446 000, с 2027 года 462 000) и Positive List — отдельные схемы SIRI; удалённая работа на иностранную компанию их не открывает."
+        : "Pay Limit (DKK 552 000, с 2027 года 571 000), Supplementary Pay Limit, Positive List и Fast-track — разные схемы SIRI.";
     return [
       lead,
       "Для паспортов RU, BY, UA и KZ заявление в SIRI, биометрия, консульство по месту законного проживания и въезд — отдельные шаги.",
@@ -225,18 +225,18 @@ export function buildProgramFaq(program: ProgramDetail, topic: NewsTopicConfig):
       {
         question: "What is the Denmark Fast-track scheme (work permit)?",
         answer:
-          "Fast-track scheme — маршрут SIRI для датских работодателей, сертифицированных SIRI: заявление обычно подаёт работодатель. Pay limit track требует годовую зарплату не ниже DKK 552 000 (2026), как Pay Limit Scheme; supplementary pay limit track — от DKK 446 000. Обычное рассмотрение pay limit track — 1 месяц, до 2 месяцев; supplementary track — обычно 2 месяца, до 4. Сбор DKK 6 810. Карточка Fast-track на Emigro.",
+          "Fast-track scheme — маршрут SIRI для датских работодателей, сертифицированных SIRI: заявление обычно подаёт работодатель. Pay limit track требует годовую зарплату не ниже DKK 552 000 (571 000 с 2027 года), как Pay Limit Scheme; supplementary pay limit track — от DKK 446 000 (462 000 с 2027 года). Обычное рассмотрение pay limit track — 1 месяц, до 2 месяцев; supplementary track — обычно 2 месяца, до 4. Сбор DKK 6 810. Карточка Fast-track на Emigro.",
       },
       {
         question: "Pay Limit Scheme vs Positive List — какой Denmark work permit?",
         answer:
-          "Pay Limit Scheme — отдельная схема при зарплате от DKK 552 000 без списка профессий. Positive List — отдельные списки SIRI для высшего образования и skilled work: порог Pay Limit не нужен, но должность должна быть в актуальном списке и соответствовать правилам схемы. Supplementary Pay Limit (DKK 446 000) — третья зарплатная схема с дополнительными условиями.",
+          "Pay Limit Scheme — отдельная схема при зарплате от DKK 552 000 (571 000 с 2027 года) без списка профессий. Positive List — отдельные списки SIRI для высшего образования и skilled work: порог Pay Limit не нужен, но должность должна быть в актуальном списке и соответствовать правилам схемы. Supplementary Pay Limit (DKK 446 000, с 2027 года 462 000) — третья зарплатная схема с дополнительными условиями.",
       },
     ];
     const fastTrack: FaqItem = {
       question: "Что такое Fast-track scheme в Дании?",
       answer:
-        "Fast-track — схема SIRI для работодателей, сертифицированных SIRI: заявление обычно подаёт работодатель. Pay limit track требует годовую зарплату не ниже DKK 552 000 (уровень 2026), как в Pay Limit Scheme; supplementary pay limit track — от DKK 446 000. Обычное рассмотрение pay limit track — 1 месяц, до 2 месяцев при запросе дополнительных сведений; supplementary track — обычно 2 месяца, до 4. Сбор DKK 6 810. Отдельная карточка Fast-track на Emigro.",
+        "Fast-track — схема SIRI для работодателей, сертифицированных SIRI: заявление обычно подаёт работодатель. Pay limit track требует годовую зарплату не ниже DKK 552 000 (571 000 с 2027 года), как в Pay Limit Scheme; supplementary pay limit track — от DKK 446 000 (462 000 с 2027 года). Обычное рассмотрение pay limit track — 1 месяц, до 2 месяцев при запросе дополнительных сведений; supplementary track — обычно 2 месяца, до 4. Сбор DKK 6 810. Отдельная карточка Fast-track на Emigro.",
     };
     return [...denmarkFaqs, fastTrack, ...items].slice(0, 7);
   }

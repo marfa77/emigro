@@ -1,10 +1,15 @@
 ---
 slug: residencia-espana-desde-ecuador-2026
-title: "Residencia en España para ecuatorianos 2026"
-seo_title: "Emigrar a España desde Ecuador 2026"
-seo_description: "Ecuador necesita visado Schengen o nacional para España. Residencia 2026: nómada digital (200% SMI), no lucrativa y nacionalidad en 2 años (art. 22)."
-excerpt: "Guía pillar: pasaporte EC necesita visado Schengen corto. Rutas 2026 de residencia, documentos desde Ecuador y horizonte de nacionalidad española a 2 años."
-quick_answer: "Ecuador está en Anexo I: para entrar a Schengen suele necesitar visado C (corta) o, para residir, visado nacional D. No asuma entrada como turista sin visado. Residencia: nómada digital (200% SMI mensual, ≈ €2.442/mes en 2026; UGE si ya legal en ES, o consulado), no lucrativa (consulado primero), trabajo, estudios o reagrupación. Art. 22: ~2 años. Emigro: pilares + evaluador /es/wizard."
+title: "Vivir en España siendo ecuatoriano: visado, Quito, Guayaquil y nacionalidad en 2026"
+seo_title: "Residencia en España para ecuatorianos 2026"
+seo_description: "Residencia en España para ecuatorianos en 2026: por qué hace falta visado incluso para viajar, cita en BLS de Quito o Guayaquil, familia, trabajo y nacionalidad."
+excerpt: "Los vídeos que empiezan con «entra como turista» no se grabaron para ecuatorianos. Qué camino sí existe, a qué correo se escribe y qué pasa con la visa Schengen."
+quick_answer: |-
+  Los ecuatorianos necesitan visado Schengen incluso para una visita corta a España. En diciembre de 2026 la exención sigue pendiente en el Parlamento Europeo. Para vivir allí se pide un visado nacional por trabajo, familia, estudios, nómada digital o residencia no lucrativa.
+
+  La solicitud se presenta en BLS de Quito o Guayaquil, según la provincia donde vives. Para el visado nacional, la cita se pide por correo y no en el calendario de turistas.
+
+  Tras dos años de residencia legal y continuada, un ecuatoriano de origen puede solicitar la nacionalidad española sin perder la suya. Ambos países tienen convenio desde 1964.
 corridor_slugs: [es-speaking-ecuador-to-spain, es-speaking-latam-to-europe]
 topic_keys: [spain, ecuador, visa, residence]
 tags: [España, Ecuador, residencia, nómada digital, no lucrativa, nacionalidad, 2026, ec, Schengen]
@@ -12,129 +17,143 @@ primary_intent: informational
 cta_primary: /es/ecuador
 cta_secondary: /es/spain
 official_sources:
+  - url: https://ecuador.blsspainvisa.com/quito/
+    label: "BLS Quito: visados para España"
+  - url: https://ecuador.blsspainvisa.com/guayaquil/contact.php
+    label: "BLS Guayaquil: dirección y contacto"
   - url: https://www.exteriores.gob.es/Consulados/quito
-    label: Consulado General de España en Quito (Calle la Pinta E4-412)
+    label: "Consulado General de España en Quito"
   - url: https://www.exteriores.gob.es/Consulados/guayaquil
-    label: Consulado General de España en Guayaquil (Tungurahua 614)
-  - url: https://www.boe.es/eli/es/rd/2026/02/18/126
-    label: BOE — SMI 2026 (Real Decreto 126/2026)
-  - url: https://www.exteriores.gob.es/
-    label: Ministerio de Asuntos Exteriores (España)
+    label: "Consulado General de España en Guayaquil"
+  - url: https://www.boe.es/buscar/doc.php?id=BOE-A-1965-4
+    label: "BOE: convenio de doble nacionalidad España–Ecuador"
+  - url: https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763
+    label: "BOE: Código Civil, artículos 22 a 24"
   - url: https://extranjeros.inclusion.gob.es/
-    label: Secretaría de Estado de Migraciones
+    label: "Secretaría de Estado de Migraciones"
+  - url: https://ine.es/dyngs/Prensa/es/EANER2025.htm
+    label: "INE: adquisiciones de nacionalidad en 2025"
+  - url: https://www.gob.ec/mremh/tramites/apostilla-legalizacion-documentos
+    label: "Ecuador: apostilla y legalización"
   - url: https://examenes.cervantes.es/es/ccse/preguntas-frecuentes
-    label: Instituto Cervantes — FAQ CCSE
-  - url: https://www.mjusticia.gob.es/
-    label: Justicia — nacionalidad
-  - url: https://www.cancilleria.gob.ec/
-    label: Cancillería del Ecuador
+    label: "Instituto Cervantes: prueba CCSE"
+  - url: https://www.dgt.es/nuestros-servicios/permisos-de-conducir/permisos-extranjeros-y-de-fuerzas-y-cuerpos-de-seguridad/canjes-de-permisos/paises-con-convenio-de-canjes/
+    label: "DGT: países con convenio de canje"
 estimated_minutes: 20
 date_published: 2026-08-10
-date_modified: 2026-12-21
+date_modified: "2026-12-23"
 ---
 
-Los ecuatorianos forman una de las comunidades latinoamericanas más antiguas en España, pero en 2026 su punto de partida es distinto al de casi todos sus vecinos: Ecuador figura en el **Anexo I** del régimen de visados Schengen, así que incluso para un viaje corto hace falta un visado tipo C. Para vivir en España se necesita un **visado nacional D** o una autorización de residencia — nómada digital, no lucrativa, trabajo, estudios o reagrupación —, que se pide en los consulados de España en **Quito** o **Guayaquil**, o a través del centro BLS que indique el consulado. La ventaja que comparte con el resto de Iberoamérica sigue intacta: tras **dos años** de residencia legal se puede solicitar la nacionalidad española (art. 22 del Código Civil).
+Hay un consejo que circula por todos los grupos de WhatsApp: «Entra como turista y ya allá ves». Funcionará para tu amigo colombiano. Para ti, el avión ni siquiera es la primera parte del plan. **Un ecuatoriano necesita visado hasta para pasar una semana en Madrid.**
 
-## Nota Emigro (fact-check agosto 2026, revisado en diciembre 2026)
+Suena injusto, sobre todo cuando media familia vive en Murcia. En 2025, **13.689 ecuatorianos adquirieron la nacionalidad española**, entre las diez cifras más altas del INE. El camino existe. Solo que empieza en Quito o en Guayaquil, con el visado correcto desde el primer día.
 
-Puntos verificados para ecuatorianos — el más importante, el visado Schengen:
+> **Nota Emigro (verificación, 23 de diciembre de 2026).** Las citas y demarcaciones proceden de [BLS Quito](https://ecuador.blsspainvisa.com/quito/) y [BLS Guayaquil](https://ecuador.blsspainvisa.com/guayaquil/contact.php), el convenio de 1964 del [BOE](https://www.boe.es/buscar/doc.php?id=BOE-A-1965-4). Hemos corregido la forma de pedir cita para visados nacionales y añadido el estado de la exención Schengen y las cifras de 2027. El precio de la apostilla es el anunciado en 2024. No es asesoría jurídica.
 
-| Claim | Status | Fuente / corrección |
-|-------|--------|---------------------|
-| «Sin visado» Schengen para EC | **FAIL → FIXED** | **Anexo I**: ciudadanos EC suelen **necesitar visado Schengen C** para corta estancia — no planifique turista visa-free |
-| Residencia = visado nacional D | **OK** | DN/NL/trabajo/estudios: vía D / autorización; no confundir con C |
-| DN **200% SMI mensual** | **fixed** | RD 126/2026: SMI **€1.221/mes**; UGE/consulados: 200% SMI → titular **≈ €2.442/mes** |
-| Familia DN: no uses solo «+€600» | **Soft** | Orientativo DN: **+75% SMI** 1.º familiar (~€916) y **+25%** siguientes (~€305) — confirme UGE |
-| NL ~**€2.400**/mes (400% IPREM) + €600 familiar | **OK** | IPREM 2026 **€600**/mes → 400% = €2.400; +100% = €600/familiar |
-| NL inicial desde turista / Extranjería | **FAIL → overlay** | **Consulado Quito/Guayaquil** (o BLS) primero — no turista→NL |
-| DN in-country | **OK soft** | **UGE-CE** solo si ya está **legal** en ES; o visto D en Ecuador (~1 año vs UGE ~3 años) |
-| Estudios → nacionalidad «50%» | **FAIL → 0%** | Estancia ≠ residencia art. 22; el 50% es **larga duración-UE** |
-| Ausencias «6/10 meses» = art. 22 | **FAIL soft** | Regla típica de **larga duración**; art. 22 = continuidad efectiva |
-| Dirección Quito | **FIXED** | **Calle la Pinta E4-412 y Amazonas** |
-| Dirección Guayaquil | **FIXED** | **Calles Tungurahua 614 y Vélez** |
-| BLS para visados | **Soft** | A menudo citas/visados vía **BLS** — confirme web del consulado (dirección distinta) |
-| Apostilla Ecuador | **Soft** | Confirme Cancillería / [cancilleria.gob.ec](https://www.cancilleria.gob.ec/) |
-| CCSE 25 / 15 aciertos | **OK** | Instituto Cervantes |
-| Plazo legal nacionalidad 1 año | **OK** | RD 1004/2015 + silencio negativo; práctica 1–3+ años |
+## ¿Cuándo quitarán la visa Schengen a los ecuatorianos?
 
-**Fixed (diciembre 2026):** la traducción jurada solo es necesaria para documentos que no estén redactados en español; la versión anterior decía que había que traducir todos los documentos apostillados.
+No hay fecha. El proceso se acercó en 2022, se quedó sin votación y el Parlamento Europeo lo reactivó en diciembre de 2025. En octubre de 2026 el canciller ecuatoriano se mostraba optimista, pero avisaba de que la decisión no depende de un solo país.
 
-## Por qué el plan «entro de turista y me quedo» no sirve
+Hasta que se apruebe y se publique, necesitas visado. Y cuando llegue la exención, servirá para **90 días de visita**. Para vivir y trabajar en España seguirás necesitando residencia.
 
-Para un ecuatoriano, ni siquiera la primera parte es automática: sin un visado Schengen no se embarca hacia España. Y un visado C de turismo o visita no convierte a nadie en residente ni autoriza a trabajar, por mucho que se renueve. Quien quiere vivir en España debe elegir desde el principio la vía de residencia y pedir el visado D correspondiente. Las listas de países que necesitan visado cambian poco, pero conviene comprobarlas en la web del Ministerio de Asuntos Exteriores antes de reservar la cita.
+Un visado de turista tampoco se convierte en residencia por paciencia. Pedir uno con la idea de quedarse puede dejar un rechazo en tu historial justo cuando necesitas lo contrario.
 
-## Qué vía corresponde a cada caso
+## Qué visado de España te conviene
 
-Quien trabaja en remoto para empresas o clientes fuera de España puede pedir la **visa de nómada digital**, con ingresos desde unos €2.442 al mes en 2026 (200% del salario mínimo) y suplementos de unos €916 por el primer familiar y €305 por cada siguiente ([guía](/es/guides/visa-nomada-digital-espana-latam-2026)). Para los ecuatorianos la ruta práctica suele ser el visado nacional en Quito o Guayaquil, normalmente por un año; la solicitud ante la UGE-CE desde España solo es posible para quien ya está allí en situación regular.
+### Si tu familia vive allí
 
-Quien vive de una pensión, alquileres o ahorros encaja en la **residencia no lucrativa**: unos €2.400 al mes (400% del IPREM) y €600 por familiar, sin permiso para trabajar ([guía](/es/guides/visado-no-lucrativa-espana-latam-2026)). Con una oferta de empleo, la empresa española tramita la autorización de trabajo y el trabajador pide el visado en su consulado. Los estudios — matrícula en un centro reconocido y unos €7.200 al año de medios — permiten trabajar hasta 30 horas semanales, pero no cuentan para la nacionalidad. Y muchos ecuatorianos llegan por **reagrupación familiar**, cuando un familiar con residencia legal en España inicia el trámite allí.
+Es el camino de muchísimos ecuatorianos. Un **residente legal** solicita en España la reagrupación de su pareja y sus hijos. Le pedirán ingresos y una vivienda adecuada. Cuando la autorizan, ustedes tramitan el visado en Ecuador.
 
-## Documentos desde Ecuador
+Si tu esposo, tu madre o tu hija **ya son españoles**, no uses ese formulario. Hay un régimen propio para familiares de españoles, más favorable. Confundirlos es un error frecuente y perfectamente evitable.
 
-Ecuador aplica el Convenio de La Haya: la partida de nacimiento del Registro Civil, el certificado de antecedentes penales, los certificados de estado civil y los títulos se apostillan a través de la Cancillería; sede, tasa y plazos se confirman en [cancilleria.gob.ec](https://www.cancilleria.gob.ec/). Los documentos en español no requieren traducción jurada; solo se traducen los emitidos en otro idioma, a unos €30–60 por página.
+### Si tienes un contrato
 
-## Quito, Guayaquil y BLS
+La empresa pide la autorización en España y tú, después, el visado. El sueldo no puede bajar del salario mínimo, **1.221 euros en catorce pagas en 2026 y 1.286 en 2027**. Verifica que la empresa existe y no pagues por la oferta. Un contrato que cuesta tres mil dólares es un producto, no un empleo.
 
-España tiene dos consulados generales en Ecuador. El de **Quito** atiende en la calle La Pinta E4-412 y Amazonas ([web](https://www.exteriores.gob.es/Consulados/quito)); el de **Guayaquil**, en las calles Tungurahua 614 y Vélez ([web](https://www.exteriores.gob.es/Consulados/guayaquil)). La competencia depende de tu domicilio en Ecuador, y muchos visados, tanto Schengen como nacionales, se presentan con cita en el centro **BLS**, que tiene una dirección distinta; el canal exacto lo indica cada consulado. La Ley de Memoria Democrática cerró el 22 de octubre de 2025 ([estado de la LMD](/es/guides/ley-memoria-democratica-latam-2026)).
+### Si trabajas en remoto
 
-Una vez en España, la Policía Nacional toma las huellas y expide la tarjeta TIE tras la resolución favorable, y algunos procedimientos de extranjería admiten presentación desde dentro.
+La **visa de nómada digital** pide unos **2.442 euros al mes en 2026 y 2.572 desde enero de 2027**, con empresa o clientes fuera de España. Para el primer familiar se suman unos 916 euros y para cada uno más, 305, con cifras de 2026.
 
-## Costes orientativos 2026
+Otras guías hablan de pedirla desde España. Eso exige estar allí **de forma regular**, así que para la mayoría de ecuatorianos la ruta natural es el visado en Ecuador. Lee antes la [guía de nómada digital](/es/guides/visa-nomada-digital-espana-latam-2026).
 
-| Concepto | Importe |
-|---|---|
-| Tasa consular / BLS (visado C o D) | €80–€160 (+ tasas BLS si aplican) |
-| Tasa TIE (tarjeta) | €15–€20 |
-| Seguro médico privado | €600–1,800/año |
-| Apostilla (por documento) | Oriente en Cancillería EC |
-| Traducción jurada | €30–€60/página |
-| Certificado médico | €50–€100 |
-| Antecedentes (Ecuador) | Según tasa local |
-| Gestor/abogado (opcional) | €500–2,000 |
+### Si vives de rentas o pensión
 
-## Las primeras semanas en España
+La **no lucrativa** exige **2.400 euros mensuales y 600 más por familiar**. No permite trabajar, tampoco por videollamada para tu empresa de Quito. Los detalles están en la [guía de la no lucrativa](/es/guides/visado-no-lucrativa-espana-latam-2026).
 
-Lo primero es el alquiler y el **empadronamiento** en el ayuntamiento, después el seguro médico, la cita de huellas y TIE y la cuenta bancaria como residente. Muchos ecuatorianos llegan a ciudades con comunidades grandes, como Madrid, Barcelona, Valencia o Murcia, donde las asociaciones de compatriotas ayudan con el primer alquiler. Más detalle en [primeros 30 días en España](/es/guides/primeros-30-dias-en-espana-2026).
+### Si vas a estudiar
 
-## Errores frecuentes desde Ecuador
+Presentas la matrícula y medios de unos 600 euros al mes. Puedes trabajar hasta 30 horas semanales. Ese tiempo no cuenta para la nacionalidad, así que piensa también en qué harás el día después de la graduación.
 
-El error de base es copiar consejos pensados para pasaportes exentos de visado, como «entrá de turista y presentá desde allá». Le siguen solicitar un visado C cuando el plan real es residir, elegir la no lucrativa teniendo ingresos de trabajo remoto, llevar documentos sin apostilla, no empadronarse y dejar el examen CCSE (25 preguntas, 15 aciertos) para el final. Tampoco cuentan los años de estudiante para la nacionalidad: el «50%» que circula se refiere a la residencia de larga duración.
+## Quito o Guayaquil: no eliges tú
 
-## España o Portugal
+Lo decide tu provincia. **Quito** recibe a residentes de la Sierra norte y central y del Oriente, como Pichincha, Imbabura o Tungurahua. **Guayaquil** atiende, entre otras, a Guayas, Manabí y Azuay. Si dudas, consulta la lista de tu consulado.
 
-| Aspecto | España | Portugal |
-|---|---|---|
-| Entrada corta Schengen | Suele exigir **visado C** | Suele exigir **visado** (confirme AIMA/consulado) |
-| Nómada digital | ≈ €2.442/mes (200% SMI mensual) | €3,680/mes (D8) |
-| No lucrativa / rentista | €2,400/mes | €920/mes (D7) |
-| Nacionalidad | **~2 años** (art. 22) | ~10 años (EC no CPLP) |
-| Idioma para nacionalidad | Exento DELE (CCSE sí) | A2 portugués |
-| Impuestos especiales | Beckham (24% flat, si aplica) | NHR cerrado / confirme régimen vigente |
-| Coste de vida (capital) | €1,500–2,500/mes | €1,500–2,500/mes |
-| Reagrupación familiar | Según vía (confirme) | Confirme reglas AIMA / D8–D7 |
+Aquí está el detalle que ahorra semanas. La agenda de la web es para estancias cortas. Para un visado nacional, la cita se pide **por correo**:
 
-Ecuador necesita visado también para Portugal, y allí la nacionalidad requiere unos diez años; en España bastan unos dos. Más en [Portugal D8 y D7](/es/guides/portugal-d8-d7-latam-2026).
+- Quito: nacionales.uio@blsinternational.net
+- Guayaquil: nacionales.gye@blsinternational.net
+
+El centro de Guayaquil está en el Parque Empresarial Colón, edificio empresarial 2, local 3, planta baja. La dirección de Quito confírmala en la carta de tu cita. BLS recibe documentos y pasaportes; la decisión es del consulado. Ningún tramitador que espera en la puerta tiene un botón secreto.
+
+## Apostilla en Ecuador
+
+El registro civil, los antecedentes penales y los títulos se apostillan en la Cancillería. Muchos documentos con firma electrónica se pueden tramitar en línea. **El precio anunciado es de 30 dólares por apostilla**; confírmalo al pagar.
+
+Tus documentos están en español, así que **no necesitan traducción jurada**. Si alguien te la ofrece «porque España es muy estricta», es muy estricta, pero lee español.
+
+Los antecedentes caducan pronto. Reúne primero lo que no vence y déjalos para cuando tengas cita.
+
+## Primeras semanas en España
+
+Pide cita para la **TIE** al llegar, tienes un mes. Luego el **empadronamiento**, el banco y el médico. Si te recibe un familiar, puedes empadronarte en su casa con su autorización. El plan entero está en los [primeros 30 días en España](/es/guides/primeros-30-dias-en-espana-2026).
+
+La licencia ecuatoriana entra en el convenio de canje. Tienes seis meses desde que obtienes la residencia. Para entender la vida diaria antes de aterrizar, ahí está [Emigro Academy](https://academy.emigro.online/spain/).
+
+Madrid y Barcelona tienen más empleo, Murcia y Valencia mejores alquileres. En todas encontrarás encebollado, y en todas alguien te dirá que el suyo es el auténtico.
+
+## Nacionalidad española para ecuatorianos
+
+Después de **dos años de residencia legal y continuada** puedes solicitarla. Lo dice el artículo 22 del Código Civil para los iberoamericanos de origen. Tendrás que aprobar la prueba **CCSE**, con 15 aciertos de 25, pero no un examen de español.
+
+El **convenio de 1964** entre España y Ecuador permite la doble nacionalidad. No tienes que elegir.
+
+La respuesta tarda: la ley da un año a la administración y muchos expedientes lo superan. Prepara los papeles con la [guía de nacionalidad](/es/guides/nacionalidad-espanola-latam-2026). La vía de la Ley de Nietos cerró en octubre de 2025, aquí está [lo que queda](/es/guides/ley-memoria-democratica-latam-2026).
+
+## ¿Y Portugal?
+
+También pide visado a los ecuatorianos. Su residencia para rentistas parte de 920 euros al mes, mucho menos que la española, pero la nacionalidad tarda diez años. Lo comparamos en [Portugal desde Latinoamérica](/es/guides/portugal-d8-d7-latam-2026).
 
 ## Preguntas frecuentes
 
-### ¿Necesito visado para viajar a España desde Ecuador?
+### ¿Un ecuatoriano necesita visa para viajar a España en 2026?
 
-Sí. Ecuador está en el Anexo I del Reglamento de visados de la UE: para estancias cortas hace falta visado Schengen tipo C, y para residir, un visado nacional D.
+Sí, un visado Schengen para visitas cortas y uno nacional para vivir allí.
 
-### ¿Puedo conservar la nacionalidad ecuatoriana?
+### ¿Dónde pido cita para un visado nacional en Quito?
 
-En general sí: el artículo 23 del Código Civil permite a los iberoamericanos conservar su nacionalidad de origen, y España y Ecuador tienen además un convenio bilateral de doble nacionalidad. Conviene confirmar cómo se inscribe en el Registro Civil.
+Por correo a nacionales.uio@blsinternational.net. Para Guayaquil, nacionales.gye@blsinternational.net.
 
-### ¿Cuánto tarda la nacionalidad después de los dos años?
+### ¿Puedo ir como turista y pedir la residencia en España?
 
-El plazo legal es de un año con silencio negativo; en la práctica, de uno a tres años o más.
+No es un plan seguro. Necesitas visado para entrar y la mayoría de residencias se inicia desde Ecuador.
 
-### ¿Puedo llevar a mi familia?
+### ¿Puedo llevar a mis hijos?
 
-Sí, según la vía: unos €600 al mes por familiar en la no lucrativa y unos €916 y €305 en nómada digital. Si ya tienes familia residente en España, la reagrupación familiar es otra opción.
+Sí. Según el visado, viajan contigo o se reagrupan después. Tendrás que demostrar ingresos para todos.
 
-## Fuentes y siguientes pasos
+### ¿Ecuador y España permiten la doble nacionalidad?
 
-[Ministerio de Asuntos Exteriores](https://www.exteriores.gob.es), consulados de [Quito](https://www.exteriores.gob.es/Consulados/quito) y [Guayaquil](https://www.exteriores.gob.es/Consulados/guayaquil), [extranjería](https://extranjeros.inclusion.gob.es/), Código Civil (art. 22) y [Cancillería de Ecuador](https://www.cancilleria.gob.ec/). Para elegir la vía: el [evaluador de Emigro](/es/wizard) y la guía de [nacionalidad española para latinoamericanos](/es/guides/nacionalidad-espanola-latam-2026); otras guías: [Perú](/es/guides/residencia-espana-desde-peru-2026), [Colombia](/es/guides/residencia-espana-desde-colombia-2026).
+Sí, tienen un convenio firmado en 1964.
 
-*Actualizado en diciembre de 2026. No es asesoría jurídica.*
+### ¿Cuántos años de residencia pide España a un ecuatoriano?
+
+Dos años legales y continuados para solicitar la nacionalidad.
+
+## Para seguir
+
+- [Todo sobre España desde Ecuador](/es/ecuador)
+- Otras salidas: [Perú](/es/guides/residencia-espana-desde-peru-2026) y [Colombia](/es/guides/residencia-espana-desde-colombia-2026)
+
+¿Dudas entre familia, trabajo y estudios? Empieza por el [evaluador de Emigro](/es/wizard).
+
+*Datos verificados el 23 de diciembre de 2026.*

@@ -35,7 +35,7 @@ export const SEO_CLUSTERS: Record<string, SeoCluster> = {
       {
         href: guidePath("vnj-austria-2026"),
         label: "ВНЖ Австрия 2026",
-        description: "RWR Card, EU Blue Card €55 678",
+        description: "RWR Card, EU Blue Card €55 678, с 2027 €57 791",
       },
       {
         href: guidePath("otkaz-v-natsionalnoy-vize-konsulstvo-2026"),

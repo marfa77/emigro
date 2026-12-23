@@ -1,10 +1,15 @@
 ---
 slug: residencia-espana-desde-chile-2026
-title: "Residencia en España para chilenos 2026"
-seo_title: "Vivir en España siendo chileno 2026 | NIE"
-seo_description: "Pasaporte chileno: Schengen 90 días ≠ residir. Cita previa consulado Santiago, NIE/TIE, nómada 200% SMI y reagrupación. Emigración chilena, art. 22."
-excerpt: "Guía pillar: turista Schengen vs vivir en España con pasaporte CL. Rutas 2026, consulado español en Santiago, NIE y nacionalidad a 2 años."
-quick_answer: "Con pasaporte chileno puedes entrar sin visado Schengen (90/180), pero vivir legalmente exige visado nacional o autorización: nómada digital (200% SMI ≈ €2.442/mes en 2026), no lucrativa (consulado primero), trabajo, estudios o reagrupación familiar. Cita previa en el consulado general de España en Santiago para visados D. Tras el visado, el NIE y la TIE se tramitan en España (Policía/UGE). Art. 22: ~2 años de residencia legal para solicitar nacionalidad (CCSE; DELE exento). Evaluador: /es/wizard."
+title: "Vivir en España siendo chileno: visas, consulado de Santiago y nacionalidad en 2026"
+seo_title: "Vivir en España siendo chileno 2026: visas y NIE"
+seo_description: "Cómo vivir en España siendo chileno en 2026: visa de nómada digital, trabajo, no lucrativa y familia, cita en Santiago, apostilla gratis, NIE y nacionalidad."
+excerpt: "Chile tiene Working Holiday con media Europa, pero no con España. Qué visas sí existen, cómo se pide la cita en Santiago y qué pasa si vives en regiones."
+quick_answer: |-
+  Un chileno puede visitar España sin visa hasta 90 días dentro de cada 180. Para vivir allí necesita una residencia por trabajo, familia, estudios, nómada digital, con unos 2.442 euros al mes en 2026, o no lucrativa, con 2.400.
+
+  La visa se presenta con cita en el Consulado de Santiago, Nueva Providencia 2353, piso 9. Si vives en regiones, el consulado permite entregar los papeles en un consulado honorario. La apostilla chilena es gratuita.
+
+  El NIE suele venir con la visa. Tras dos años de residencia legal, un chileno de origen puede pedir la nacionalidad española y conservar la suya por el convenio de 1958.
 corridor_slugs: [es-speaking-chile-to-spain, es-speaking-latam-to-europe]
 topic_keys: [spain, chile, visa, residence]
 tags: [España, Chile, residencia, nómada digital, no lucrativa, nacionalidad, 2026, cl]
@@ -13,155 +18,129 @@ cta_primary: /es/chile
 cta_secondary: /es/spain
 official_sources:
   - url: https://www.exteriores.gob.es/Consulados/santiagodechile
-    label: Consulado General de España en Santiago de Chile (Nueva Providencia 2353)
+    label: "Consulado General de España en Santiago de Chile"
   - url: https://www.boe.es/buscar/doc.php?id=BOE-A-1958-17089
-    label: BOE — Convenio doble nacionalidad España–Chile (1958)
-  - url: https://www.boe.es/eli/es/rd/2026/02/18/126
-    label: BOE — SMI 2026 (Real Decreto 126/2026)
-  - url: https://www.exteriores.gob.es/
-    label: Ministerio de Asuntos Exteriores (España)
+    label: "BOE: convenio de doble nacionalidad España–Chile"
+  - url: https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763
+    label: "BOE: Código Civil, artículos 22 a 24"
   - url: https://extranjeros.inclusion.gob.es/
-    label: Secretaría de Estado de Migraciones
-  - url: https://examenes.cervantes.es/es/ccse/preguntas-frecuentes
-    label: Instituto Cervantes — FAQ CCSE
-  - url: https://www.mjusticia.gob.es/
-    label: Justicia — nacionalidad
+    label: "Secretaría de Estado de Migraciones"
   - url: https://www.chileatiende.gob.cl/
-    label: ChileAtiende — apostilla / trámites
+    label: "ChileAtiende: apostilla"
+  - url: https://examenes.cervantes.es/es/ccse/preguntas-frecuentes
+    label: "Instituto Cervantes: prueba CCSE"
+  - url: https://www.dgt.es/nuestros-servicios/permisos-de-conducir/permisos-extranjeros-y-de-fuerzas-y-cuerpos-de-seguridad/canjes-de-permisos/paises-con-convenio-de-canjes/
+    label: "DGT: países con convenio de canje"
 estimated_minutes: 20
 date_published: 2026-08-10
-date_modified: 2026-12-21
+date_modified: "2026-12-23"
 ---
 
-Vivir en España con pasaporte chileno en 2026 es más sencillo que para casi cualquier otro latinoamericano, pero no es automático. El pasaporte permite entrar sin visado al espacio Schengen durante 90 días de cada 180; para quedarse hace falta una residencia legal — nómada digital, no lucrativa, trabajo, estudios o reagrupación familiar —, que en la mayoría de los casos empieza con una cita en el **Consulado General de España en Santiago**, en la avenida Nueva Providencia 2353. Chile suma dos ventajas: la nacionalidad española se puede pedir tras **dos años** de residencia legal (art. 22 del Código Civil) y el convenio de doble nacionalidad de 1958 permite conservar la chilena.
+A los veinticinco años, un chileno puede irse a trabajar un año a Francia, Portugal o Corea con una visa *Working Holiday*. A España, no. **Entre los países con convenio que hemos podido consultar, España no aparece**, y es una de las primeras decepciones de cualquier grupo de «chilenos en Madrid».
 
-## Nota Emigro (fact-check agosto 2026, revisado en diciembre 2026)
+La segunda sorpresa es mejor. España pide a los chilenos solo dos años de residencia legal para solicitar la nacionalidad, y firmó con Chile su primer convenio de doble nacionalidad allá por 1958. No hay atajo para el primer año. Hay uno muy bueno para el tercero.
 
-Revisión de datos para chilenos, de lo oficial a lo orientativo:
+> **Nota Emigro (verificación, 23 de diciembre de 2026).** La dirección y la entrega en regiones se han leído en la [página de visados del Consulado en Santiago](https://www.exteriores.gob.es/Consulados/santiagodechile/es/ServiciosConsulares/Paginas/index.aspx?scca=Visados&scco=Chile&scd=260&scs=Lugar+de+presentacion+de+solicitudes+de+visado), el convenio en el [BOE](https://www.boe.es/buscar/doc.php?id=BOE-A-1958-17089). Hemos añadido el Working Holiday, la apostilla gratuita, las citas por BLS y las cifras de 2027. El uso de BLS lo describen guías de solicitantes, no la página consular que abrimos. No es asesoría jurídica.
 
-| Claim | Status | Fuente / corrección |
-|-------|--------|---------------------|
-| Exención Schengen CL 90/180 | **OK soft** | Exención vigente desde ~años 2000s (a veces se cita 2011) — **no** residir ni trabajar; ETIAS puede llegar |
-| DN **200% SMI mensual** | **fixed** | RD 126/2026: SMI **€1.221/mes**; UGE/consulados: 200% SMI → titular **≈ €2.442/mes** |
-| Familia DN: no uses solo «+€600» | **Soft** | Orientativo DN: **+75% SMI** 1.º familiar (~€916) y **+25%** siguientes (~€305) — confirme UGE |
-| NL ~**€2.400**/mes (400% IPREM) + €600 familiar | **OK** | IPREM 2026 **€600**/mes → 400% = €2.400; +100% = €600/familiar |
-| NL inicial desde turista / Extranjería | **FAIL → overlay** | **Consulado Santiago** primero — no turista→NL |
-| DN desde turista | **OK soft** | **UGE-CE** si situación regular; o visto D Santiago (~1 año vs UGE ~3 años) |
-| Estudios → nacionalidad «50%» | **FAIL → 0%** | Estancia ≠ residencia art. 22; el 50% es **larga duración-UE** |
-| Ausencias «6/10 meses» = art. 22 | **FAIL soft** | Regla típica de **larga duración**; art. 22 = continuidad efectiva |
-| Dualidad CL–ES | **OK soft** | Convenio **BOE-A-1958-17089** y/o **art. 23 CC** — suele conservar chilena; confirme inscripción |
-| Dirección consulado Santiago | **FIXED** | **Avda. Nueva Providencia 2353, Piso 9º, Providencia** (no El Bosque Norte 0125) |
-| Apostilla Teatinos / ChileAtiende | **Soft** | Confirme sede y tasas vigentes (a menudo referida Teatinos / ChileAtiende) |
-| CCSE 25 / 15 aciertos | **OK** | Instituto Cervantes |
-| Plazo legal nacionalidad 1 año | **OK** | RD 1004/2015 + silencio negativo; práctica 1–3+ años |
-| ETIAS | **Soft** | Puede llegar a exentos — confirme MAEUEC |
+## Cuánto te puedes quedar en España con pasaporte chileno
 
-**Fixed (diciembre 2026):** la traducción jurada solo es necesaria para documentos que no estén redactados en español; la versión anterior decía que había que traducir todos los documentos apostillados.
+**Hasta 90 días dentro de cualquier periodo de 180**, sumando todos los países Schengen. Sirve para visitar, hacer entrevistas y descubrir que en agosto Madrid cierra. No para trabajar.
 
-## Cómo vivir en España siendo chileno
+La frontera registra desde abril de 2026 huellas y foto, y cuenta los días por ti. Pronto habrá que pedir además **ETIAS**, un permiso de 20 euros que aún no está activo.
 
-Vivir en España con pasaporte chileno no es «quedarse de turista»: necesitas **residencia legal** (visado D, autorización UGE o tarjeta TIE según la vía). El **pasaporte chileno** suele permitir entrada Schengen sin visado corto, pero eso no autoriza trabajar ni superar 90/180 sin cambiar de estatus.
+¿Tienes abuela italiana y pasaporte europeo? Entonces no necesitas esta guía. Puedes vivir y trabajar en España y basta con registrarte.
 
-Rutas habituales para **emigración chilena** hacia España: [nómada digital](/es/guides/visa-nomada-digital-espana-latam-2026) (teletrabajo, 200% SMI), [no lucrativa](/es/guides/visado-no-lucrativa-espana-latam-2026), trabajo con oferta, estudios o **reagrupación familiar** cuando un residente legal te reagrupa. Tras 2 años de residencia legal, muchos chilenos pueden **solicitar** nacionalidad (art. 22) — [pilar nacionalidad LATAM](/es/guides/nacionalidad-espanola-latam-2026).
+## Qué visa necesita un chileno para vivir en España
 
----
+### Visa de nómada digital
 
-## Cita previa en el consulado español (Santiago)
+Para quien trabaja con una empresa o clientes fuera de España. Pide **unos 2.442 euros al mes en 2026 y 2.572 desde enero de 2027**. Con familia se añaden unos 916 euros por la primera persona y 305 por cada una más, según las cifras de 2026.
 
-Para la mayoría de **visados nacionales** (no lucrativa, nómada desde Chile, trabajo, estudios) la primera presentación es en el **Consulado General de España en Santiago de Chile** ([exteriores.gob.es/Consulados/santiagodechile](https://www.exteriores.gob.es/Consulados/santiagodechile)).
+Desde Santiago obtienes una visa de hasta un año. Si ya estás en España de forma regular, puedes presentar la solicitud ante la UGE, que suele autorizar hasta tres. La seguridad social es el punto delicado, revísalo en la [guía de nómada digital](/es/guides/visa-nomada-digital-espana-latam-2026).
 
-**Cita previa:** obligatoria para visados; gestión en el portal de servicios consulares del MAEC (sección del consulado de Santiago). **Dirección actual:** Avda. Nueva Providencia 2353, Piso 9º, Providencia — confirme en la ficha oficial el día de la cita. **Documentos:** pasaporte chileno válido, formulario nacional, tasas, seguro, prueba económica y apostillas según la vía.
+### Trabajo con contrato
 
-No confundas cita consular (Chile) con cita de **TIE/NIE** en España (Policía Nacional / extranjería tras resolución favorable).
+La empresa solicita la autorización en España y tú la visa en Santiago. El sueldo respeta el convenio y no baja de **1.221 euros en catorce pagas, 1.286 en 2027**. Los títulos regulados, como medicina o enfermería, necesitan homologación. Empieza por ahí, porque tarda más que la mudanza.
 
----
+### No lucrativa
 
-## Cómo sacar el NIE en España
+**2.400 euros al mes y 600 por familiar**, sin trabajar, ni siquiera a distancia. Es para rentas, pensión o ahorros. Los detalles, en la [guía de la no lucrativa](/es/guides/visado-no-lucrativa-espana-latam-2026).
 
-El **NIE** (Número de Identidad de Extranjero) es tu identificación fiscal y administrativa. Con un **visado D** o autorización de residencia aprobada. Entras a España con el visado o presentas ante **UGE** si tu vía lo permite in-country. Tras resolución favorable, pides cita para **huellas y TIE** (tarjeta de extranjero) — el NIE aparece en la TIE. En paralelo: **empadronamiento** en el ayuntamiento (prueba de domicilio).
+### Estudios
 
-Guía operativa: [Primeros 30 días en España](/es/guides/primeros-30-dias-en-espana-2026) (Policía, UGE, padrón). El consulado en Santiago no sustituye este paso in-country.
+Matrícula en un centro reconocido y unos 600 euros al mes. Permite trabajar hasta 30 horas semanales, así que es lo más parecido al Working Holiday que España ofrece hoy, con la diferencia de que hay que ir a clase. No suma tiempo para la nacionalidad.
 
----
+### Reagrupación familiar
 
-## Reagrupación familiar (arraigo familiar)
+Si tu pareja o tus padres tienen **residencia legal**, ellos piden la autorización en España. Si son **españoles**, hay un régimen distinto y más favorable. Lleva los certificados recientes y apostillados. Y no lo confundas con el arraigo: son trámites diferentes que comparten la palabra «familia» para despistar.
 
-Si tu cónyuge, pareja o familiar directo ya tiene **residencia legal** en España, puede iniciar **reagrupación familiar** (art. 16 y ss. Ley de Extranjería). No es el mismo trámite que nómada o no lucrativa: el residente en España solicita la autorización y el familiar en Chile suele pedir el **visado de reagrupación** en el consulado.
+## Cita en el consulado de España en Santiago
 
-Requisitos típicos: vivienda adecuada, medios económicos, seguro y vínculo acreditado. Los importes y plazos dependen de la norma vigente en [extranjeros.inclusion.gob.es](https://extranjeros.inclusion.gob.es/). Si aún no tienes base en España, empieza por una vía individual (DN, NL, trabajo) en esta guía o el [evaluador](/es/wizard).
+El consulado está en **avenida Nueva Providencia 2353, piso 9, Providencia**. Para visas hay que ir con cita. Los solicitantes cuentan que hoy se reserva en el portal de **BLS**, donde eliges visa nacional y luego el tipo. Entra siempre desde el enlace del consulado y usa el mismo pasaporte que llevarás ese día: el número debe coincidir.
 
-## Lo que el pasaporte chileno no resuelve
+**¿Vives fuera de la Región Metropolitana?** El consulado permite presentar los documentos en los consulados y viceconsulados honorarios. Escríbele al tuyo antes de comprar el pasaje a Santiago. Es una línea pequeña en la web oficial y puede ahorrarte doce horas de bus.
 
-La exención de visado sirve para viajar, conocer ciudades y, si eliges la vía de nómada digital, presentar la solicitud ante la UGE-CE estando en España de forma regular. No sirve para trabajar ni para estirar la estancia: pasados los 90 días sin un permiso, el viajero queda en situación irregular, y el tiempo como turista no cuenta para la nacionalidad. Cuando entre en funcionamiento ETIAS, los chilenos necesitarán esa autorización antes de viajar.
+Lleva originales y copias, el formulario firmado y el seguro. Nadie rechaza una solicitud por exceso de fotocopias.
 
-## Qué vía conviene según tus ingresos
+## Apostilla chilena: gratis
 
-El teletrabajo para empresas o clientes fuera de España apunta a la **visa de nómada digital**: en 2026 pide unos €2.442 al mes para el titular (200% del salario mínimo), con unos €916 por el primer familiar y €305 por cada siguiente; desde Santiago se concede normalmente por un año y desde España, ante la UGE, hasta por tres ([guía](/es/guides/visa-nomada-digital-espana-latam-2026)). Las rentas, pensiones o ahorros apuntan a la **no lucrativa**, con unos €2.400 al mes y €600 por familiar y sin derecho a trabajar, siempre empezando en el consulado ([guía](/es/guides/visado-no-lucrativa-espana-latam-2026)). Con una oferta, la empresa tramita la autorización de trabajo; para estudiar se necesita matrícula y unos €7.200 al año, sin que ese tiempo cuente para la nacionalidad.
+Los certificados de nacimiento y matrimonio, los antecedentes y los títulos se apostillan **sin costo**. Según el documento, lo hace el ministerio que corresponde, y a veces hace falta pedir hora. Consulta el tuyo en [ChileAtiende](https://www.chileatiende.gob.cl/).
 
-## Documentos chilenos y apostilla
+**No necesitas traducción jurada** para lo que está en español. Si alguien quiere cobrarte por apostillar, estás pagando su fila, no la apostilla.
 
-Chile aplica el Convenio de La Haya desde 2016. El certificado de nacimiento y el de antecedentes del Registro Civil e Identificación, los certificados de estado civil y los títulos se apostillan por los canales del Ministerio de Relaciones Exteriores; la información vigente está en [chileatiende.gob.cl](https://www.chileatiende.gob.cl/). Como están en español, no requieren traducción jurada. Los antecedentes conviene pedirlos cerca de la fecha de la cita, porque el consulado suele exigir que sean recientes.
+Deja los antecedentes para el final. Vencen antes que tus ganas.
 
-## Costes orientativos 2026
+## Cómo sacar el NIE siendo chileno
 
-| Concepto | Importe |
-|---|---|
-| Tasa consular (visado D) | €80–€160 |
-| Tasa TIE (tarjeta) | €15–€20 |
-| Seguro médico privado | €600–1,800/año |
-| Apostilla (por documento) | Oriente en ChileAtiende / RREE (confirme tasa vigente) |
-| Traducción jurada | €30–€60/página |
-| Certificado médico | €50–€100 |
-| Antecedentes (Chile) | Según tasa local |
-| Gestor/abogado (opcional) | €500–2,000 |
+Normalmente **no lo sacas, te lo dan**. El NIE es tu número de extranjero y suele venir en la visa nacional. Lo que pides en España es la **TIE**, la tarjeta, y tienes un mes desde que entras.
 
-## La llegada a España
+Puede que necesites el NIE antes, por ejemplo para comprar una casa. En ese caso se solicita aparte, en el consulado o en España. Tener NIE **no significa tener residencia**. Es un número, no un permiso, por mucho que lo celebren en Instagram.
 
-En los primeros días se resuelven el alquiler y el **empadronamiento**, que después sostiene el banco, la TIE y el expediente de nacionalidad; luego el seguro médico, la cita de huellas y TIE y la cuenta como residente. Si todavía estás como turista, esos 90 días sirven para preparar bien el expediente, no para improvisar una no lucrativa.
+La TIE, el padrón y el presupuesto están en los [primeros 30 días en España](/es/guides/primeros-30-dias-en-espana-2026). La licencia chilena se puede canjear, y tienes seis meses desde la residencia. Para llegar con la vida cotidiana aprendida, existe [Emigro Academy](https://academy.emigro.online/spain/).
 
-## Errores habituales entre chilenos
+## Nacionalidad española para chilenos
 
-Los tropiezos más comunes son confiar en la exención de visado para quedarse más de 90 días, pedir la no lucrativa cuando el ingreso real es trabajo remoto, presentar papeles sin apostilla, saltarse el padrón y llegar al segundo año sin el examen CCSE del Instituto Cervantes, que tiene 25 preguntas y exige 15 aciertos. Otro malentendido frecuente es pensar que los años de estudiante cuentan «al 50%»: ese porcentaje es de la residencia de larga duración, no de la nacionalidad.
+El artículo 22 del Código Civil reduce el plazo a **dos años de residencia legal y continuada** para los iberoamericanos de origen. El general es de diez.
 
-## España o Portugal desde Chile
+El **convenio de 1958** permite ser español sin dejar de ser chileno. Tendrás que aprobar la prueba **CCSE**, 15 respuestas correctas de 25. De español no te examinan, aunque el primer mes alguien te preguntará en qué idioma hablas.
 
-| Aspecto | España | Portugal |
-|---|---|---|
-| Sin visado Schengen | ✅ 90 días (orientativo) | ✅ 90 días (orientativo) |
-| Nómada digital | ≈ €2.442/mes (200% SMI mensual) | €3,680/mes (D8) |
-| No lucrativa / rentista | €2,400/mes | €920/mes (D7) |
-| Nacionalidad | **~2 años** (art. 22) | ~10 años (CL no CPLP) |
-| Idioma para nacionalidad | Exento DELE (CCSE sí) | A2 portugués |
-| Impuestos especiales | Beckham (24% flat, si aplica) | NHR cerrado / confirme régimen vigente |
-| Coste de vida (capital) | €1,500–2,500/mes | €1,500–2,500/mes |
-| Reagrupación familiar | Según vía (confirme) | Confirme reglas AIMA / D8–D7 |
+La administración tiene un año para resolver y a menudo tarda más. El proceso está en la [guía de nacionalidad](/es/guides/nacionalidad-espanola-latam-2026).
 
-Para un chileno, Portugal ofrece umbrales de ingresos más bajos en la D7, pero la nacionalidad portuguesa exige unos diez años frente a los dos de España. Más en [Portugal D8 y D7](/es/guides/portugal-d8-d7-latam-2026).
+## ¿España o Portugal para un chileno?
+
+Portugal pide 920 euros al mes a quien vive de rentas y tiene Working Holiday con Chile, así que es una buena puerta para probar Europa. Para quedarse, la nacionalidad tarda diez años y pide portugués. España exige más dinero al principio y mucho menos tiempo después. Los números están en [Portugal desde Latinoamérica](/es/guides/portugal-d8-d7-latam-2026).
 
 ## Preguntas frecuentes
 
-### ¿El pasaporte chileno permite vivir en España sin visado de residencia?
+### ¿Un chileno puede vivir en España sin visa?
 
-No. La exención cubre estancias cortas de 90 días en 180; para vivir en España necesitas un visado nacional o una autorización y, después, la tarjeta TIE con tu NIE.
+No. Puede visitar hasta 90 días dentro de 180. Para residir necesita una visa nacional o una autorización.
 
-### ¿Cómo saco cita previa en el consulado español en Santiago?
+### ¿Existe Working Holiday entre Chile y España?
 
-En la web del [Consulado General de España en Santiago](https://www.exteriores.gob.es/Consulados/santiagodechile), en la sección de visados. Es el canal para los visados nacionales desde Chile.
+España no figura en las listas que hemos revisado en diciembre de 2026. Las alternativas son estudios, trabajo o nómada digital.
 
-### ¿Cómo saco el NIE en España siendo chileno?
+### ¿Dónde está el consulado de España en Santiago?
 
-Con el visado D o la autorización aprobada, se pide cita en la Policía Nacional para huellas y TIE; el NIE figura en la tarjeta.
+En avenida Nueva Providencia 2353, piso 9, Providencia. Para visas, con cita.
 
-### ¿Tengo que renunciar a la nacionalidad chilena?
+### ¿Cuánto cuesta apostillar un documento en Chile?
 
-No: el convenio de doble nacionalidad entre España y Chile (BOE-A-1958-17089) y el artículo 23 del Código Civil permiten conservarla. Conviene confirmar la inscripción en el Registro Civil.
+Nada. El trámite es gratuito.
 
-### ¿Cuánto tarda la nacionalidad tras los dos años?
+### ¿Cómo saco el NIE siendo chileno?
 
-El plazo legal es de un año con silencio negativo; en la práctica, de uno a tres años o más.
+Suele venir con la visa nacional. En España pides la TIE durante el primer mes.
 
-## Fuentes y siguientes pasos
+### ¿Pierdo la nacionalidad chilena al hacerme español?
 
-[Ministerio de Asuntos Exteriores](https://www.exteriores.gob.es), [consulado en Santiago](https://www.exteriores.gob.es/Consulados/santiagodechile), [extranjería](https://extranjeros.inclusion.gob.es/), Código Civil (art. 22 y 23) y [ChileAtiende](https://www.chileatiende.gob.cl/). Para decidir: el [evaluador de Emigro](/es/wizard), la guía de [nacionalidad española para latinoamericanos](/es/guides/nacionalidad-espanola-latam-2026) y las guías desde [Perú](/es/guides/residencia-espana-desde-peru-2026) y [Uruguay](/es/guides/residencia-espana-desde-uruguay-2026).
+No. El convenio de 1958 permite tener las dos.
 
-*Actualizado en diciembre de 2026. No es asesoría jurídica.*
+## Para seguir
+
+- [Todo sobre España desde Chile](/es/chile)
+- Otras salidas: [Perú](/es/guides/residencia-espana-desde-peru-2026) y [Uruguay](/es/guides/residencia-espana-desde-uruguay-2026)
+
+¿No sabes cuál es tu visa? Empieza por el [evaluador de Emigro](/es/wizard).
+
+*Datos verificados el 23 de diciembre de 2026.*

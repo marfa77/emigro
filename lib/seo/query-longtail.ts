@@ -148,7 +148,7 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
     queries: ["blue card германия 2026", "eu blue card germany 2026", "миграция через blue card eu"],
     seoTitle: "EU Blue Card Германия 2026 — коридор релокации",
     seoDescription:
-      "Blue Card и Chancenkarte Германия 2026: пороги €50 700 / €45 934, документы, ПМЖ за 21–27 мес. Wizard и программы для паспортов RU/BY/UA/KZ.",
+      "Blue Card и Chancenkarte Германия: пороги €50 700 / €45 934, с 2027 года около €53 100 / €48 109. Документы, ПМЖ за 21–27 мес., паспорта RU/BY/UA/KZ.",
   },
   {
     path: "/ru/guides/vnj-germaniya-2026",
@@ -171,7 +171,7 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
     queries: ["eu blue card германия 2026", "blue card germany salary threshold 2026"],
     seoTitle: "EU Blue Card Германия 2026 — пороги и документы",
     seoDescription:
-      "EU Blue Card Германия 2026: зарплата от €50 700 (общий) или €45 934 (shortage/IT), оффер, диплом. Требования для паспортов RU/BY/UA/KZ.",
+      "EU Blue Card Германия: от €50 700 или €45 934 (дефицит, IT) в 2026, с 2027 года около €53 100 и €48 109. Оффер, диплом, паспорта RU/BY/UA/KZ.",
   },
   // —— Belarus ——
   {
@@ -1099,9 +1099,9 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
       "no lucrativa España uruguayos",
       "Montevideo consulado visa España",
     ],
-    seoTitle: "Emigrar a España desde Uruguay 2026",
+    seoTitle: "Residencia en España para uruguayos 2026: visas",
     seoDescription:
-      "Residencia en España para uruguayos 2026: emigrar desde Uruguay. Schengen ≠ residencia. Nómada 200% SMI, no lucrativa, consulado Montevideo, art. 22.",
+      "Residencia en España para uruguayos en 2026: trabajo, nómada digital y no lucrativa, trámite en Montevideo, apostilla de 777 pesos y nacionalidad en 2 años.",
   },
   {
     path: "/es/guides/residencia-espana-desde-ecuador-2026",
@@ -1115,9 +1115,9 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
       "no lucrativa España Ecuador",
       "visa corta Ecuador vs residencia España",
     ],
-    seoTitle: "Emigrar a España desde Ecuador 2026",
+    seoTitle: "Residencia en España para ecuatorianos 2026",
     seoDescription:
-      "Ecuador necesita visado Schengen o nacional para España. Residencia 2026: nómada digital (200% SMI), no lucrativa y nacionalidad en 2 años (art. 22).",
+      "Residencia en España para ecuatorianos en 2026: por qué hace falta visado incluso para viajar, cita en BLS de Quito o Guayaquil, familia, trabajo y nacionalidad.",
   },
   {
     path: "/es/guides/residencia-espana-desde-peru-2026",
@@ -1131,9 +1131,9 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
       "no lucrativa España Perú umbral",
       "Lima consulado residencia España",
     ],
-    seoTitle: "Emigrar a España desde Perú 2026",
+    seoTitle: "Residencia en España para peruanos 2026: visas",
     seoDescription:
-      "Residencia en España para peruanos 2026: emigrar desde Perú. Schengen ≠ residencia. Nómada 200% SMI, no lucrativa, consulado Lima, nacionalidad art. 22.",
+      "Residencia en España para peruanos en 2026: qué visas van a BLS y cuál al consulado de Lima, nómada digital, no lucrativa, apostilla y nacionalidad en 2 años.",
   },
   {
     path: "/es/guides/residencia-espana-desde-paraguay-2026",
@@ -1147,9 +1147,9 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
       "no lucrativa España Paraguay",
       "Asunción visa nacional España",
     ],
-    seoTitle: "Emigrar a España desde Paraguay 2026",
+    seoTitle: "Residencia en España para paraguayos 2026: visas",
     seoDescription:
-      "Cómo emigrar a España desde Paraguay 2026: Schengen 90/180 no es residencia. Nómada (200% SMI), no lucrativa en Asunción y nacionalidad en 2 años (art. 22).",
+      "Residencia en España para paraguayos en 2026: cómo se pide la cita en Asunción por correo, trabajo, nómada digital, no lucrativa, apostilla y nacionalidad.",
   },
   {
     path: "/es/guides/residencia-espana-desde-chile-2026",
@@ -1163,9 +1163,9 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
       "no lucrativa España Chile",
       "Santiago BLS visa España",
     ],
-    seoTitle: "Vivir en España siendo chileno 2026 | NIE",
+    seoTitle: "Vivir en España siendo chileno 2026: visas y NIE",
     seoDescription:
-      "Pasaporte chileno: Schengen 90 días ≠ residir. Cita previa consulado Santiago, NIE/TIE, nómada 200% SMI y reagrupación. Emigración chilena, art. 22.",
+      "Cómo vivir en España siendo chileno en 2026: visa de nómada digital, trabajo, no lucrativa y familia, cita en Santiago, apostilla gratis, NIE y nacionalidad.",
   },
   {
     path: "/es/guides/visa-nomada-digital-espana-latam-2026",
@@ -1274,9 +1274,9 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
       "seguro médico residencia España",
       "empadronamiento obligatorio España",
     ],
-    seoTitle: "Primeros 30 días en España 2026",
+    seoTitle: "Primeros 30 días en España 2026: TIE y padrón",
     seoDescription:
-      "Checklist post-llegada: NIE, empadronamiento, TIE, banco, SIM. Para titulares de residencia LATAM.",
+      "Tu primer mes en España con visado de residencia: TIE en un mes, tasa de 16,08 euros, empadronamiento, NIE, banco, alquiler y cuánto dinero llevar en 2026.",
   },
 
   // —— FR Afrique → France ——
@@ -1715,7 +1715,7 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
     queries: ["eu blue card австрия 2026", "blue card зарплата австрия"],
     seoTitle: "EU Blue Card Австрия 2026 — порог €",
     seoDescription:
-      "EU Blue Card Австрия 2026: диплом, Arbeitsvertrag, порог зарплаты на странице (ориентир €58 000/год брутто). RWR-альтернатива от €3 465/мес.",
+      "EU Blue Card Австрия: диплом, трудовой договор, зарплата от €55 678 в год, с 2027 года от €57 791. Альтернатива RWR от €3 465, с 2027 года €3 705 в месяц.",
   },
   {
     path: "/ru/slovenia/programs/slovenia-family-reunification",
@@ -1756,7 +1756,7 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
     ],
     seoTitle: "RWR Card Австрия 2026: от €3 465/мес",
     seoDescription:
-      "Red-White-Red Card Австрия 2026: оффер, AMS, категория Other Key Workers от €3 465/мес брутто. Трудовой договор для RU/BY/UA/KZ.",
+      "Red-White-Red Card Австрия 2026: оффер, AMS, Other Key Workers от €3 465 в месяц брутто, с января 2027 года от €3 705. Для RU/BY/UA/KZ.",
   },
   {
     path: "/ru/portugal/programs/portugal-family-reunification",
