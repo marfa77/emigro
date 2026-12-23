@@ -5,7 +5,7 @@ seo_title: "Résidence en France depuis le Sénégal 2026"
 seo_description: "Vivre en France quand on est sénégalais en 2026 : visa long séjour, métiers ouverts, études, carte de dix ans et nationalité sans attendre cinq ans."
 excerpt: "Un Sénégalais scolarisé en français n'a pas à attendre cinq ans pour demander la nationalité. Ce que les textes permettent, et leurs limites."
 quick_answer: |-
-  Un Sénégalais doit obtenir un visa de long séjour avant de s'installer en France. L'accord de 2006, modifié en 2008, ouvre une liste de métiers pour lesquels la situation de l'emploi n'est pas prise en compte. Les autres voies sont la carte Talent (39 582 euros bruts par an avec un master français, 59 373 avec un diplôme étranger), les études avec 877,50 euros par mois et la famille.
+  Un Sénégalais doit obtenir un visa de long séjour avant de s'installer en France. L'accord de 2006, modifié en 2008, ouvre une liste de métiers pour lesquels la situation de l'emploi n'est pas prise en compte. Les autres voies sont la carte Talent (39 582 euros bruts par an avec un master français, 59 373 avec un diplôme étranger), les études avec 891,80 euros par mois et la famille.
 
   Le français étant langue officielle au Sénégal, l'article 21-20 du Code civil dispense de la condition de cinq ans de résidence, pour la naturalisation, les Sénégalais francophones de naissance ou scolarisés cinq ans en français. Le niveau B2, l'examen civique et l'insertion restent exigés.
 corridor_slugs: [fr-speaking-senegal-to-france, fr-speaking-africa-to-europe]
@@ -25,7 +25,7 @@ official_sources:
     label: France-Visas
 estimated_minutes: 10
 date_published: 2026-08-10
-date_modified: 2026-12-22
+date_modified: 2026-12-23
 ---
 
 Demandez à Dakar combien d'années il faut pour devenir français, et l'on vous répondra cinq, parfois dix. Pour beaucoup de Sénégalais, la bonne réponse est : aucune durée minimale. La règle existe depuis longtemps, elle est écrite dans le Code civil, et presque personne ne la cite. C'est l'une des surprises de ce guide, qui explique **comment s'installer en France depuis le Sénégal en 2026**, du visa au titre de séjour et jusqu'à la nationalité.
@@ -48,7 +48,7 @@ Pour un cadre ou une ingénieure, la **carte Talent** est plus confortable. Elle
 
 ## Étudier en France : faire les comptes à deux
 
-Partir étudier, au Sénégal, est rarement une affaire individuelle : un oncle, une tante, parfois tout un quartier participe. Autant leur donner les vrais chiffres. **Le visa étudiant demande 877,50 euros par mois depuis le 1er août 2026**, environ 6,9 millions de francs CFA pour l'année. Les droits universitaires peuvent s'y ajouter, jusqu'à **2 902 euros en licence et 3 950 en master**, sauf exonération.
+Partir étudier, au Sénégal, est rarement une affaire individuelle : un oncle, une tante, parfois tout un quartier participe. Autant leur donner les vrais chiffres. **Le visa étudiant demande 891,80 euros par mois depuis le 1er décembre 2026**, environ 7 millions de francs CFA pour l'année. Les droits universitaires peuvent s'y ajouter, jusqu'à **2 902 euros en licence et 3 950 en master**, sauf exonération.
 
 Le droit de travailler 964 heures par an aide, mais ne remplace pas ce budget. Un étudiant qui enchaîne les nuits de sécurité pour payer son loyer redouble souvent, et un redoublement se voit au renouvellement du titre. Demandez l'exonération dès la candidature, et regardez au-delà de Paris.
 
@@ -94,7 +94,7 @@ Non pour l'état civil, les jugements, les casiers judiciaires et les diplômes 
 
 ### Quel budget pour étudier en France depuis Dakar ?
 
-877,50 euros par mois pour le visa, soit environ 10 530 euros par an, plus les droits d'inscription.
+891,80 euros par mois pour le visa, soit environ 10 700 euros par an, plus les droits d'inscription.
 
 ### Peut-on rester en France avec un visa touristique ?
 

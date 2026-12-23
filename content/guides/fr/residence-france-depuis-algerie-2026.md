@@ -25,7 +25,7 @@ official_sources:
     label: Service-Public — naturalisation
 estimated_minutes: 11
 date_published: 2026-08-10
-date_modified: 2026-12-22
+date_modified: 2026-12-23
 ---
 
 Cherchez « titre de séjour France » sur internet, et presque tout ce que vous lirez sera faux pour vous. Pas mal écrit : simplement destiné aux autres. Les Algériens ont leur propre règle du jeu depuis plus d'un demi-siècle, avec ses faveurs et ses portes fermées. Ce guide raconte **comment s'installer en France depuis l'Algérie en 2026**, en partant du seul texte qui compte pour vous, l'accord de 1968.
@@ -58,7 +58,7 @@ C'est la mauvaise surprise des ingénieurs et des médecins. **La carte Talent, 
 
 L'étudiant algérien reçoit un certificat d'un an, renouvelé chaque année au vu des résultats. Il peut travailler, mais dans une limite plus basse que ses camarades : **50 % de la durée annuelle de travail, contre 60 % pour les autres étudiants, et avec une autorisation provisoire que l'employeur doit obtenir avant le premier jour.** Beaucoup de jobs d'été se perdent là.
 
-Côté budget, il faut justifier de **877,50 euros par mois depuis août 2026**. Les droits universitaires peuvent atteindre 2 902 euros en licence et 3 950 en master, sauf exonération.
+Côté budget, il faut justifier de **891,80 euros par mois depuis décembre 2026**. Les droits universitaires peuvent atteindre 2 902 euros en licence et 3 950 en master, sauf exonération.
 
 ## Le certificat de dix ans après trois ans
 

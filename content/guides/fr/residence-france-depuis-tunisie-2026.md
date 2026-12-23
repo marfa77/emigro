@@ -7,7 +7,7 @@ excerpt: "Une liste de métiers où l'employeur n'a pas à justifier son choix, 
 quick_answer: |-
   Pour vivre en France, un Tunisien doit demander un visa de long séjour avant le départ. Deux accords l'avantagent. Celui de 2008 ouvre une liste de métiers pour lesquels la situation de l'emploi n'est pas opposée. Celui de 1988 permet de demander un titre de dix ans après trois ans de séjour régulier.
 
-  Les autres voies sont la carte Talent (39 582 euros bruts par an avec un master français, 59 373 avec un diplôme étranger), les études avec 877,50 euros par mois et la famille. Les actes d'état civil, casiers et diplômes tunisiens sont dispensés d'apostille pour la France. La naturalisation suppose en général cinq ans de résidence.
+  Les autres voies sont la carte Talent (39 582 euros bruts par an avec un master français, 59 373 avec un diplôme étranger), les études avec 891,80 euros par mois et la famille. Les actes d'état civil, casiers et diplômes tunisiens sont dispensés d'apostille pour la France. La naturalisation suppose en général cinq ans de résidence.
 corridor_slugs: [fr-speaking-tunisie-to-france, fr-speaking-africa-to-europe]
 topic_keys: [france, tunisie, visa, residence]
 tags: [France, Tunisie, résidence, Passeport Talent, 2026, tn]
@@ -25,7 +25,7 @@ official_sources:
     label: Service-Public — carte Talent
 estimated_minutes: 10
 date_published: 2026-08-10
-date_modified: 2026-12-22
+date_modified: 2026-12-23
 ---
 
 Il y a le cuisinier de Sousse à qui un restaurant lyonnais a dit « viens quand tu veux », l'informaticienne de l'Ariana que les recruteurs français appellent chaque semaine, et l'étudiant de Sfax qui a déjà choisi sa ville. Tous les trois veulent la même chose et aucun n'a le même dossier. Voici **comment s'installer en France depuis la Tunisie en 2026**, avec deux accords franco-tunisiens que les employeurs ignorent presque toujours.
@@ -56,7 +56,7 @@ La carte Talent peut durer jusqu'à quatre ans, sans cette fameuse justification
 
 ## Étudier en France depuis la Tunisie
 
-Notre étudiant de Sfax devra montrer **877,50 euros par mois, le montant exigé depuis le 1er août 2026**, soit environ 10 530 euros pour l'année. À l'université, les droits pour les étudiants non européens atteignent 2 902 euros en licence et 3 950 en master, sauf exonération. Un cursus dans une ville moyenne, avec une chambre à 350 euros, peut valoir mieux qu'une place prestigieuse à Paris qu'on abandonne en février.
+Notre étudiant de Sfax devra montrer **891,80 euros par mois, le montant exigé depuis le 1er décembre 2026**, soit environ 10 700 euros pour l'année. À l'université, les droits pour les étudiants non européens atteignent 2 902 euros en licence et 3 950 en master, sauf exonération. Un cursus dans une ville moyenne, avec une chambre à 350 euros, peut valoir mieux qu'une place prestigieuse à Paris qu'on abandonne en février.
 
 Il pourra travailler jusqu'à 60 % d'un temps plein sur l'année. Et après un master ou une licence professionnelle, l'accord lui permet de demander une autorisation de six mois, renouvelable une fois, pour chercher un emploi : c'est souvent là, bien plus que depuis Tunis, que se décroche le premier vrai contrat.
 
@@ -102,7 +102,7 @@ Un visa de long séjour salarié, avec un contrat visé par l'administration, ou
 
 ### Combien faut-il pour un visa étudiant ?
 
-877,50 euros par mois depuis le 1er août 2026, sans compter les droits d'inscription.
+891,80 euros par mois depuis le 1er décembre 2026, sans compter les droits d'inscription.
 
 ### Combien d'années avant de demander la nationalité française ?
 

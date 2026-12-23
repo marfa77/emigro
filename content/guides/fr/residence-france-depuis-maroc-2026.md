@@ -5,7 +5,7 @@ seo_title: "Résidence en France depuis le Maroc 2026"
 seo_description: "Vivre en France quand on est marocain : visa long séjour, salarié, Talent, études, carte de dix ans après trois ans de travail et nationalité en 2026."
 excerpt: "L'accord de 1987 permet de demander un titre de dix ans après trois ans de salariat. Et vos actes marocains n'ont pas besoin d'apostille."
 quick_answer: |-
-  Un Marocain qui veut vivre en France doit obtenir un visa de long séjour avant de partir. Les voies principales sont le contrat de travail, la carte Talent (39 582 euros bruts par an avec un master français, 59 373 avec un diplôme marocain), les études avec 877,50 euros par mois, le statut visiteur et la famille.
+  Un Marocain qui veut vivre en France doit obtenir un visa de long séjour avant de partir. Les voies principales sont le contrat de travail, la carte Talent (39 582 euros bruts par an avec un master français, 59 373 avec un diplôme marocain), les études avec 891,80 euros par mois, le statut visiteur et la famille.
 
   L'accord franco-marocain de 1987 permet au salarié de demander un titre de dix ans après trois ans de séjour, contre cinq en droit commun. Les actes d'état civil, casiers et diplômes marocains sont dispensés d'apostille pour la France. La naturalisation suppose en général cinq ans de résidence, le niveau B2 et un examen civique.
 corridor_slugs: [fr-speaking-maroc-to-france, fr-speaking-africa-to-europe]
@@ -25,7 +25,7 @@ official_sources:
     label: Service-Public — naturalisation
 estimated_minutes: 10
 date_published: 2026-08-10
-date_modified: 2026-12-22
+date_modified: 2026-12-23
 ---
 
 De Tanger, par temps clair, on voit l'Europe. C'est peut-être pour cela que la France paraît si proche et que le dossier de visa semble si lointain. Entre les deux, il y a des rendez-vous qui disparaissent en quelques minutes, des cousins qui ont chacun leur théorie, et des droits que beaucoup de Marocains possèdent sans le savoir. Voici comment **s'installer en France depuis le Maroc en 2026**, et surtout ce que votre passeport vous permet une fois sur place.
@@ -48,7 +48,7 @@ Si vous êtes ingénieure à Casablanca ou développeur à Rabat, regardez la ca
 
 ### Vous partez étudier
 
-La procédure passe par Campus France Maroc, avec un calendrier qui commence dès l'automne : celui qui s'y intéresse au printemps a déjà un an de retard. Il faut justifier de **877,50 euros par mois depuis le 1er août 2026**, contre 615 auparavant.
+La procédure passe par Campus France Maroc, avec un calendrier qui commence dès l'automne : celui qui s'y intéresse au printemps a déjà un an de retard. Il faut justifier de **891,80 euros par mois depuis le 1er décembre 2026**, contre 615 avant août.
 
 Regardez aussi la facture de l'université. À la rentrée 2026, les droits pour les étudiants non européens sont de **2 902 euros en licence et 3 950 en master**, au lieu de 178 et 255, sauf exonération. Or les universités peuvent en accorder moins qu'avant. Posez la question avant d'accepter une place, pas après.
 
@@ -106,7 +106,7 @@ Un salarié peut la demander après trois ans de séjour continu, sur le fondeme
 
 ### Combien d'argent faut-il pour étudier en France depuis le Maroc ?
 
-877,50 euros par mois pour le visa, soit environ 10 530 euros par an, plus les droits d'inscription.
+891,80 euros par mois pour le visa, soit environ 10 700 euros par an, plus les droits d'inscription.
 
 ### Au bout de combien d'années un Marocain peut-il devenir français ?
 

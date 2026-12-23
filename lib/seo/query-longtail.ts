@@ -841,9 +841,9 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
       "golden visa португалия италия испания 2026",
       "что осталось от golden visa в европе",
     ],
-    seoTitle: "Golden Visa Европа 2026 — сравнение",
+    seoTitle: "ВНЖ за инвестиции в Европе 2026–2027",
     seoDescription:
-      "Инвестиционный ВНЖ ЕС 2026: Греция, Кипр, Мальта, Венгрия… Португалия ARI закрыт по недвижимости.",
+      "ВНЖ за инвестиции в Европе: Португалия от €500 000 и новые правила с мая 2027 года, Греция, Италия, Мальта, Кипр. Какие Golden Visa доступны россиянам.",
   },
   {
     path: "/ru/guides/grazhdanstvo-portugaliya-ispaniya-2026",

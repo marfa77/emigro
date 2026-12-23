@@ -2,10 +2,10 @@
 slug: residence-france-afrique-francophone-2026
 title: "S'installer en France depuis l'Afrique francophone : visas et nationalité 2026"
 seo_title: "Résidence en France depuis l'Afrique francophone 2026"
-seo_description: "S'installer en France depuis l'Afrique francophone en 2026 : visa long séjour, carte Talent dès 39 582 €, études à 877,50 € par mois, tarifs et nationalité."
+seo_description: "S'installer en France depuis l'Afrique francophone en 2026 : visa long séjour, carte Talent dès 39 582 €, études à 891,80 € par mois, tarifs et nationalité."
 excerpt: "Quel visa demander, combien prévoir depuis la hausse de mai 2026, et la règle de nationalité que beaucoup de Sénégalais, d'Ivoiriens ou de Camerounais ignorent."
 quick_answer: |-
-  Pour s'installer en France, un ressortissant d'Afrique francophone doit obtenir un visa de long séjour avant le départ. Les principales voies sont le contrat de travail, la carte Talent (39 582 euros bruts par an avec un master français, 59 373 avec un diplôme étranger), les études avec 877,50 euros par mois depuis août 2026, et la famille.
+  Pour s'installer en France, un ressortissant d'Afrique francophone doit obtenir un visa de long séjour avant le départ. Les principales voies sont le contrat de travail, la carte Talent (39 582 euros bruts par an avec un master français, 59 373 avec un diplôme étranger), les études avec 891,80 euros par mois depuis décembre 2026, et la famille.
 
   La naturalisation demande en général cinq ans de résidence, le niveau B2 et un examen civique. L'article 21-20 du Code civil dispense toutefois de ce délai les ressortissants d'États où le français est langue officielle, s'ils sont francophones de naissance ou ont étudié cinq ans en français.
 corridor_slugs: [fr-speaking-africa-to-europe, fr-speaking-africa-to-europe]
@@ -27,7 +27,7 @@ official_sources:
     label: Service-Public — carte Talent
 estimated_minutes: 11
 date_published: 2026-08-10
-date_modified: 2026-12-22
+date_modified: 2026-12-23
 ---
 
 À Dakar, à Tunis ou à Douala, tout le monde connaît quelqu'un qui vit en France, et chacun a sa version de la marche à suivre. L'un jure qu'il suffit d'entrer avec un visa touristique, l'autre qu'il faut dix ans pour devenir français. Les deux se trompent. Voici ce qu'il faut savoir pour **s'installer en France depuis l'Afrique francophone en 2026** : le bon visa, le vrai budget depuis la hausse du printemps, et une règle de nationalité dont presque personne ne parle.
@@ -52,7 +52,7 @@ En dessous de ce seuil, l'employeur doit demander une autorisation de travail et
 
 ### Une université
 
-La France reste la première destination de nombreux étudiants africains, mais l'addition a changé. **Depuis le 1er août 2026, il faut justifier de 877,50 euros par mois, contre 615 auparavant**, soit environ 10 530 euros pour une année. Un garant, une bourse ou un compte bloqué peuvent couvrir cette somme.
+La France reste la première destination de nombreux étudiants africains, mais l'addition a changé. **Il faut justifier de 891,80 euros par mois depuis le 1er décembre 2026, contre 615 avant août**, soit environ 10 700 euros pour une année. Un garant, une bourse ou un compte bloqué peuvent couvrir cette somme.
 
 L'étudiant peut travailler 964 heures par an, à peu près un mi-temps. De quoi payer les courses, pas un loyer parisien.
 
@@ -110,7 +110,7 @@ En règle générale, non. Il faut demander un visa de long séjour au consulat 
 
 ### Combien d'argent faut-il pour un visa étudiant en 2026 ?
 
-877,50 euros par mois depuis le 1er août 2026, soit environ 10 530 euros pour douze mois.
+891,80 euros par mois depuis le 1er décembre 2026, soit environ 10 700 euros pour douze mois.
 
 ### Un Sénégalais ou un Ivoirien doit-il attendre cinq ans pour demander la nationalité ?
 
