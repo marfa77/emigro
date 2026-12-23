@@ -20,6 +20,7 @@ import {
 } from "@/lib/investment/golden-visa-2026";
 import { INVEST_EN_COUNTRY } from "@/lib/investment/invest-en-copy";
 import { investMetadata, investServiceSchema } from "@/lib/investment/invest-seo";
+import { PARTNER_LINK_REL } from "@/lib/partners/link";
 import { buildFaqSchema } from "@/lib/seo/corridor-page-seo";
 import { getLongTailByPath } from "@/lib/seo/query-longtail";
 
@@ -112,6 +113,23 @@ export default function EnInvestCountryPage({ params }: { params: { country: str
         {slug === "portugal" ? (
           <div className="mt-8 space-y-4">
             <PortugalCallout locale="en" />
+            <aside className="rounded-2xl border border-teal-200 bg-gradient-to-br from-teal-50/90 via-white to-cyan-50/80 p-5 text-sm leading-relaxed text-slate-800 sm:p-6">
+              <h2 className="text-base font-bold text-slate-950">CIPLE A2 exam registration (CAPLE)</h2>
+              <p className="mt-2">
+                Most naturalisation paths require Portuguese at A2 — usually the <strong>CIPLE</strong> exam run by CAPLE.
+                Registration windows open briefly and differ by city (Lisboa, Porto, Braga, Coimbra, Faro, and others).{" "}
+                <a
+                  href="https://www.prep2go.study/ciple-a2/vagas?utm_source=emigro&utm_medium=invest&utm_campaign=ciple_vagas_alerts&utm_content=en_invest_portugal"
+                  target="_blank"
+                  rel={PARTNER_LINK_REL}
+                  className="font-semibold text-teal-800 underline"
+                >
+                  Free email alerts on Prep2Go
+                </a>{" "}
+                check CAPLE every 10 minutes and email you when a session opens in your chosen city. Alerts do not show
+                remaining seat counts — CAPLE does not publish seat inventory. One-click unsubscribe.
+              </p>
+            </aside>
             <PortugalOe2027FundCallout locale="en" />
           </div>
         ) : null}
