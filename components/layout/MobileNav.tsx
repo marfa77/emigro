@@ -187,7 +187,9 @@ function isWizardFormPath(pathname: string | null): boolean {
         /^\/ru\/wizard\/results\/?$/.test(pathname) ||
         /^\/ru\/[a-z-]+\/results\/?$/.test(pathname) ||
         /^\/(?:ru|es|fr)\/assist\/?$/.test(pathname) ||
-        /^\/ru\/anketa\/?$/.test(pathname))
+        /^\/ru\/anketa\/?$/.test(pathname) ||
+        // The event calendar: the bar covered the list and the «Я иду» button.
+        /^\/ru\/portugal\/calendar(\/|$)/.test(pathname))
   );
 }
 
@@ -198,7 +200,7 @@ export function MobileBottomBar({ locale = "ru" }: MobileBottomBarProps) {
   // RU program pages carry the help form inline (#help): one button straight to it.
   if (pathname && /^\/ru\/[a-z-]+\/programs\/[^/]+\/?$/.test(pathname)) {
     return (
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 backdrop-blur md:hidden">
+      <div className="site-bottom-bar fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 backdrop-blur md:hidden">
         <div className="mx-auto max-w-5xl px-4 py-2" style={{ paddingBottom: "max(0.5rem, env(safe-area-inset-bottom))" }}>
           <a
             href="#help"
@@ -258,7 +260,7 @@ export function MobileBottomBar({ locale = "ru" }: MobileBottomBarProps) {
           : "/ru/assist#assist-form";
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 backdrop-blur md:hidden">
+    <div className="site-bottom-bar fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 backdrop-blur md:hidden">
       <div
         className="mx-auto flex max-w-5xl gap-2 px-4 py-2"
         style={{ paddingBottom: "max(0.5rem, env(safe-area-inset-bottom))" }}

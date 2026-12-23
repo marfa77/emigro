@@ -20,9 +20,6 @@ const EXACT_REDIRECTS: Record<string, string> = {
   "/notes/aima-residence-card-sent-abroad-2026": wwwGuideUrl("polet-bez-karty-vnzh-aima-portugalia"),
   "/doma": `${WWW_CANONICAL_ORIGIN}/ru/invest/portugal`,
   "/novostroyki": `${WWW_CANONICAL_ORIGIN}/ru/invest/portugal`,
-  "/calendar": `${WWW_CANONICAL_ORIGIN}/ru/portugal`,
-  "/calendar/porto": `${WWW_CANONICAL_ORIGIN}/ru/portugal`,
-  "/calendar/lisboa": `${WWW_CANONICAL_ORIGIN}/ru/portugal`,
 };
 
 const GONE_NOTE_SLUGS = new Set([
@@ -54,9 +51,12 @@ export function resolvePortoConsolidationAction(pathname: string): PortoMiddlewa
     return { kind: "gone", status: 410 };
   }
 
-  const calendarEvent = pathname.match(/^\/calendar\/([^/]+)$/);
-  if (calendarEvent && !["porto", "lisboa"].includes(calendarEvent[1] ?? "")) {
-    return { kind: "gone", status: 410 };
+  // The calendar moved whole: list, cities, events and .ics. Bot buttons people already
+  // have in Telegram open these URLs, so the path (and ?app=1&auth=…) must carry over.
+  if (pathname === "/calendar" || pathname.startsWith("/calendar/")) {
+    // One Porto calendar now: /calendar/porto and /calendar/lisboa collapse into the list.
+    const rest = pathname.replace(/\/$/, "").replace(/^\/calendar(?:\/(?:porto|lisboa)(?=\/|$))?/, "");
+    return { kind: "redirect", destination: `${WWW_CANONICAL_ORIGIN}/ru/portugal/calendar${rest}`, status: 301 };
   }
 
   if (pathname.startsWith(GONE_NOTE_PREFIX)) {

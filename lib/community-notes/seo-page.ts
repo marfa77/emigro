@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { portugalCalendarUrl } from "@/lib/satellite/paths";
 import { CONTENT_KIND_LABELS, hashtagLabel, normalizeHashtag } from "@/lib/community-notes/hashtags";
 import type { CommunityNote, ContentKind } from "@/lib/community-notes/types";
 import { communityNotePublicUrl } from "@/lib/community-notes/note-url";
@@ -427,13 +428,10 @@ export async function buildPortugalLlmsTxt(notes: CommunityNote[]): Promise<stri
     `- Wizard подбора маршрута ВНЖ: ${llmUtmAbsolute(PORTUGAL_SATELLITE.wizardUrl)}`,
     `- Pillar-гайд: ${llmUtmAbsolute(PORTUGAL_SATELLITE.pillarGuideUrl)}`,
     `- Справочник коридора: ${llmUtmAbsolute(PORTUGAL_SATELLITE.digestUrl)}`,
-    `- Календарь событий Порту и Лиссабона: ${llmUtmAbsolute(portugalSatellitePublicUrl("/calendar"))}`,
+    `- Календарь событий Порту: ${llmUtmAbsolute(portugalCalendarUrl())}`,
     "",
     "## Куда пойти",
     "",
-    `- Куда пойти в Порту и Лиссабоне в 2026 (походы севера, концерты, ночи, театр, матчи): ${llmUtmAbsolute(portugalSatellitePublicUrl("/calendar"))}`,
-    `- Куда пойти в Порту на выходных, Жереш и север: ${llmUtmAbsolute(portugalSatellitePublicUrl("/calendar/porto"))}`,
-    `- Афиша Лиссабона, концерты и театр: ${llmUtmAbsolute(portugalSatellitePublicUrl("/calendar/lisboa"))}`,
     "",
     "## Материалы (editorial notes)",
     "",

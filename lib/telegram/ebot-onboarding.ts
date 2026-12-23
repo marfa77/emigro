@@ -1,8 +1,8 @@
 import { createAdminClient } from "@/lib/admin/supabase";
-import { parseCalendarCity, parseCalendarLang, type CalendarCity, type CalendarLang } from "@/lib/events/calendar-locale";
+import { parseCalendarLang, type CalendarLang } from "@/lib/events/calendar-locale";
 import { eventInviteText } from "@/lib/events/event-invite";
 import { getPortugalEvent } from "@/lib/events/portugal-calendar";
-import { PORTUGAL_HUB_HOST } from "@/lib/satellite/portugal";
+import { portugalCalendarUrl } from "@/lib/satellite/paths";
 import { ebotToken } from "@/lib/telegram/ebot";
 import { signBotEntry, type SiteUser } from "@/lib/telegram/site-session";
 
@@ -10,26 +10,12 @@ const ASK = `Choose a language for the calendar.
 Выберите язык календаря.
 Escolha a língua do calendário.`;
 
-const CITY_ASK: Record<CalendarLang, string> = {
-  orig: "Which city should the calendar show?",
-  en: "Which city should the calendar show?",
-  ru: "Какой город показывать в календаре?",
-  pt: "Que cidade mostrar no calendário?",
+const DONE: Record<CalendarLang, string> = {
+  orig: "The Porto calendar is ready. Open it with the button below.",
+  en: "The Porto calendar is ready. Open it with the button below.",
+  ru: "Календарь Порту готов. Откройте его кнопкой внизу.",
+  pt: "O calendário do Porto está pronto. Abra-o pelo botão em baixo.",
 };
-
-function cityName(lang: CalendarLang, city: CalendarCity): string {
-  if (city === "porto") return lang === "ru" ? "Порту" : "Porto";
-  if (lang === "ru") return "Лиссабон";
-  if (lang === "pt") return "Lisboa";
-  return "Lisbon";
-}
-
-function doneText(lang: CalendarLang, city: CalendarCity): string {
-  const name = cityName(lang, city);
-  if (lang === "ru") return `Календарь ${name}. Откройте его кнопкой внизу.`;
-  if (lang === "pt") return `Calendário de ${name}. Abra-o pelo botão em baixo.`;
-  return `The ${name} calendar is ready. Open it with the button below.`;
-}
 
 const BUTTON: Record<CalendarLang, string> = {
   orig: "Calendar",
@@ -49,9 +35,9 @@ function asUser(id: number, from?: Person): SiteUser {
   return { id, first_name: from?.first_name, username: from?.username };
 }
 
-function calendarUrl(lang: CalendarLang, city: CalendarCity, user: SiteUser): string {
+function calendarUrl(lang: CalendarLang, user: SiteUser): string {
   const auth = signBotEntry(user);
-  const base = `https://${PORTUGAL_HUB_HOST}/calendar/${city}?app=1&lang=${lang}`;
+  const base = `${portugalCalendarUrl()}?app=1&lang=${lang}`;
   return auth ? `${base}&auth=${encodeURIComponent(auth)}` : base;
 }
 
@@ -64,22 +50,13 @@ function keyboard(lang: CalendarLang, url: string) {
 }
 
 /** Menu button and the reply key both carry the signed user. Keyboard launches have no initData. */
-async function attachCalendar(chatId: number, lang: CalendarLang, city: CalendarCity, user: SiteUser): Promise<ReturnType<typeof keyboard>> {
-  const url = calendarUrl(lang, city, user);
+async function attachCalendar(chatId: number, lang: CalendarLang, user: SiteUser): Promise<ReturnType<typeof keyboard>> {
+  const url = calendarUrl(lang, user);
   await call("setChatMenuButton", {
     chat_id: chatId,
     menu_button: { type: "web_app", text: BUTTON[lang], web_app: { url } },
   });
   return keyboard(lang, url);
-}
-
-function cityPicker(lang: CalendarLang) {
-  return {
-    inline_keyboard: [[
-      { text: cityName(lang, "porto"), callback_data: "cc:porto" },
-      { text: cityName(lang, "lisboa"), callback_data: "cc:lisboa" },
-    ]],
-  };
 }
 
 const PICKER = {
@@ -111,20 +88,14 @@ async function rememberLang(userId: number, lang: CalendarLang): Promise<void> {
     .upsert({ tg_user_id: userId, lang, updated_at: new Date().toISOString() }, { onConflict: "tg_user_id" });
 }
 
-async function rememberCity(userId: number, city: CalendarCity): Promise<CalendarLang> {
-  const db = createAdminClient();
-  const { data } = await db.from("calendar_user_lang").select("lang").eq("tg_user_id", userId).maybeSingle();
-  const lang = parseCalendarLang(data?.lang) || "ru";
-  await db.from("calendar_user_lang").upsert(
-    { tg_user_id: userId, lang, city, updated_at: new Date().toISOString() },
-    { onConflict: "tg_user_id" }
-  );
-  return lang;
+async function savedLang(userId: number): Promise<CalendarLang | null> {
+  const { data } = await createAdminClient().from("calendar_user_lang").select("lang").eq("tg_user_id", userId).maybeSingle();
+  return parseCalendarLang(data?.lang);
 }
 
-async function savedChoice(userId: number): Promise<{ lang: CalendarLang | null; city: CalendarCity | null }> {
-  const { data } = await createAdminClient().from("calendar_user_lang").select("lang,city").eq("tg_user_id", userId).maybeSingle();
-  return { lang: parseCalendarLang(data?.lang), city: parseCalendarCity(data?.city) };
+async function sendCalendar(chatId: number, lang: CalendarLang, user: SiteUser): Promise<void> {
+  const markup = await attachCalendar(chatId, lang, user);
+  await call("sendMessage", { chat_id: chatId, text: DONE[lang], reply_markup: markup });
 }
 
 function inviteSlug(text: string): string | null {
@@ -135,7 +106,7 @@ function inviteSlug(text: string): string | null {
 }
 
 function eventInviteUrl(slug: string, user: SiteUser): string {
-  const base = `https://${PORTUGAL_HUB_HOST}/calendar/${slug}?app=1`;
+  const base = `${portugalCalendarUrl(slug)}?app=1`;
   const auth = signBotEntry(user);
   return auth ? `${base}&auth=${encodeURIComponent(auth)}` : base;
 }
@@ -158,7 +129,7 @@ async function sendEventInvite(chatId: number, text: string, from?: Person): Pro
   return true;
 }
 
-/** /start in @emigro_ebot asks for a language, then a city, then opens only that city. */
+/** /start in @emigro_ebot asks for a language, then opens the Porto calendar. */
 export async function handleEbotUpdate(update: Update): Promise<void> {
   const callback = update.callback_query;
   if (callback?.id) {
@@ -166,17 +137,12 @@ export async function handleEbotUpdate(update: Update): Promise<void> {
     const userId = callback.from?.id;
     await call("answerCallbackQuery", { callback_query_id: callback.id });
     if (!chatId || !userId || callback.message?.chat?.type !== "private") return;
-    const city = parseCalendarCity(callback.data?.replace(/^cc:/, ""));
-    if (city) {
-      const lang = await rememberCity(userId, city);
-      const markup = await attachCalendar(chatId, lang, city, asUser(userId, callback.from));
-      await call("sendMessage", { chat_id: chatId, text: doneText(lang, city), reply_markup: markup });
-      return;
-    }
-    const lang = parseCalendarLang(callback.data?.replace(/^cl:/, ""));
-    if (!lang) return;
-    await rememberLang(userId, lang);
-    await call("sendMessage", { chat_id: chatId, text: CITY_ASK[lang], reply_markup: cityPicker(lang) });
+    // City buttons (cc:*) still hang in old chats; there is one calendar now.
+    const picked = parseCalendarLang(callback.data?.replace(/^cl:/, ""));
+    if (picked) await rememberLang(userId, picked);
+    else if (!callback.data?.startsWith("cc:")) return;
+    const lang = picked || (await savedLang(userId)) || "ru";
+    await sendCalendar(chatId, lang, asUser(userId, callback.from));
     return;
   }
 
@@ -187,14 +153,9 @@ export async function handleEbotUpdate(update: Update): Promise<void> {
   if (invited) return;
   const restart = /^\/language(?:@\w+)?(?:\s|$)/i.test(message.text.trim());
   if (!restart) {
-    const saved = await savedChoice(chatId);
-    if (saved.lang && saved.city) {
-      const markup = await attachCalendar(chatId, saved.lang, saved.city, asUser(chatId, message.from));
-      await call("sendMessage", { chat_id: chatId, text: doneText(saved.lang, saved.city), reply_markup: markup });
-      return;
-    }
-    if (saved.lang) {
-      await call("sendMessage", { chat_id: chatId, text: CITY_ASK[saved.lang], reply_markup: cityPicker(saved.lang) });
+    const lang = await savedLang(chatId);
+    if (lang) {
+      await sendCalendar(chatId, lang, asUser(chatId, message.from));
       return;
     }
   }

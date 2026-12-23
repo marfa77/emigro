@@ -13,7 +13,7 @@ function Avatar({ person }: { person: CalendarMember }) {
       {person.name.trim().slice(0, 1).toUpperCase()}
     </span>
   );
-  const ring = "block h-9 w-9 shrink-0 overflow-hidden rounded-full ring-2 ring-[#F2F2F7]";
+  const ring = "block h-9 w-9 shrink-0 overflow-hidden rounded-full ring-2 ring-white";
   return person.username ? (
     <a href={`https://t.me/${person.username}`} title={person.name} className={`${ring} focus-visible:outline focus-visible:outline-2 focus-visible:outline-azulejo-600`}>
       {inner}
@@ -40,7 +40,7 @@ export function CalendarMembers({
 }) {
   const copy = useCalendarCopy();
   return (
-    <section aria-label="Участники календаря" className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
+    <section aria-label="Участники календаря" className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2">
       {people.length ? (
         <div className="flex -space-x-2">
           {people.map((person, index) => (
@@ -48,10 +48,10 @@ export function CalendarMembers({
           ))}
         </div>
       ) : null}
-      <p className="text-[15px] text-[#3C3C43]">
+      <p className="text-[15px] text-granite-700">
         {count ? (
           <>
-            <span className="font-semibold text-black">{count}</span> {count === 1 ? copy.peopleOne : copy.peopleMany} {copy.membersIn}
+            <span className="font-semibold text-granite-900">{count}</span> {count === 1 ? copy.peopleOne : copy.peopleMany} {copy.membersIn}
           </>
         ) : (
           copy.membersEmpty
@@ -59,7 +59,7 @@ export function CalendarMembers({
         {inApp ? null : (
           <>
             {" "}
-            <a href={joinHref} className="font-medium text-[#007AFF]">
+            <a href={joinHref} className="font-medium text-azulejo-600 underline underline-offset-2 hover:text-azulejo-700">
               Войти через Telegram
             </a>
           </>

@@ -56,7 +56,7 @@ export function EventSaveButton({ slug, variant = "label" }: { slug: string; var
         aria-pressed={saved}
         aria-label={saved ? copy.unsave : copy.save}
         onClick={toggle}
-        className={`grid h-11 w-11 shrink-0 place-items-center rounded-full active:bg-black/5 ${saved ? "text-[#FF3B30]" : "text-[#C7C7CC]"}`}
+        className={`grid h-11 w-11 shrink-0 place-items-center rounded-full active:bg-black/5 ${saved ? "text-[#D92D20]" : "text-granite-500 hover:text-granite-900"}`}
       >
         <Heart filled={saved} />
       </button>
@@ -68,8 +68,8 @@ export function EventSaveButton({ slug, variant = "label" }: { slug: string; var
       type="button"
       aria-pressed={saved}
       onClick={toggle}
-      className={`inline-flex min-h-[44px] items-center rounded-[12px] px-3 text-[15px] font-semibold ${
-        saved ? "bg-[#FF3B30]/10 text-[#FF3B30]" : "bg-[#E5E5EA] text-black"
+      className={`flex min-h-[46px] items-center justify-center rounded-full border px-4 text-[15px] font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-azulejo-600 ${
+        saved ? "border-azulejo-600 bg-azulejo-50 text-azulejo-700" : "border-granite-300 bg-white text-granite-900 hover:border-granite-900"
       }`}
     >
       {saved ? copy.saved : copy.save}

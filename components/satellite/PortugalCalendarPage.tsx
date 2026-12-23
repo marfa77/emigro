@@ -1,73 +1,32 @@
 import type { Metadata } from "next";
 import { cookies, headers } from "next/headers";
+import Image from "next/image";
 import Link from "next/link";
-import { CalendarBoard, type CalendarSection } from "@/components/satellite/CalendarBoard";
-import { EventTypeIcon } from "@/components/satellite/EventTypeIcon";
-import { withSatelliteAiMetadata } from "@/lib/community-notes/seo-page";
-import {
-  eventKind,
-  eventTagsOf,
-  formatClock,
-  lisbonDay,
-  lisbonWeekIndex,
-  PLACE_TAGS,
-  addLisbonDays,
-  planDays,
-  themeDot,
-  themeOrder,
-  TYPE_TAGS,
-  venueName,
-  type CalendarEvent,
-} from "@/lib/events/calendar-types";
-import { listPortugalEvents } from "@/lib/events/portugal-calendar";
-import { calendarCopy, calendarLangForRequest, intlLocale, parseCalendarCity, tagLabelFor, CAL_CITY_COOKIE, CAL_COOKIE, type CalendarLang } from "@/lib/events/calendar-locale";
-import { listCalendarMembers } from "@/lib/events/members";
 import { CalendarLocaleProvider } from "@/components/satellite/CalendarLocale";
 import { CalendarMembers } from "@/components/satellite/CalendarMembers";
+import { CalendarPlanner } from "@/components/satellite/CalendarPlanner";
 import { IosCalendarFrame } from "@/components/satellite/IosCalendarFrame";
-import { portugalCalendarPath, portugalNotePath, mainSiteUrl } from "@/lib/satellite/paths";
+import { curatePortoEvents, intentFromParam, toPlannerEvent } from "@/lib/events/calendar-intents";
+import { calendarCopy, calendarLangForRequest, CAL_COOKIE, type CalendarLang } from "@/lib/events/calendar-locale";
+import { formatClock, lisbonDay, planDays, venueName, type CalendarEvent } from "@/lib/events/calendar-types";
+import { listCalendarMembers } from "@/lib/events/members";
+import { listPortugalEvents } from "@/lib/events/portugal-calendar";
 import { cityChatForCountry } from "@/lib/satellite/city-chats";
+import { mainSiteUrl, portugalCalendarPath, portugalCalendarUrl } from "@/lib/satellite/paths";
+import { fitMetaDescription, fitSeoTitlePart, socialImageMetadata } from "@/lib/seo";
+import { withAiMetadata } from "@/lib/seo/llm-meta";
 import { cityChatDeepLink } from "@/lib/telegram/deep-link";
-import { fitMetaDescription, fitSeoTitlePart, socialImageMetadata, DEFAULT_OG_IMAGE } from "@/lib/seo";
-import { portugalSatelliteUrl } from "@/lib/site-url";
+import { calFontClass } from "@/lib/ui/calendar-fonts";
 
-export type CalendarPlace = "porto" | "lisboa";
+const EVENT_BOT_URL = "https://t.me/emigro_ebot?start=cal";
+const PORTO_PHOTO = "/images/corridor-portugal.webp";
 
+/** Porto and the north. Lisbon is out of the calendar since 23 Dec 2026. */
 const COPY = {
-  all: {
-    title: "Куда пойти в Порту и Лиссабоне 2026",
-    h1: "Календарь Порту и Лиссабона",
-    path: "/calendar",
-    lede: "Куда пойти в Порту и Лиссабоне в 2026: походы севера, концерты, ночи, театр и матчи. Час, место и цена на эти выходные. Для тех, кто живёт в Португалии.",
-    description:
-      "Куда пойти в Порту и Лиссабоне в 2026: походы севера, концерты, ночи, театр и матчи. Час, место и цена на эти выходные. Для тех, кто живёт в Португалии.",
-  },
-  porto: {
-    title: "Куда пойти в Порту 2026: выходные",
-    h1: "Куда пойти в Порту",
-    path: "/calendar/porto",
-    lede: "Куда пойти в Порту на выходных 2026: концерты, ночи и матчи в городе, походы в Жереше, Браге и на севере. Час, место и цена. Для жизни в Порту и на севере.",
-    description:
-      "Куда пойти в Порту на выходных 2026: концерты, ночи и матчи в городе, походы в Жереше, Браге и на севере. Час, место и цена. Для жизни в Порту и на севере.",
-  },
-  lisboa: {
-    title: "Афиша Лиссабона 2026: куда пойти",
-    h1: "Афиша Лиссабона",
-    path: "/calendar/lisboa",
-    lede: "Афиша Лиссабона 2026: концерты, театр, кино и выставки с часом и местом. Куда пойти сегодня и на ближайшие выходные. Для тех, кто живёт в Лиссабоне.",
-    description:
-      "Афиша Лиссабона 2026: концерты, театр, кино и выставки с часом и местом. Куда пойти сегодня и на ближайшие выходные. Для тех, кто живёт в Лиссабоне.",
-  },
+  title: "Куда пойти в Порту: события и встречи",
+  h1: "Куда пойти в Порту",
+  lede: "Куда пойти в Порту: встречи и знакомства, языковая практика, митапы, выставки, концерты и походы на север. Час, место, цена и язык каждого события. Для тех, кто живёт в Порту.",
 } as const;
-
-function byStart(a: CalendarEvent, b: CalendarEvent): number {
-  return Date.parse(a.start_at) - Date.parse(b.start_at);
-}
-
-function onDays(events: CalendarEvent[], days: string[]): CalendarEvent[] {
-  const set = new Set(days);
-  return events.filter((event) => set.has(lisbonDay(event.start_at))).sort(byStart);
-}
 
 function ruCount(count: number, one: string, few: string, many: string): string {
   const mod10 = count % 10;
@@ -77,574 +36,209 @@ function ruCount(count: number, one: string, few: string, many: string): string 
   return `${count} ${many}`;
 }
 
-function named(event: CalendarEvent): string {
-  const where = venueName(event);
-  const clock = formatClock(event.start_at, event.end_at);
-  const price = event.price_label ? `, ${event.price_label}` : "";
-  return `${event.title} в ${where}${clock ? `, ${clock}` : ""}${price}`;
+/** The nearest events in one sentence, for search snippets and assistants. */
+function nearestSentence(events: CalendarEvent[]): string {
+  const next = events.filter((event) => formatClock(event.start_at, event.end_at)).slice(0, 3);
+  if (!next.length) return "";
+  const day = new Intl.DateTimeFormat("ru-RU", { timeZone: "Europe/Lisbon", day: "numeric", month: "long" });
+  return `Ближайшие: ${next.map((event) => `${event.title}, ${day.format(new Date(event.start_at))}, ${venueName(event)}`).join("; ")}.`;
 }
 
-function hourOf(event: CalendarEvent): number | null {
-  const clock = formatClock(event.start_at, event.end_at);
-  if (!clock) return null;
-  const hour = Number(clock.slice(0, 2));
-  return Number.isFinite(hour) ? hour : null;
-}
-
-function eveningPick(events: CalendarEvent[], theme: string): CalendarEvent | undefined {
-  const timed = events.filter((event) => event.theme === theme && hourOf(event) !== null).sort(byStart);
-  return timed.find((event) => {
-    const hour = hourOf(event) ?? 0;
-    return hour >= 17 || hour < 6;
-  }) || timed[0];
-}
-
-function weekendSentence(events: CalendarEvent[], todayIsWeekend: boolean): string {
-  const timed = events.filter((event) => formatClock(event.start_at, event.end_at));
-  if (!timed.length) return "На эти выходные пока нет событий с часом. Ближайшие даты — ниже.";
-  const hikes = timed.filter((event) => event.theme === "hike").length;
-  const night = eveningPick(timed, "night");
-  const show = eveningPick(timed, "culture");
-  const match = eveningPick(timed, "sport");
-  const when = todayIsWeekend ? "Сегодня" : "На этих выходных";
-  const bits = [
-    hikes ? `днём ${ruCount(hikes, "поход", "похода", "походов")}` : "",
-    show ? named(show) : "",
-    night && night !== show ? named(night) : "",
-    match ? `Матч ${match.title}` : "",
-  ].filter(Boolean);
-  return `${when}: ${bits.join(". ")}.`.replace(/\s+/g, " ").trim();
-}
-
-export async function calendarMetadata(place?: CalendarPlace): Promise<Metadata> {
-  const events = await listPortugalEvents();
-  const plan = planDays();
-  const copy = COPY[place || "all"];
-  const weekend = onDays(eventsForPlace(events, place), plan.weekend);
-  const live = weekendSentence(weekend, lisbonWeekIndex(plan.today) >= 5);
-  const description = fitMetaDescription(copy.description);
-  const title = fitSeoTitlePart(copy.title);
-  const url = portugalSatelliteUrl(copy.path);
-  return withSatelliteAiMetadata(
+export async function calendarMetadata(): Promise<Metadata> {
+  const events = curatePortoEvents(await listPortugalEvents());
+  const description = fitMetaDescription(COPY.lede);
+  const title = fitSeoTitlePart(COPY.title);
+  const url = portugalCalendarUrl();
+  const image = socialImageMetadata(mainSiteUrl("/images/og/corridor-portugal.jpg"), title);
+  return withAiMetadata(
     {
       title,
       description,
+      // With a handful of rows the page is thin: keep it out of the index until the feed fills up.
+      robots: { index: events.length >= 10, follow: true },
       alternates: { canonical: url, languages: { "ru-RU": url, ru: url, "x-default": url } },
-      openGraph: {
-        title,
-        description,
-        url,
-        siteName: "Emigro Portugal",
-        locale: "ru_RU",
-        type: "website",
-        images: [socialImageMetadata(DEFAULT_OG_IMAGE, title)],
-      },
-      twitter: {
-        card: "summary_large_image",
-        title,
-        description,
-        images: [socialImageMetadata(DEFAULT_OG_IMAGE, title).url],
-      },
+      openGraph: { title, description, url, siteName: "Emigro", locale: "ru_RU", type: "website", images: [image] },
+      twitter: { card: "summary_large_image", title, description, images: [image.url] },
     },
-    "portugal",
-    `${copy.lede} ${live}`
-  );
-}
-
-const FAQ = [
-  {
-    q: "Куда пойти в Порту на выходных?",
-    a: "В Порту на эти выходные есть концерты, ночи и матчи с часом и ценой. Походы вынесены на север: Жереш, Брага и окрестности. Отдельный список — на странице Порту.",
-  },
-  {
-    q: "Где афиша Лиссабона?",
-    a: "Концерты, театр, кино и выставки Лиссабона с часом и местом собраны на странице афиши. Часы, которых не было в карточке, стоят у организатора. Основа списка — Agenda Cultural de Lisboa.",
-  },
-  {
-    q: "Какие походы есть на севере Португалии?",
-    a: "В календаре походы с часом старта и ценой: Жереш, Пенеда-Жереш, Брага и выезды из Порту. Запись идёт на странице организатора, часто это Gerês Viver Turismo и клубы севера.",
-  },
-  {
-    q: "Это все события Португалии?",
-    a: "Нет. Здесь Порту, Лиссабон и север: походы, ночи, концерты Casa da Música, афиша Лиссабона и матчи Primeira Liga в этих городах. Алгарве, Мадейра и центр страны в календарь не входят. Закрытые площадки без открытой афиши тоже.",
-  },
-  {
-    q: "Как не забыть событие?",
-    a: "Сердечко сохраняет его в этом браузере. Кнопка «Мои» показывает только сохранённые. На странице события есть файл для календаря телефона.",
-  },
-  {
-    q: "Как попасть на событие?",
-    a: "На карточке есть страница организатора: там билет и точное время, если на афише его не было. Карта открывает точку старта или клуб.",
-  },
-] as const;
-
-function eventsForPlace(events: CalendarEvent[], place?: CalendarPlace): CalendarEvent[] {
-  if (place === "lisboa") return events.filter((event) => eventTagsOf(event).includes("lisboa"));
-  if (place === "porto") {
-    return events.filter((event) => eventTagsOf(event).some((tag) => tag === "porto" || tag === "braga" || tag === "geres" || tag === "norte"));
-  }
-  return events;
-}
-
-function CalendarFunnel({ lang }: { lang: "orig" | "en" | "ru" | "pt" }) {
-  const copy = calendarCopy(lang);
-  const chat = cityChatForCountry("portugal");
-  const chatHref = chat ? cityChatDeepLink(chat, "calendar") : null;
-  return (
-    <section className="mt-8 rounded-[22px] bg-white p-5 shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
-      <div>
-        <h2 className="text-[22px] font-bold tracking-tight text-black">{copy.funnelTitle}</h2>
-        <p className="mt-2 max-w-xl text-[15px] leading-snug text-[#8E8E93]">{copy.funnelBody}</p>
-      </div>
-      <div className="mt-4 flex flex-col gap-2">
-        {chatHref ? (
-          <a href={chatHref} className="inline-flex min-h-[50px] items-center justify-center rounded-[14px] bg-black px-5 text-[17px] font-semibold text-white active:opacity-80">
-            {copy.openChat}
-          </a>
-        ) : null}
-        <a
-          href={mainSiteUrl("/ru/portugal/wizard")}
-          className="inline-flex min-h-[50px] items-center justify-center rounded-[14px] bg-[#E5E5EA] px-5 text-[17px] font-semibold text-black active:opacity-80"
-        >
-          {copy.pickVisa}
-        </a>
-        <Link
-          href={portugalNotePath("nif-porto-kak-poluchit-2026")}
-          className="inline-flex min-h-[44px] items-center justify-center text-[17px] font-semibold text-[#007AFF]"
-        >
-          {copy.nif}
-        </Link>
-      </div>
-    </section>
+    { aiDescription: `${COPY.lede} ${nearestSentence(events)}`, aiCategory: "relocation-practice", path: portugalCalendarPath() }
   );
 }
 
 export async function PortugalCalendarPage({
   searchParams,
-  place,
 }: {
-  searchParams?: { when?: string; tag?: string; theme?: string; city?: string; place?: string; app?: string; lang?: string };
-  place?: CalendarPlace;
+  searchParams?: { when?: string; kind?: string; tag?: string; theme?: string; app?: string; lang?: string };
 }) {
   const [allEvents, members] = await Promise.all([listPortugalEvents(), listCalendarMembers(20)]);
   const inApp =
     searchParams?.app === "1" ||
     cookies().get("emigro_cal_app")?.value === "1" ||
     /Telegram/i.test(headers().get("user-agent") || "");
-  const scoped = place || (inApp ? parseCalendarCity(cookies().get(CAL_CITY_COOKIE)?.value) || undefined : undefined);
-  const events = eventsForPlace(allEvents, scoped);
+  const events = curatePortoEvents(allEvents);
   const plan = planDays();
-  const copy = COPY[scoped || "all"];
-  const lang = calendarLangForRequest({
-    inApp,
-    query: searchParams?.lang,
-    cookie: cookies().get(CAL_COOKIE)?.value,
-  });
+  const lang = calendarLangForRequest({ inApp, query: searchParams?.lang, cookie: cookies().get(CAL_COOKIE)?.value });
   const ui = calendarCopy(lang);
-  const when = searchParams?.when === "weekend" ? "weekend" : "all";
-  const rawTag = searchParams?.tag || searchParams?.theme || "";
-  const rawCity = searchParams?.city || searchParams?.place || "";
-  const type = (TYPE_TAGS as readonly string[]).includes(rawTag) ? rawTag : undefined;
-  const city = (PLACE_TAGS as readonly string[]).includes(rawCity)
-    ? rawCity
-    : (PLACE_TAGS as readonly string[]).includes(rawTag)
-      ? rawTag
-      : undefined;
-  const path = `${portugalCalendarPath()}${scoped ? `/${scoped}` : ""}`;
+  const rawWhen = searchParams?.when || "";
+  const when = /^(today|tomorrow|weekend|\d{4}-\d{2}-\d{2})$/.test(rawWhen) ? rawWhen : "";
 
-  const dated = when === "all" ? events : [...onDays(events, plan.weekend), ...onDays(events, plan.nextWeekend)];
-  const tagged = dated.filter((event) => {
-    const tags = eventTagsOf(event);
-    return (!type || tags.includes(type)) && (!city || tags.includes(city));
-  });
-  const placed = applyPlace(tagged, scoped);
-  const sections = buildSections(placed, plan, when, scoped, lang);
-  const weekendEvents = onDays(events, plan.weekend);
-  const todayIsWeekend = lisbonWeekIndex(plan.today) >= 5;
-  const answer = weekendSentence(weekendEvents, todayIsWeekend);
+  const planner = (
+    <CalendarPlanner
+      events={events.map((event) => toPlannerEvent(event, formatClock(event.start_at, event.end_at)))}
+      today={plan.today}
+      weekend={plan.weekend}
+      basePath={portugalCalendarPath()}
+      compact={inApp}
+      initialWhen={when}
+      initialIntent={intentFromParam(searchParams?.kind || searchParams?.tag || searchParams?.theme)}
+    />
+  );
 
-  const inCity = city ? dated.filter((event) => eventTagsOf(event).includes(city)) : dated;
-  const inType = type ? dated.filter((event) => eventTagsOf(event).includes(type)) : dated;
-  const typeCounts = Object.fromEntries(TYPE_TAGS.map((item) => [item, inCity.filter((event) => eventTagsOf(event).includes(item)).length]));
-  const cityCounts = Object.fromEntries(PLACE_TAGS.map((item) => [item, inType.filter((event) => eventTagsOf(event).includes(item)).length]));
+  if (inApp) {
+    return (
+      <CalendarLocaleProvider lang={lang}>
+        <main
+          className={`${calFontClass} satellite-main mx-auto min-h-screen min-w-0 max-w-lg overflow-x-clip bg-[#F2F2F7] px-4 pb-16 text-granite-900`}
+          style={{ paddingTop: "max(1rem, env(safe-area-inset-top))" }}
+        >
+          <IosCalendarFrame />
+          <h1 className="text-[28px] font-bold leading-tight tracking-[-0.02em]">{ui.h1}</h1>
+          {planner}
+        </main>
+      </CalendarLocaleProvider>
+    );
+  }
 
-  const faqLd = {
+  const last = events[events.length - 1];
+  const until = last
+    ? new Intl.DateTimeFormat("ru-RU", { timeZone: "Europe/Lisbon", day: "numeric", month: "long" }).format(new Date(last.start_at))
+    : null;
+  const todayCount = events.filter((event) => lisbonDay(event.start_at) === plan.today).length;
+
+  const who = (
+    <CalendarMembers
+      count={members.count}
+      people={members.people.slice(0, 8)}
+      joinHref={mainSiteUrl(`/ru/tg-login?next=${encodeURIComponent(portugalCalendarUrl())}`)}
+    />
+  );
+
+  return (
+    <CalendarLocaleProvider lang={lang}>
+      <div className="bg-white">
+        <main className={`${calFontClass} satellite-main mx-auto min-w-0 max-w-5xl overflow-x-clip px-4 pb-20 text-granite-900`}>
+          <IosCalendarFrame />
+          <p className="sr-only" data-llm="facts">
+            {COPY.lede} {nearestSentence(events)}
+          </p>
+
+          <header className="cal-hero grid items-center gap-4 sm:gap-6 sm:pt-8 md:grid-cols-[minmax(0,1fr)_minmax(0,400px)] md:gap-12">
+            <div className="order-2 md:order-1">
+              <h1 className="text-[36px] font-bold leading-[1.04] tracking-[-0.03em] sm:text-[52px]">{COPY.h1}</h1>
+              <p className="mt-3 max-w-[34rem] text-[17px] leading-relaxed text-granite-700 sm:text-[19px]">
+                Ужины с новыми людьми, языковая практика, митапы, выставки и походы.
+                {events.length && until ? ` ${ruCount(events.length, "событие", "события", "событий")} до ${until}` : ""}
+                {todayCount ? `, сегодня ${todayCount}.` : "."}<span className="hidden sm:inline"> У каждого указано, на каком языке говорят.</span>
+              </p>
+              <div className="mt-4 sm:mt-6">
+                <a
+                  href={EVENT_BOT_URL}
+                  className="inline-flex min-h-[48px] items-center rounded-full bg-azulejo-600 px-6 text-[16px] font-semibold text-white transition-colors hover:bg-azulejo-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-azulejo-600"
+                >
+                  Получать напоминания в Telegram
+                </a>
+              </div>
+              <div className="hidden sm:block">{who}</div>
+            </div>
+            <div className="relative order-1 -mx-4 aspect-[3/1] overflow-hidden bg-granite-100 sm:mx-0 sm:rounded-3xl md:order-2 md:aspect-[16/11]">
+              <Image src={PORTO_PHOTO} alt="Дома на набережной Рибейра в Порту" fill priority sizes="(min-width: 768px) 400px, 100vw" className="object-cover" />
+            </div>
+          </header>
+
+          <div className="mt-3 border-granite-100 md:mt-10 md:border-t md:pt-9">{planner}</div>
+          {/* On phones the faces wait below the list, so the first screen already shows events. */}
+          <div className="mt-10 sm:hidden">{who}</div>
+
+          <CalendarFunnel lang={lang} />
+
+          <section className="mt-16 max-w-3xl" aria-labelledby="faq">
+            <h2 id="faq" className="text-[26px] font-bold tracking-[-0.02em]">{ui.questions}</h2>
+            <div className="mt-4 divide-y divide-granite-100 border-y border-granite-100">
+              {ui.faq.map((item) => (
+                <details key={item.q} className="group">
+                  <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 py-3 text-[17px] font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-azulejo-600 [&::-webkit-details-marker]:hidden">
+                    {item.q}
+                    <span aria-hidden className="text-[24px] font-normal leading-none text-granite-500 transition-transform group-open:rotate-45">+</span>
+                  </summary>
+                  <p className="max-w-[42rem] pb-5 text-[16px] leading-relaxed text-granite-700">{item.a}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd(lang)) }} />
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionLd(events)) }} />
+        </main>
+      </div>
+    </CalendarLocaleProvider>
+  );
+}
+
+function CalendarFunnel({ lang }: { lang: CalendarLang }) {
+  const copy = calendarCopy(lang);
+  const chat = cityChatForCountry("portugal");
+  const chatHref = chat ? cityChatDeepLink(chat, "calendar") : null;
+  const plain =
+    "inline-flex min-h-[48px] items-center rounded-full border border-granite-300 bg-white px-5 text-[16px] font-semibold text-granite-900 transition-colors hover:border-granite-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-azulejo-600";
+  return (
+    <section className="mt-16 rounded-3xl bg-granite-50 px-6 py-8 sm:px-10 sm:py-10 lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-12">
+      <div>
+        <h2 className="text-[24px] font-bold leading-tight tracking-[-0.02em] sm:text-[28px]">{copy.funnelTitle}</h2>
+        <p className="mt-3 max-w-[38rem] text-[16px] leading-relaxed text-granite-700">{copy.funnelBody}</p>
+      </div>
+      <div className="mt-6 flex flex-wrap gap-2.5 lg:mt-0 lg:max-w-[340px]">
+        {chatHref ? (
+          <a href={chatHref} className="inline-flex min-h-[48px] items-center rounded-full bg-granite-900 px-5 text-[16px] font-semibold text-white transition-colors hover:bg-granite-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-azulejo-600">
+            {copy.openChat}
+          </a>
+        ) : null}
+        <Link href="/ru/portugal/wizard" className={plain}>{copy.pickVisa}</Link>
+        <Link href="/ru/guides/nif-porto-kak-poluchit-2026" className={plain}>{copy.nif}</Link>
+      </div>
+    </section>
+  );
+}
+
+function faqLd(lang: CalendarLang) {
+  return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: FAQ.map((item) => ({
+    mainEntity: calendarCopy(lang).faq.map((item) => ({
       "@type": "Question",
       name: item.q,
       acceptedAnswer: { "@type": "Answer", text: item.a },
     })),
   };
-
-  const railDays = railFor(events, plan.today);
-
-  return (
-    <CalendarLocaleProvider lang={lang}>
-    <main
-      className="satellite-main font-ios mx-auto min-h-screen min-w-0 max-w-lg overflow-x-clip bg-[#F2F2F7] px-4 pb-16 text-black sm:max-w-3xl"
-      style={{ paddingTop: "max(1.25rem, env(safe-area-inset-top))" }}
-    >
-      <IosCalendarFrame />
-      <p className="sr-only" data-llm="facts">
-        {copy.lede} {answer} Аудитория: русскоязычные в Порту, Лиссабоне и на севере Португалии.
-      </p>
-      {inApp && scoped ? null : (
-        <nav aria-label="Город" className="grid grid-cols-3 rounded-[10px] bg-black/[0.06] p-0.5 text-[13px] font-semibold">
-          <PlaceTab href={appHref(`${portugalCalendarPath()}/porto`, inApp, lang)} active={scoped === "porto"} label={tagLabelFor("porto", lang)} />
-          <PlaceTab href={appHref(`${portugalCalendarPath()}/lisboa`, inApp, lang)} active={scoped === "lisboa"} label={tagLabelFor("lisboa", lang)} />
-          <PlaceTab href={appHref(portugalCalendarPath(), inApp, lang)} active={!scoped} label={lang === "pt" ? "Tudo" : lang === "ru" ? "Все" : "All"} />
-        </nav>
-      )}
-      <h1 className={`font-bold leading-[1.05] tracking-[-0.02em] text-black ${inApp ? "mt-2 text-[28px]" : "mt-5 text-[34px]"}`}>{ui.h1[scoped || "all"]}</h1>
-      {inApp ? null : <p className="cal-public mt-2 line-clamp-2 max-w-2xl text-[15px] leading-snug text-[#8E8E93]">{ui.lede[scoped || "all"]}</p>}
-      {inApp ? null : <div className="cal-public"><CalendarMembers
-        count={members.count}
-        people={members.people}
-        joinHref={mainSiteUrl(`/ru/tg-login?next=${encodeURIComponent(portugalSatelliteUrl(copy.path))}`)}
-        inApp={inApp}
-      /></div>}
-
-      <DateRail days={railDays} path={path} today={plan.today} locale={intlLocale(lang)} />
-
-      <div className="mt-5 flex flex-col gap-3">
-        <div role="group" aria-label="Даты" className="grid grid-cols-2 rounded-[10px] bg-black/[0.06] p-0.5">
-          <Segment href={linkTo(path, { tag: type, city, app: inApp, lang })} active={when === "all"} label={ui.allDates} />
-          <Segment href={linkTo(path, { when: "weekend", tag: type, city, app: inApp, lang })} active={when === "weekend"} label={ui.weekend} />
-        </div>
-        {inApp ? null : <div className="-mx-4 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {PLACE_TAGS.filter((item) => item !== "porto" && item !== "lisboa").map((item) =>
-            cityCounts[item] ? (
-              <Filter
-                key={item}
-                href={linkTo(path, { when, tag: type, city: city === item ? undefined : item, app: inApp, lang })}
-                active={city === item}
-                label={tagLabelFor(item, lang)}
-                count={cityCounts[item]}
-              />
-            ) : null
-          )}
-        </div>}
-      </div>
-      <div className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden">
-        {TYPE_TAGS.map((item) =>
-          typeCounts[item] ? (
-            <Filter
-              key={item}
-              href={linkTo(path, { when, city, tag: type === item ? undefined : item, app: inApp, lang })}
-              active={type === item}
-              label={tagLabelFor(item, lang)}
-              count={typeCounts[item]}
-              icon={item}
-            />
-          ) : null
-        )}
-      </div>
-
-      <div className="mt-7">
-        <CalendarBoard sections={sections} catalog={events} pathPrefix={portugalCalendarPath()} today={plan.today} compact={inApp} />
-      </div>
-
-      {inApp ? null : <CalendarFunnel lang={lang} />}
-
-      {inApp ? null : (
-        <section className="mt-8">
-          <h2 className="px-1 text-[13px] font-semibold uppercase tracking-wide text-[#8E8E93]">{ui.questions}</h2>
-          <div className="mt-2 overflow-hidden rounded-[22px] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
-            {ui.faq.map((item) => (
-              <details key={item.q} className="group border-b border-black/[0.06] last:border-b-0">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-4 py-3.5 text-[17px] font-medium text-black [&::-webkit-details-marker]:hidden">
-                  {item.q}
-                  <span aria-hidden className="text-[22px] font-light leading-none text-[#C7C7CC] transition-transform group-open:rotate-45">+</span>
-                </summary>
-                <p className="px-4 pb-4 text-[15px] leading-snug text-[#3C3C43]/80">{item.a}</p>
-              </details>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {inApp ? null : (
-        <p className="mt-6 px-1 text-[13px] text-[#8E8E93]">
-          {ui.channel}{" "}
-          <a className="text-[#007AFF]" href="https://t.me/emigro_portugal">
-            @emigro_portugal
-          </a>
-          , а полный список здесь.
-        </p>
-      )}
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionLd(copy, weekendEvents)) }} />
-    </main>
-    </CalendarLocaleProvider>
-  );
 }
 
-type RailDay = { iso: string; count: number; kinds: string[] };
-
-function railFor(events: CalendarEvent[], today: string): RailDay[] {
-  const byDay = new Map<string, CalendarEvent[]>();
-  for (const event of events) {
-    const day = lisbonDay(event.start_at);
-    byDay.set(day, [...(byDay.get(day) ?? []), event]);
-  }
-  const days: RailDay[] = [];
-  for (let i = 0; i < 42; i++) {
-    const iso = addLisbonDays(today, i);
-    const items = byDay.get(iso) ?? [];
-    const kinds = [...new Set(items.map((event) => eventKind(event)))].sort((a, b) => themeOrder(a) - themeOrder(b));
-    days.push({ iso, count: items.length, kinds: kinds.slice(0, 3) });
-  }
-  return days;
-}
-
-function DateRail({ days, path, today, locale }: { days: RailDay[]; path: string; today: string; locale: string }) {
-  const weekday = (iso: string) =>
-    new Intl.DateTimeFormat(locale, { timeZone: "Europe/Lisbon", weekday: "short" }).format(new Date(`${iso}T12:00:00Z`));
-  const month = (iso: string) =>
-    new Intl.DateTimeFormat(locale, { timeZone: "Europe/Lisbon", month: "long" }).format(new Date(`${iso}T12:00:00Z`));
-  return (
-    <nav aria-label="Дни" className="-mx-4 mt-4 overflow-x-auto px-4 pb-1 pt-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-      <ol className="flex gap-1">
-        {days.map((day, index) => {
-          const isToday = day.iso === today;
-          const weekend = lisbonWeekIndex(day.iso) >= 5;
-          const firstOfMonth = index === 0 || day.iso.endsWith("-01");
-          const body = (
-            <>
-              <span className={`text-[11px] font-medium uppercase ${weekend ? "text-[#FF3B30]" : "text-[#8E8E93]"}`}>
-                {weekday(day.iso).replace(".", "")}
-              </span>
-              <span
-                className={`mt-1 grid h-9 w-9 place-items-center rounded-full text-[17px] font-semibold tabular-nums leading-none ${
-                  isToday ? "bg-[#FF3B30] text-white" : day.count ? "text-black" : "text-[#C7C7CC]"
-                }`}
-              >
-                {Number(day.iso.slice(-2))}
-              </span>
-              <span className="mt-1 flex h-1.5 gap-0.5">
-                {day.kinds.map((kind) => (
-                  <span key={kind} className={`h-1.5 w-1.5 rounded-full ${themeDot(kind)}`} />
-                ))}
-              </span>
-            </>
-          );
-          const base = "flex w-11 flex-col items-center py-1";
-          return (
-            <li key={day.iso} className="relative shrink-0">
-              {firstOfMonth ? (
-                <span className="absolute -top-5 left-0 whitespace-nowrap text-[11px] font-semibold capitalize text-[#8E8E93]">{month(day.iso)}</span>
-              ) : null}
-              {day.count ? (
-                <a
-                  href={`${path}#d-${day.iso}`}
-                  aria-label={`${day.iso}: ${day.count}`}
-                  className={`${base} focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#007AFF]`}
-                >
-                  {body}
-                </a>
-              ) : (
-                <span className={base}>{body}</span>
-              )}
-            </li>
-          );
-        })}
-      </ol>
-    </nav>
-  );
-}
-
-function PlaceTab({ href, label, active }: { href: string; label: string; active: boolean }) {
-  return (
-    <Link
-      href={href}
-      aria-current={active ? "page" : undefined}
-      className={`flex min-h-[32px] items-center justify-center rounded-[8px] px-2 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#007AFF] ${
-        active ? "bg-white text-black shadow-[0_1px_2px_rgba(0,0,0,0.12)]" : "text-black/80"
-      }`}
-    >
-      {label}
-    </Link>
-  );
-}
-
-function Segment({ href, label, active }: { href: string; label: string; active: boolean }) {
-  return (
-    <Link
-      href={href}
-      aria-current={active ? "true" : undefined}
-      className={`flex min-h-[32px] items-center justify-center rounded-[8px] text-[13px] font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#007AFF] ${
-        active ? "bg-white text-black shadow-[0_1px_2px_rgba(0,0,0,0.12)]" : "text-black/70"
-      }`}
-    >
-      {label}
-    </Link>
-  );
-}
-
-function applyPlace(events: CalendarEvent[], place?: string): { main: CalendarEvent[]; trips: CalendarEvent[] } {
-  if (place === "lisboa") return { main: events.filter((event) => event.city === "Lisboa"), trips: [] };
-  if (place === "geres") return { main: events.filter((event) => event.city === "Gerês"), trips: [] };
-  if (place === "porto") {
-    return {
-      main: events.filter((event) => event.city === "Porto"),
-      trips: events.filter(
-        (event) =>
-          (event.theme === "hike" || event.theme === "sport") &&
-          (event.city === "Norte" || event.city === "Gerês" || event.city === "Braga")
-      ),
-    };
-  }
-  return { main: events, trips: [] };
-}
-
-function sectionKickers(lang: CalendarLang) {
-  if (lang === "pt") {
-    return {
-      inPorto: "No Porto",
-      weeks: "Próximas semanas",
-      north: "Para o norte",
-      todayWeekend: "Hoje e este fim de semana",
-      thisWeekend: "Este fim de semana",
-      next: "Próximo fim de semana",
-      northNow: "Norte nestes dias",
-      northNext: "Norte no próximo fim de semana",
-    };
-  }
-  if (lang === "ru") {
-    return {
-      inPorto: "В Порту",
-      weeks: "Ближайшие недели",
-      north: "На север",
-      todayWeekend: "Сегодня и эти выходные",
-      thisWeekend: "Эти выходные",
-      next: "Следующие выходные",
-      northNow: "На север в эти дни",
-      northNext: "На север на следующих выходных",
-    };
-  }
-  return {
-    inPorto: "In Porto",
-    weeks: "Coming weeks",
-    north: "North",
-    todayWeekend: "Today and this weekend",
-    thisWeekend: "This weekend",
-    next: "Next weekend",
-    northNow: "North these days",
-    northNext: "North next weekend",
-  };
-}
-
-function buildSections(
-  placed: { main: CalendarEvent[]; trips: CalendarEvent[] },
-  plan: { today: string; weekend: string[]; nextWeekend: string[] },
-  when: "weekend" | "all",
-  place: string | undefined,
-  lang: CalendarLang
-): CalendarSection[] {
-  const kicker = sectionKickers(lang);
-  if (when === "all") {
-    const sections: CalendarSection[] = [
-      { id: "all", kicker: place === "porto" ? kicker.inPorto : kicker.weeks, eventSlugs: placed.main.map((event) => event.slug) },
-    ];
-    if (placed.trips.length) {
-      sections.push({ id: "trips", kicker: kicker.north, eventSlugs: placed.trips.map((event) => event.slug) });
-    }
-    return sections;
-  }
-  const weekendMain = onDays(placed.main, plan.weekend);
-  const nextMain = onDays(placed.main, plan.nextWeekend);
-  const weekendTrips = onDays(placed.trips, plan.weekend);
-  const nextTrips = onDays(placed.trips, plan.nextWeekend);
-  const todayLabel = lisbonWeekIndex(plan.today) >= 5 ? kicker.todayWeekend : kicker.thisWeekend;
-  const sections: CalendarSection[] = [
-    { id: `d-${plan.weekend[0]}`, kicker: todayLabel, eventSlugs: weekendMain.map((event) => event.slug) },
-    { id: `d-${plan.nextWeekend[0]}`, kicker: kicker.next, eventSlugs: nextMain.map((event) => event.slug) },
-  ];
-  if (weekendTrips.length) {
-    sections.push({ id: "trips-now", kicker: kicker.northNow, eventSlugs: weekendTrips.map((event) => event.slug) });
-  }
-  if (nextTrips.length) {
-    sections.push({ id: "trips-next", kicker: kicker.northNext, eventSlugs: nextTrips.map((event) => event.slug) });
-  }
-  return sections;
-}
-
-function appHref(path: string, inApp: boolean, lang: CalendarLang): string {
-  if (!inApp) return path;
-  return `${path}?app=1&lang=${lang}`;
-}
-
-function linkTo(path: string, params: { when?: string; tag?: string; city?: string; app?: boolean; lang?: CalendarLang }): string {
-  const query = new URLSearchParams();
-  if (params.app) {
-    query.set("app", "1");
-    if (params.lang) query.set("lang", params.lang);
-  }
-  if (params.when === "weekend") query.set("when", "weekend");
-  if (params.tag) query.set("tag", params.tag);
-  if (params.city) query.set("city", params.city);
-  const text = query.toString();
-  return text ? `${path}?${text}` : path;
-}
-
-function formatShort(day: string): string {
-  return new Intl.DateTimeFormat("ru-RU", { timeZone: "Europe/Lisbon", day: "numeric", month: "long" }).format(
-    new Date(`${day}T12:00:00Z`)
-  );
-}
-
-function collectionLd(
-  copy: (typeof COPY)[CalendarPlace] | (typeof COPY)["all"],
-  events: CalendarEvent[]
-) {
+function collectionLd(events: CalendarEvent[]) {
+  const list = events.slice(0, 12);
   return {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: copy.h1,
-    description: copy.lede,
-    url: portugalSatelliteUrl(copy.path),
+    name: COPY.h1,
+    description: COPY.lede,
+    url: portugalCalendarUrl(),
     inLanguage: "ru-RU",
-    audience: "Russian-speaking residents in Porto, Lisbon and the north of Portugal",
-    about: [
-      placeSchema("Porto", "Norte", 41.1579, -8.6291),
-      placeSchema("Lisbon", "Lisboa", 38.7223, -9.1393),
-    ],
+    audience: { "@type": "Audience", audienceType: "Russian-speaking residents of Porto and the north of Portugal" },
+    about: {
+      "@type": "Place",
+      name: "Porto, Portugal",
+      address: { "@type": "PostalAddress", addressLocality: "Porto", addressRegion: "Norte", addressCountry: "PT" },
+      geo: { "@type": "GeoCoordinates", latitude: 41.1579, longitude: -8.6291 },
+    },
     mainEntity: {
       "@type": "ItemList",
-      numberOfItems: Math.min(events.length, 12),
-      itemListElement: events.slice(0, 12).map((event, index) => ({
-        "@type": "ListItem",
-        position: index + 1,
-        name: event.title,
-        url: portugalSatelliteUrl(`/calendar/${event.slug}`),
-      })),
+      numberOfItems: list.length,
+      itemListElement: list.map((event, index) => ({ "@type": "ListItem", position: index + 1, name: event.title, url: portugalCalendarUrl(event.slug) })),
     },
   };
-}
-
-function placeSchema(city: string, region: string, latitude: number, longitude: number) {
-  return {
-    "@type": "Place",
-    name: `${city}, Portugal`,
-    address: { "@type": "PostalAddress", addressLocality: city, addressRegion: region, addressCountry: "PT" },
-    geo: { "@type": "GeoCoordinates", latitude, longitude },
-  };
-}
-
-function Filter({ href, label, active, count, icon }: { href: string; label: string; active: boolean; count: number; icon?: string }) {
-  return (
-    <Link
-      href={href}
-      aria-current={active ? "true" : undefined}
-      className={`inline-flex min-h-[34px] shrink-0 items-center gap-1.5 rounded-full px-3.5 text-[15px] font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007AFF] ${
-        active ? "bg-black text-white" : "bg-white text-black shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
-      }`}
-    >
-      {icon ? <span className={active ? "[&_svg]:!text-white" : ""}><EventTypeIcon type={icon} size="inline" /></span> : null}
-      {label}
-      <span className={`tabular-nums ${active ? "text-white/70" : "text-[#8E8E93]"}`}>{count}</span>
-    </Link>
-  );
 }

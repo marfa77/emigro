@@ -19,7 +19,7 @@ assert.equal(decideUserRoute({ text: "меню", hasLiveSession: true }).type, "
 assert.equal(decideUserRoute({ text: "отмена", hasLiveSession: true }).type, "home");
 assert.equal(isGlobalCommand("Меню"), true);
 assert.equal(parseMenuLabel("Новости"), "Новости");
-assert.equal(persistentMenuKeyboard().keyboard[0]?.[0]?.web_app?.url, "https://porto.emigro.online/calendar?app=1");
+assert.equal(persistentMenuKeyboard().keyboard[0]?.[0]?.web_app?.url, "https://www.emigro.online/ru/portugal/calendar?app=1");
 assert.equal(calendarMenuButton().text, "Календарь");
 
 const unknown = decideUserRoute({ text: "сколько стоит D7", hasLiveSession: false });

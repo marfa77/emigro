@@ -49,10 +49,6 @@ export async function buildSatelliteSitemapEntries(
   const calendarEntries: MetadataRoute.Sitemap =
     country === "portugal"
       ? [
-          { url: publicUrl(country, "/calendar"), changeFrequency: "daily", priority: 0.9 },
-          { url: publicUrl(country, "/calendar/porto"), changeFrequency: "daily", priority: 0.85 },
-          { url: publicUrl(country, "/calendar/lisboa"), changeFrequency: "daily", priority: 0.85 },
-          // Event detail pages are noindex (thin, short-lived) — not listed in the sitemap.
           { url: publicUrl(country, "/novostroyki"), changeFrequency: "weekly", priority: 0.85 },
           ...listParqueProjects().map((project) => ({
             url: publicUrl(country, `/novostroyki/${project.slug}`),

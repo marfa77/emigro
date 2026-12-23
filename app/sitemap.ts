@@ -134,6 +134,8 @@ async function buildWwwSitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${origin}/ru/wizard`, changeFrequency: "monthly", priority: 0.95 },
     { url: `${origin}${ORIGIN_HUB_PATH}`, changeFrequency: "weekly", priority: 0.92 },
     { url: `${origin}/ru/guides`, changeFrequency: "weekly", priority: 0.9 },
+    // Portugal events. Event detail pages are noindex and stay out.
+    { url: `${origin}/ru/portugal/calendar`, changeFrequency: "daily", priority: 0.8 },
     { url: `${origin}/en/guides`, changeFrequency: "weekly", priority: 0.88 },
     { url: `${origin}/ru/invest`, changeFrequency: "weekly", priority: 0.92 },
     ...uniqueInvestmentCountries().map((route) => ({

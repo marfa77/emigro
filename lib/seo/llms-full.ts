@@ -1,4 +1,5 @@
 import { corridorDigestPath, corridorLandingPath, corridorWizardPath, programPath } from "@/lib/corridor/paths";
+import { portugalCalendarUrl } from "@/lib/satellite/paths";
 import { guidePath, listGuides } from "@/lib/guides/load";
 import { INVESTMENT_ROUTES, routeKey } from "@/lib/investment/registry";
 import { buildInvestLlmsSection } from "@/lib/investment/invest-llms";
@@ -343,9 +344,7 @@ export async function buildLlmsFullText(): Promise<string> {
     row(FR_PATHS.algerie, "Algérie → France origin hub"),
     row(FR_PATHS.tunisie, "Tunisie → France origin hub"),
     row(FR_PATHS.senegal, "Sénégal → France origin hub"),
-    row(llmsPathFromUrl(portugalSatellitePublicUrl("/calendar")), "Куда пойти в Порту и Лиссабоне 2026: походы, концерты, ночи, матчи"),
-    row(llmsPathFromUrl(portugalSatellitePublicUrl("/calendar/porto")), "Куда пойти в Порту на выходных и походы севера"),
-    row(llmsPathFromUrl(portugalSatellitePublicUrl("/calendar/lisboa")), "Афиша Лиссабона: концерты, театр, кино"),
+    row(llmsPathFromUrl(portugalCalendarUrl()), "Куда пойти в Порту: встречи, лекции, концерты, походы севера"),
     row(llmsPathFromUrl(portugalSatellitePublicUrl("/")), "Portugal satellite — практика релокации в Norte (Порту, Брага)"),
     row(llmsPathFromUrl(portugalSatellitePublicUrl("/llms")), "Portugal satellite llms index"),
     row(llmsPathFromUrl(spainSatellitePublicUrl("/")), "Spain satellite — практика релокации в Валенсии"),

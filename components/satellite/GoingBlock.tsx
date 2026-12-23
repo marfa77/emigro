@@ -155,8 +155,8 @@ export function GoingBlock({
       onClick={onClick}
       disabled={busy || !loaded}
       aria-pressed={state.me}
-      className={`flex min-h-[50px] ${pin ? "flex-1" : "w-full"} items-center justify-center gap-2 rounded-[14px] px-5 text-[17px] font-semibold transition-opacity focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black active:opacity-80 disabled:opacity-60 ${
-        state.me ? "bg-[#34C759] text-white" : "bg-black text-white"
+      className={`flex min-h-[50px] ${pin ? "flex-1 rounded-[14px]" : "w-full rounded-full"} items-center justify-center gap-2 px-5 text-[17px] font-semibold transition-opacity focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black active:opacity-80 disabled:opacity-60 ${
+        state.me ? "bg-eletrico-400 text-granite-900" : pin ? "bg-black text-white" : "bg-azulejo-600 text-white hover:bg-azulejo-700"
       }`}
     >
       {state.me ? copy.goingDone : copy.going}
@@ -174,7 +174,7 @@ export function GoingBlock({
       </p>
     </div>
   ) : loaded ? (
-    <p className="text-[13px] text-[#8E8E93] [html.tg-calendar_&]:hidden">{copy.nobody}</p>
+    <p className="text-[14px] leading-snug text-granite-500 [html.tg-calendar_&]:hidden">{copy.nobody}</p>
   ) : null;
 
   if (pin) {
@@ -208,15 +208,15 @@ export function GoingBlock({
   }
 
   return (
-    <div className="mt-4 border-t border-black/[0.06] pt-4">
+    <div className="mt-6">
       {goingButton}
       {state.me ? (
-        <button type="button" onClick={() => void send(false)} disabled={busy} className="mt-2 w-full text-center text-[15px] font-medium text-[#FF3B30]">
+        <button type="button" onClick={() => void send(false)} disabled={busy} className="mt-1 min-h-[40px] w-full text-center text-[15px] font-medium text-granite-700 underline underline-offset-2">
           {copy.cantGo}
         </button>
       ) : null}
       {people ? <div className="mt-4">{people}</div> : null}
-      {!state.user && loaded ? <p className="mt-2 text-[13px] text-[#8E8E93] [html.tg-calendar_&]:hidden">{copy.loginHint}</p> : null}
+      {!state.user && loaded ? <p className="mt-2 text-[14px] leading-snug text-granite-500 [html.tg-calendar_&]:hidden">{copy.loginHint}</p> : null}
       {error === copy.loginError ? (
         <a href="https://t.me/emigro_ebot?start=cal" className="mt-2 block text-center text-[13px] font-medium text-[#FF3B30]">
           {error}

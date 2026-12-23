@@ -166,7 +166,7 @@ export default async function CountryDigestPage({ params }: { params: { country:
           {topic.urlSegment === "portugal" && (
             <p className="text-center text-sm text-slate-600">
               <a
-                href="https://porto.emigro.online/calendar"
+                href="/ru/portugal/calendar"
                 className="font-medium text-teal-800 underline hover:text-teal-950"
               >
                 афиша Порту

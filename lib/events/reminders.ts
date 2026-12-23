@@ -1,7 +1,7 @@
 import { createAdminClient } from "@/lib/admin/supabase";
 import { formatEventWhen } from "@/lib/events/calendar-types";
 import { intlLocale, parseCalendarLang, type CalendarLang } from "@/lib/events/calendar-locale";
-import { PORTUGAL_HUB_HOST } from "@/lib/satellite/portugal";
+import { portugalCalendarUrl } from "@/lib/satellite/paths";
 import { sendEbotMessage } from "@/lib/telegram/ebot";
 import { escapeTelegramHtml } from "@/lib/news/story-lightning";
 
@@ -113,7 +113,7 @@ function reminderText(event: DueEvent, kind: ReminderKind, interest: "going" | "
 }
 
 function eventUrl(slug: string, lang: CalendarLang): string {
-  return `https://${PORTUGAL_HUB_HOST}/calendar/${slug}?app=1&lang=${lang}`;
+  return `${portugalCalendarUrl(slug)}?app=1&lang=${lang}`;
 }
 
 export async function sendEventReminders(now = new Date()): Promise<{ events: number; sent: number; skipped: number }> {

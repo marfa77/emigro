@@ -24,7 +24,7 @@ export function PortugalFeaturedNotes({ limit, className = "mt-12" }: Props = {}
         </a>
         — NIF, аренда, климат Norte, AIMA и быт.{" "}
         <a
-          href="https://porto.emigro.online/calendar"
+          href="/ru/portugal/calendar"
           className="font-medium text-teal-800 underline hover:text-teal-950"
         >
           Афиша событий в Порту

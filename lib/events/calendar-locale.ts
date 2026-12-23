@@ -6,15 +6,6 @@ export const CALENDAR_LANGS: CalendarLang[] = ["orig", "en", "ru", "pt"];
 
 export const CAL_COOKIE = "emigro_cal_lang";
 
-export type CalendarCity = "porto" | "lisboa";
-
-export const CAL_CITY_COOKIE = "emigro_cal_city";
-
-export function parseCalendarCity(value: string | null | undefined): CalendarCity | null {
-  if (value === "porto" || value === "lisboa") return value;
-  return null;
-}
-
 export function parseCalendarLang(value: string | null | undefined): CalendarLang | null {
   if (value === "orig" || value === "en" || value === "ru" || value === "pt") return value;
   return null;
@@ -154,8 +145,8 @@ export function languageName(code: string | null | undefined, lang: CalendarLang
 }
 
 type Copy = {
-  h1: Record<"all" | "porto" | "lisboa", string>;
-  lede: Record<"all" | "porto" | "lisboa", string>;
+  h1: string;
+  lede: string;
   allDates: string;
   weekend: string;
   questions: string;
@@ -213,12 +204,8 @@ type Copy = {
 };
 
 const RU: Copy = {
-  h1: { all: "Календарь Порту и Лиссабона", porto: "Куда пойти в Порту", lisboa: "Афиша Лиссабона" },
-  lede: {
-    all: "Куда пойти в Порту и Лиссабоне в 2026: походы севера, концерты, ночи, театр и матчи. Час, место и цена на эти выходные. Для тех, кто живёт в Португалии.",
-    porto: "Куда пойти в Порту на выходных 2026: концерты, ночи и матчи в городе, походы в Жереше, Браге и на севере. Час, место и цена. Для жизни в Порту и на севере.",
-    lisboa: "Афиша Лиссабона 2026: концерты, театр, кино и выставки с часом и местом. Куда пойти сегодня и на ближайшие выходные. Для тех, кто живёт в Лиссабоне.",
-  },
+  h1: "Куда пойти в Порту",
+  lede: "Встречи, лекции, концерты, ночи и матчи в городе, походы в Жереше, Браге и на севере. Час, место, цена и язык события.",
   allDates: "Все даты",
   weekend: "Выходные",
   questions: "Вопросы",
@@ -273,22 +260,17 @@ const RU: Copy = {
   pickVisa: "Подобрать визу",
   nif: "NIF в Порту",
   faq: [
-    { q: "Куда пойти в Порту на выходных?", a: "В Порту на эти выходные есть концерты, ночи и матчи с часом и ценой. Походы вынесены на север: Жереш, Брага и окрестности. Отдельный список — на странице Порту." },
-    { q: "Где афиша Лиссабона?", a: "Концерты, театр, кино и выставки Лиссабона с часом и местом собраны на странице афиши. Часы, которых не было в карточке, стоят у организатора. Основа списка — Agenda Cultural de Lisboa." },
+    { q: "Куда пойти в Порту на выходных?", a: "В Порту на эти выходные есть концерты, ночи и матчи с часом и ценой. Походы вынесены на север: Жереш, Брага и окрестности." },
     { q: "Какие походы есть на севере Португалии?", a: "В календаре походы с часом старта и ценой: Жереш, Пенеда-Жереш, Брага и выезды из Порту. Запись идёт на странице организатора, часто это Gerês Viver Turismo и клубы севера." },
-    { q: "Это все события Португалии?", a: "Нет. Здесь Порту, Лиссабон и север: походы, ночи, концерты Casa da Música, афиша Лиссабона и матчи Primeira Liga в этих городах. Алгарве, Мадейра и центр страны в календарь не входят. Закрытые площадки без открытой афиши тоже." },
-    { q: "Как не забыть событие?", a: "Сердечко сохраняет его в этом браузере. Кнопка «Мои» показывает только сохранённые. На странице события есть файл для календаря телефона." },
+    { q: "Это все события Португалии?", a: "Нет. Здесь Порту и север: встречи, лекции, походы, ночи и матчи. Лиссабон, Алгарве, Мадейра и центр страны в календарь не входят. Закрытые площадки без открытой афиши тоже." },
+    { q: "Как не забыть событие?", a: "Сердечко сохраняет его в этом браузере. Фильтр «Сохранённые» показывает только их. Если войти через бота, он напомнит накануне. На странице события есть файл для календаря телефона." },
     { q: "Как попасть на событие?", a: "На карточке есть страница организатора: там билет и точное время, если на афише его не было. Карта открывает точку старта или клуб." },
   ],
 };
 
 const EN: Copy = {
-  h1: { all: "Porto and Lisbon calendar", porto: "What to do in Porto", lisboa: "Lisbon listings" },
-  lede: {
-    all: "What to do in Porto and Lisbon in 2026: northern hikes, concerts, nights, theatre and matches. Time, place and price this weekend.",
-    porto: "Porto this weekend: concerts, nights and matches in the city, hikes in Gerês, Braga and the north. Time, place and price.",
-    lisboa: "Lisbon in 2026: concerts, theatre, cinema and exhibitions with a time and a place.",
-  },
+  h1: "What to do in Porto",
+  lede: "Meetups, talks, concerts, nights and matches in the city, hikes in Gerês, Braga and the north. Time, place, price and language.",
   allDates: "All dates",
   weekend: "Weekend",
   questions: "Questions",
@@ -343,22 +325,17 @@ const EN: Copy = {
   pickVisa: "Check a visa",
   nif: "NIF in Porto",
   faq: [
-    { q: "What is on in Porto this weekend?", a: "Porto has concerts, nights and matches with a time and a price. Hikes are north: Gerês, Braga and around. The Porto page lists them on their own." },
-    { q: "Where is the Lisbon listing?", a: "Lisbon concerts, theatre, cinema and exhibitions, with time and place, are on the Lisbon page. A time missing from the card is on the organiser's page. The list is based on Agenda Cultural de Lisboa." },
+    { q: "What is on in Porto this weekend?", a: "Porto has concerts, nights and matches with a time and a price. Hikes are north: Gerês, Braga and around." },
     { q: "Which hikes are in the north?", a: "The calendar has hikes with a start time and a price: Gerês, Peneda-Gerês, Braga and trips out of Porto. You sign up on the organiser's page, often Gerês Viver Turismo and northern clubs." },
-    { q: "Is this every event in Portugal?", a: "No. This is Porto, Lisbon and the north: hikes, nights, Casa da Música, the Lisbon listing and Primeira Liga matches in these cities. The Algarve, Madeira and the centre of the country are not in the calendar. Neither are closed venues with no public listing." },
-    { q: "How do I remember an event?", a: "The heart saves it in this browser. Mine shows only saved events. The event page has a file for the phone calendar." },
+    { q: "Is this every event in Portugal?", a: "No. This is Porto and the north: meetups, talks, hikes, nights and matches. Lisbon, the Algarve, Madeira and the centre of the country are not in the calendar. Neither are closed venues with no public listing." },
+    { q: "How do I remember an event?", a: "The heart saves it in this browser. The Saved filter shows only those, and the bot reminds you the day before. The event page has a file for the phone calendar." },
     { q: "How do I get in?", a: "The card links to the organiser: the ticket and the exact time, if the listing didn't have one. The map opens the start point or the venue." },
   ],
 };
 
 const PT: Copy = {
-  h1: { all: "Calendário do Porto e de Lisboa", porto: "O que fazer no Porto", lisboa: "Agenda de Lisboa" },
-  lede: {
-    all: "O que fazer no Porto e em Lisboa em 2026: caminhadas no norte, concertos, noites, teatro e jogos. Hora, lugar e preço neste fim de semana.",
-    porto: "Porto neste fim de semana: concertos, noites e jogos na cidade, caminhadas no Gerês, em Braga e no norte. Hora, lugar e preço.",
-    lisboa: "Lisboa em 2026: concertos, teatro, cinema e exposições com hora e lugar.",
-  },
+  h1: "O que fazer no Porto",
+  lede: "Encontros, palestras, concertos, noites e jogos na cidade, caminhadas no Gerês, em Braga e no norte. Hora, lugar, preço e língua.",
   allDates: "Todas as datas",
   weekend: "Fim de semana",
   questions: "Perguntas",
@@ -413,11 +390,10 @@ const PT: Copy = {
   pickVisa: "Ver o visto",
   nif: "NIF no Porto",
   faq: [
-    { q: "O que há no Porto neste fim de semana?", a: "No Porto há concertos, noites e jogos com hora e preço. As caminhadas ficam no norte: Gerês, Braga e arredores. A página do Porto lista-as à parte." },
-    { q: "Onde está a agenda de Lisboa?", a: "Concertos, teatro, cinema e exposições de Lisboa, com hora e lugar, estão na página da agenda. Uma hora que não vinha no cartão está na página do organizador. A base é a Agenda Cultural de Lisboa." },
+    { q: "O que há no Porto neste fim de semana?", a: "No Porto há concertos, noites e jogos com hora e preço. As caminhadas ficam no norte: Gerês, Braga e arredores." },
     { q: "Que caminhadas há no norte?", a: "O calendário tem caminhadas com hora de saída e preço: Gerês, Peneda-Gerês, Braga e saídas do Porto. A inscrição é na página do organizador, muitas vezes Gerês Viver Turismo e clubes do norte." },
-    { q: "Isto são todos os eventos de Portugal?", a: "Não. Aqui é Porto, Lisboa e o norte: caminhadas, noites, Casa da Música, a agenda de Lisboa e jogos da Primeira Liga nestas cidades. Algarve, Madeira e o centro do país não entram. Também não entram salas fechadas sem agenda pública." },
-    { q: "Como não me esqueço de um evento?", a: "O coração guarda-o neste browser. Meus mostra só os guardados. Na página do evento há um ficheiro para o calendário do telefone." },
+    { q: "Isto são todos os eventos de Portugal?", a: "Não. Aqui é o Porto e o norte: encontros, palestras, caminhadas, noites e jogos. Lisboa, Algarve, Madeira e o centro do país não entram. Também não entram salas fechadas sem agenda pública." },
+    { q: "Como não me esqueço de um evento?", a: "O coração guarda-o neste browser. O filtro Guardados mostra só esses, e o bot lembra na véspera. Na página do evento há um ficheiro para o calendário do telefone." },
     { q: "Como entro?", a: "O cartão liga à página do organizador: o bilhete e a hora exacta, se a agenda não a tinha. O mapa abre o ponto de encontro ou a sala." },
   ],
 };
@@ -435,13 +411,4 @@ export function writeCalendarLangCookie(lang: CalendarLang): void {
 export function readCalendarLangCookie(): CalendarLang | null {
   const match = document.cookie.match(new RegExp(`(?:^|; )${CAL_COOKIE}=([^;]+)`));
   return parseCalendarLang(match?.[1] ? decodeURIComponent(match[1]) : null);
-}
-
-export function writeCalendarCityCookie(city: CalendarCity): void {
-  document.cookie = `${CAL_CITY_COOKIE}=${city}; Path=/; Max-Age=31536000; SameSite=Lax`;
-}
-
-export function readCalendarCityCookie(): CalendarCity | null {
-  const match = document.cookie.match(new RegExp(`(?:^|; )${CAL_CITY_COOKIE}=([^;]+)`));
-  return parseCalendarCity(match?.[1] ? decodeURIComponent(match[1]) : null);
 }

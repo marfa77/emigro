@@ -1,8 +1,8 @@
 import type { TelegramInlineKeyboard, TelegramReplyKeyboard } from "@/lib/telegram/admin-bot";
-import { PORTUGAL_HUB_HOST } from "@/lib/satellite/portugal";
+import { portugalCalendarUrl } from "@/lib/satellite/paths";
 
-/** Opens the Porto/Lisbon calendar inside the Telegram browser. */
-export const CALENDAR_WEB_APP_URL = `https://${PORTUGAL_HUB_HOST}/calendar?app=1`;
+/** Opens the Porto calendar inside the Telegram browser. */
+export const CALENDAR_WEB_APP_URL = `${portugalCalendarUrl()}?app=1`;
 
 export const MENU_REQUEST = "Подобрать специалиста";
 export const MENU_STATUS = "Мой запрос";

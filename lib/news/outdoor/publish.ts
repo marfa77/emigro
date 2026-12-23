@@ -9,7 +9,7 @@ export const OUTDOOR_CHANNEL = () =>
   (process.env.EMIGRO_PORTUGAL_NEWS_CHANNEL || "@emigro_portugal").trim();
 
 const CHANNEL_URL = "https://t.me/emigro_portugal";
-const CALENDAR_URL = "https://porto.emigro.online/calendar";
+const CALENDAR_URL = "https://www.emigro.online/ru/portugal/calendar";
 const CAPTION_MAX = 1024;
 
 export async function calendarPageIsLive(): Promise<boolean> {

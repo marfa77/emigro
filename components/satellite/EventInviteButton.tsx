@@ -170,12 +170,12 @@ export function EventInviteButton({
         type="button"
         onClick={() => void invite()}
         disabled={busy}
-        className="flex min-h-[50px] w-full items-center justify-center gap-2 rounded-[14px] bg-[#E5E5EA] px-5 text-[17px] font-semibold text-black active:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black disabled:opacity-60"
+        className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full border border-granite-300 bg-white px-4 text-[15px] font-semibold text-granite-900 transition-colors hover:border-granite-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-azulejo-600 disabled:opacity-60"
       >
         <Send size={16} aria-hidden />
         {sent ? copy.inviteAgain : copy.invite}
       </button>
-      <p className="mt-2 text-center text-[13px] text-[#8E8E93]">
+      <p className="mt-2 text-center text-[14px] text-granite-500">
         {sent ? copy.inviteSent : copy.inviteHint}
       </p>
     </div>

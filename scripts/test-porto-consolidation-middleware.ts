@@ -31,7 +31,13 @@ assert.equal(redirect("/guides"), "https://www.emigro.online/ru/portugal");
 
 gone("/doma/atlantic-villas");
 gone("/novostroyki/foo");
-gone("/calendar/some-event");
+assert.equal(redirect("/calendar"), "https://www.emigro.online/ru/portugal/calendar");
+assert.equal(redirect("/calendar/porto"), "https://www.emigro.online/ru/portugal/calendar");
+assert.equal(redirect("/calendar/lisboa"), "https://www.emigro.online/ru/portugal/calendar");
+assert.equal(redirect("/calendar/porto/some-event"), "https://www.emigro.online/ru/portugal/calendar/some-event");
+assert.equal(redirect("/calendar/porto-meetup"), "https://www.emigro.online/ru/portugal/calendar/porto-meetup");
+assert.equal(redirect("/calendar/some-event"), "https://www.emigro.online/ru/portugal/calendar/some-event");
+assert.equal(redirect("/calendar/some-event/ics"), "https://www.emigro.online/ru/portugal/calendar/some-event/ics");
 assert.equal(
   redirect("/notes/put-santyago-porto-camino-portugues-2026"),
   wwwGuideUrl("put-santyago-porto-camino-portugues-2026"),

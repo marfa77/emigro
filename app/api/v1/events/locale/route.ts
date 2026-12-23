@@ -1,7 +1,7 @@
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/admin/supabase";
-import { parseCalendarCity, parseCalendarLang, type CalendarLang } from "@/lib/events/calendar-locale";
+import { parseCalendarLang, type CalendarLang } from "@/lib/events/calendar-locale";
 import { readBotEntry, readSiteUser, SITE_SESSION_COOKIE } from "@/lib/telegram/site-session";
 import { openWebAppSession } from "@/lib/telegram/webapp-auth";
 
@@ -26,9 +26,9 @@ function userId(request: Request, initData?: string | null): number | null {
 
 export async function GET(request: Request) {
   const id = userId(request);
-  if (!id) return NextResponse.json({ lang: null, city: null });
-  const { data } = await createAdminClient().from("calendar_user_lang").select("lang,city").eq("tg_user_id", id).maybeSingle();
-  return NextResponse.json({ lang: parseCalendarLang(data?.lang), city: parseCalendarCity(data?.city) });
+  if (!id) return NextResponse.json({ lang: null });
+  const { data } = await createAdminClient().from("calendar_user_lang").select("lang").eq("tg_user_id", id).maybeSingle();
+  return NextResponse.json({ lang: parseCalendarLang(data?.lang) });
 }
 
 export async function POST(request: Request) {

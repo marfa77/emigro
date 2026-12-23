@@ -104,10 +104,9 @@ export const SEO_CLUSTERS: Record<string, SeoCluster> = {
         external: true,
       },
       {
-        href: "https://porto.emigro.online/calendar",
+        href: "/ru/portugal/calendar",
         label: "Афиша Порту — выходные",
         description: "Календарь событий Norte без нового маршрута",
-        external: true,
       },
       {
         href: barakhloPromoUrl("cluster_pt", "portugal"),

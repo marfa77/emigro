@@ -41,6 +41,7 @@ html.tg-calendar body {
 }
 html.tg-calendar header,
 html.tg-calendar footer,
+html.tg-calendar .site-bottom-bar,
 html.tg-calendar .cal-public,
 html.tg-calendar a[href*="tg-login"] {
   display: none !important;

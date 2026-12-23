@@ -4,20 +4,20 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CalendarLocaleProvider } from "@/components/satellite/CalendarLocale";
 import { EventSaveButton } from "@/components/satellite/EventSaveButton";
-import { EventTypeIcon } from "@/components/satellite/EventTypeIcon";
-import { withSatelliteAiMetadata } from "@/lib/community-notes/seo-page";
-import { displayTags, eventMeta, formatClock, formatEventWhen, venueName } from "@/lib/events/calendar-types";
-import { CAL_CITY_COOKIE, CAL_COOKIE, calendarCopy, calendarLangForRequest, intlLocale, languageName, parseCalendarCity, tagLabelFor } from "@/lib/events/calendar-locale";
+import { withAiMetadata } from "@/lib/seo/llm-meta";
+import { eventMeta, formatClock, formatEventWhen, lisbonDay, venueName } from "@/lib/events/calendar-types";
+import { CAL_COOKIE, calendarCopy, calendarLangForRequest, intlLocale, languageName } from "@/lib/events/calendar-locale";
 import { eventTexts } from "@/lib/events/event-i18n";
-import { mainSiteUrl, portugalCalendarPath } from "@/lib/satellite/paths";
+import { mainSiteUrl, portugalCalendarPath, portugalCalendarUrl } from "@/lib/satellite/paths";
 import { EventPicture, eventPhoto } from "@/components/satellite/EventPicture";
 import { EventInviteButton } from "@/components/satellite/EventInviteButton";
 import { GoingBlock } from "@/components/satellite/GoingBlock";
 import { eventInviteText } from "@/lib/events/event-invite";
 import { IosCalendarFrame } from "@/components/satellite/IosCalendarFrame";
-import { getPortugalEvent } from "@/lib/events/portugal-calendar";
+import { getPortugalEvent, listPortugalEvents } from "@/lib/events/portugal-calendar";
+import { curatePortoEvents, toPlannerEvent, type Intent } from "@/lib/events/calendar-intents";
+import { calFontClass } from "@/lib/ui/calendar-fonts";
 import { fitMetaDescription, fitSeoTitlePart } from "@/lib/seo";
-import { portugalSatelliteUrl } from "@/lib/site-url";
 
 export const dynamic = "force-dynamic";
 
@@ -29,18 +29,18 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const event = await getPortugalEvent(params.slug);
   if (!event) return { title: "Событие", robots: { index: false, follow: false } };
   const when = formatEventWhen(event.start_at, event.end_at);
-  const fact = `${event.title}. ${eventMeta(event)}. Билет и карта на странице организатора, календарь выходных Порту и Лиссабона.`;
+  const fact = `${event.title}. ${eventMeta(event)}. Билет и карта на странице организатора, календарь событий Порту.`;
   const title = fitSeoTitlePart(`${event.title} — ${when}`);
   const description = fitMetaDescription(fact);
-  const url = portugalSatelliteUrl(`/calendar/${event.slug}`);
+  const url = portugalCalendarUrl(event.slug);
   // /api is served on every host; the main domain keeps the URL stable for crawlers.
   const ogImage = mainSiteUrl(`/api/og/event/${event.slug}`);
-  return withSatelliteAiMetadata(
+  return withAiMetadata(
     {
       title,
       description,
       // Event detail pages are thin, short-lived listings (Meetup/Eventbrite/Luma imports):
-      // keep them out of the index so they do not dilute porto.emigro.online (GSC 17.12.2026).
+      // keep them out of the index so they do not dilute the site (GSC 17.12.2026).
       // Links stay followable; canonical stays self.
       robots: { index: false, follow: true },
       alternates: { canonical: url, languages: { "ru-RU": url, ru: url, "x-default": url } },
@@ -54,8 +54,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       },
       twitter: { card: "summary_large_image", title, description, images: [ogImage] },
     },
-    "portugal",
-    fact
+    { aiDescription: fact, aiCategory: "relocation-practice", path: portugalCalendarPath(event.slug) }
   );
 }
 
@@ -100,7 +99,7 @@ function EventMap({
   }
   return (
     <section className="min-w-0 lg:col-start-1" aria-label={label}>
-      <div className="overflow-hidden rounded-[22px] bg-[#E5E5EA]">
+      <div className="overflow-hidden rounded-3xl bg-granite-100">
         <iframe
           src={src}
           title={`${label}: ${event.location}`}
@@ -111,7 +110,7 @@ function EventMap({
       </div>
       <a
         href={href}
-        className="mt-2 inline-flex min-h-[40px] items-center text-[17px] font-medium text-[#007AFF]"
+        className="mt-2 inline-flex min-h-[44px] items-center text-[15px] font-semibold text-azulejo-600 hover:text-azulejo-700"
       >
         {label}
       </a>
@@ -140,7 +139,7 @@ export default async function PortugalEventPage({ params, searchParams }: Params
     description && description.length > 120 && description.trim() !== event.location.trim()
       ? description.trim()
       : null;
-  const pageUrl = portugalSatelliteUrl(`/calendar/${event.slug}`);
+  const pageUrl = portugalCalendarUrl(event.slug);
   const price = event.price_label?.match(/(\d+(?:[.,]\d{1,2})?)/)?.[1]?.replace(",", ".");
   const ld = {
     "@context": "https://schema.org",
@@ -175,8 +174,7 @@ export default async function PortugalEventPage({ params, searchParams }: Params
   const monthName = fmt({ day: "numeric", month: "long" }).replace(/^\d+\s*/, "");
   const weekdayName = fmt({ weekday: "long" });
   const free = !!event.price_label && /бесплатно|free|grátis|gratuito/i.test(event.price_label);
-  const city = inApp ? parseCalendarCity(cookies().get(CAL_CITY_COOKIE)?.value) : null;
-  const backHref = inApp ? `${portugalCalendarPath()}${city ? `/${city}` : ""}?app=1&lang=${lang}` : portugalCalendarPath();
+  const backHref = inApp ? `${portugalCalendarPath()}?app=1&lang=${lang}` : portugalCalendarPath();
   const fact = [weekdayName, `${dayNumber} ${monthName}`, clock || ui.allDay, free ? ui.free : event.price_label, event.lang ? languageName(event.lang, lang) : null]
     .filter(Boolean)
     .join(" · ");
@@ -219,107 +217,108 @@ export default async function PortugalEventPage({ params, searchParams }: Params
     );
   }
 
+  const sameDay = curatePortoEvents(await listPortugalEvents())
+    .filter((other) => other.slug !== event.slug && lisbonDay(other.start_at) === lisbonDay(event.start_at))
+    .slice(0, 4)
+    .map((other) => toPlannerEvent(other, formatClock(other.start_at, other.end_at)));
+  const planned = toPlannerEvent(event, clock);
+  const photo = eventPhoto(event);
+  const quiet =
+    "flex min-h-[46px] items-center justify-center rounded-full border border-granite-300 bg-white px-4 text-[15px] font-semibold text-granite-900 transition-colors hover:border-granite-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-azulejo-600";
+
   return (
     <CalendarLocaleProvider lang={lang}>
-    <main
-      className="satellite-main font-ios mx-auto min-h-screen min-w-0 max-w-lg overflow-x-clip bg-[#F2F2F7] px-4 pb-16 text-black sm:max-w-3xl"
-      style={{ paddingTop: "max(0.75rem, env(safe-area-inset-top))" }}
-    >
-      <IosCalendarFrame />
-      <Link href={backHref} className="inline-flex min-h-[44px] items-center gap-1 text-[17px] font-medium text-[#007AFF]">
-        <span aria-hidden>‹</span> {ui.back}
-      </Link>
-      <div className="mt-1 grid gap-4 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
-        <article className="min-w-0">
-          <EventPicture src={eventPhoto(event)} className="aspect-[16/10] w-full overflow-hidden rounded-[22px] bg-[#E5E5EA]" />
-          <p className="mt-3 flex flex-wrap gap-2">
-            {displayTags(event).map((tag) => (
-              <Link
-                key={tag}
-                href={inApp ? `${portugalCalendarPath()}?app=1&lang=${lang}&when=all&tag=${tag}` : `${portugalCalendarPath()}?when=all&tag=${tag}`}
-                className="inline-flex min-h-[28px] items-center rounded-full bg-white px-3 text-[13px] font-medium text-black shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
-              >
-                <EventTypeIcon type={tag} size="inline" />
-                {tagLabelFor(tag, lang)}
-              </Link>
-            ))}
-          </p>
-          <h1 className="mt-3 break-words text-[28px] font-bold leading-[1.12] tracking-[-0.02em]">{title}</h1>
-          <p className="mt-1 text-[17px] text-[#8E8E93]">{venueName(event)}</p>
-          {blurb ? <p className="mt-4 max-w-2xl text-[17px] leading-snug text-[#3C3C43]/90">{blurb}</p> : null}
-        </article>
+      <div className="bg-white">
+        <main className={`${calFontClass} satellite-main mx-auto min-w-0 max-w-5xl overflow-x-clip px-4 pb-20 pt-3 text-granite-900 sm:pt-5`}>
+          <IosCalendarFrame />
+          <Link href={backHref} className="inline-flex min-h-[44px] items-center gap-1.5 text-[15px] font-semibold text-azulejo-600 hover:text-azulejo-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-azulejo-600">
+            <span aria-hidden>‹</span> Все события
+          </Link>
+          <div className="mt-2 grid gap-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start lg:gap-12">
+            <article className="min-w-0">
+              <EventPicture src={photo} className="mb-6 aspect-[16/9] w-full overflow-hidden rounded-3xl bg-granite-100" />
+              <h1 className="text-[30px] font-bold leading-[1.12] tracking-[-0.025em] [overflow-wrap:anywhere] sm:text-[40px]">{title}</h1>
+              <p className="mt-4 flex flex-wrap gap-2 text-[14px] font-medium">
+                {planned.intents.map((intent) => (
+                  <Link key={intent} href={`${portugalCalendarPath()}?kind=${intent}`} className="rounded-full bg-azulejo-50 px-3 py-1 text-azulejo-700 hover:bg-azulejo-100">
+                    {INTENT_RU[intent]}
+                  </Link>
+                ))}
+              </p>
+              {description?.trim() && description.trim() !== event.location.trim() ? (
+                <p className="mt-6 max-w-[42rem] whitespace-pre-line text-[17px] leading-[1.7] text-granite-700">{description.trim()}</p>
+              ) : null}
+            </article>
 
-        <aside className="rounded-[22px] bg-white p-5 shadow-[0_1px_2px_rgba(0,0,0,0.04)] lg:sticky lg:top-6 lg:col-start-2 lg:row-span-2 lg:row-start-1">
-          <div className="flex items-end gap-3">
-            <span className="text-[56px] font-bold leading-none tracking-tight text-[#FF3B30]">{dayNumber}</span>
-            <span className="pb-1">
-              <span className="block text-[17px] font-semibold">{monthName}</span>
-              <span className="block text-[15px] capitalize text-[#8E8E93]">{weekdayName}</span>
-            </span>
-          </div>
-          <dl className="mt-4 divide-y divide-black/[0.06] text-[17px]">
-            <div className="flex items-baseline justify-between gap-4 py-3">
-              <dt className="text-[#8E8E93]">{ui.when}</dt>
-              <dd className="text-right font-medium tabular-nums">{clock || ui.atOrganizer}</dd>
-            </div>
-            <div className="flex items-baseline justify-between gap-4 py-3">
-              <dt className="text-[#8E8E93]">{ui.where}</dt>
-              <dd className="max-w-[68%] text-right font-medium">
-                {event.location}
-                {event.address && event.address !== event.location ? <span className="mt-0.5 block text-[13px] font-normal text-[#8E8E93]">{event.address}</span> : null}
-              </dd>
-            </div>
-            <div className="flex items-baseline justify-between gap-4 py-3">
-              <dt className="text-[#8E8E93]">{ui.language}</dt>
-              <dd className="text-right font-medium">{languageName(event.lang, lang)}</dd>
-            </div>
-            <div className="flex items-baseline justify-between gap-4 py-3">
-              <dt className="text-[#8E8E93]">{ui.price}</dt>
-              <dd className={`text-right font-medium ${free ? "text-[#34C759]" : ""}`}>
-                {event.price_label || ui.atOrganizer}
-              </dd>
-            </div>
-            {event.organizer && event.organizer !== venueName(event) ? (
-              <div className="flex items-baseline justify-between gap-4 py-3">
-                <dt className="text-[#8E8E93]">{ui.host}</dt>
-                <dd className="text-right font-medium">{event.organizer}</dd>
+            <aside className="rounded-3xl bg-granite-50 p-6 lg:sticky lg:top-6 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+              <p className="flex items-end gap-3">
+                <span className="font-cal-display text-[56px] font-medium leading-none tracking-tight">{dayNumber}</span>
+                <span className="pb-0.5 text-[16px] font-medium leading-snug">
+                  {monthName}
+                  <span className="block text-granite-500">{weekdayName}</span>
+                </span>
+              </p>
+              <dl className="mt-5 space-y-3.5 text-[16px]">
+                <Fact label={ui.when}>{clock ? clock.replace("–", " до ") : ui.atOrganizer}</Fact>
+                <Fact label={ui.where}>
+                  {event.location}
+                  {event.address && event.address !== event.location ? <span className="block text-[15px] font-normal text-granite-500">{event.address}</span> : null}
+                </Fact>
+                {event.lang ? <Fact label={ui.language}>{languageName(event.lang, lang)}</Fact> : null}
+                <Fact label={ui.price}>{event.price_label || ui.atOrganizer}</Fact>
+                {event.organizer && event.organizer !== venueName(event) ? <Fact label={ui.host}>{event.organizer}</Fact> : null}
+              </dl>
+              <GoingBlock slug={event.slug} />
+              <a href={event.source_url} className={`mt-3 ${quiet}`}>{ui.signup}</a>
+              <div className="mt-2 grid grid-cols-2 gap-2">
+                <a href={`${portugalCalendarPath(event.slug)}/ics`} className={quiet}>{ui.toCalendar}</a>
+                <EventSaveButton slug={event.slug} />
               </div>
-            ) : null}
-          </dl>
-          <a
-            href={event.source_url}
-            className="mt-2 flex min-h-[50px] items-center justify-center rounded-[14px] bg-[#E5E5EA] px-5 text-[17px] font-semibold text-black active:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
-          >
-            {ui.signup}
-          </a>
-          <div className="mt-2 grid grid-cols-2 gap-2">
-            <a
-              href={`${portugalCalendarPath(event.slug)}/ics`}
-              className="flex min-h-[44px] items-center justify-center rounded-[12px] bg-[#E5E5EA] px-3 text-[15px] font-semibold text-black"
-            >
-              {ui.toCalendar}
-            </a>
-            {event.maps_url ? (
-              <a href={event.maps_url} className="flex min-h-[44px] items-center justify-center rounded-[12px] bg-[#E5E5EA] px-3 text-[15px] font-semibold text-black">
-                {ui.map}
-              </a>
-            ) : null}
+              <EventInviteButton slug={event.slug} title={title} text={eventInviteText(event)} />
+            </aside>
+            <EventMap event={event} label={ui.openOnMap} />
           </div>
-          <GoingBlock slug={event.slug} />
-          <EventInviteButton slug={event.slug} title={title} text={eventInviteText(event)} />
-          <div className="mt-4 flex items-center justify-between gap-2">
-            <EventSaveButton slug={event.slug} />
-            {event.telegram_message_id ? (
-              <a href={`https://t.me/emigro_portugal/${event.telegram_message_id}`} className="text-[15px] font-medium text-[#007AFF]">
-                {ui.channelPost}
-              </a>
-            ) : null}
-          </div>
-        </aside>
-        <EventMap event={event} label={ui.map} />
+
+          {sameDay.length ? (
+            <section className="mt-14" aria-labelledby="same-day">
+              <h2 id="same-day" className="text-[26px] font-bold tracking-[-0.02em]">Ещё в этот день</h2>
+              <ul className="mt-4 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+                {sameDay.map((other) => (
+                  <li key={other.slug} className="group relative">
+                    <EventPicture src={other.photo} className="mb-3 aspect-[16/10] w-full rounded-2xl bg-granite-100" />
+                    <p className="text-[15px] font-semibold tabular-nums text-azulejo-600">{other.start || ui.allDay}</p>
+                    <Link href={portugalCalendarPath(other.slug)} className="mt-0.5 block text-[17px] font-semibold leading-snug after:absolute after:inset-0 after:content-[''] group-hover:text-azulejo-700">
+                      {other.title}
+                    </Link>
+                    {other.place ? <p className="mt-1 line-clamp-1 text-[15px] text-granite-500">{other.place}</p> : null}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+        </main>
       </div>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
-    </main>
     </CalendarLocaleProvider>
+  );
+}
+
+const INTENT_RU: Record<Intent, string> = {
+  people: "Знакомства",
+  language: "Языковая практика",
+  work: "Работа и IT",
+  culture: "Культура",
+  music: "Музыка и вечеринки",
+  sport: "Спорт",
+  hike: "Походы",
+  kids: "С детьми",
+};
+
+function Fact({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="grid grid-cols-[84px_minmax(0,1fr)] gap-3">
+      <dt className="text-granite-500">{label}</dt>
+      <dd className="font-medium [overflow-wrap:anywhere]">{children}</dd>
+    </div>
   );
 }

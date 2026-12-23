@@ -32,6 +32,8 @@ function onThailandSatelliteHost(): boolean {
   return thailandSatelliteSubdomainEnabled();
 }
 
+export const PORTUGAL_CALENDAR_BASE = "/ru/portugal/calendar";
+
 /** Absolute URL on www.emigro.online — use for links from satellite subdomains. */
 export function mainSiteUrl(path = ""): string {
   const normalized = path.startsWith("/") || !path ? path : `/${path}`;
@@ -101,13 +103,14 @@ export function portugalTagPath(tag: string): string {
   return satelliteTagPath(tag, "portugal");
 }
 
-/** Event calendar — short path on the Portugal satellite host, absolute from www. */
+/** Event calendar. Lives on www since the porto.* consolidation (Dec 2026); porto URLs 301 here. */
 export function portugalCalendarPath(slug?: string): string {
-  if (onPortugalSatelliteHost()) {
-    const base = "/calendar";
-    return slug ? `${base}/${slug}` : base;
-  }
-  return portugalSatellitePublicUrl(slug ? `/calendar/${slug}` : "/calendar");
+  return slug ? `${PORTUGAL_CALENDAR_BASE}/${slug}` : PORTUGAL_CALENDAR_BASE;
+}
+
+/** Absolute calendar URL: bot buttons, reminders, canonical, schema. */
+export function portugalCalendarUrl(slug?: string): string {
+  return mainSiteUrl(portugalCalendarPath(slug));
 }
 
 /** New-build catalog around Parque da Cidade — short path on porto.*, absolute from www. */
