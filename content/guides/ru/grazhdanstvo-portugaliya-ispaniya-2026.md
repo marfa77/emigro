@@ -104,6 +104,8 @@ date_modified: 2026-09-30
 
 **Совет:** начинайте CIPLE на **3–4 году** проживания — не откладывайте на год 9.
 
+> **Запись на CIPLE (CAPLE).** Окна регистрации бывают краткими и различаются по центрам (Lisboa, Porto, Braga, Coimbra, Faro и др.). [Бесплатные алерты Prep2Go](https://www.prep2go.study/ciple-a2/vagas?utm_source=emigro&utm_medium=guide&utm_campaign=ciple_vagas_alerts&utm_content=grazhdanstvo-portugaliya-ispaniya-2026) проверяют сайт CAPLE каждые 10 минут и присылают email, когда в выбранном городе открывается регистрация на сессию — без обещаний «остатка мест», которых CAPLE не публикует. Отписка в один клик.
+
 Подготовка: [CIPLE mock на Prep2Go](https://www.prep2go.study/ciple-a2-mock-test?utm_source=emigro&utm_medium=guide&utm_campaign=citizenship_pt_es) · [Anki CIPLE на UniPrep2Go](https://uniprep2go.study/decks/ciple-a2-european-portuguese-anki-deck?utm_source=emigro&utm_medium=guide&utm_campaign=citizenship_pt_es) · коридор [Португалия](/ru/portugal/digest).
 
 ---
