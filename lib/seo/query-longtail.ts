@@ -79,9 +79,9 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
       "activobank португалия счёт для иностранца",
       "aima биометрия после прилёта",
     ],
-    seoTitle: "NIF Португалия 2026 — 30 дней для RU/BY",
+    seoTitle: "Первые 30 дней в Португалии 2026: NIF, AIMA, банк",
     seoDescription:
-      "NIF за 7 дней, банк, SIM, SNS и AIMA после прилёта: пошаговый чек-лист для граждан RU/BY/UA/KZ с D7 или D8 в 2026 году.",
+      "Что сделать в первый месяц в Португалии по визе D7, D8 или D2: NIF, договор аренды, банк, запись в AIMA, номер SNS, школа и бюджет Лиссабона, Порту и Браги.",
   },
   // —— Spain ——
   {
@@ -267,9 +267,9 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
       "nie испания гражданин россии как получить",
       "empadronamiento tie extranjería 2026",
     ],
-    seoTitle: "NIE Испания 2026 — 30 дней для RU/BY",
+    seoTitle: "Первые 30 дней в Испании 2026: TIE, падрон, NIE",
     seoDescription:
-      "NIE, empadronamiento, банк, SIM и extranjería после прилёта: пошаговый чек-лист для граждан RU/BY/UA/KZ с DNV в 2026 году.",
+      "Первый месяц в Испании после визы D: TIE нужно подать за месяц, сбор €16,08, NIE уже в визе. Рассказываем про падрон, банк, соцстрах и бюджет Мадрида и Валенсии.",
   },
   // —— Transit hubs (Google long-tail) ——
   {
