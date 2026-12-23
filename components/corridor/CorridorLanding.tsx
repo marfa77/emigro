@@ -24,7 +24,7 @@ import type { NewsTopicConfig } from "@/lib/news/topics";
 import { buildCorridorBreadcrumbSchema, buildCorridorLandingArticleSchema, buildCorridorLandingQuickAnswer, buildFaqSchema, buildCorridorLandingFaq } from "@/lib/seo/corridor-page-seo";
 import { pageUrl } from "@/lib/seo";
 import { heroTitle } from "@/lib/ui/mobile";
-import { getUniPrepOfferForTopic } from "@/lib/uniprep2go/catalog";
+import { getUniPrepOfferForTopic, withPrep2GoUtm } from "@/lib/uniprep2go/catalog";
 import { ruCountryGenitive, ruCountryIn, ruCountryTo } from "@/lib/ru-country-cases";
 
 /** Visible FAQ and FAQPage schema stay identical. */
@@ -62,7 +62,10 @@ export async function CorridorLanding({ country }: { country: string }) {
   const showHub = topicHasLanding(topic);
   const uniPrepOffer = getUniPrepOfferForTopic(topic.key);
   const assistHref = `/ru/assist?country=${topic.urlSegment}&source=corridor_${topic.urlSegment}#assist-form`;
-  const prepHref = uniPrepOffer?.mock?.path ?? uniPrepOffer?.deck?.path;
+  const prepHref =
+    topic.key === "portugal"
+      ? withPrep2GoUtm("/ciple-a2", { medium: "portugal_hub", campaign: "ciple_a2" })
+      : (uniPrepOffer?.mock?.path ?? uniPrepOffer?.deck?.path);
 
   return (
     <>
