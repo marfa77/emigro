@@ -60,7 +60,7 @@ const ORIGIN_CORRIDORS: OriginCorridorEntry[] = [
     programPath: "/ru/germany/programs/germany-eu-blue-card",
     programTitle: "EU Blue Card",
     threshold: "€50 700 / €45 934 (IT)",
-    consulateNote: "Посольство/консульство DE: Москва, Стамбул, Тбилиси — юрисдикция по паспорту",
+    consulateNote: "Германия: национальные визы из России оформляет посольство в Москве (лист ожидания, документы через VisaMetric); в других странах подают по месту законного проживания",
     disambiguation: "Blue Card (работа) ≠ Chancenkarte (очки без оффера) — разные маршруты и сроки",
   },
   {

@@ -367,7 +367,9 @@ const scenarios: Scenario[] = [
       corridor === "ru-speaking-to-netherlands" ||
       // MPRP is capital/investment; e-Residency is not residence — remote income alone stays unlikely.
       corridor === "ru-speaking-to-malta" ||
-      corridor === "ru-speaking-to-estonia"
+      corridor === "ru-speaking-to-estonia" ||
+      // Czech embassies do not accept new long-stay applications from RU/BY passports (few exceptions).
+      corridor === "ru-speaking-to-czechia"
         ? { minOutcome: "unlikely" as Outcome }
         : { minOutcome: "needs_review" as Outcome },
   })),

@@ -106,9 +106,9 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
       "внж испания teletrabajo порог дохода",
       "digital nomad испания 2027 доход",
     ],
-    seoTitle: "Digital nomad ES 2026: 200% SMI teletrabajo",
+    seoTitle: "ВНЖ в Испании 2026: digital nomad, no lucrativa",
     seoDescription:
-      "Digital nomad в Испании: доход от €2.442/мес в 2026 и €2.572 с 1 января 2027. Семья, документы, сроки, Beckham и non-lucrative для RU/BY/UA/KZ.",
+      "ВНЖ в Испании: digital nomad от €2 442 в месяц в 2026 и €2 572 с 1 января 2027, no lucrativa от €2 400, семья, налоги по режиму Бекхэма и подача в Москве.",
   },
   {
     path: "/ru/spain/programs/spain-digital-nomad",
@@ -160,9 +160,9 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
       "chancenkarte германия 2026",
       "миграция через blue card eu",
     ],
-    seoTitle: "ВНЖ Германии 2026 для россиян: пути",
+    seoTitle: "ВНЖ Германии 2026 для россиян: пути и пороги",
     seoDescription:
-      "ВНЖ Германии 2026: Blue Card (€50 700 / €45 934), Chancenkarte, фриланс §21, семья и ПМЖ. Подбор маршрута бесплатный.",
+      "ВНЖ в Германии: Blue Card от €50 700 в 2026 и €53 100 в 2027 году, Chancenkarte без оффера, фриланс, семья без A1, ПМЖ за 21 месяц и подача из Москвы.",
   },
   {
     path: "/ru/germany/programs/germany-eu-blue-card",
@@ -353,9 +353,9 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
       "agora imigrante renovação",
       "как проверить срок оплаты DUC AIMA",
     ],
-    seoTitle: "Продление ВНЖ Португалия 2026 — AIMA",
+    seoTitle: "Продление ВНЖ Португалии 2026: AIMA renovação",
     seoDescription:
-      "Как продлить ВНЖ в Португалии через Portal das Renovações AIMA: проверить категорию, собрать документы, оплатить DUC в срок и пройти биометрию при вызове.",
+      "Продление ВНЖ Португалии через Portal das Renovações AIMA: окно до 31.03.2027, подача за 30 дней, сборы €99,80 + €85,80, шесть месяцев после истечения карты.",
   },
   {
     path: "/ru/guides/kazahstantsy-v-evropu-vnj-2026",
@@ -431,9 +431,9 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
       "страны для жизни 2026",
       "куда переехать из россии в европу 2026",
     ],
-    seoTitle: "Куда переехать из России в 2026: D8, DN, Blue Card",
+    seoTitle: "Куда переехать из России в 2026: страны и ВНЖ",
     seoDescription:
-      "Куда переехать из России в 2026: 7 коридоров ВНЖ — PT D8 ~€3 680, ES DN ≈ €2.442/мес, DE Blue Card €50 700. Шенген ≠ ВНЖ. Wizard Emigro.",
+      "Куда переехать из России в 2026 и 2027 году: Португалия от €920, Испания от €2 400, Германия, Франция, Нидерланды, Польша. Пороги дохода, сроки и гражданство.",
   },
   // —— Extra corridors & guides (AEO density parity) ——
   {
