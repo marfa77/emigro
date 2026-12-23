@@ -137,9 +137,9 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
       "digital nomad виза европа 2026 доход налоги пмж",
       "какие digital nomad визы ведут к пмж",
     ],
-    seoTitle: "Виза цифрового кочевника в Европе 2026: сравнение",
+    seoTitle: "Виза цифрового кочевника в Европе 2026: сравнение 11 стран",
     seoDescription:
-      "Digital nomad Европа 2026: налоги Италии, регистрация ФЛП IT, PT D8 vs ES teletrabajo. Сравнение порогов — RU/BY/UA/KZ.",
+      "Сравниваем визы цифрового кочевника в 11 странах Европы: доход от €2 442 в месяц в Испании, налоги, семья, ПМЖ и доступ для граждан России, Беларуси и Казахстана.",
   },
   // —— Germany ——
   {
@@ -188,9 +188,9 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
       "edoręczenia польша иностранец",
       "банк после 19 пакета белорусы ес",
     ],
-    seoTitle: "ВНЖ в Европе для белорусов 2026",
+    seoTitle: "ВНЖ в Европе для белорусов 2026: Польша, Литва, Германия",
     seoDescription:
-      "ВНЖ в Европе для белорусов 2026 без временной защиты: Польша (oświadczenie, Type A, Blue Card), Чехия, D7/D8 и консульства PL/LT.",
+      "Где белорусам получить ВНЖ в Европе в 2026 году: виза D в Польшу из Минска, Бреста и Гродно, Литва через Ереван и Тбилиси, запрет Чехии, паспорт и карты.",
   },
   {
     path: "/ru/guides/podtverdit-dohod-dengi-dlya-vnj-esli-dohod-iz-rossii-2026",
@@ -228,9 +228,9 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
       "куда переехать португалия или испания 2026",
       "d8 vs digital nomad испания",
     ],
-    seoTitle: "Португалия vs Испания ВНЖ 2026 — RU/BY",
+    seoTitle: "Португалия или Испания: где получить ВНЖ в 2026 году",
     seoDescription:
-      "Сравнение ВНЖ Португалии и Испании 2026: D8 €3 680 vs DNV ≈ €2.442/мес (200% SMI), налоги, сроки, гражданство. Для граждан РФ, BY, UA, KZ.",
+      "Португалия или Испания для ВНЖ в 2026 году: D8 от €3 680 против испанской визы от €2 442 в месяц, пенсия и рента, налоги, очереди AIMA и TIE, гражданство.",
   },
   {
     path: "/ru/guides/konsulskaya-podacha-rf-by-kz-2026-yurisdiktsiya",
@@ -789,7 +789,7 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
     ],
     seoTitle: "ВНЖ Чехия 2026: Employee Card CZK 22 400",
     seoDescription:
-      "Employee Card от CZK 22 400 брутто; Blue Card CZK 73 823 с 01.05.2026. MOI, сроки для RU/BY/UA/KZ.",
+      "Employee Card от CZK 22 400 брутто; Blue Card CZK 73 823 с 01.05.2026. Почему посольства не принимают заявления граждан РФ и Беларуси.",
   },
   {
     path: "/ru/austria",

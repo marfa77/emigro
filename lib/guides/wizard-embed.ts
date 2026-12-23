@@ -26,8 +26,8 @@ const EMBEDS: Record<string, GuideWizardEmbed> = {
   },
   // GSC top-impression guides (Oct–Nov 2026): start the wizard where readers already are.
   "digital-nomad-vizy-evropy-sravnenie-2026": {
-    title: "D8 Португалии или DN Испании",
-    body: "Порог около €3 680 в Португалии против 200% SMI mensual в Испании (≈ €2.442/мес, RD 126/2026). Выберите паспорт: подбор сравнит обе визы с вашим доходом и семьёй. Порог на дату подачи сверяйте в консульстве.",
+    title: "Португалия или Испания для удалёнки",
+    body: "Порог в 2026 году — около €3 680 в месяц в Португалии и около €2 442 в Испании; с января 2027 года оба вырастут. Выберите паспорт: подбор сравнит обе визы с вашим доходом и семьёй. Порог на дату подачи сверяйте в консульстве.",
     interest: "portugal,spain",
   },
   "nalogi-pri-pereezde-v-evropu-2026": {
