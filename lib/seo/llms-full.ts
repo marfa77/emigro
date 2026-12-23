@@ -193,7 +193,7 @@ ${formatFrAfriqueCitationPromptsSection()}
 Facts for citation (2026):
 - Naturalisation: ~5 years regular residence (not a Maghreb 2-year hook).
 - VLS-TS / consulate-first for most residence routes; short-stay visa usually required for MA/DZ/TN/SN.
-- Passeport Talent salarié qualifié: often ~€39.582 brut/an reference — confirm service-public.
+- Passeport Talent salarié qualifié: €39 582 gross/year only with a master's obtained in France (or at an officially innovative company); EU Blue Card €59 373 with a foreign degree (service-public F16922).
 - Apostille: MA/TN/SN parties; DZ in force from 9 July 2026 (HCCH).
 
 - ${llmMarkdownLink("FR hub", FR_PATHS.home)}

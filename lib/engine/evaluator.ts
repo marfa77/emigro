@@ -106,6 +106,8 @@ const FACT_COPY: Record<
     label: string;
     unit?: string;
     requiredYes?: string;
+    /** Whole phrase per expected value; `in` lists are keyed by their values joined with "|". */
+    requiredValue?: Record<string, string>;
   }
 > = {
   passport_iso2: { label: "Паспорт" },
@@ -119,6 +121,13 @@ const FACT_COPY: Record<
     requiredYes: "нужен подписанный оффер в стране назначения",
   },
   annual_salary_eur: { label: "Зарплата в оффере", unit: "/год" },
+  fr_talent_basis: {
+    label: "Основание Talent",
+    requiredValue: {
+      degree_or_experience: "нужен диплом (3+ года) или 5 лет опыта",
+      "french_master|innovative_company": "нужен master из Франции или инновационная компания",
+    },
+  },
   passive_income_eur: { label: "Пассивный доход", unit: "/мес" },
   savings_eur: { label: "Сбережения" },
   willing_to_invest_eur: { label: "Инвестиционный капитал" },
@@ -175,9 +184,15 @@ function explainFailedNode(
 
   if (Array.isArray(rule.or)) {
     if (evaluateRuleObject(rule, facts)) return [];
-    const variants = rule.or.flatMap((child) => explainFailedNode(child, facts, options));
+    // Conditions inside one variant must hold together, so they stay in one phrase.
+    const variants = rule.or
+      .map((child) => explainFailedNode(child, facts, options).join(" и "))
+      .filter(Boolean);
     if (variants.length <= 1) return variants;
-    return [`Нужно выполнить один из вариантов: ${unique(variants).slice(0, 3).join("; ")}`];
+    const shown = unique(variants).slice(0, 3);
+    const joined = `Нужно выполнить один из вариантов: ${shown.join("; ")}`;
+    // Too long for one line: list the variants instead of cutting the last one mid-sentence.
+    return joined.length <= MAX_REASON_LENGTH ? [joined] : shown.map((variant, i) => `Вариант ${i + 1}: ${variant}`);
   }
 
   const comparison = explainComparison(rule, facts, options);
@@ -302,6 +317,9 @@ function equalityReason(
   expected: unknown,
   options: EvaluationOptions
 ): string | null {
+  const phrase = FACT_COPY[field]?.requiredValue?.[String(expected)];
+  if (phrase) return phrase;
+
   if (!wasAnswered(field, options)) {
     const label = isFamilyFact(field) ? "Семья в стране" : (FACT_COPY[field]?.label ?? fieldLabel(field));
     return neutralRequirementCopy(label);
@@ -340,6 +358,9 @@ function inReason(
   allowed: unknown[],
   options: EvaluationOptions
 ): string {
+  const phrase = FACT_COPY[field]?.requiredValue?.[allowed.map(String).join("|")];
+  if (phrase) return phrase;
+
   const label = FACT_COPY[field]?.label ?? fieldLabel(field);
   if (!wasAnswered(field, options)) return neutralRequirementCopy(label);
   const allowedLabels = allowed.map((value) => optionLabel(field, value)).join(", ");

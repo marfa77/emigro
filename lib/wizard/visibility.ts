@@ -9,6 +9,14 @@ const STUDY_DETAIL_KEYS = [
 
 const STUDY_GOAL = "study";
 
+/** Lowest French Talent salary, EUR gross/year (service-public F16922). Below it the basis does not matter. */
+export const FR_TALENT_MIN_SALARY_EUR = 39582;
+
+function salaryReachesFrTalent(answers: Record<string, string>): boolean {
+  const salary = Number(String(answers.annual_salary_eur ?? "").replace(",", "."));
+  return answers.has_job_offer === "yes" && salary >= FR_TALENT_MIN_SALARY_EUR;
+}
+
 export type WizardVisibilityContext = {
   /** Hub wizards ask relocation_goal on step 1; «Учёба» there replaces the study yes/no question. */
   goalDriven?: boolean;
@@ -26,6 +34,7 @@ export function isQuestionVisible(
   ctx: WizardVisibilityContext = {}
 ): boolean {
   if (questionKey === "annual_salary_eur") return answers.has_job_offer === "yes";
+  if (questionKey === "fr_talent_basis") return salaryReachesFrTalent(answers);
   if (questionKey === "monthly_income_eur") return answers.remote_income === "yes";
   if (questionKey === "wants_study_route") return !ctx.goalDriven;
   if ((STUDY_DETAIL_KEYS as readonly string[]).includes(questionKey)) {
@@ -55,6 +64,9 @@ export function clearDependentAnswers(
   const next = { ...prev, [key]: value };
   if (key === "has_job_offer" && value !== "yes") {
     delete next.annual_salary_eur;
+  }
+  if ((key === "has_job_offer" || key === "annual_salary_eur") && !salaryReachesFrTalent(next)) {
+    delete next.fr_talent_basis;
   }
   if (key === "remote_income" && value !== "yes") {
     delete next.monthly_income_eur;

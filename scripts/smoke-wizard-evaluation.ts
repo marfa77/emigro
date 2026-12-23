@@ -2,6 +2,9 @@ import { performance } from "node:perf_hooks";
 import assert from "node:assert/strict";
 import { evaluateProgram, normalizeFacts } from "../lib/engine/evaluator";
 import { expandHubFacts } from "../lib/wizard/expand-facts";
+import { clearDependentAnswers, isQuestionVisible } from "../lib/wizard/visibility";
+import { EUROPE_CORRIDORS } from "../lib/corridor/seed/europe-corridors";
+import { readFileSync } from "node:fs";
 
 const facts = normalizeFacts({
   passport_iso2: "BY",
@@ -162,3 +165,38 @@ const neutralInsurance = evaluateProgram(
 );
 assert(neutralInsurance.reasons.some((reason) => reason.includes("Нужно будет подготовить/оформить отдельно")));
 assert(!neutralInsurance.reasons.some((reason) => reason.includes("не подтверждено")));
+
+// France Talent: €39,582 only with a French master's or an innovative employer, otherwise €59,373.
+const talentRule = EUROPE_CORRIDORS.flatMap((c) => c.programs).find((p) => p.slug === "france-talent-salarie")!
+  .rule as Record<string, unknown>;
+const talentMigration = readFileSync("supabase/migrations/20261223100000_france_talent_wizard_rule.sql", "utf8");
+assert.deepEqual(JSON.parse(talentMigration.match(/eligibility_rule = '(.+)'::jsonb/)![1]), talentRule);
+
+for (const [salary, basis, expected] of [
+  [30_000, "french_master", "unlikely"],
+  [39_581, "french_master", "unlikely"],
+  [39_582, "french_master", "likely_eligible"],
+  [39_582, "innovative_company", "likely_eligible"],
+  [45_000, "degree_or_experience", "unlikely"],
+  [45_000, undefined, "unlikely"],
+  [59_372, "degree_or_experience", "unlikely"],
+  [59_373, "degree_or_experience", "likely_eligible"],
+  [70_000, "none", "unlikely"],
+  [70_000, "other_country", "unlikely"],
+] as const) {
+  const answers = { passport_iso2: "RU", has_job_offer: "yes", annual_salary_eur: salary, ...(basis ? { fr_talent_basis: basis } : {}) };
+  const result = evaluateProgram("smoke-fr", "france-talent-salarie", talentRule, expandHubFacts(answers), "eligible", [], {
+    answeredKeys: Object.keys(answers),
+  });
+  console.log(`\nFrance Talent €${salary} / ${basis ?? "нет ответа"}: ${result.outcome}\n- ${result.reasons.join("\n- ")}`);
+  assert.equal(result.outcome, expected, `${salary} / ${basis}`);
+  assert(!result.reasons.some((reason) => reason.endsWith("…")), "reason is cut off");
+}
+
+const offer = { has_job_offer: "yes", annual_salary_eur: "45000", fr_talent_basis: "none" };
+assert.equal(isQuestionVisible("fr_talent_basis", offer), true);
+assert.equal(isQuestionVisible("fr_talent_basis", { ...offer, annual_salary_eur: "30000" }), false);
+assert.equal(isQuestionVisible("fr_talent_basis", {}), false);
+assert.equal(clearDependentAnswers("annual_salary_eur", "30000", offer).fr_talent_basis, undefined);
+assert.equal(clearDependentAnswers("has_job_offer", "no", offer).fr_talent_basis, undefined);
+assert.equal(clearDependentAnswers("annual_salary_eur", "50000", offer).fr_talent_basis, "none");

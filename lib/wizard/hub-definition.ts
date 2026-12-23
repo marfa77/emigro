@@ -76,6 +76,14 @@ function q(
   };
 }
 
+const FR_TALENT_BASIS_OPTIONS = [
+  { value: "french_master", label_en: "Master's degree obtained in France", label_ru: "Магистратура получена во Франции" },
+  { value: "innovative_company", label_en: "Employer has official innovative-company status", label_ru: "Работодатель с официальным статусом инновационной компании" },
+  { value: "degree_or_experience", label_en: "Other degree (3+ years) or 5 years' experience", label_ru: "Другой диплом (от 3 лет учёбы) или 5 лет опыта" },
+  { value: "none", label_en: "None of these", label_ru: "Ничего из этого" },
+  { value: "other_country", label_en: "The offer is not in France", label_ru: "Оффер не во Франции" },
+];
+
 /** Global hub wizard — one flow, evaluates all active corridors. */
 export const HUB_WIZARD_MODULES: WizardModule[] = [
   {
@@ -127,6 +135,12 @@ export const HUB_WIZARD_MODULES: WizardModule[] = [
           "Брутто — сумма до налогов за год из оффера. Пример: €4 800 в месяц до налогов = примерно 57600.",
         required: false,
         sort: 4,
+      }),
+      q("hub-labor", "fr_talent_basis", "single", "Если оффер во Франции: что из этого про вас?", {
+        helpRu:
+          "Для карты Talent с зарплатой от €39 582 в год нужна магистратура, полученная во Франции, или работодатель с официальным статусом инновационной компании. С иностранным дипломом или опытом порог выше: €59 373.",
+        options: FR_TALENT_BASIS_OPTIONS,
+        sort: 5,
       }),
     ],
   },

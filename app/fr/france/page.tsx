@@ -15,7 +15,7 @@ export const revalidate = 3600;
 export const metadata: Metadata = pageMetadata({
   title: "France pour Afrique francophone 2026 — résidence",
   description:
-    "Vivre en France depuis le Maghreb ou le Sénégal 2026 : VLS-TS, Passeport Talent (~€39.582), naturalisation ~5 ans + B2/civique. Hubs MA/DZ/TN/SN.",
+    "Vivre en France depuis le Maghreb ou le Sénégal 2026 : VLS-TS, Talent dès 39 582 €, naturalisation ~5 ans + B2/civique. Hubs MA/DZ/TN/SN.",
   path: FR_PATHS.france,
   locale: "fr",
   frHreflang: { destinationIso: "FR" },

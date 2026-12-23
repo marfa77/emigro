@@ -62,6 +62,18 @@ const CORE_QUESTIONS = (passportOptions: string) => [
   },
 ];
 
+/** Shown only from €39,582 (lib/wizard/visibility.ts); same keys as in the hub wizard. */
+const FR_TALENT_BASIS_QUESTION = {
+  key: "fr_talent_basis",
+  type: "single",
+  labelEn: "Which of these applies to you?",
+  labelRu: "Что из этого про вас?",
+  helpRu:
+    "Для карты Talent с зарплатой от €39 582 в год нужна магистратура, полученная во Франции, или работодатель с официальным статусом инновационной компании. С иностранным дипломом или опытом порог выше: €59 373.",
+  options:
+    '[{"value":"french_master","label_en":"Master\'s degree obtained in France","label_ru":"Магистратура получена во Франции"},{"value":"innovative_company","label_en":"Employer has official innovative-company status","label_ru":"Работодатель с официальным статусом инновационной компании"},{"value":"degree_or_experience","label_en":"Other degree (3+ years) or 5 years\' experience","label_ru":"Другой диплом (от 3 лет учёбы) или 5 лет опыта"},{"value":"none","label_en":"None of these","label_ru":"Ничего из этого"}]',
+};
+
 export function corridorWizardQuestions(
   corridor: CorridorSeed,
   laborExtra: { key: string; type: string; labelEn: string; labelRu: string; helpEn?: string; helpRu?: string; options?: string }[] = []
@@ -99,6 +111,7 @@ export function corridorWizardQuestions(
         labelEn: "Annual gross salary in offer (EUR)",
         labelRu: "Годовая брутто-зарплата в оффере (EUR)",
       },
+      ...(corridor.urlSegment === "france" ? [FR_TALENT_BASIS_QUESTION] : []),
       ...laborExtra,
     ],
     capital: [
@@ -451,23 +464,35 @@ export const EUROPE_CORRIDORS: CorridorSeed[] = [
         type: "LABOR",
         titleEn: "France Talent — salarié qualifié",
         titleRu: "Франция Talent — salarié qualifié",
-        summaryEn: "Multi-year residence for qualified employees with a French job offer meeting salary threshold.",
-        summaryRu: "Многолетний ВНЖ для квалифицированных сотрудников с оффером во Франции и порогом зарплаты.",
+        summaryEn: "Multi-year residence for employees with a French job offer: €39,582 gross a year with a master's obtained in France or at an officially innovative company, €59,373 (EU Blue Card) with another degree.",
+        summaryRu: "Многолетний ВНЖ по офферу во Франции: от €39 582 в год с французской магистратурой или в инновационной компании, от €59 373 (голубая карта ЕС) с другим дипломом.",
         rule: {
           and: [
             { "==": [{ var: "passport_iso2" }, "RU"] },
             { "==": [{ var: "has_job_offer" }, "yes"] },
             { ">=": [{ var: "annual_salary_eur" }, 39582] },
+            {
+              or: [
+                {
+                  and: [
+                    { ">=": [{ var: "annual_salary_eur" }, 59373] },
+                    { "==": [{ var: "fr_talent_basis" }, "degree_or_experience"] },
+                  ],
+                },
+                { in: [{ var: "fr_talent_basis" }, ["french_master", "innovative_company"]] },
+              ],
+            },
           ],
         },
         requirements: [
-          { type: "income", labelEn: "Minimum gross salary", labelRu: "Минимальная брутто-зарплата", value: "€39 582/год брутто (salarié qualifié, 2026)" },
+          { type: "income", labelEn: "Minimum gross salary", labelRu: "Минимальная брутто-зарплата", value: "€39 582/год брутто — с магистратурой, полученной во Франции, или в компании с официальным статусом инновационной; €59 373/год — голубая карта ЕС с другим дипломом (2026)" },
+          { type: "documents", labelEn: "Degree or experience", labelRu: "Диплом или опыт", value: "Для €39 582 — master, полученный во Франции (в инновационной компании это условие не названо). Для голубой карты ЕС — 3 года высшего образования или 5 лет сопоставимого опыта, контракт от 6 месяцев" },
           { type: "documents", labelEn: "Employment contract", labelRu: "Трудовой договор", value: "CDI or qualifying CDD with French employer" },
           { type: "insurance", labelEn: "Health coverage", labelRu: "Медицинское покрытие", value: "French social security enrollment after arrival" },
         ],
         costs: [
           { labelEn: "Visa fee (indicative)", labelRu: "Визовый сбор", amount: "€99–120" },
-          { labelEn: "Prefecture titre de séjour", labelRu: "Prefecture — titre de séjour", amount: "€225 (2026 indicative)" },
+          { labelEn: "Prefecture titre de séjour", labelRu: "Prefecture — titre de séjour", amount: "€350 (2026)" },
         ],
         timeline: [
           { step: "document_prep", titleEn: "Employer & salary dossier", titleRu: "Досье работодателя и зарплаты", duration: "2–4 weeks" },
@@ -477,7 +502,7 @@ export const EUROPE_CORRIDORS: CorridorSeed[] = [
         sources: [
           {
             url: "https://www.service-public.fr/particuliers/vosdroits/F16922",
-            excerpt: "Avoir un contrat de travail qui prévoit une rémunération brute annuelle supérieure ou égale à 39 582 €. (Carte bleue européenne: 59 373,00 € brut annuel.)",
+            excerpt: "Salarié qualifié : diplôme au moins équivalent au grade de master obtenu en France, rémunération brute annuelle d'au moins 39 582 €. Carte bleue européenne : 59 373 €.",
             labelEn: "Service-Public — salarié qualifié",
             labelRu: "Service-Public — salarié qualifié",
           },

@@ -36,6 +36,13 @@ const STUDY_LEVEL_OPTIONS = [
   { value: "other", label_en: "Other / undecided", label_ru: "Autre / pas encore décidé" },
 ];
 
+const FR_TALENT_BASIS_OPTIONS = [
+  { value: "french_master", label_en: "Master's degree obtained in France", label_ru: "Master obtenu en France" },
+  { value: "innovative_company", label_en: "Employer has official innovative-company status", label_ru: "Employeur reconnu officiellement comme entreprise innovante" },
+  { value: "degree_or_experience", label_en: "Other degree (3+ years) or 5 years' experience", label_ru: "Autre diplôme (3 ans d'études ou plus) ou 5 ans d'expérience" },
+  { value: "none", label_en: "None of these", label_ru: "Rien de tout cela" },
+];
+
 function q(
   moduleId: string,
   key: string,
@@ -109,9 +116,15 @@ export const HUB_FR_WIZARD_MODULES: WizardModule[] = [
       }),
       q("hub-fr-labor", "annual_salary_eur", "number", "Salaire brut annuel de l'offre (EUR)", {
         helpRu:
-          "Brut = avant impôts, par an. Seuil Talent salarié qualifié souvent ~39 582 € — confirmez service-public. Ex. : 4 800 €/mois brut ≈ 57600.",
+          "Brut = avant impôts, par an. Seuils Talent 2026 : 39 582 € avec un master obtenu en France, 59 373 € (carte bleue européenne) avec un autre diplôme. Ex. : 4 800 €/mois brut ≈ 57600.",
         required: false,
         sort: 4,
+      }),
+      q("hub-fr-labor", "fr_talent_basis", "single", "Qu'est-ce qui correspond à votre situation ?", {
+        helpRu:
+          "À 39 582 €, la carte Talent demande un master obtenu en France ou un employeur reconnu officiellement comme entreprise innovante. Avec un diplôme étranger ou de l'expérience, le seuil monte à 59 373 €.",
+        options: FR_TALENT_BASIS_OPTIONS,
+        sort: 5,
       }),
     ],
   },
