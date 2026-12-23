@@ -10,7 +10,7 @@ export type Intent = (typeof INTENTS)[number];
 const RULES: Array<[Exclude<Intent, "hike">, RegExp]> = [
   ["language", /языков|language|lingo|tandem|toastmasters|разговорн\S* португал|книжн\S* клуб/i],
   ["work", /нетворк|networking|стартап|предприним|coworking|коворкинг|бизнес|делов|инвест|недвижим|property|innovation|инженер|разработчик|digital nomads|\bИТ\b|\bIT\b|\bAI\b|искусственн|\bbuild room\b|hitech/i],
-  ["culture", /выставк|лекци|литератур|книг|книжн|кино|movie|показ|мастер-класс|воркшоп|workshop|галере|стендап|stand-?up|театр|дискусси|фотопрогулк|писател|семинар/i],
+  ["culture", /выставк|лекци|литератур|книг|книжн|кино|movie|показ|мастер-класс|воркшоп|workshop|галере|стендап|stand-?up|театр|дискусси|прогулк|погреб|экскурс|писател|семинар/i],
   ["music", /техно|techno|хаус|\bhouse\b|вечеринк|концерт|\bdj\b|винил|\bparty\b|фестиваль|нового года|новогодн|новый год|passagem de ano|хардгрув|вокальн/i],
   ["sport", /\bбег|пробежк|running|пилатес|pilates|йог[аи]|yoga|плава|купани|swim|танц|dance|футбол/i],
   ["kids", /детск|\bkids\b|для детей|семейн/i],
@@ -26,7 +26,7 @@ export function eventIntents(event: CalendarEvent): Intent[] {
   const found = RULES.filter(([, rule]) => rule.test(text)).map(([intent]) => intent) as Intent[];
   if ((tags.includes("talk") || tags.includes("exhibition") || tags.includes("literature")) && !found.includes("culture") && !found.includes("work")) found.push("culture");
   if (tags.includes("music") && !found.includes("music")) found.push("music");
-  if (!found.length) found.push(tags.includes("hike") ? "hike" : "people");
+  if (!found.length) found.push("people");
   return found;
 }
 
