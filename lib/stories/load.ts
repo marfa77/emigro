@@ -39,6 +39,18 @@ function inlineMarkdown(text: string): string {
     .replace(/\*([^*]+)\*/g, "<em>$1</em>");
 }
 
+function nextNonemptyLine(lines: string[], fromIndex: number): string | null {
+  for (let j = fromIndex; j < lines.length; j++) {
+    const t = lines[j].trim();
+    if (t) return t;
+  }
+  return null;
+}
+
+function isOrderedListItem(line: string): boolean {
+  return /^\d+\.\s+/.test(line);
+}
+
 function markdownToHtml(markdown: string): string {
   const lines = markdown.split("\n");
   const html: string[] = [];
@@ -70,8 +82,15 @@ function markdownToHtml(markdown: string): string {
   for (let i = 0; i < lines.length; i++) {
     const trimmed = lines[i].trim();
     if (!trimmed) {
-      closeList();
       closeBlockquote();
+      const next = nextNonemptyLine(lines, i + 1);
+      if (inOrderedList && next && isOrderedListItem(next)) {
+        continue;
+      }
+      if (inList && next?.startsWith("- ")) {
+        continue;
+      }
+      closeList();
       continue;
     }
 
@@ -136,12 +155,18 @@ function markdownToHtml(markdown: string): string {
       closeList();
       const alt = escapeAttr(imgMatch[1]);
       const src = escapeAttr(imgMatch[2]);
+      let creditHtml = "";
+      let j = i + 1;
+      while (j < lines.length && !lines[j].trim()) j++;
+      if (j < lines.length && /^\*Фото:/.test(lines[j].trim())) {
+        const credit = lines[j].trim().replace(/^\*|\*$/g, "");
+        creditHtml = `<p class="border-t border-slate-200 bg-white px-4 py-1.5 text-center text-xs text-slate-500">${inlineMarkdown(credit)}</p>`;
+        i = j;
+      }
       html.push(
         `<figure class="mt-8 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50">` +
           `<img src="${src}" alt="${alt}" width="1600" height="900" loading="lazy" decoding="async" class="h-auto w-full object-cover" />` +
-          (alt
-            ? `<figcaption class="border-t border-slate-200 bg-white px-4 py-2 text-sm text-slate-600">${inlineMarkdown(alt)}</figcaption>`
-            : "") +
+          creditHtml +
           `</figure>`
       );
       continue;
@@ -181,24 +206,23 @@ function markdownToHtml(markdown: string): string {
       continue;
     }
 
-    const orderedItem = trimmed.match(/^\d+\.\s+(.*)$/);
+    const orderedItem = trimmed.match(/^(\d+)\.\s+(.*)$/);
     if (orderedItem) {
       if (inList) closeList();
+      const itemNumber = Number(orderedItem[1]);
       if (!inOrderedList) {
+        const startAttr = itemNumber > 1 ? ` start="${itemNumber}"` : "";
         html.push(
-          '<ol class="mt-4 list-decimal space-y-2 pl-6 text-slate-700 marker:font-bold marker:text-corridor-600">'
+          `<ol${startAttr} class="mt-4 list-decimal space-y-2 pl-6 text-slate-700 marker:font-bold marker:text-corridor-600">`
         );
         inOrderedList = true;
       }
-      html.push(`<li class="pl-1 leading-relaxed">${inlineMarkdown(orderedItem[1])}</li>`);
+      html.push(`<li class="pl-1 leading-relaxed" value="${itemNumber}">${inlineMarkdown(orderedItem[2])}</li>`);
       continue;
     }
 
     closeList();
     if (/^\*Фото:/.test(trimmed)) {
-      html.push(
-        `<p class="mt-1 text-center text-xs text-slate-500">${inlineMarkdown(trimmed.replace(/^\*|\*$/g, ""))}</p>`
-      );
       continue;
     }
     html.push(`<p class="mt-4 text-slate-700 leading-8">${inlineMarkdown(trimmed)}</p>`);
