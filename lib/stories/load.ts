@@ -64,11 +64,46 @@ function markdownToHtml(markdown: string): string {
     }
   };
 
+  const isTableRow = (line: string) => /^\|.+\|$/.test(line.trim());
+  const isTableSep = (line: string) => /^\|(\s*:?-+:?\s*\|)+$/.test(line.trim());
+
   for (let i = 0; i < lines.length; i++) {
     const trimmed = lines[i].trim();
     if (!trimmed) {
       closeList();
       closeBlockquote();
+      continue;
+    }
+
+    if (isTableRow(trimmed) && i + 1 < lines.length && isTableSep(lines[i + 1].trim())) {
+      closeList();
+      closeBlockquote();
+      const headerCells = trimmed
+        .slice(1, -1)
+        .split("|")
+        .map((c) => c.trim());
+      i += 1;
+      const bodyRows: string[][] = [];
+      while (i + 1 < lines.length && isTableRow(lines[i + 1].trim()) && !isTableSep(lines[i + 1].trim())) {
+        i += 1;
+        bodyRows.push(
+          lines[i]
+            .trim()
+            .slice(1, -1)
+            .split("|")
+            .map((c) => c.trim())
+        );
+      }
+      const rowHtml = (cells: string[], tag: "th" | "td") =>
+        `<tr>${cells.map((c) => `<${tag} class="border border-slate-200 px-3 py-2 text-left">${inlineMarkdown(c)}</${tag}>`).join("")}</tr>`;
+      html.push(
+        '<div class="mt-6 overflow-x-auto"><table class="w-full border-collapse text-sm text-slate-700">' +
+          "<thead>" +
+          rowHtml(headerCells, "th") +
+          "</thead><tbody>" +
+          bodyRows.map((r) => rowHtml(r, "td")).join("") +
+          "</tbody></table></div>"
+      );
       continue;
     }
 

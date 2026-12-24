@@ -213,7 +213,7 @@ date_published: 2026-12-21
 
 ## Реальные истории паломников
 
-**[Португальский Camino из Порту за 9 дней](/ru/stories/viktoria-khlystun-camino-porto)** — сентябрь 2022: бюджет, аптечка, четвёртый день у Ponte de Lima и советы не гнаться. Оригинал и фото — в [блоге Виктории](https://vika95viktoria.github.io/blog/2022/10/06/camino.html).
+**[Долгая прогулка: 250 км пешком по Европе](/ru/stories/viktoria-khlystun-camino-porto)** — оригинальный дневник из Порту (~250 км за 9 дней, сентябрь 2022): дни по маршруту, сборы, соло и расходы. Текст и фото — в [блоге Виктории](https://vika95viktoria.github.io/blog/2022/10/06/camino.html).
 
 ## Частые вопросы
 
