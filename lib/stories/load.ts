@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { cache } from "react";
+import { escapeAttr } from "@/lib/guides/readable-html";
 import { isStoryGenre, isStoryRole } from "@/lib/stories/genres";
 import type { StoryArticle, StoryFrontmatter, StoryVerification } from "@/lib/stories/types";
 
@@ -95,6 +96,22 @@ function markdownToHtml(markdown: string): string {
 
     closeBlockquote();
 
+    const imgMatch = trimmed.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
+    if (imgMatch) {
+      closeList();
+      const alt = escapeAttr(imgMatch[1]);
+      const src = escapeAttr(imgMatch[2]);
+      html.push(
+        `<figure class="mt-8 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50">` +
+          `<img src="${src}" alt="${alt}" width="1600" height="900" loading="lazy" decoding="async" class="h-auto w-full object-cover" />` +
+          (alt
+            ? `<figcaption class="border-t border-slate-200 bg-white px-4 py-2 text-sm text-slate-600">${inlineMarkdown(alt)}</figcaption>`
+            : "") +
+          `</figure>`
+      );
+      continue;
+    }
+
     if (trimmed.startsWith("#### ")) {
       closeList();
       html.push(
@@ -143,6 +160,12 @@ function markdownToHtml(markdown: string): string {
     }
 
     closeList();
+    if (/^\*Фото:/.test(trimmed)) {
+      html.push(
+        `<p class="mt-1 text-center text-xs text-slate-500">${inlineMarkdown(trimmed.replace(/^\*|\*$/g, ""))}</p>`
+      );
+      continue;
+    }
     html.push(`<p class="mt-4 text-slate-700 leading-8">${inlineMarkdown(trimmed)}</p>`);
   }
 
@@ -168,12 +191,16 @@ function mapFrontmatter(meta: Record<string, string | string[]>, fileSlug: strin
     role: isStoryRole(roleRaw) ? roleRaw : "other",
     country: String(meta.country ?? ""),
     author_display: String(meta.author_display ?? "Автор Emigro"),
+    author_name: meta.author_name ? String(meta.author_name) : undefined,
+    author_blog_url: meta.author_blog_url ? String(meta.author_blog_url) : undefined,
+    author_telegram_url: meta.author_telegram_url ? String(meta.author_telegram_url) : undefined,
     relocation_year: meta.relocation_year ? Number(meta.relocation_year) : undefined,
     related_guide_slugs: Array.isArray(meta.related_guide_slugs)
       ? meta.related_guide_slugs.map(String)
       : undefined,
     verification,
     backlink_url: meta.backlink_url ? String(meta.backlink_url) : undefined,
+    cover_image: meta.cover_image ? String(meta.cover_image) : undefined,
     date_published: meta.date_published ? String(meta.date_published) : undefined,
     date_modified: meta.date_modified ? String(meta.date_modified) : undefined,
     estimated_minutes: meta.estimated_minutes ? Number(meta.estimated_minutes) : undefined,
