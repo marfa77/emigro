@@ -9,23 +9,17 @@ import {
 } from "@/lib/portugal/ciple-caple-facts";
 
 type Props = {
-  locale: "en" | "ru";
   vagasUtmContent: string;
   vagasUtmMedium?: string;
   className?: string;
 };
 
 export function CipleLapeFlul2027RegistrationNote({
-  locale,
   vagasUtmContent,
   vagasUtmMedium = "guide",
   className = "",
 }: Props) {
   const vagasHref = prep2GoVagasUrl(vagasUtmContent, vagasUtmMedium);
-
-  if (locale === "ru") {
-    return null;
-  }
 
   return (
     <div className={`text-sm leading-relaxed text-slate-800 ${className}`}>

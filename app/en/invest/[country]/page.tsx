@@ -131,7 +131,6 @@ export default function EnInvestCountryPage({ params }: { params: { country: str
                 remaining seat counts — CAPLE does not publish seat inventory. One-click unsubscribe.
               </p>
               <CipleLapeFlul2027RegistrationNote
-                locale="en"
                 vagasUtmContent="en_invest_portugal"
                 vagasUtmMedium="invest"
               />
