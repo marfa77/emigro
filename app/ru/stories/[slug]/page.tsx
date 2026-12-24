@@ -16,6 +16,7 @@ import {
   STORY_ROLE_LABELS,
   STORY_VERIFICATION_LABELS,
 } from "@/lib/stories/genres";
+import { telegramLinkLabel } from "@/lib/stories/author-links";
 import { listStories, loadStory } from "@/lib/stories/load";
 import { storyPath, STORIES_INDEX_PATH, STORIES_SUBMIT_PATH } from "@/lib/stories/paths";
 import { DEFAULT_OG_IMAGE, pageMetadata, pageUrl } from "@/lib/seo";
@@ -168,7 +169,7 @@ export default function StoryPage({ params }: { params: { slug: string } }) {
                     rel="noopener noreferrer"
                     className="font-medium text-corridor-700 hover:underline"
                   >
-                    Telegram @vika_creates
+                    {telegramLinkLabel(story.author_telegram_url)}
                   </a>
                 </li>
               ) : null}
