@@ -17,10 +17,15 @@ export type StoryFrontmatter = {
   role: StoryRole;
   country: string;
   author_display: string;
+  /** Full name for schema.org Person (guest stories). */
+  author_name?: string;
+  author_blog_url?: string;
+  author_telegram_url?: string;
   relocation_year?: number;
   related_guide_slugs?: string[];
   verification: StoryVerification;
   backlink_url?: string;
+  cover_image?: string;
   date_published?: string;
   date_modified?: string;
   estimated_minutes?: number;

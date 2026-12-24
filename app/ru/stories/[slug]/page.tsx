@@ -16,6 +16,7 @@ import {
   STORY_ROLE_LABELS,
   STORY_VERIFICATION_LABELS,
 } from "@/lib/stories/genres";
+import { telegramLinkLabel } from "@/lib/stories/author-links";
 import { listStories, loadStory } from "@/lib/stories/load";
 import { storyPath, STORIES_INDEX_PATH, STORIES_SUBMIT_PATH } from "@/lib/stories/paths";
 import { DEFAULT_OG_IMAGE, pageMetadata, pageUrl } from "@/lib/seo";
@@ -43,6 +44,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
     title: story.seo_title ?? story.title,
     description: story.seo_description ?? story.excerpt ?? story.title,
     path: storyPath(story.slug),
+    ogImage: story.cover_image ?? DEFAULT_OG_IMAGE,
     ogImageAlt: story.title,
     aiDescription,
     aiCategory: "relocation-story",
@@ -65,6 +67,13 @@ export default function StoryPage({ params }: { params: { slug: string } }) {
     { name: story.title, item: url },
   ]);
 
+  const guestAuthor = story.author_name
+    ? {
+        "@type": "Person" as const,
+        name: story.author_name,
+        ...(story.author_blog_url ? { url: story.author_blog_url } : {}),
+      }
+    : null;
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -73,10 +82,10 @@ export default function StoryPage({ params }: { params: { slug: string } }) {
     datePublished: story.date_published,
     dateModified: story.date_modified ?? story.date_published,
     inLanguage: "ru-RU",
-    author: emigroAuthorOrg(),
+    author: guestAuthor ?? emigroAuthorOrg(),
     publisher: EMIGRO_PUBLISHER,
     mainEntityOfPage: url,
-    image: schemaImage(DEFAULT_OG_IMAGE),
+    image: schemaImage(story.cover_image ?? DEFAULT_OG_IMAGE),
     articleSection: STORY_GENRE_LABELS[story.genre],
   };
 
@@ -135,13 +144,52 @@ export default function StoryPage({ params }: { params: { slug: string } }) {
           dangerouslySetInnerHTML={{ __html: story.bodyHtml }}
         />
 
-        {story.backlink_url ? (
-          <p className="mt-8 text-sm text-slate-600">
-            Автор:{" "}
-            <a href={story.backlink_url} target="_blank" rel="noopener noreferrer" className="font-medium text-corridor-700 hover:underline">
-              {story.author_display}
-            </a>
-          </p>
+        {story.author_name || story.author_blog_url || story.author_telegram_url || story.backlink_url ? (
+          <section className="mt-10 rounded-2xl border border-slate-200 bg-white p-5">
+            <h2 className="text-lg font-semibold text-slate-950">Автор</h2>
+            <p className="mt-2 text-sm text-slate-700">{story.author_name ?? story.author_display}</p>
+            <ul className="mt-3 flex flex-col gap-2 text-sm">
+              {story.author_blog_url ? (
+                <li>
+                  <a
+                    href={story.author_blog_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium text-corridor-700 hover:underline"
+                  >
+                    {story.author_name ? `Блог — ${story.author_name}` : "Блог автора"}
+                  </a>
+                </li>
+              ) : null}
+              {story.author_telegram_url ? (
+                <li>
+                  <a
+                    href={story.author_telegram_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium text-corridor-700 hover:underline"
+                  >
+                    {telegramLinkLabel(story.author_telegram_url)}
+                  </a>
+                </li>
+              ) : null}
+              {story.backlink_url && !story.author_blog_url ? (
+                <li>
+                  <a
+                    href={story.backlink_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium text-corridor-700 hover:underline"
+                  >
+                    {story.author_display}
+                  </a>
+                </li>
+              ) : null}
+            </ul>
+            <p className="mt-3 text-xs text-slate-500">
+              Автор: {story.author_name ?? story.author_display}. Фото из блога автора.
+            </p>
+          </section>
         ) : null}
 
         {relatedGuides.length > 0 ? (

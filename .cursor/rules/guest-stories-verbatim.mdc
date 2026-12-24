@@ -1,0 +1,25 @@
+---
+description: Guest/reader stories must be published as original text with authorship links — no retelling
+alwaysApply: true
+---
+
+# Guest stories — publish original text only
+
+When shipping a reader/guest story on Emigro (`content/stories/**`):
+
+## Do
+
+- Publish the author's **original** text with **authorship** and **links** to their blog and socials.
+- Add a top credit line stating permission and that the text is unchanged.
+- End with a short link to the **original** source; link a related Emigro guide after the body, not inside a rewrite.
+- Use the author's photos with caption alt text and photo credit.
+
+## Do not
+
+- Retell, summarize, paraphrase, or "Emigro-ify" another person's narrative.
+- Shorten their post to fit SEO or monetization.
+- Fix their spelling or wording without explicit author request.
+
+## If blocked
+
+Ship credit + link to source only; do not publish an editorial rewrite as their story.
