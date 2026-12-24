@@ -194,9 +194,44 @@ function markdownToHtml(markdown: string, locale: GuideLocale = "ru"): string {
   let blockquoteEnd = "</aside>";
   const closeBlockquote = () => {
     if (inBlockquote) {
+      closeTable();
       html.push(blockquoteEnd);
       inBlockquote = false;
     }
+  };
+
+  const emitTableRow = (rowLine: string, wrapperClass = "not-prose my-7 overflow-hidden rounded-2xl border border-slate-200 bg-white") => {
+    const cells = splitTableRow(rowLine);
+    if (cells.every((c) => /^:?-+:?$/.test(c))) return;
+    if (!inTable) {
+      tableHead = cells;
+      const cards = cells.length >= 4 ? " guide-cards" : "";
+      html.push(
+        `<div class="${wrapperClass}${cards}"><div class="overflow-x-auto"><table class="min-w-full border-separate border-spacing-0 text-sm">`,
+      );
+      inTable = true;
+    }
+    const isHeader = tableRowIndex === 0;
+    if (isHeader) html.push("<thead>");
+    if (tableRowIndex === 1) html.push("<tbody>");
+    html.push(
+      `<tr class="${isHeader ? "bg-slate-100" : tableRowIndex % 2 === 0 ? "bg-slate-50/70" : "bg-white"}">${cells
+        .map((c, cellIndex) => {
+          const tag = isHeader ? "th" : "td";
+          const align = cellIndex === 0 ? "font-semibold text-slate-900" : "text-slate-700";
+          const base = isHeader
+            ? "px-4 py-3 text-left align-bottom font-semibold text-slate-900"
+            : `border-t border-slate-100 px-4 py-3 align-top leading-relaxed ${align}`;
+          const label =
+            !isHeader && cellIndex > 0 && tableHead[cellIndex]
+              ? ` data-label="${escapeAttr(inlineMarkdown(tableHead[cellIndex]))}"`
+              : "";
+          return `<${tag} class="${base}"${label}>${withoutBold(inlineMarkdown(c))}</${tag}>`;
+        })
+        .join("")}</tr>`,
+    );
+    if (isHeader) html.push("</thead>");
+    tableRowIndex++;
   };
 
   for (let i = 0; i < lines.length; i++) {
@@ -235,7 +270,11 @@ function markdownToHtml(markdown: string, locale: GuideLocale = "ru"): string {
         );
         inBlockquote = true;
       }
-      if (quoteText) html.push(`<p>${inlineMarkdown(quoteText)}</p>`);
+      if (quoteText.startsWith("|")) {
+        emitTableRow(quoteText, "not-prose my-4 overflow-hidden rounded-xl border border-amber-200/80 bg-white");
+      } else if (quoteText) {
+        html.push(`<p>${inlineMarkdown(quoteText)}</p>`);
+      }
       continue;
     }
 
@@ -309,29 +348,7 @@ function markdownToHtml(markdown: string, locale: GuideLocale = "ru"): string {
 
     if (trimmed.startsWith("|")) {
       closeList();
-      const cells = splitTableRow(trimmed);
-      if (cells.every((c) => /^:?-+:?$/.test(c))) continue;
-      if (!inTable) {
-        tableHead = cells;
-        html.push(`<div class="not-prose my-7 overflow-hidden rounded-2xl border border-slate-200 bg-white${cells.length >= 4 ? " guide-cards" : ""}"><div class="overflow-x-auto"><table class="min-w-full border-separate border-spacing-0 text-sm">`);
-        inTable = true;
-      }
-      const isHeader = tableRowIndex === 0;
-      if (isHeader) html.push("<thead>");
-      if (tableRowIndex === 1) html.push("<tbody>");
-      html.push(
-        `<tr class="${isHeader ? "bg-slate-100" : tableRowIndex % 2 === 0 ? "bg-slate-50/70" : "bg-white"}">${cells.map((c, cellIndex) => {
-          const tag = isHeader ? "th" : "td";
-          const align = cellIndex === 0 ? "font-semibold text-slate-900" : "text-slate-700";
-          const base = isHeader
-            ? "px-4 py-3 text-left align-bottom font-semibold text-slate-900"
-            : `border-t border-slate-100 px-4 py-3 align-top leading-relaxed ${align}`;
-          const label = !isHeader && cellIndex > 0 && tableHead[cellIndex] ? ` data-label="${escapeAttr(inlineMarkdown(tableHead[cellIndex]))}"` : "";
-          return `<${tag} class="${base}"${label}>${withoutBold(inlineMarkdown(c))}</${tag}>`;
-        }).join("")}</tr>`
-      );
-      if (isHeader) html.push("</thead>");
-      tableRowIndex++;
+      emitTableRow(trimmed);
       continue;
     }
 
