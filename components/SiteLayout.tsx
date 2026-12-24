@@ -13,6 +13,7 @@ import { getHeaderNavLinks } from "@/lib/site-nav";
 import { COMMUNITY_PATH } from "@/lib/community";
 import { portoChatDeepLink } from "@/lib/telegram/deep-link";
 import { safeAreaTopStyle } from "@/lib/ui/mobile";
+import { withEmigroEsimUtm } from "@/lib/emigro-esim";
 
 function isHttpHref(href: string): boolean {
   return /^https?:\/\//i.test(href);
@@ -140,6 +141,9 @@ function EsSiteFooter() {
           <Link href={ES_PATHS.roleRadar} className="hover:text-corridor-600">
             Role Radar
           </Link>
+          <a href={withEmigroEsimUtm("footer_es")} className="hover:text-corridor-600">
+            eSIM Emigro
+          </a>
           <Link href={ES_PATHS.spain} className="hover:text-corridor-600">
             🇪🇸 España
           </Link>
@@ -215,6 +219,9 @@ function FrSiteFooter() {
           <Link href={FR_PATHS.assist} className="hover:text-corridor-600">
             Assist
           </Link>
+          <a href={withEmigroEsimUtm("footer_fr")} className="hover:text-corridor-600">
+            eSIM Emigro
+          </a>
           <Link href={FR_PATHS.privacy} className="hover:text-corridor-600">
             Confidentialité
           </Link>
@@ -293,6 +300,9 @@ export function SiteFooter({ locale = "ru" }: { locale?: UiLocale }) {
           <Link href="/ru/role-radar" className="hover:text-corridor-600">
             Role Radar
           </Link>
+          <a href={withEmigroEsimUtm("footer_ru")} className="hover:text-corridor-600">
+            eSIM Emigro
+          </a>
           <Link href="/ru/stories" className="hover:text-corridor-600">
             {locale === "ru" ? "Истории" : "Stories"}
           </Link>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Compass, Globe2, MapPin } from "lucide-react";
 import { SiteFooter, SiteHeader } from "@/components/SiteLayout";
 import { EmigroDepthStrip } from "@/components/EmigroDepthStrip";
+import { EmigroEsimPromo } from "@/components/sponsors/EmigroEsimPromo";
 import { HeroShell } from "@/components/visuals/HeroShell";
 import {
   FR_ACTIVE_CORRIDORS,
@@ -188,8 +189,9 @@ export default function FrHubPage() {
           </ul>
         </section>
 
-        <div className="mt-12">
+        <div className="mt-12 space-y-6">
           <EmigroDepthStrip locale="fr" />
+          <EmigroEsimPromo contentId="hub_fr" compact locale="fr" />
         </div>
       </main>
       <SiteFooter locale="fr" />

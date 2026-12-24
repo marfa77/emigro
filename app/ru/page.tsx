@@ -22,6 +22,7 @@ import { PORTUGAL_FEATURED_NOTES } from "@/lib/portugal/featured-notes";
 import { portugalSatellitePublicUrl, portugalSatelliteUrl, spainSatelliteUrl } from "@/lib/site-url";
 import { TRANSIT_HUBS, hubKindLabel } from "@/lib/transit-hubs";
 import { heroTitle } from "@/lib/ui/mobile";
+import { EmigroEsimPromo } from "@/components/sponsors/EmigroEsimPromo";
 
 export const revalidate = 3600;
 
@@ -106,6 +107,8 @@ export default async function RuHubPage() {
         </HeroShell>
 
         <EmigroDepthStrip locale="ru" className="mt-8" />
+
+        <EmigroEsimPromo contentId="hub_ru" compact className="mt-6" />
 
         <WizardNudgeBlock placement="ru_home" className="mt-8" />
 

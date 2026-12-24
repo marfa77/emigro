@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getEmigroInventory } from "@/lib/emigro-inventory";
 import { ES_PATHS } from "@/lib/es/corridor";
 import { FR_PATHS } from "@/lib/fr/corridor";
+import { withEmigroEsimUtm } from "@/lib/emigro-esim";
 
 type Props = {
   locale: "es" | "ru" | "fr";
@@ -35,6 +36,10 @@ export function EmigroDepthStrip({ locale, className = "" }: Props) {
           <Link href={ES_PATHS.roleRadar} className="font-medium text-corridor-700 hover:underline">
             Role Radar
           </Link>
+          {" · "}
+          <a href={withEmigroEsimUtm("depth_strip_es")} className="font-medium text-corridor-700 hover:underline">
+            eSIM Emigro
+          </a>
           . Misma casa que el corredor ruso:{" "}
           <Link href="/ru" className="font-medium text-corridor-700 hover:underline">
             {inv.ruGuides}+ guías RU
@@ -62,7 +67,11 @@ export function EmigroDepthStrip({ locale, className = "" }: Props) {
             Assist
           </Link>
           {" · "}
-          UniPrep naturalisation. Même maison que{" "}
+          UniPrep naturalisation ·{" "}
+          <a href={withEmigroEsimUtm("depth_strip_fr")} className="font-medium text-corridor-700 hover:underline">
+            eSIM Emigro
+          </a>
+          . Même maison que{" "}
           <Link href={ES_PATHS.home} className="font-medium text-corridor-700 hover:underline">
             ES LATAM ({inv.esPillars} piliers)
           </Link>{" "}
@@ -90,8 +99,11 @@ export function EmigroDepthStrip({ locale, className = "" }: Props) {
       </p>
       <p className="mt-2 text-sm leading-relaxed text-slate-700">
         Emigro RU: <strong>{inv.ruGuides}+ гайдов</strong> · EU-коридоры ·{" "}
-        <strong>{inv.transitHubs} транзитных хабов</strong> · wizard · Assist · UniPrep / Prep2Go / Role
-        Radar. Испанский контур LATAM→ES/PT:{" "}
+        <strong>{inv.transitHubs} транзитных хабов</strong> · wizard · Assist · UniPrep / Prep2Go / Role Radar ·{" "}
+        <a href={withEmigroEsimUtm("depth_strip_ru")} className="font-medium text-corridor-700 hover:underline">
+          eSIM Emigro
+        </a>
+        . Испанский контур LATAM→ES/PT:{" "}
         <Link href={ES_PATHS.home} className="font-medium text-corridor-700 hover:underline">
           {inv.esPillars} pilares ES
         </Link>

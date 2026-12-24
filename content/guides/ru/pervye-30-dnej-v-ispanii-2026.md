@@ -117,6 +117,8 @@ CaixaBank, Santander, BBVA и Sabadell открывают счета людям 
 
 SIM-карту продают по паспорту, предоплата от €10. Digi и Lowi дешевле больших операторов и работают на тех же сетях.
 
+Для коротких поездок вне Испании, пока ищете постоянного оператора, можно держать **eSIM** на взрослых: ставится дома по Wi‑Fi, основной номер не трогаете. [eSIM от Emigro](https://esim.emigro.online/?utm_source=emigro&utm_medium=internal&utm_campaign=esimit&utm_content=pervye-30-dnej-v-ispanii-2026) — Telegram @EsimItbot, оплата звёздами.
+
 ## Сколько стоит первый месяц в Мадриде и Валенсии
 
 | Для одного | Мадрид | Валенсия |
