@@ -15,6 +15,7 @@ import { pageMetadata, pageUrl } from "@/lib/seo";
 import { buildCollectionPageItemListSchema } from "@/lib/seo/collection-schema";
 import { emigroServiceJsonLd } from "@/lib/seo/global-schema";
 import { heroTitle } from "@/lib/ui/mobile";
+import { EmigroEsimPromo } from "@/components/sponsors/EmigroEsimPromo";
 
 export const revalidate = 3600;
 
@@ -183,6 +184,8 @@ export default function EsHubPage() {
         </HeroShell>
 
         <EmigroDepthStrip locale="es" className="mt-8" />
+
+        <EmigroEsimPromo contentId="hub_es" compact className="mt-6" locale="es" />
 
         <section className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {ORIGIN_CARDS.map((card) => (

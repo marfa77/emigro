@@ -26,6 +26,8 @@ import { pageUrl } from "@/lib/seo";
 import { heroTitle } from "@/lib/ui/mobile";
 import { getUniPrepOfferForTopic, withPrep2GoUtm } from "@/lib/uniprep2go/catalog";
 import { ruCountryGenitive, ruCountryIn, ruCountryTo } from "@/lib/ru-country-cases";
+import { shouldShowEmigroEsimOnCorridor, withEmigroEsimUtm } from "@/lib/emigro-esim";
+import { EmigroEsimPromo } from "@/components/sponsors/EmigroEsimPromo";
 
 /** Visible FAQ and FAQPage schema stay identical. */
 const FAQ_LIMIT = 6;
@@ -162,6 +164,10 @@ export async function CorridorLanding({ country }: { country: string }) {
 
         <CorridorLandingSeoSections topic={topic} faq={faq} />
 
+        {shouldShowEmigroEsimOnCorridor(topic.key) ? (
+          <EmigroEsimPromo contentId={`corridor_${topic.key}`} compact className="mt-10" />
+        ) : null}
+
         <section className="mt-10 border-t border-slate-200 pt-6 text-sm text-slate-600">
           <p className="font-medium text-slate-900">Ещё по направлению</p>
           <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-2">
@@ -187,6 +193,11 @@ export async function CorridorLanding({ country }: { country: string }) {
             <li>
               <a href="https://www.pixid.studio/idphoto" className="text-corridor-700 hover:underline">
                 Фото на визу и ВНЖ (PixID)
+              </a>
+            </li>
+            <li>
+              <a href={withEmigroEsimUtm(`corridor_link_${topic.key}`)} className="text-corridor-700 hover:underline">
+                Emigro eSIM для поездок
               </a>
             </li>
           </ul>

@@ -86,6 +86,8 @@ date_modified: "2026-12-23"
 
 RIB это листок с номером счёта. Его просят работодатель, хозяин, страховая и мобильный оператор. Кажется, скоро попросит булочная.
 
+Пока выбираете Orange, SFR или Free, для поездок за пределами Франции удобна **eSIM**, установленная дома по Wi‑Fi: номер на основной SIM остаётся. [Emigro eSIM](https://esim.emigro.online/?utm_source=emigro&utm_medium=internal&utm_campaign=esimit&utm_content=pervye-30-dnej-v-frantsii-2026) — Telegram @EsimItbot, оплата звёздами Telegram.
+
 Большие банки, BNP Paribas, Société Générale, Crédit Agricole, привыкли к новичкам, но записывают на встречу. Онлайн-банки дешевле, зато чаще хотят французскую историю. С российским паспортом проверка дольше.
 
 **Если отказали**, попросите письменный отказ и обратитесь в [Банк Франции](https://www.banque-france.fr/fr/a-votre-service/particuliers/connaitre-pratiques-bancaires-assurance/droit-compte). Он назначит банк, который обязан открыть базовый счёт. Это право называется *droit au compte*, и им пользуются совершенно приличные люди.
