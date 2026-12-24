@@ -142,7 +142,7 @@ function EsSiteFooter() {
             Role Radar
           </Link>
           <a href={withEmigroEsimUtm("footer_es")} className="hover:text-corridor-600">
-            eSIM Emigro
+            Emigro eSIM
           </a>
           <Link href={ES_PATHS.spain} className="hover:text-corridor-600">
             🇪🇸 España
@@ -220,7 +220,7 @@ function FrSiteFooter() {
             Assist
           </Link>
           <a href={withEmigroEsimUtm("footer_fr")} className="hover:text-corridor-600">
-            eSIM Emigro
+            Emigro eSIM
           </a>
           <Link href={FR_PATHS.privacy} className="hover:text-corridor-600">
             Confidentialité
@@ -301,7 +301,7 @@ export function SiteFooter({ locale = "ru" }: { locale?: UiLocale }) {
             Role Radar
           </Link>
           <a href={withEmigroEsimUtm("footer_ru")} className="hover:text-corridor-600">
-            eSIM Emigro
+            Emigro eSIM
           </a>
           <Link href="/ru/stories" className="hover:text-corridor-600">
             {locale === "ru" ? "Истории" : "Stories"}

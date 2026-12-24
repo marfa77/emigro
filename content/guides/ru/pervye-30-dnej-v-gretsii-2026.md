@@ -97,7 +97,7 @@ date_modified: "2026-12-23"
 
 Piraeus, Eurobank, Alpha Bank и National Bank просят паспорт, AFM, адрес, ВНЖ или справку о подаче и документы о доходе. Телефонный номер лучше греческий.
 
-Локальную SIM или контракт оформляют в салоне; для поездок до этого момента можно поставить **eSIM** дома по Wi‑Fi и не включать роуминг на домашней SIM. [eSIM от Emigro](https://esim.emigro.online/?utm_source=emigro&utm_medium=internal&utm_campaign=esimit&utm_content=pervye-30-dnej-v-gretsii-2026) — @EsimItbot в Telegram, оплата звёздами.
+Локальную SIM или контракт оформляют в салоне; для поездок до этого момента можно поставить **eSIM** дома по Wi‑Fi и не включать роуминг на домашней SIM. [Emigro eSIM](https://esim.emigro.online/?utm_source=emigro&utm_medium=internal&utm_campaign=esimit&utm_content=pervye-30-dnej-v-gretsii-2026) — @EsimItbot в Telegram, оплата звёздами.
 
 Первые недели можно платить картой европейского онлайн-банка, если он вас обслуживает. Счёт любой страны ЕС подходит для перевода аренды по закону о едином платёжном пространстве. С российским паспортом проверка дольше, помогают контракт и налоговая декларация. Подробности [в гайде о счёте](/ru/guides/bank-i-iban-dlya-rossiyan-v-evrope-2026).
 

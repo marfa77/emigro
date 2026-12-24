@@ -38,7 +38,7 @@ export function EmigroDepthStrip({ locale, className = "" }: Props) {
           </Link>
           {" · "}
           <a href={withEmigroEsimUtm("depth_strip_es")} className="font-medium text-corridor-700 hover:underline">
-            eSIM Emigro
+            Emigro eSIM
           </a>
           . Misma casa que el corredor ruso:{" "}
           <Link href="/ru" className="font-medium text-corridor-700 hover:underline">
@@ -69,7 +69,7 @@ export function EmigroDepthStrip({ locale, className = "" }: Props) {
           {" · "}
           UniPrep naturalisation ·{" "}
           <a href={withEmigroEsimUtm("depth_strip_fr")} className="font-medium text-corridor-700 hover:underline">
-            eSIM Emigro
+            Emigro eSIM
           </a>
           . Même maison que{" "}
           <Link href={ES_PATHS.home} className="font-medium text-corridor-700 hover:underline">
@@ -101,7 +101,7 @@ export function EmigroDepthStrip({ locale, className = "" }: Props) {
         Emigro RU: <strong>{inv.ruGuides}+ гайдов</strong> · EU-коридоры ·{" "}
         <strong>{inv.transitHubs} транзитных хабов</strong> · wizard · Assist · UniPrep / Prep2Go / Role Radar ·{" "}
         <a href={withEmigroEsimUtm("depth_strip_ru")} className="font-medium text-corridor-700 hover:underline">
-          eSIM Emigro
+          Emigro eSIM
         </a>
         . Испанский контур LATAM→ES/PT:{" "}
         <Link href={ES_PATHS.home} className="font-medium text-corridor-700 hover:underline">

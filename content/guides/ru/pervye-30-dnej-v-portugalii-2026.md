@@ -60,7 +60,7 @@ date_modified: "2026-12-23"
 
 Держите **€500–1 000** наличными и карту иностранного банка. Российские карты в Португалии не работают. И сохраните посадочный талон: дату въезда ещё спросят.
 
-В первые дни удобны локальная SIM или **eSIM**, которую ставят дома по Wi‑Fi до вылета: ваш номер на обычной SIM остаётся, интернет идёт через eSIM без роуминга. [eSIM от Emigro](https://esim.emigro.online/?utm_source=emigro&utm_medium=internal&utm_campaign=esimit&utm_content=pervye-30-dnej-v-portugalii-2026) — магазин в Telegram @EsimItbot: страну и пакет выбираете сами, оплата звёздами Telegram.
+В первые дни удобны локальная SIM или **eSIM**, которую ставят дома по Wi‑Fi до вылета: ваш номер на обычной SIM остаётся, интернет идёт через eSIM без роуминга. [Emigro eSIM](https://esim.emigro.online/?utm_source=emigro&utm_medium=internal&utm_campaign=esimit&utm_content=pervye-30-dnej-v-portugalii-2026) — магазин в Telegram @EsimItbot: страну и пакет выбираете сами, оплата звёздами Telegram.
 
 ## NIF: девять цифр, которые открывают двери
 

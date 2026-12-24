@@ -197,7 +197,7 @@ export async function CorridorLanding({ country }: { country: string }) {
             </li>
             <li>
               <a href={withEmigroEsimUtm(`corridor_link_${topic.key}`)} className="text-corridor-700 hover:underline">
-                eSIM от Emigro для поездок
+                Emigro eSIM для поездок
               </a>
             </li>
           </ul>
