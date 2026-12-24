@@ -20,6 +20,7 @@ import {
 } from "@/lib/investment/golden-visa-2026";
 import { INVEST_EN_COUNTRY } from "@/lib/investment/invest-en-copy";
 import { investMetadata, investServiceSchema } from "@/lib/investment/invest-seo";
+import { CipleLapeFlul2027RegistrationNote } from "@/components/portugal/CipleLapeFlul2027RegistrationNote";
 import { PARTNER_LINK_REL } from "@/lib/partners/link";
 import { buildFaqSchema } from "@/lib/seo/corridor-page-seo";
 import { getLongTailByPath } from "@/lib/seo/query-longtail";
@@ -129,6 +130,11 @@ export default function EnInvestCountryPage({ params }: { params: { country: str
                 check CAPLE every 10 minutes and email you when a session opens in your chosen city. Alerts do not show
                 remaining seat counts — CAPLE does not publish seat inventory. One-click unsubscribe.
               </p>
+              <CipleLapeFlul2027RegistrationNote
+                locale="en"
+                vagasUtmContent="en_invest_portugal"
+                vagasUtmMedium="invest"
+              />
             </aside>
             <PortugalOe2027FundCallout locale="en" />
           </div>
