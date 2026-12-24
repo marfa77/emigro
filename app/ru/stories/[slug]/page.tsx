@@ -187,7 +187,7 @@ export default function StoryPage({ params }: { params: { slug: string } }) {
               ) : null}
             </ul>
             <p className="mt-3 text-xs text-slate-500">
-              Текст на Emigro — пересказ ответов автора своими словами; оригинал и фото — в её блоге.
+              Автор: {story.author_name ?? story.author_display}. Фото из блога автора.
             </p>
           </section>
         ) : null}
