@@ -112,6 +112,10 @@ const nextConfig = {
       "/api/telegram/news-webhook": ["./content/guides/**/*.md", "./docs/*.md"],
       "/api/v1/investment/pdf/[[...file]]": ["./private/assist/*.pdf"],
     },
+    // Guest story photo banks live under public/; exclude from lambdas (CDN serves them).
+    outputFileTracingExcludes: {
+      "/**": ["./public/images/stories/**"],
+    },
   },
   env: {
     PORTUGAL_SATELLITE_USE_SUBDOMAIN: usePortugalSubdomain ? "true" : "false",
