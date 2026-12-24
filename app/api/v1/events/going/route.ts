@@ -30,13 +30,15 @@ async function snapshot(slug: string, meId: number | null) {
   };
 }
 
-async function currentUser(request: Request, initData?: unknown, auth?: unknown): Promise<SiteUser | null> {
+async function currentUser(request: Request, initData?: unknown, auth?: unknown, bodySlug?: string): Promise<SiteUser | null> {
+  const slugRaw = bodySlug ?? new URL(request.url).searchParams.get("slug");
+  const slug = validSlug(slugRaw) ? slugRaw : null;
   const fromCookie = readSiteUser(cookies().get(SITE_SESSION_COOKIE)?.value);
   if (fromCookie) return fromCookie;
   const entryRaw = typeof auth === "string" ? auth : request.headers.get("x-bot-entry");
   const fromEntry = readBotEntry(entryRaw);
   if (fromEntry) {
-    await rememberSiteUser(fromEntry);
+    await rememberSiteUser(fromEntry, slug);
     return fromEntry;
   }
   const raw = typeof initData === "string" ? initData : request.headers.get("x-telegram-init-data");
@@ -48,7 +50,7 @@ async function currentUser(request: Request, initData?: unknown, auth?: unknown)
     username: session.user.username,
     photo_url: session.user.photo_url,
   };
-  await rememberSiteUser(user);
+  await rememberSiteUser(user, slug);
   return user;
 }
 
@@ -102,7 +104,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
   }
   const hadCookie = Boolean(readSiteUser(cookies().get(SITE_SESSION_COOKIE)?.value));
-  const user = await currentUser(request, body.initData, body.auth);
+  const user = await currentUser(request, body.initData, body.auth, typeof body.slug === "string" ? body.slug : undefined);
   if (!user) return NextResponse.json({ error: "Sign in with Telegram first" }, { status: 401 });
   const slug = body.slug ?? null;
   if (!validSlug(slug)) return NextResponse.json({ error: "slug required" }, { status: 400 });
