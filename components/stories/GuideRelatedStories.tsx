@@ -1,7 +1,8 @@
 import Link from "next/link";
+import { PenLine } from "lucide-react";
 import { StoryGenreBadge } from "@/components/stories/StoryGenreBadge";
 import { STORY_ROLE_LABELS } from "@/lib/stories/genres";
-import { storyPath, STORIES_INDEX_PATH } from "@/lib/stories/paths";
+import { storyPath, storySubmitPath, STORIES_INDEX_PATH } from "@/lib/stories/paths";
 import type { StoryFrontmatter } from "@/lib/stories/types";
 
 type Props = {
@@ -62,6 +63,15 @@ export function GuideRelatedStories({ stories, totalCount, guideSlug, anecdotal 
           </article>
         ))}
       </div>
+      <p className="mt-6">
+        <Link
+          href={storySubmitPath({ guide: guideSlug })}
+          className="inline-flex items-center gap-2 rounded-full border border-corridor-200 bg-corridor-50 px-4 py-2.5 text-sm font-medium text-corridor-800 transition hover:border-corridor-300 hover:bg-corridor-100"
+        >
+          <PenLine className="h-4 w-4" aria-hidden />
+          Рассказать свою историю
+        </Link>
+      </p>
     </section>
   );
 }
