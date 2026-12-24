@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Search } from "lucide-react";
 import { EmigroLogo } from "@/components/brand/EmigroLogo";
 import { TrackedAssistLink } from "@/components/assist/TrackedAssistLink";
 import { MobileBottomBar, MobileNav } from "@/components/layout/MobileNav";
@@ -68,7 +69,18 @@ export function SiteHeader({ locale = "ru" }: { locale?: UiLocale }) {
               )
             )}
           </nav>
-          <MobileNav links={navLinks} locale={locale} />
+          <div className="flex items-center gap-1">
+            {locale === "ru" ? (
+              <Link
+                href="/ru/guides#poisk"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 hover:text-corridor-600"
+                aria-label="Поиск по гайдам"
+              >
+                <Search className="h-5 w-5" aria-hidden="true" />
+              </Link>
+            ) : null}
+            <MobileNav links={navLinks} locale={locale} />
+          </div>
         </div>
       </header>
       <MobileBottomBar locale={locale} />

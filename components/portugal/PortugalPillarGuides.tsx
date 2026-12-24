@@ -24,6 +24,17 @@ export function PortugalPillarGuides({ className = "mt-12" }: { className?: stri
           </li>
         ))}
       </ul>
+      <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold">
+        <Link href="/ru/guides?topic=portugal" className="text-corridor-700 hover:underline">
+          Все гайды о Португалии →
+        </Link>
+        <Link href={guidePath("put-santyago-porto-camino-portugues-2026")} className="text-corridor-700 hover:underline">
+          Камино: пешком из Порту в Сантьяго →
+        </Link>
+        <Link href={guidePath("kupit-avto-portugaliya-2026")} className="text-corridor-700 hover:underline">
+          Как купить подержанную машину →
+        </Link>
+      </div>
     </section>
   );
 }

@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { Compass, FileText, GitCompare, Globe2, MapPin, Plane, Users, Wallet } from "lucide-react";
+import { Compass, FileText, Home, GitCompare, Globe2, MapPin, Plane, Users, Wallet } from "lucide-react";
 import type { GuideFrontmatter } from "@/lib/guides/types";
 
 export type GuideCategoryId =
@@ -8,6 +8,7 @@ export type GuideCategoryId =
   | "transit"
   | "finance"
   | "documents"
+  | "life"
   | "family"
   | "comparison"
   | "general";
@@ -58,6 +59,12 @@ export const GUIDE_CATEGORIES: GuideCategory[] = [
     label: "Документы",
     description: "Апостиль, консульства, отказы и легализация статуса.",
     icon: FileText,
+  },
+  {
+    id: "life",
+    label: "Жизнь на месте",
+    description: "После переезда: первые недели, жильё, медицина, машина, школы и поездки.",
+    icon: Home,
   },
   {
     id: "family",
@@ -116,6 +123,9 @@ const SETTLE_SLUG_FRAGMENTS = [
 ] as const;
 
 const FINANCE_NEEDLES = ["nalogi", "bank", "ip", "dohod", "byudzhet", "bank-i-iban"] as const;
+
+/** Everyday life after the move, not a residence route. */
+const LIFE_TOPIC_KEYS = ["leisure", "arrival", "rent", "housing", "health", "driving", "car", "schools", "nif"] as const;
 
 const DOCUMENT_NEEDLES = ["dokumenty", "apostil", "konsul", "otkaz", "legaliz"] as const;
 
@@ -277,8 +287,13 @@ export function getGuideCategories(guide: GuideFrontmatter): GuideCategoryId[] {
   const categories = new Set<GuideCategoryId>();
   const { slug, title, tags, topicKeys } = guideHaystack(guide);
 
+  const isLeisure = topicKeys.includes("leisure");
+  if (isLeisure || slug.startsWith("pervye-30-dnej") || topicKeys.some((key) => (LIFE_TOPIC_KEYS as readonly string[]).includes(key))) {
+    categories.add("life");
+  }
+
   if (
-    (guide.corridor_slugs?.length ?? 0) > 0 ||
+    (!isLeisure && (guide.corridor_slugs?.length ?? 0) > 0) ||
     slug.includes("vnj") ||
     slug.includes("grazhdanstvo") ||
     slug.includes("pasporta") ||

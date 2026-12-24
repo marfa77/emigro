@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { Suspense, useMemo } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { ArrowRight, BookOpen, Clock, MapPin, Sparkles } from "lucide-react";
 import { RelocatorChatPromo } from "@/components/community/RelocatorChatPromo";
 import { NewsBotSubscribeCta } from "@/components/news/NewsBotSubscribeCta";
 import { GuideAsOfBadge } from "@/components/guides/GuideAsOfBadge";
+import { GuideSearchForm } from "@/components/guides/GuideSearchForm";
 import { GuidesCategoryFilter } from "@/components/guides/GuidesCategoryFilter";
 import { HeroShell } from "@/components/visuals/HeroShell";
 import { WizardNudgeBlock, WizardNudgeFloating } from "@/components/wizard/WizardNudge";
@@ -24,6 +25,7 @@ import {
   getGuideAudiences,
   type GuideAudienceId,
 } from "@/lib/guides/categories";
+import { searchGuides } from "@/lib/guides/search";
 import type { GuideFrontmatter } from "@/lib/guides/types";
 import { guidePath } from "@/lib/guides/paths";
 import { ruCountryAccusative } from "@/lib/ru-country-cases";
@@ -189,6 +191,21 @@ function GuidesIndexBody({ allGuides, pillarGuides, corridors }: Props) {
   const activeCategory = searchParams.get("cat");
   const activeAudience = searchParams.get("aud");
 
+  const urlQuery = searchParams.get("q")?.trim() ?? "";
+  const [query, setQuery] = useState(urlQuery);
+  useEffect(() => setQuery(urlQuery), [urlQuery]);
+
+  // The address follows the search, so results can be shared and survive «Назад».
+  const changeQuery = useCallback((next: string) => {
+    setQuery(next);
+    const url = new URL(window.location.href);
+    if (next) url.searchParams.set("q", next);
+    else url.searchParams.delete("q");
+    window.history.replaceState(window.history.state, "", url);
+  }, []);
+
+  const searchResults = useMemo(() => (query ? searchGuides(allGuides, query) : []), [allGuides, query]);
+
   const topic = useMemo(() => {
     if (!activeTopicKey) return null;
     return corridors.find((c) => c.key === activeTopicKey) ?? null;
@@ -260,6 +277,28 @@ function GuidesIndexBody({ allGuides, pillarGuides, corridors }: Props) {
           )}
         </HeroShell>
 
+        <GuideSearchForm query={query} onQueryChange={changeQuery} />
+
+        {query ? (
+          <section className="mt-8">
+            <h2 aria-live="polite" className="text-2xl font-bold text-slate-950">
+              {searchResults.length > 0 ? `Нашлось: ${guideCountLabel(searchResults.length)}` : `По запросу «${query}» ничего не нашлось`}
+            </h2>
+            {searchResults.length > 0 ? (
+              <div className="mt-6">
+                <GuideGrid guides={searchResults} />
+              </div>
+            ) : (
+              <p className="mt-2 text-slate-600">
+                Попробуйте одно слово: страну, документ или тему.{" "}
+                <button type="button" onClick={() => changeQuery("")} className="font-semibold text-corridor-700 hover:underline">
+                  Показать все гайды
+                </button>
+              </p>
+            )}
+          </section>
+        ) : (
+          <>
         <Suspense fallback={<div className="mt-8 h-10" aria-hidden />}>
           <GuidesCategoryFilter />
         </Suspense>
@@ -347,6 +386,9 @@ function GuidesIndexBody({ allGuides, pillarGuides, corridors }: Props) {
               guides={grouped.get(category.id) ?? []}
             />
           ))
+        )}
+
+          </>
         )}
 
         <NewsBotSubscribeCta source="guides_index" className="mt-14" />
