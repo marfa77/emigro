@@ -146,13 +146,13 @@ date_published: 2026-12-21
 ## Что беру с собой на Камино: рюкзак на 25 литров
 
 ![Рюкзак Quechua MH100 35L, чёрный](/images/community-notes/inline/camino-portugues/gear-mh100-backpack-35l.webp)
-*Рюкзак Quechua MH100 35L — модель из моего списка; в тексте ориентир по объёму — 25 литров*
+*Рюкзак Quechua MH100 35L*
 
 ![Кроссовки Adidas Adistar 5, белые с бежевым и оранжевым](/images/community-notes/inline/camino-portugues/gear-adistar-5.webp)
 *Adidas Adistar 5 — дорожные кроссовки для берега и настилов*
 
-![Брюки Simond MT500 для треккинга, цвет caqui](/images/community-notes/inline/camino-portugues/gear-mt500-khaki.webp)
-*Брюки Simond MT500 (caqui): синтетика, быстрее сохнут после дождя*
+![Брюки Simond MT500 для треккинга, цвет хаки](/images/community-notes/inline/camino-portugues/gear-mt500-khaki.webp)
+*Брюки Simond MT500 (хаки): синтетика, быстрее сохнут после дождя*
 
 ![Флиска Quechua MH100 с молнией, зелёная](/images/community-notes/inline/camino-portugues/gear-mh100-fleece.webp)
 *Флиска Quechua MH100 — утро, привалы и прохладные вечера*
