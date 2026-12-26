@@ -1,21 +1,21 @@
 ---
 slug: griby-severa-portugalii
 title: "Грибы севера Португалии: где находили и что там было"
-seo_title: "Грибы Norte у Порту — 8 точек на карте 2026"
-seo_description: "8 точек северной Португалии у Порту: карта и ссылки на места из комментариев, фото находок. Арада, Gerês, Valongo. Не урок определения грибов."
+seo_title: "Грибы Norte у Порту — где находили, фото 2026"
+seo_description: "Литературный маршрут по лесам севера Португалии от Маседы и Овара до Жереша: места, находки и фото из комментариев грибников."
 date_modified: "2026-12-26"
 review_tier: volatile
-excerpt: "Гайд составлен на основе комментариев реальных людей. Восемь точек на севере Португалии — с картой, ссылками на места и фото. Без центров городов и парков."
+excerpt: "Рассказ собран из комментариев реальных людей о лесах севера Португалии — от соснового берега у океана до гор Пенеда-Жереш."
 quick_answer: |-
-  Гайд составлен на основе комментариев реальных людей. Восемь точек на севере Португалии: карта, ссылки «Открыть на карте» и фото с находок. Центры городов и лесов не включены. Гайд не учит отличать съедобные грибы от ядовитых.
+  Рассказ собран из комментариев реальных людей, которые ходили по лесам севера Португалии и делились находками. Маршрут от Маседы и Овара к паркам у Порту и дальше в горы; у каждого места — ссылка на карту и фото с прогулок.
 corridor_slugs: [ru-speaking-to-portugal]
 topic_keys: [portugal, leisure]
 tags: [Португалия, Norte, грибы, Porto, досуг]
 primary_intent: reference
-cover_image: /images/community-notes/inline/griby-severa-portugalii/Lyg22GgT8vakQESu9.jpg
+cover_image: /images/community-notes/inline/griby-severa-portugalii/likes/crops/01_msg3432_nov29_basket_belykh_24.jpg
 cta_primary: /ru/portugal/wizard
 cta_secondary: /ru/portugal
-estimated_minutes: 8
+estimated_minutes: 14
 date_published: 2026-12-26
 official_sources:
   - url: https://www.icnf.pt/
@@ -24,96 +24,130 @@ official_sources:
     label: Visit Porto & Norte
 ---
 
-Гайд составлен на основе комментариев реальных людей. Здесь восемь точек на севере Португалии: место, что там находили, фото и карта. Это не урок о том, как отличить съедобный гриб от ядовитого.
+Этот рассказ собран из комментариев реальных людей, которые ходили по лесам севера Португалии и делились тем, что находили. Мы пройдём от соснового берега у океана к городским паркам, а потом поднимемся в горы.
 
-:::guide-map
-![Карта восьми точек на севере Португалии](/images/community-notes/inline/griby-severa-portugalii/points-map.png)
-:::
+## Сосновый берег: Маседа, Овар, Кортегаса и Арада
 
-| Место | Когда | Карта | Что находили |
-| --- | --- | --- | --- |
-| Арада, сосновый лес у Овара | 2 декабря 2026 | [Открыть на карте](https://maps.app.goo.gl/Eajttp5vAwi2Uk3P9) | Не указано |
-| Берёзы у ручья | 29 октября 2026 | [Открыть на карте](https://maps.app.goo.gl/LhMLthQH9sJxGMhPA) | Берёзы, вид грибов не указан |
-| Белые грибы | 23 октября 2026 | [Открыть на карте](https://maps.app.goo.gl/qHEjp4y1PfT7Ew5g6) | Белые грибы |
-| Serra do Porto, Валонгу, выше Ananda Forest | 5 сентября 2024 | [Открыть на карте](https://maps.app.goo.gl/qQ6krRjhk9sE52Qq6) | Серно-жёлтый трутовик на пнях |
-| Парковка в Campo do Gerês | 9 ноября 2026 | [Открыть на карте](https://maps.app.goo.gl/bj3shZvAWcqvNf947) | Старая римская дорога во мху |
-| Лес у Área de Lazer de Agra, Vieira do Minho | 8 ноября 2026 | [Открыть на карте](https://maps.app.goo.gl/JNTrLD7re4VUmwfR7) | Много разных грибов |
-| Parque de Lazer de Nossa Senhora de Valinhas | 24 октября 2026 | [Открыть на карте](https://maps.app.goo.gl/WYB7E7zLkqCYJUoP7) | Опята, шампиньоны, МСР, зонтики |
-| Лес у Igreja de Santa Justa, Валонгу | 9 декабря 2025 | [Открыть на карте](https://maps.app.goo.gl/Lyg22GgT8vakQESu9) | Ежовики, рыжики, моховики |
+Начнём с места, к которому грибники возвращаются чаще всего. Между Маседой и Оваром лежит большой сосновый лес, местами с примесью эвкалиптов. Он тянется от железной дороги к океану. Сюда удобно приехать на электричке и выйти на станциях Carvalheira-Maceda или Ovar. От Carvalheira-Maceda тропа уходит дальше, к пляжу.
 
-## 1. Арада
+Весной, с конца марта до начала июня, в этом лесу прежде всего ищут лисички. Осенью и в начале зимы лес становится щедрее. Здесь особенно много козляков, рядом с ними польские и белые грибы, зеленушки, розовые мокрухи, маслята, рыжики, подберёзовики, сыроежки и опята. К концу года появляются желтеющие и трубчатые лисички.
 
-Сосновый лес в окрестностях Овара, Маседы и Кортегасы. 2 декабря 2026 года: [открыть на карте](https://maps.app.goo.gl/Eajttp5vAwi2Uk3P9). Какие грибы там были, не указано.
+13 ноября 2024 года в Маседе, Оваре и Кортегасе грибов было очень много, и больше всего было козляков. 20 ноября 2025 года в Маседе собрали много польских грибов и наткнулись на полянку белых. В ноябре 2026 года здесь снова находили белые, рыжики, маслята, польские грибы и козляки. Удачный день здесь сменяется пустым, и в лесу бывает много грибников. [Маседа на карте](https://maps.app.goo.gl/NZq4ATWhoCis6ybN6).
+<img src="likes/crops/08_msg3686_dec10_ovar_maceda_boletus_17.jpg" alt="Боровики из Овара и Маседы, 10 декабря 2026 года" width="220">
 
-## 2. Берёзы у ручья
+<img src="likes/crops/05_msg3298_nov25_maceda_mixed_15.jpg" alt="Грибы, найденные в Маседе 25 ноября 2026 года" width="220">
 
-Ручей среди берёз. 29 октября 2026 года: [открыть на карте](https://maps.app.goo.gl/LhMLthQH9sJxGMhPA). Берёз здесь много, но растут они не везде. Вид грибов не указан. На фото ручей и берёзы.
+<img src="likes/crops/07_msg3315_nov26_basket_boletus_13.jpg" alt="Корзина боровиков, 26 ноября 2026 года" width="220">
 
-:::photo-grid
-![Ручей среди берёз](/images/community-notes/inline/griby-severa-portugalii/LhMLthQH9sJxGMhPA.jpg)
-:::
 
-## 3. Белые грибы
+<img src="mechta-photos/IMG_20241012_165032_792.jpg" alt="Грибы, собранные возле Овара 12 октября 2024 года" width="220">
 
-23 октября 2026 года здесь нашли белые грибы. Рядом есть похожие места. Место: [открыть на карте](https://maps.app.goo.gl/qHEjp4y1PfT7Ew5g6).
+Внутри этого же соснового леса стоит Арада, в муниципалитете Овар. 2 декабря 2026 года грибники отметили здесь точку большого леса между Оваром, Маседой и Кортегасой. Для короткой прогулки рядом с Порту в тот день называли парк Авиозо, а для долгого похода именно эти сосны. [Арада на карте](https://maps.app.goo.gl/Eajttp5vAwi2Uk3P9).
 
-:::photo-grid
-![Белые грибы](/images/community-notes/inline/griby-severa-portugalii/qHEjp4y1PfT7Ew5g6_1.jpg)
-![Белые грибы](/images/community-notes/inline/griby-severa-portugalii/qHEjp4y1PfT7Ew5g6_2.jpg)
-:::
+Кортегаса лежит на том же берегу, рядом с Маседой и Оваром, и её почти всегда называют вместе с ними. 16 октября 2024 года в парке Кортегасы находили шампиньоны, а раньше там собирали белые грибы. Поблизости от авиабазы когда-то были лисички. 22 мая 2024 года у базы и у пляжа Кортегасы грибов не нашли: лес у авиабазы вырубили за несколько лет до этого. [Кортегаса на карте](https://www.google.com/maps/search/?api=1&query=Cortega%C3%A7a%2C%20Ovar).
 
-## 4. Serra do Porto, Валонгу, выше Ananda Forest
+## Ближе к Порту
 
-5 сентября 2024 года здесь снимали серно-жёлтый трутовик на пне. В этом лесу такой гриб встречался на каждом пне. Место: [открыть на карте](https://maps.app.goo.gl/qQ6krRjhk9sE52Qq6).
+От берега дорога ведёт к местам, куда можно выбраться на полдня.
 
-:::photo-grid
-![Серно-жёлтый трутовик на пне](/images/community-notes/inline/griby-severa-portugalii/qQ6krRjhk9sE52Qq6.jpg)
-:::
+В Санта-Мария-да-Фейра, в парке Quinta do Castelo у замка, в ноябре 2025 года у дороги стояли грибы-зонтики. [Quinta do Castelo на карте](https://www.google.com/maps/search/?api=1&query=Quinta%20do%20Castelo%2C%20Santa%20Maria%20da%20Feira).
 
-## 5. Парковка в Campo do Gerês
+Serra de Canelas поднимается лесистой грядой уже в черте Вила-Нова-де-Гайя. 30 ноября 2024 года здесь отмечали белые грибы. 3 ноября 2025 года появились зонтики и шампиньоны, а 15 ноября 2026 года опята, шампиньон и болетовые. [Serra de Canelas на карте](https://www.google.com/maps/search/?api=1&query=Serra%20de%20Canelas%2C%20Vila%20Nova%20de%20Gaia).
 
-От этой парковки начинается старая римская дорога, сильно заросшая мхом. Место отмечено 9 ноября 2026 года: [открыть на карте](https://maps.app.goo.gl/bj3shZvAWcqvNf947). На фотографиях дорога и лес.
+В Грижо, тоже в Гайе, 30 октября 2024 года нашли лисички, и в тот же день там говорили об опятах и зонтиках. [Грижо на карте](https://www.google.com/maps/search/?api=1&query=Grij%C3%B3%2C%20Vila%20Nova%20de%20Gaia).
 
-:::photo-grid
-![Дорога](/images/community-notes/inline/griby-severa-portugalii/bj3shZvAWcqvNf947_1.jpg)
-![Дорога](/images/community-notes/inline/griby-severa-portugalii/bj3shZvAWcqvNf947_2.jpg)
-![Вид](/images/community-notes/inline/griby-severa-portugalii/bj3shZvAWcqvNf947_3.jpg)
-![Тропа](/images/community-notes/inline/griby-severa-portugalii/bj3shZvAWcqvNf947_4.jpg)
-![Тропа](/images/community-notes/inline/griby-severa-portugalii/bj3shZvAWcqvNf947_5.jpg)
-![Тропа](/images/community-notes/inline/griby-severa-portugalii/bj3shZvAWcqvNf947_6.jpg)
-:::
+В Parque Biológico de Gaia 9 декабря напротив входа видели очень крупный гриб. 13 декабря в парке нашли колонии бледных поганок, а с той же прогулки унесли гриб около тридцати сантиметров в поперечнике, который назвали зонтиком. [Parque Biológico de Gaia на карте](https://www.google.com/maps/search/?api=1&query=Parque%20Biol%C3%B3gico%20de%20Gaia).
+<img src="likes/crops/09_msg3672_dec09_cluster_16.jpg" alt="Грибы напротив входа в Parque Biológico de Gaia, 9 декабря 2026 года" width="220">
 
-## 6. Лес у Área de Lazer de Agra, Vieira do Minho
 
-8 ноября 2026 года в лесу рядом с этой зоной отдыха видели много разных грибов. Место: [открыть на карте](https://maps.app.goo.gl/JNTrLD7re4VUmwfR7).
+Грибы растут и в самом Порту. В городском парке Parque da Cidade 13 октября 2024 года нашли рыжики, 19 сентября 2025 года подберёзовики, а 30 августа 2026 года серно-жёлтый трутовик. [Parque da Cidade на карте](https://www.google.com/maps/search/?api=1&query=Parque%20da%20Cidade%20do%20Porto). В районе Рамальде 5 ноября 2025 года прямо в городе видели боровики, сыроежки, подберёзовики и моховики. [Рамальде на карте](https://www.google.com/maps/search/?api=1&query=Ramalde%2C%20Porto).
 
-:::photo-grid
-![Гриб](/images/community-notes/inline/griby-severa-portugalii/JNTrLD7re4VUmwfR7_1.jpg)
-![Лес](/images/community-notes/inline/griby-severa-portugalii/JNTrLD7re4VUmwfR7_2.jpg)
-![Гриб](/images/community-notes/inline/griby-severa-portugalii/JNTrLD7re4VUmwfR7_3.jpg)
-![Грибы](/images/community-notes/inline/griby-severa-portugalii/JNTrLD7re4VUmwfR7_4.jpg)
-![Гриб](/images/community-notes/inline/griby-severa-portugalii/JNTrLD7re4VUmwfR7_5.jpg)
-![Гриб](/images/community-notes/inline/griby-severa-portugalii/JNTrLD7re4VUmwfR7_6.jpg)
-![Гриб](/images/community-notes/inline/griby-severa-portugalii/JNTrLD7re4VUmwfR7_7.jpg)
-![Гриб](/images/community-notes/inline/griby-severa-portugalii/JNTrLD7re4VUmwfR7_8.jpg)
-![Лес](/images/community-notes/inline/griby-severa-portugalii/JNTrLD7re4VUmwfR7_9.jpg)
-![Лес](/images/community-notes/inline/griby-severa-portugalii/JNTrLD7re4VUmwfR7_10.jpg)
-:::
+К северу от Порту, в Майе, лежит парк Авиозо. Это близкое место для быстрой прогулки, и мэрия Майи водила сюда желающих за грибами. 14 сентября 2025 года здесь были моховики или дубовики, а белых ещё не было. 7 ноября 2025 года отметили Boletus reticulatus, 12 ноября 2026 года рыжики. В начале декабря 2026 года среди лиственных деревьев, под ежевикой, здесь нашли гриб. [Парк Авиозо на карте](https://www.google.com/maps/search/?api=1&query=Parque%20de%20Avioso%2C%20Maia).
 
-## 7. Parque de Lazer de Nossa Senhora de Valinhas
+В Валонгу, в Serra do Porto, выше Ananda Forest, 5 сентября 2024 года снимали серно-жёлтый трутовик. В том лесу он встречался почти на каждом пне. [Открыть на карте](https://maps.app.goo.gl/qQ6krRjhk9sE52Qq6).
 
-Дубовый лес примерно в получасе от Порту. 24 октября 2026 года здесь было много разных грибов. Позже здесь видели опята, шампиньоны, МСР и зонтики. Место: [открыть на карте](https://maps.app.goo.gl/WYB7E7zLkqCYJUoP7). На фотографиях дубы и дорожка.
+У церкви Igreja de Santa Justa, тоже в Валонгу, в выходные перед 9 декабря 2025 года собрали ежовики, несколько рыжиков и моховики. Грибы росли под эвкалиптами по всему лесу, и в те дни их было очень много. [Открыть на карте](https://maps.app.goo.gl/Lyg22GgT8vakQESu9).
+<img src="point-photos/Lyg22GgT8vakQESu9.jpg" alt="Ежовики из леса у Igreja de Santa Justa" width="220">
 
-:::photo-grid
-![Дубовый лес](/images/community-notes/inline/griby-severa-portugalii/WYB7E7zLkqCYJUoP7_1.jpg)
-![Дорожка](/images/community-notes/inline/griby-severa-portugalii/WYB7E7zLkqCYJUoP7_2.jpg)
-![Деревья](/images/community-notes/inline/griby-severa-portugalii/WYB7E7zLkqCYJUoP7_3.jpg)
-:::
 
-## 8. Лес у Igreja de Santa Justa, Валонгу
+Примерно в получасе от Порту есть дубовый лес у Parque de Lazer de Nossa Senhora de Valinhas. 24 октября 2026 года здесь было много разных грибов, а позже видели опята, шампиньоны и зонтики. [Открыть на карте](https://maps.app.goo.gl/WYB7E7zLkqCYJUoP7).
 
-В выходные перед 9 декабря 2025 года здесь собрали ежовики, несколько рыжиков и моховики. Грибы росли под эвкалиптами по всему лесу, и тогда их было очень много. Место: [открыть на карте](https://maps.app.goo.gl/Lyg22GgT8vakQESu9).
+## Севернее Порту
 
-:::photo-grid
-![Корзина с грибами](/images/community-notes/inline/griby-severa-portugalii/Lyg22GgT8vakQESu9.jpg)
-:::
+В Трофе 27 октября 2026 года нашли Boletus reticulatus, белый гриб Boletus edulis и дубовики. [Трофа на карте](https://www.google.com/maps/search/?api=1&query=Trofa%2C%20Portugal).
+
+В Санту-Тирсу 6 октября 2024 года нашли гриб-зонтик, Macrolepiota procera. [Санту-Тирсу на карте](https://www.google.com/maps/search/?api=1&query=Santo%20Tirso).
+
+У древнего городища Cividade de Terroso, в Террозу близ Повуа-де-Варзин, 6 сентября 2026 года нашли первый в том сезоне Boletus reticulatus. [Cividade de Terroso на карте](https://www.google.com/maps/search/?api=1&query=Cividade%20de%20Terroso).
+
+Под Брагой, в лиственных лесах, 29 октября 2024 года нашли три червивых болета, два рыжика и много сыроежек. [Брага на карте](https://www.google.com/maps/search/?api=1&query=Braga%2C%20Portugal).
+
+Под Гимарайншем 10 ноября 2024 года вовсю росли опята. 29 ноября 2026 года оттуда принесли корзину белых и подберёзовики. [Гимарайнш на карте](https://www.google.com/maps/search/?api=1&query=Guimar%C3%A3es).
+<img src="likes/crops/01_msg3432_nov29_basket_belykh_24.jpg" alt="Корзина белых грибов из Гимарайнша, 29 ноября 2026 года" width="220">
+
+
+К северу от Фафе находили польские грибы. Эта находка приходится на 14 июля. [Фафе на карте](https://www.google.com/maps/search/?api=1&query=Fafe%2C%20Portugal).
+
+В Эшпозенде 24 ноября 2026 года отметили тополиный опёнок. [Эшпозенде на карте](https://www.google.com/maps/search/?api=1&query=Esposende%2C%20Portugal).
+
+## Горы
+
+В Кабесераш-де-Башту 4 ноября 2026 года нашли польские грибы, маслята, белые и подберёзовики. [Кабесераш-де-Башту на карте](https://www.google.com/maps/search/?api=1&query=Cabeceiras%20de%20Basto).
+
+Там же проходит тропа Levada da Víbora вдоль старой левады. 1 ноября 2026 года на небольшом участке этой тропы нашли белый гриб, подберёзовики, лисички, дубовики и моховики. [Levada da Víbora на карте](https://www.google.com/maps/search/?api=1&query=Levada%20da%20V%C3%ADbora%2C%20Cabeceiras%20de%20Basto).
+
+Дальше начинаются горы Пенеда-Жереш. Здесь находили белые, польские грибы, подберёзовики, рыжики, дубовики и маслята, а весной лисички. 24 октября 2026 года в Жереше нашли белые, подберёзовики и маслята. 30 октября 2026 года подберёзовиков было особенно много, и рядом росли рыжики. 13 декабря 2025 года рядом с посёлком отметили моховики, рыжики, трубчатые лисички и рамарию. В конце августа 2026 года в предгорьях было пусто, а к началу декабря в горах уже холодно. [Жереш на карте](https://www.google.com/maps/search/?api=1&query=Ger%C3%AAs%2C%20Portugal).
+
+От парковки в Campo do Gerês уходит старая римская дорога, густо заросшая мхом. 9 ноября 2026 года её показали как начало пути в этот горный лес. [Открыть на карте](https://maps.app.goo.gl/bj3shZvAWcqvNf947).
+
+В лесу у зоны отдыха Área de Lazer de Agra, в Виейра-ду-Минью, 8 ноября 2026 года видели много разных грибов. [Открыть на карте](https://maps.app.goo.gl/JNTrLD7re4VUmwfR7).
+<img src="point-photos/JNTrLD7re4VUmwfR7_4.jpg" alt="Гриб в лесу у Área de Lazer de Agra" width="220">
+
+<img src="point-photos/JNTrLD7re4VUmwfR7_8.jpg" alt="Гриб в лесу у Área de Lazer de Agra" width="220">
+
+1 ноября 2024 года в Виейра-ду-Минью под дубами отметили млечник Lactarius quietus. 6 сентября 2026 года между Жерешем и Виейра-ду-Минью, к югу от водохранилищ, на полянке размером два на пять метров нашли двадцать один гриб Boletus reticulatus. [Виейра-ду-Минью на карте](https://www.google.com/maps/search/?api=1&query=Vieira%20do%20Minho).
+
+23 октября 2026 года в горах нашли белые грибы, и рядом есть похожие места. [Открыть на карте](https://maps.app.goo.gl/qHEjp4y1PfT7Ew5g6).
+<img src="point-photos/qHEjp4y1PfT7Ew5g6_1.jpg" alt="Белые грибы, 23 октября 2026 года" width="220">
+
+<img src="point-photos/qHEjp4y1PfT7Ew5g6_2.jpg" alt="Белые грибы, 23 октября 2026 года" width="220">
+
+
+Высоко в горах Монталегри, у Pitões das Júnias, ручей проходит через берёзовую рощу. Светлые стволы стоят вдоль воды группами: берёз здесь много, но сплошного берёзового леса нет. В конце октября 2026 года, 29-го числа, грибники отметили этот уголок именно из-за берёз. На севере Португалии подберёзовики держатся гор, и берёзовая роща у ручья как раз тот лес, где их ищут. [Открыть на карте](https://maps.app.goo.gl/LhMLthQH9sJxGMhPA).
+
+Под Вила-Реал 2 ноября 2024 года находили подберёзовики. 26 октября 2025 года там же отметили рыжики, польские грибы, маслята, подберёзовики и сыроежки. [Вила-Реал на карте](https://www.google.com/maps/search/?api=1&query=Vila%20Real%2C%20Portugal).
+
+31 октября 2026 года грибы нашли в районе Эрмелу. [Эрмелу на карте](https://maps.app.goo.gl/sJF8BgJdct2TJszZ7).
+
+27 октября 2024 года в Ароке нашли гриб, о котором написали: «Красоту нашли в Аруке!» [Арока на карте](https://www.google.com/maps/search/?api=1&query=Arouca%2C%20Portugal).
+
+У Визеу 19 октября 2024 года в дубовой роще нашли белый гриб. Немного дальше, в дубовых лесах с папоротником и хвоей, находили белые, польские грибы и дубовики. 5 ноября 2025 года под Визеу грибов почти не было, осталось лишь несколько сыроежек. [Визеу на карте](https://www.google.com/maps/search/?api=1&query=Viseu%2C%20Portugal).
+
+## Южнее, в центральной Португалии
+
+Лес Mata Nacional do Buçaco у Лузу лежит уже в центральной Португалии. 30 ноября здесь показали болетовый гриб под дубом, а 1 декабря 2026 года Бусаку снова называли вместе с дубом. [Buçaco на карте](https://www.google.com/maps/search/?api=1&query=Mata%20Nacional%20do%20Bu%C3%A7aco).
+
+<img src="mechta-photos/5219976962800035630.jpg" alt="Болетовый гриб под дубом в Buçaco" width="220">
+
+## Грибы с прогулок
+
+
+<img src="likes/crops/02_msg3476_dec02_boletes_boxes_20.jpg" alt="Боровики, 2 декабря 2026 года" width="220">
+
+<img src="likes/crops/03_msg3650_dec06_boletus_walk_20.jpg" alt="Боровики с прогулки 6 декабря 2026 года" width="220">
+
+<img src="likes/crops/04_msg3332_nov26_boletus_milkcap_chanterelle_album_17.jpg" alt="Боровики, рыжик и лисички, 26 ноября 2026 года" width="220">
+
+<img src="likes/crops/06_msg3322_nov26_album_13.jpg" alt="Грибы 26 ноября 2026 года" width="220">
+
+<img src="likes/crops/10_msg3670_dec08_boletus_13.jpg" alt="Боровик, 8 декабря 2026 года" width="220">
+
+<img src="mechta-photos/5224727291118692608.jpg" alt="Боровики" width="220">
+
+<img src="mechta-photos/5812262109788705657.jpg" alt="Боровики в хвое" width="220">
+
+<img src="mechta-photos/5294409626508010392.jpg" alt="Лисички" width="220">
+
+<img src="mechta-photos/5294409626508010394.jpg" alt="Лисички" width="220">
+
+<img src="mechta-photos/5832566949932635745.jpg" alt="Гриб-зонтик" width="220">

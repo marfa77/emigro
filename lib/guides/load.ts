@@ -164,11 +164,19 @@ function markdownToHtml(markdown: string, locale: GuideLocale = "ru"): string {
   const headingIds = new Set<string>();
   let inPhotoGrid = false;
   let inGuideMap = false;
+  let inLiteraryThumbs = false;
 
   const closePhotoGrid = () => {
     if (inPhotoGrid) {
       html.push("</div>");
       inPhotoGrid = false;
+    }
+  };
+
+  const closeLiteraryThumbs = () => {
+    if (inLiteraryThumbs) {
+      html.push("</div>");
+      inLiteraryThumbs = false;
     }
   };
 
@@ -293,6 +301,7 @@ function markdownToHtml(markdown: string, locale: GuideLocale = "ru"): string {
       closeList();
       closeTable();
       closePhotoGrid();
+      closeLiteraryThumbs();
       inGuideMap = false;
       html.push('<div class="guide-photo-grid not-prose">');
       inPhotoGrid = true;
@@ -307,7 +316,30 @@ function markdownToHtml(markdown: string, locale: GuideLocale = "ru"): string {
       closeList();
       closeTable();
       closePhotoGrid();
+      closeLiteraryThumbs();
       inGuideMap = true;
+      continue;
+    }
+
+    const literaryImg = trimmed.match(/^<img\s+src="([^"]+)"\s+alt="([^"]*)"(?:\s+width="[^"]*")?\s*\/?>$/i);
+    if (literaryImg) {
+      closeList();
+      closeTable();
+      closeBlockquote();
+      closePhotoGrid();
+      inGuideMap = false;
+      if (!inLiteraryThumbs) {
+        html.push('<div class="guide-literary-thumbs not-prose">');
+        inLiteraryThumbs = true;
+      }
+      const rawSrc = literaryImg[1];
+      const publicSrc =
+        rawSrc.startsWith("/") || /^https?:\/\//i.test(rawSrc)
+          ? rawSrc
+          : `/images/community-notes/inline/griby-severa-portugalii/${rawSrc}`;
+      html.push(
+        `<img src="${escapeAttr(publicSrc)}" alt="${escapeAttr(literaryImg[2])}" width="320" height="180" class="guide-literary-thumb" loading="lazy" decoding="async" />`,
+      );
       continue;
     }
 
@@ -364,6 +396,7 @@ function markdownToHtml(markdown: string, locale: GuideLocale = "ru"): string {
       closeList();
       closeTable();
       closePhotoGrid();
+      closeLiteraryThumbs();
       inGuideMap = false;
       closeFactcheckSection();
       const heading = trimmed.slice(3);
@@ -423,6 +456,7 @@ function markdownToHtml(markdown: string, locale: GuideLocale = "ru"): string {
 
     closeList();
     closeTable();
+    closeLiteraryThumbs();
     html.push(`<p class="mt-5 text-slate-700 leading-8">${thinBold(italics(inlineMarkdown(trimmed)))}</p>`);
   }
 
@@ -430,6 +464,7 @@ function markdownToHtml(markdown: string, locale: GuideLocale = "ru"): string {
   closeTable();
   closeBlockquote();
   closePhotoGrid();
+  closeLiteraryThumbs();
   closeFactcheckSection();
   return html.join("\n");
 }
