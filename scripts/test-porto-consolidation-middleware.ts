@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { resolvePortoConsolidationAction } from "@/lib/porto-consolidation/redirect-map";
 import { PORTO_RESCUED_GUIDE_SLUGS, wwwGuideUrl } from "@/lib/porto-consolidation/constants";
 
-assert.equal(PORTO_RESCUED_GUIDE_SLUGS.length, 13);
+assert.equal(PORTO_RESCUED_GUIDE_SLUGS.length, 14);
 
 function redirect(path: string) {
   const a = resolvePortoConsolidationAction(path);
