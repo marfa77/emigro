@@ -16,7 +16,9 @@ function bodyWithoutActionPrefix(text: string): string {
 }
 
 export function hasEphemeralRelativeTime(text: string): boolean {
-  return EPHEMERAL_RELATIVE_TIME_RE.test(bodyWithoutActionPrefix(text));
+  // Verbatim comment quotes often keep «вчера» — do not treat guillemet blocks as page chrome.
+  const withoutQuotes = bodyWithoutActionPrefix(text).replace(/«[^»]*»/g, "");
+  return EPHEMERAL_RELATIVE_TIME_RE.test(withoutQuotes);
 }
 
 /** Drop or rewrite raw channel lead-ins that paste the headline + «вчера». */

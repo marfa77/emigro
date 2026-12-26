@@ -17,6 +17,7 @@ export const PORTO_RESCUED_GUIDE_SLUGS = [
   "polet-bez-karty-vnzh-aima-portugalia",
   "arenda-recibos-irs-portugal-2026",
   "put-santyago-porto-camino-portugues-2026",
+  "griby-severa-portugalii",
 ] as const;
 
 export type PortoRescuedGuideSlug = (typeof PORTO_RESCUED_GUIDE_SLUGS)[number];
