@@ -106,3 +106,18 @@ html.tg-calendar a[href*="tg-login"] {
 .guide-points-map {
   border-radius: 0.75rem;
 }
+
+.guide-literary-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0.375rem 0 0.5rem;
+}
+
+.guide-literary-thumb {
+  height: 180px;
+  width: auto;
+  max-width: 320px;
+  border-radius: 0.5rem;
+  object-fit: cover;
+}
