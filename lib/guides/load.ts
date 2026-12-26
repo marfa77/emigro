@@ -162,6 +162,15 @@ function markdownToHtml(markdown: string, locale: GuideLocale = "ru"): string {
   let tableRowIndex = 0;
   let tableHead: string[] = [];
   const headingIds = new Set<string>();
+  let inPhotoGrid = false;
+  let inGuideMap = false;
+
+  const closePhotoGrid = () => {
+    if (inPhotoGrid) {
+      html.push("</div>");
+      inPhotoGrid = false;
+    }
+  };
 
   const closeList = () => {
     if (inList) {
@@ -280,6 +289,28 @@ function markdownToHtml(markdown: string, locale: GuideLocale = "ru"): string {
 
     closeBlockquote();
 
+    if (trimmed === ":::photo-grid") {
+      closeList();
+      closeTable();
+      closePhotoGrid();
+      inGuideMap = false;
+      html.push('<div class="guide-photo-grid not-prose">');
+      inPhotoGrid = true;
+      continue;
+    }
+    if (trimmed === ":::" || trimmed === ":::end") {
+      closePhotoGrid();
+      inGuideMap = false;
+      continue;
+    }
+    if (trimmed === ":::guide-map") {
+      closeList();
+      closeTable();
+      closePhotoGrid();
+      inGuideMap = true;
+      continue;
+    }
+
     const mdImage = trimmed.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
     if (mdImage) {
       closeList();
@@ -287,6 +318,19 @@ function markdownToHtml(markdown: string, locale: GuideLocale = "ru"): string {
       closeBlockquote();
       const alt = escapeAttr(mdImage[1]);
       const src = escapeAttr(mdImage[2]);
+      if (inPhotoGrid) {
+        html.push(
+          `<img src="${src}" alt="${alt}" width="400" height="180" class="h-[180px] w-full rounded-lg object-cover" loading="lazy" decoding="async" />`,
+        );
+        continue;
+      }
+      if (inGuideMap) {
+        inGuideMap = false;
+        html.push(
+          `<img src="${src}" alt="${alt}" width="1200" height="800" class="guide-points-map not-prose my-4 h-auto w-full" loading="lazy" decoding="async" />`,
+        );
+        continue;
+      }
       let captionHtml = "";
       const maybeCaption = lines[i + 1]?.trim();
       if (maybeCaption && /^\*[^*]+\*$/.test(maybeCaption)) {
@@ -319,6 +363,8 @@ function markdownToHtml(markdown: string, locale: GuideLocale = "ru"): string {
     if (trimmed.startsWith("## ")) {
       closeList();
       closeTable();
+      closePhotoGrid();
+      inGuideMap = false;
       closeFactcheckSection();
       const heading = trimmed.slice(3);
       if (isFactcheckHeading(heading)) {
@@ -383,6 +429,7 @@ function markdownToHtml(markdown: string, locale: GuideLocale = "ru"): string {
   closeList();
   closeTable();
   closeBlockquote();
+  closePhotoGrid();
   closeFactcheckSection();
   return html.join("\n");
 }
