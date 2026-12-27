@@ -2,6 +2,7 @@
 
 import { useCallback, useState } from "react";
 import { TelegramLoginWidget, type TelegramLoginPayload } from "@/components/wizard/TelegramLoginWidget";
+import { EMIGRO_EVENTS_BOT_USERNAME } from "@/lib/events/event-invite";
 
 function returnTarget(next: string | null): string {
   if (!next) return "/ru";
@@ -38,7 +39,11 @@ export function TelegramSignIn({ next }: { next: string | null }) {
 
   return (
     <div>
-      <TelegramLoginWidget onAuth={onAuth} onError={() => setError("Telegram не подтвердил вход. Попробуйте ещё раз.")} />
+      <TelegramLoginWidget
+        botUsername={EMIGRO_EVENTS_BOT_USERNAME}
+        onAuth={onAuth}
+        onError={() => setError("Telegram не подтвердил вход. Попробуйте ещё раз.")}
+      />
       {error ? <p className="mt-3 text-sm text-red-700">{error}</p> : null}
     </div>
   );

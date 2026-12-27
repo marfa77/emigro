@@ -12,9 +12,11 @@ export type TelegramLoginPayload = {
   hash: string;
 };
 
-const BOT_USERNAME = process.env.NEXT_PUBLIC_TELEGRAM_BOT_USERNAME?.trim() ?? "";
+const DEFAULT_BOT_USERNAME = process.env.NEXT_PUBLIC_TELEGRAM_BOT_USERNAME?.trim() ?? "";
 
 type Props = {
+  /** Defaults to NEXT_PUBLIC_TELEGRAM_BOT_USERNAME (@emigro_chat_bot on wizard flows). */
+  botUsername?: string;
   onAuth: (user: TelegramLoginPayload) => void | Promise<void>;
   onError?: (message: string) => void;
   buttonSize?: "large" | "medium" | "small";
@@ -26,11 +28,12 @@ declare global {
   }
 }
 
-export function TelegramLoginWidget({ onAuth, onError, buttonSize = "large" }: Props) {
+export function TelegramLoginWidget({ botUsername, onAuth, onError, buttonSize = "large" }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const resolvedUsername = (botUsername ?? DEFAULT_BOT_USERNAME).trim();
 
   useEffect(() => {
-    if (!BOT_USERNAME || !containerRef.current) return;
+    if (!resolvedUsername || !containerRef.current) return;
 
     window.onEmigroTelegramAuth = async (user) => {
       try {
@@ -43,7 +46,7 @@ export function TelegramLoginWidget({ onAuth, onError, buttonSize = "large" }: P
     const script = document.createElement("script");
     script.src = "https://telegram.org/js/telegram-widget.js?22";
     script.async = true;
-    script.setAttribute("data-telegram-login", BOT_USERNAME.replace(/^@/, ""));
+    script.setAttribute("data-telegram-login", resolvedUsername.replace(/^@/, ""));
     script.setAttribute("data-size", buttonSize);
     script.setAttribute("data-onauth", "onEmigroTelegramAuth(user)");
     script.setAttribute("data-request-access", "write");
@@ -54,13 +57,13 @@ export function TelegramLoginWidget({ onAuth, onError, buttonSize = "large" }: P
     return () => {
       delete window.onEmigroTelegramAuth;
     };
-  }, [onAuth, onError, buttonSize]);
+  }, [onAuth, onError, buttonSize, resolvedUsername]);
 
-  if (!BOT_USERNAME) {
+  if (!resolvedUsername) {
     return (
       <p className="text-sm text-amber-800">
-        Виджет Telegram не настроен: задайте <code>NEXT_PUBLIC_TELEGRAM_BOT_USERNAME</code> (тот же бот, что{" "}
-        <code>EMIGRO_CHAT_BOT_TOKEN</code>).
+        Виджет Telegram не настроен: задайте <code>botUsername</code> или{" "}
+        <code>NEXT_PUBLIC_TELEGRAM_BOT_USERNAME</code> (тот же бот, что токен на сервере для этой страницы).
       </p>
     );
   }
