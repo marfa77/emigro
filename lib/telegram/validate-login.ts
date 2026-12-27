@@ -1,4 +1,5 @@
 import { statsBotToken } from "@/lib/telegram/admin-bot";
+import { ebotToken } from "@/lib/telegram/ebot";
 import { createHash, createHmac, timingSafeEqual } from "crypto";
 
 export type TelegramLoginPayload = {
@@ -23,12 +24,12 @@ function buildDataCheckString(payload: Record<string, unknown>): string {
 }
 
 /** Validate Telegram Login Widget payload (https://core.telegram.org/widgets/login). */
-export function validateTelegramLogin(
+export function validateTelegramLoginWithToken(
   payload: Record<string, unknown>,
+  botToken: string | undefined,
   maxAgeSeconds = 86_400
 ): boolean {
-  const token = statsBotToken();
-  if (!token) return false;
+  if (!botToken) return false;
 
   const receivedHash = payload.hash;
   if (typeof receivedHash !== "string" || !receivedHash) return false;
@@ -38,7 +39,7 @@ export function validateTelegramLogin(
   if (Math.floor(Date.now() / 1000) - authDate > maxAgeSeconds) return false;
 
   const dataCheckString = buildDataCheckString(payload);
-  const secretKey = createHash("sha256").update(token).digest();
+  const secretKey = createHash("sha256").update(botToken).digest();
   const calculated = createHmac("sha256", secretKey).update(dataCheckString).digest("hex");
 
   try {
@@ -46,4 +47,20 @@ export function validateTelegramLogin(
   } catch {
     return false;
   }
+}
+
+/** @emigro_chat_bot — wizard deliver widget and legacy flows. */
+export function validateTelegramLogin(
+  payload: Record<string, unknown>,
+  maxAgeSeconds = 86_400
+): boolean {
+  return validateTelegramLoginWithToken(payload, statsBotToken(), maxAgeSeconds);
+}
+
+/** @emigro_ebot — calendar «Я иду» on www.emigro.online (/ru/tg-login). */
+export function validateEventsTelegramLogin(
+  payload: Record<string, unknown>,
+  maxAgeSeconds = 86_400
+): boolean {
+  return validateTelegramLoginWithToken(payload, ebotToken(), maxAgeSeconds);
 }

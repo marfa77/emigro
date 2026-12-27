@@ -23,7 +23,10 @@ export function eventInviteLine(event: InviteEvent): string {
   return [when, where].filter(Boolean).join(" · ") + price;
 }
 
-const EVENT_BOT = "emigro_ebot";
+/** @emigro_ebot — calendar login widget domain is www.emigro.online. */
+export const EMIGRO_EVENTS_BOT_USERNAME = "emigro_ebot";
+
+const EVENT_BOT = EMIGRO_EVENTS_BOT_USERNAME;
 
 /** Opens @emigro_ebot on this event. A friend should not land on the public site. */
 export function eventBotLink(slug: string): string {

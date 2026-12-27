@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { rememberSiteUser } from "@/lib/events/members";
-import { validateTelegramLogin } from "@/lib/telegram/validate-login";
+import { validateEventsTelegramLogin } from "@/lib/telegram/validate-login";
 import { SITE_SESSION_COOKIE, SITE_SESSION_MAX_AGE, sessionCookieDomain, signSiteUser } from "@/lib/telegram/site-session";
 
 export const dynamic = "force-dynamic";
@@ -22,7 +22,7 @@ export async function POST(request: Request) {
     auth_date: body.auth_date,
     hash: body.hash,
   };
-  if (!validateTelegramLogin(payload)) {
+  if (!validateEventsTelegramLogin(payload)) {
     return NextResponse.json({ error: "Invalid Telegram login" }, { status: 400 });
   }
   const user = {
