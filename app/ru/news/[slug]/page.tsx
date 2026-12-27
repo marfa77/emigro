@@ -38,17 +38,13 @@ import { ruCountryTo } from "@/lib/ru-country-cases";
 
 type Props = { params: { slug: string } };
 
-export const revalidate = 60;
-
 /**
- * Empty list on purpose: nothing is prerendered at build, but declaring static params
- * makes this an ISR route. Without it Vercel deployed the page as a plain function and
- * rendered every hit (cache-control: private, x-vercel-cache MISS); now the first hit
- * renders and the CDN serves the rest until `revalidate` expires.
+ * On-demand news slugs load from Supabase via `unstable_cache` and root layout reads
+ * `headers()` for UI locale. Empty `generateStaticParams` + `revalidate` ISR 500'd every
+ * article with Next digest `DYNAMIC_SERVER_USAGE`. Match calendar events: dynamic render,
+ * HTTP 200 (and `notFound()` → 404 for unknown slugs).
  */
-export function generateStaticParams() {
-  return [];
-}
+export const dynamic = "force-dynamic";
 
 function formatDateRu(dateString: string) {
   return new Date(dateString).toLocaleDateString("ru-RU", {
