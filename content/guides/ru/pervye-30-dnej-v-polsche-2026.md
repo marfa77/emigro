@@ -1,13 +1,13 @@
 ---
 slug: pervye-30-dnej-v-polsche-2026
 title: "Первые 30 дней в Польше: мельдунек за четыре дня, PESEL, банк и карта побыту через MOS"
-seo_title: "Первые 30 дней в Польше 2026: мельдунек, PESEL"
-seo_description: "Первый месяц в Польше: мельдунек до 4-го дня, PESEL, счёт, NFZ и карта побыту только онлайн через MOS. Сборы 440 и 100 злотых, бюджет Варшавы и Кракова."
+seo_title: "Первые 30 дней в Польше 2026: meldunek за 4 дня"
+seo_description: "Первый месяц в Польше для RU/BY: meldunek ≤4 дня, PESEL, банк, NFZ. Карта побыту только через MOS с 27.04.2026 — сборы 440/340 zł + 100 zł. Бюджет Варшава/Краков."
 excerpt: "Самый популярный миф о Польше звучит так: «хозяин не разрешает мельдунек». Рассказываем, что говорит закон, и ведём через первый месяц без паники."
 quick_answer: |-
-  Граждане стран вне ЕС должны оформить мельдунек не позже четвёртого дня после заселения. Для него подходит договор аренды, отдельное согласие хозяина закон не требует. В тот же визит обычно присваивают PESEL.
+  Граждане стран вне ЕС должны оформить мельдунек не позже четвёртого дня после заселения ([gov.pl](https://www.gov.pl/gov/zamelduj-sie-na-pobyt-czasowy-dla-cudzoziemcow)). Для него подходит договор аренды, отдельное согласие хозяина закон не требует. В тот же визит обычно присваивают PESEL.
 
-  С 27 апреля 2026 года заявление на карту побыту подают только онлайн через портал MOS. Сбор 440 злотых за ВНЖ с работой или 340 без неё, ещё 100 злотых за саму карту.
+  С 27 апреля 2026 года заявление на карту побыту подают только онлайн через портал MOS. Opłata skarbowa: **440 злотых** за временный ВНЖ с работой (jednolite), **340** без неё; ещё **100 злотых** за карту ([MOS](https://www.mos.cudzoziemcy.gov.pl/artyku-y/informacje-o-oplatach-oplacie-skarbowej-za-udzielenie-zezwolenia-na-pobyt-oraz-oplacie-za-wydanie-karty-pobytu/)).
 
   На первый месяц в Варшаве одному человеку нужно примерно 12 400–26 800 злотых, в Кракове 10 100–20 500 вместе с залогом.
 corridor_slugs: [ru-speaking-to-poland]
@@ -29,14 +29,14 @@ official_sources:
     label: "NFZ: государственная медицина"
 estimated_minutes: 14
 date_published: 2026-06-29
-date_modified: "2026-12-23"
+date_modified: "2026-12-28"
 ---
 
 Польша встречает знакомыми словами с подвохом. *Zapomnieć* значит забыть, *sklep* это магазин, а *dywan* лежит на полу. Зато слово **meldunek** означает ровно то, что вы подумали: пора сообщить, где вы живёте.
 
 На это дают **четыре дня**. Не тридцать, как пишут в общих советах. Тридцать у граждан ЕС, а мы пока в другой очереди.
 
-> **Nota Emigro (проверка фактов, 23.12.2026).** Срок мельдунека сверен с [gov.pl](https://www.gov.pl/gov/zamelduj-sie-na-pobyt-czasowy-dla-cudzoziemcow), сборы с [порталом MOS](https://www.mos.cudzoziemcy.gov.pl/artyku-y/informacje-o-oplatach-oplacie-skarbowej-za-udzielenie-zezwolenia-na-pobyt-oraz-oplacie-za-wydanie-karty-pobytu/), переход на онлайн с [сообщением воеводства](https://www.gov.pl/web/uw-warminsko-mazurski/cudzoziemcy---zezwolenia-na-pobyt-czasowy-na-terytorium-rp). Правила прежние, исправлена сумма первого месяца. Сроки решений и аренда это ориентиры. Материал не заменяет консультацию юриста.
+> **Nota Emigro (проверка фактов, 28.12.2026).** Срок мельдунека сверен с [gov.pl](https://www.gov.pl/gov/zamelduj-sie-na-pobyt-czasowy-dla-cudzoziemcow) — **4 дня** для non-EU. Сборы: **440 zł** (pobyt czasowy i praca) / **340 zł** (остальные временные) + **100 zł** карта — [MOS](https://www.mos.cudzoziemcy.gov.pl/kategorie-informacji/mozliwosci-legalizacji/spoza-ue-kontynuacja-pobytu/zezwolenie-czasowy/praca/zezwolenie-jednolite/oplata-skarbowa/) и [UDSC](https://www.gov.pl/web/udsc/informacje-o-oplatach). Подача только через MOS с 27.04.2026. Soft: сроки решений воеводств и аренда — ориентиры. Материал не заменяет консультацию юриста.
 
 ## Порядок, который работает
 
@@ -158,6 +158,10 @@ SIM у Play, Orange или Plus просят паспорт и адрес; пр�
 - [Банки и IBAN для россиян](/ru/guides/bank-i-iban-dlya-rossiyan-v-evrope-2026)
 - [Временная защита или обычный ВНЖ](/ru/guides/ukraintsy-belorusy-vremennaya-zashchita-vs-vnj-2026)
 
-Если основание ещё не выбрано, [мастер по Польше](/ru/poland/wizard) подскажет, что подходит вашему паспорту и работе.
+Если основание ещё не выбрано, [мастер по Польше](/ru/poland/wizard) подскажет, что подходит вашему паспорту и работе. Полный разбор оснований — в [гайде о ВНЖ в Польше](/ru/guides/vnj-polsha-2026); для BY ещё [хаб белорусов](/ru/guides/belorusy-v-evropu-vnj-2026).
 
-*Факты сверены 23 декабря 2026 года. Перед оплатой проверьте сбор в своём кабинете MOS.*
+## Коротко для проверки маршрута
+
+Non-EU: **meldunek ≤4 дня** после заселения (договор аренды, без отдельного согласия хозяина). PESEL обычно в том же визите. Карта побыту — только **MOS** с 27.04.2026; сборы **440/340 + 100 zł**. Дальше — [/ru/poland/wizard](/ru/poland/wizard).
+
+*Факты сверены 28 декабря 2026 года. Перед оплатой проверьте сбор в своём кабинете MOS и на сайте воеводства.*
