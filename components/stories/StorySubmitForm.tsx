@@ -9,6 +9,12 @@ import {
   STORY_GENRE_LABELS,
   STORY_ROLE_LABELS,
 } from "@/lib/stories/genres";
+import {
+  CAMINO_ROUTE_OPTIONS,
+  CAMINO_STORY_GUIDE_SLUG,
+  getStorySubmitVariant,
+  type StorySubmitVariant,
+} from "@/lib/stories/submit-context";
 import { STORIES_INDEX_PATH } from "@/lib/stories/paths";
 import { STORY_GENRES, STORY_ROLES, type StoryGenre, type StoryRole } from "@/lib/stories/types";
 import { LeadEmailWithTelegramCta } from "@/components/leads/LeadEmailWithTelegramCta";
@@ -35,16 +41,29 @@ const COUNTRY_OPTIONS = [
 type Props = {
   initialGuideSlug?: string;
   disagree?: boolean;
+  variant?: StorySubmitVariant;
 };
 
-export function StorySubmitForm({ initialGuideSlug = "", disagree = false }: Props) {
+export function StorySubmitForm({
+  initialGuideSlug = "",
+  disagree = false,
+  variant: variantProp,
+}: Props) {
+  const variant =
+    variantProp ?? getStorySubmitVariant(disagree ? "" : initialGuideSlug.trim());
+  const isCamino = variant === "camino";
+
   const [title, setTitle] = useState(
     disagree ? "Контрапункт: у меня другой опыт по этому гайду" : ""
   );
   const [role, setRole] = useState<StoryRole>("it");
   const [country, setCountry] = useState("Португалия");
   const [countryOther, setCountryOther] = useState("");
-  const [genre, setGenre] = useState<StoryGenre>(disagree ? "hot_take" : "lifehack");
+  const [caminoRoute, setCaminoRoute] = useState<string>(CAMINO_ROUTE_OPTIONS[0]);
+  const [caminoRouteOther, setCaminoRouteOther] = useState("");
+  const [genre, setGenre] = useState<StoryGenre>(
+    disagree ? "hot_take" : isCamino ? "triumph" : "lifehack"
+  );
   const [body, setBody] = useState("");
   const [wouldDoDifferently, setWouldDoDifferently] = useState("");
   const [contact, setContact] = useState("");
@@ -69,7 +88,14 @@ export function StorySubmitForm({ initialGuideSlug = "", disagree = false }: Pro
       return;
     }
 
-    const resolvedCountry = country === "Другая" ? countryOther.trim() : country;
+    const resolvedCountry = isCamino
+      ? caminoRoute === "Другой"
+        ? caminoRouteOther.trim()
+        : caminoRoute
+      : country === "Другая"
+        ? countryOther.trim()
+        : country;
+    const resolvedRole: StoryRole = isCamino ? "other" : role;
 
     try {
       const res = await fetch("/api/v1/stories/submit", {
@@ -77,7 +103,7 @@ export function StorySubmitForm({ initialGuideSlug = "", disagree = false }: Pro
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           title: title.trim(),
-          role,
+          role: resolvedRole,
           country: resolvedCountry,
           genre,
           body: body.trim(),
@@ -86,6 +112,7 @@ export function StorySubmitForm({ initialGuideSlug = "", disagree = false }: Pro
           backlink_url: wantBacklink ? backlinkUrl.trim() : "",
           related_guide_slug: relatedGuide.trim(),
           disagree,
+          story_variant: variant,
           consent,
         }),
       });
@@ -94,10 +121,11 @@ export function StorySubmitForm({ initialGuideSlug = "", disagree = false }: Pro
 
       trackEvent("story_submitted", {
         genre,
-        role,
+        role: resolvedRole,
         country: resolvedCountry,
         disagree,
         has_guide: Boolean(relatedGuide.trim()),
+        story_variant: variant,
       });
 
       setStatus("done");
@@ -128,6 +156,12 @@ export function StorySubmitForm({ initialGuideSlug = "", disagree = false }: Pro
           Вы не согласны с гайдом — отлично. Напишите короткий контрапункт с фактами из своего опыта. Мы разместим его
           рядом с гайдом после модерации.
         </p>
+      ) : isCamino ? (
+        <p className="rounded-xl border border-sky-200 bg-sky-50 px-4 py-3 text-sm text-sky-950">
+          История пойдёт в раздел читательских историй рядом с гайдом{" "}
+          <span className="font-medium">«Путь Сантьяго из Порту»</span>. Можно приложить ссылку на свой блог или Telegram
+          — опубликуем с вашего разрешения.
+        </p>
       ) : null}
 
       <div>
@@ -140,57 +174,89 @@ export function StorySubmitForm({ initialGuideSlug = "", disagree = false }: Pro
           maxLength={160}
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          placeholder="Как я… за … дней / месяцев / евро"
+          placeholder={
+            isCamino ? "250 км из Порту за 9 дней: мой Camino" : "Как я… за … дней / месяцев / евро"
+          }
           className={`mt-1.5 ${formFieldWhite}`}
         />
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      {isCamino ? (
         <div>
-          <label htmlFor="story-role" className="block text-sm font-medium text-slate-800">
-            Ваша роль
+          <label htmlFor="story-camino-route" className="block text-sm font-medium text-slate-800">
+            Маршрут
           </label>
           <select
-            id="story-role"
-            value={role}
-            onChange={(e) => setRole(e.target.value as StoryRole)}
+            id="story-camino-route"
+            value={caminoRoute}
+            onChange={(e) => setCaminoRoute(e.target.value)}
             className={`mt-1.5 ${formFieldWhite}`}
           >
-            {STORY_ROLES.map((r) => (
-              <option key={r} value={r}>
-                {STORY_ROLE_LABELS[r]}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div>
-          <label htmlFor="story-country" className="block text-sm font-medium text-slate-800">
-            Страна релокации
-          </label>
-          <select
-            id="story-country"
-            value={country}
-            onChange={(e) => setCountry(e.target.value)}
-            className={`mt-1.5 ${formFieldWhite}`}
-          >
-            {COUNTRY_OPTIONS.map((c) => (
+            {CAMINO_ROUTE_OPTIONS.map((c) => (
               <option key={c} value={c}>
                 {c}
               </option>
             ))}
           </select>
-          {country === "Другая" ? (
+          {caminoRoute === "Другой" ? (
             <input
               required
               maxLength={80}
-              value={countryOther}
-              onChange={(e) => setCountryOther(e.target.value)}
-              placeholder="Какая страна?"
+              value={caminoRouteOther}
+              onChange={(e) => setCaminoRouteOther(e.target.value)}
+              placeholder="Какой маршрут проходили?"
               className={`mt-2 ${formFieldWhite}`}
             />
           ) : null}
         </div>
-      </div>
+      ) : (
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label htmlFor="story-role" className="block text-sm font-medium text-slate-800">
+              Ваша роль
+            </label>
+            <select
+              id="story-role"
+              value={role}
+              onChange={(e) => setRole(e.target.value as StoryRole)}
+              className={`mt-1.5 ${formFieldWhite}`}
+            >
+              {STORY_ROLES.map((r) => (
+                <option key={r} value={r}>
+                  {STORY_ROLE_LABELS[r]}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label htmlFor="story-country" className="block text-sm font-medium text-slate-800">
+              Страна релокации
+            </label>
+            <select
+              id="story-country"
+              value={country}
+              onChange={(e) => setCountry(e.target.value)}
+              className={`mt-1.5 ${formFieldWhite}`}
+            >
+              {COUNTRY_OPTIONS.map((c) => (
+                <option key={c} value={c}>
+                  {c}
+                </option>
+              ))}
+            </select>
+            {country === "Другая" ? (
+              <input
+                required
+                maxLength={80}
+                value={countryOther}
+                onChange={(e) => setCountryOther(e.target.value)}
+                placeholder="Какая страна?"
+                className={`mt-2 ${formFieldWhite}`}
+              />
+            ) : null}
+          </div>
+        </div>
+      )}
 
       <fieldset>
         <legend className="text-sm font-medium text-slate-800">Жанр</legend>
@@ -230,7 +296,11 @@ export function StorySubmitForm({ initialGuideSlug = "", disagree = false }: Pro
           maxLength={12000}
           value={body}
           onChange={(e) => setBody(e.target.value)}
-          placeholder="Таймлайн, цифры, что случилось. Можно без идеального стиля — редактор поможет структурировать, голос оставим ваш."
+          placeholder={
+            isCamino
+              ? "Дни по маршруту, километраж, сборы, альберге, расходы, соло или компания. Можно черновик — редактор поможет со структурой, голос оставим ваш."
+              : "Таймлайн, цифры, что случилось. Можно без идеального стиля — редактор поможет структурировать, голос оставим ваш."
+          }
           className={`mt-1.5 ${formFieldWhite} resize-y`}
         />
         <p className="mt-1 text-xs text-slate-500">{body.length}/12000</p>
@@ -247,7 +317,11 @@ export function StorySubmitForm({ initialGuideSlug = "", disagree = false }: Pro
           maxLength={2000}
           value={wouldDoDifferently}
           onChange={(e) => setWouldDoDifferently(e.target.value)}
-          placeholder="Обязательное поле — именно это чаще всего спасает следующего читателя"
+          placeholder={
+            isCamino
+              ? "Маршрут, темп, снаряжение, бронь альберге — что бы вы изменили для следующего паломника"
+              : "Обязательное поле — именно это чаще всего спасает следующего читателя"
+          }
           className={`mt-1.5 ${formFieldWhite} resize-y`}
         />
       </div>
@@ -265,19 +339,23 @@ export function StorySubmitForm({ initialGuideSlug = "", disagree = false }: Pro
         <p className="mt-1 text-xs text-slate-500">Не публикуем. Нужен, чтобы согласовать правки и ответить вам.</p>
       </div>
 
-      <div>
-        <label htmlFor="story-guide" className="block text-sm font-medium text-slate-800">
-          Связанный гайд (slug, необязательно)
-        </label>
-        <input
-          id="story-guide"
-          maxLength={120}
-          value={relatedGuide}
-          onChange={(e) => setRelatedGuide(e.target.value)}
-          placeholder="например pervye-30-dnej-v-portugalii-2026"
-          className={`mt-1.5 ${formFieldWhite}`}
-        />
-      </div>
+      {initialGuideSlug.trim() === CAMINO_STORY_GUIDE_SLUG ? (
+        <input type="hidden" name="related_guide_slug" value={CAMINO_STORY_GUIDE_SLUG} />
+      ) : (
+        <div>
+          <label htmlFor="story-guide" className="block text-sm font-medium text-slate-800">
+            Связанный гайд (slug, необязательно)
+          </label>
+          <input
+            id="story-guide"
+            maxLength={120}
+            value={relatedGuide}
+            onChange={(e) => setRelatedGuide(e.target.value)}
+            placeholder="например pervye-30-dnej-v-portugalii-2026"
+            className={`mt-1.5 ${formFieldWhite}`}
+          />
+        </div>
+      )}
 
       <div className="space-y-2 rounded-xl border border-slate-200 bg-slate-50/80 px-4 py-3">
         <label className="flex items-start gap-2 text-sm text-slate-800">

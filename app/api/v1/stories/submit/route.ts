@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { trackServerEvent } from "@/lib/analytics/server";
 import { listGuides } from "@/lib/guides/load";
 import { isStoryGenre, isStoryRole, STORY_GENRE_LABELS, STORY_ROLE_LABELS } from "@/lib/stories/genres";
+import { getStorySubmitVariant } from "@/lib/stories/submit-context";
 import { assertValidLeadEmail } from "@/lib/leads/contact-validation";
 import { sendOwnerTelegramDm } from "@/lib/telegram";
 
@@ -51,17 +52,19 @@ function formatDm(input: {
   relatedGuideSlug: string;
   disagree: boolean;
   ip: string;
+  variant: ReturnType<typeof getStorySubmitVariant>;
 }): string {
   const genreLabel = isStoryGenre(input.genre) ? STORY_GENRE_LABELS[input.genre] : input.genre;
   const roleLabel = isStoryRole(input.role) ? STORY_ROLE_LABELS[input.role] : input.role;
   const bodyPreview = input.body.length > 3500 ? `${input.body.slice(0, 3500)}…` : input.body;
+  const isCamino = input.variant === "camino";
 
   return [
-    input.disagree ? "✍️ Контрапункт к гайду (история)" : "✍️ Новая история читателя",
+    input.disagree ? "✍️ Контрапункт к гайду (история)" : isCamino ? "✍️ История Camino" : "✍️ Новая история читателя",
     `Заголовок: ${input.title}`,
     `Жанр: ${genreLabel}`,
-    `Роль: ${roleLabel}`,
-    `Страна: ${input.country}`,
+    isCamino ? null : `Роль: ${roleLabel}`,
+    isCamino ? `Маршрут: ${input.country}` : `Страна: ${input.country}`,
     input.relatedGuideSlug ? `Гайд: ${input.relatedGuideSlug}` : null,
     `Контакт: ${input.contact}`,
     input.backlinkUrl ? `Backlink: ${input.backlinkUrl}` : null,
@@ -104,9 +107,17 @@ export async function POST(request: Request) {
       { status: 400 }
     );
   }
-  if (!isStoryGenre(genre) || !isStoryRole(role)) {
-    return NextResponse.json({ error: "Invalid genre or role" }, { status: 400 });
+  const variant = disagree ? "relocation" : getStorySubmitVariant(relatedGuideSlug);
+  if (!isStoryGenre(genre)) {
+    return NextResponse.json({ error: "Invalid genre" }, { status: 400 });
   }
+  if (variant === "relocation" && !isStoryRole(role)) {
+    return NextResponse.json({ error: "Invalid role" }, { status: 400 });
+  }
+  if (variant === "camino" && role && !isStoryRole(role)) {
+    return NextResponse.json({ error: "Invalid role" }, { status: 400 });
+  }
+  const roleForDm = isStoryRole(role) ? role : variant === "camino" ? "other" : role;
   if (!body.consent) {
     return NextResponse.json({ error: "consent required" }, { status: 400 });
   }
@@ -139,7 +150,7 @@ export async function POST(request: Request) {
 
   const text = formatDm({
     title,
-    role,
+    role: roleForDm,
     country,
     genre,
     body: storyBody,
@@ -149,16 +160,18 @@ export async function POST(request: Request) {
     relatedGuideSlug,
     disagree,
     ip,
+    variant,
   });
 
   const tg = await sendOwnerTelegramDm(text);
 
   void trackServerEvent("story_submitted", {
     genre,
-    role,
+    role: roleForDm,
     country,
     disagree,
     has_guide: Boolean(relatedGuideSlug),
+    story_variant: variant,
     telegram_ok: tg.success,
   });
 
