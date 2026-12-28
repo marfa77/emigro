@@ -9,6 +9,9 @@ export const CAMINO_GUIDE_SLUG = CAMINO_STORY_GUIDE_SLUG;
 
 export const CAMINO_HUB_PATH = "/ru/camino";
 
+/** Dedicated OG share card — not the default visa hero. */
+export const CAMINO_OG_IMAGE = "/images/og/camino-porto-spring-2027.jpg";
+
 export const CAMINO_VIKTORIA_STORY_SLUG = "viktoria-khlystun-camino-porto";
 
 export type CaminoDayRow = {

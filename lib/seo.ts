@@ -24,6 +24,7 @@ type SocialImageSize = { width: number; height: number };
 
 const SOCIAL_IMAGE_SIZES: Record<string, SocialImageSize> = {
   "/images/og/emigro-card-2026-11.jpg": { width: 1200, height: 630 },
+  "/images/og/camino-porto-spring-2027.jpg": { width: 1200, height: 630 },
   "/images/og/og-default.jpg": { width: 1200, height: 630 },
   "/images/og/news-digest.jpg": { width: 1200, height: 630 },
   "/images/og/guides-index.jpg": { width: 1200, height: 630 },

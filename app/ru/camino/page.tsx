@@ -8,6 +8,7 @@ import { HeroShell } from "@/components/visuals/HeroShell";
 import {
   CAMINO_GUIDE_SLUG,
   CAMINO_HUB_PATH,
+  CAMINO_OG_IMAGE,
   CAMINO_SPRING_DAYS,
   CAMINO_TELEGRAM_GROUP_URL,
   CAMINO_VIKTORIA_STORY_SLUG,
@@ -48,6 +49,7 @@ export const metadata: Metadata = withAiMetadata(
       "Путь Сантьяго из Порту 15–27 апреля 2027: маршрут по дням, гайд Emigro, истории Camino, кто идёт (Telegram) и общий чат паломников."
     ),
     path: CAMINO_HUB_PATH,
+    ogImage: CAMINO_OG_IMAGE,
     ogImageAlt: "Камино из Порту — карта берегового маршрута",
   }),
   { aiDescription, aiCategory: "relocation-practice", path: CAMINO_HUB_PATH }
