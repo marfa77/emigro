@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/admin/supabase";
+import { canWriteEventGoing } from "@/lib/events/going-allowlist";
 import { rememberSiteUser } from "@/lib/events/members";
 import { SITE_SESSION_COOKIE, SITE_SESSION_MAX_AGE, readBotEntry, readSiteUser, sessionCookieDomain, signSiteUser, type SiteUser } from "@/lib/telegram/site-session";
 import { openWebAppSession } from "@/lib/telegram/webapp-auth";
@@ -109,8 +110,9 @@ export async function POST(request: Request) {
   const slug = body.slug ?? null;
   if (!validSlug(slug)) return NextResponse.json({ error: "slug required" }, { status: 400 });
   const db = createAdminClient();
-  const { data: event } = await db.from("outdoor_events").select("slug").eq("slug", slug).maybeSingle();
-  if (!event) return NextResponse.json({ error: "Event not found" }, { status: 404 });
+  if (!(await canWriteEventGoing(db, slug))) {
+    return NextResponse.json({ error: "Event not found" }, { status: 404 });
+  }
   const result =
     body.going === false
       ? await db.from("event_going").delete().eq("event_slug", slug).eq("tg_user_id", user.id)
