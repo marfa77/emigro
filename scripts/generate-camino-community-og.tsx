@@ -8,7 +8,12 @@ import path from "node:path";
 import React from "react";
 import { ImageResponse } from "next/og";
 import sharp from "sharp";
-import { CaminoCommunityOgTemplate } from "../lib/brand/camino-community-og-template";
+import {
+  CAMINO_OG_FONT,
+  CAMINO_OG_GLYPHS,
+  CaminoCommunityOgTemplate,
+} from "../lib/brand/camino-community-og-template";
+import { googleFontTtf } from "../lib/brand/google-font";
 
 const MAP_REL = "images/community-notes/inline/camino-portugues/coastal-map.webp";
 const BG_REL = "images/og/.camino-porto-spring-2027-bg.jpg";
@@ -27,9 +32,23 @@ async function loadMapBackgroundDataUrl(): Promise<string> {
 
 async function main() {
   const backgroundDataUrl = await loadMapBackgroundDataUrl();
+  const [body, bodyBold, bodyExtraBold] = await Promise.all([
+    googleFontTtf(CAMINO_OG_FONT, 400, CAMINO_OG_GLYPHS),
+    googleFontTtf(CAMINO_OG_FONT, 700, CAMINO_OG_GLYPHS),
+    googleFontTtf(CAMINO_OG_FONT, 800, CAMINO_OG_GLYPHS),
+  ]);
+  if (!bodyBold) {
+    throw new Error(`Failed to load ${CAMINO_OG_FONT} for Camino OG (Cyrillic badge requires embedded font)`);
+  }
+  const fonts = [
+    body && { name: CAMINO_OG_FONT, data: body, weight: 400 as const, style: "normal" as const },
+    { name: CAMINO_OG_FONT, data: bodyBold, weight: 700 as const, style: "normal" as const },
+    bodyExtraBold && { name: CAMINO_OG_FONT, data: bodyExtraBold, weight: 800 as const, style: "normal" as const },
+  ].filter(Boolean) as Array<{ name: string; data: ArrayBuffer; weight: 400 | 700 | 800; style: "normal" }>;
+
   const res = new ImageResponse(
     React.createElement(CaminoCommunityOgTemplate, { backgroundDataUrl }),
-    { width: 1200, height: 630 },
+    { width: 1200, height: 630, fonts },
   );
   const pngBuf = Buffer.from(await res.arrayBuffer());
   const jpgBuf = await sharp(pngBuf).jpeg({ quality: 90, mozjpeg: true }).toBuffer();

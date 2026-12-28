@@ -10,6 +10,18 @@ const CHIPS = [
   "Гайд · истории · «Я иду»",
 ] as const;
 
+/** Subset for next/og Google font fetch — must include badge capitals ВЕСНА. */
+export const CAMINO_OG_GLYPHS = [
+  "CAMINO PORTUGUÊS · Весна 2027",
+  "Камино из Порту",
+  "Сообщество весеннего похода · Путь Сантьяго",
+  ...CHIPS,
+  "emigro.online/ru/camino",
+].join("");
+
+/** Noto Sans CYR in satori; system UI substitutes Latin lookalikes for «ВЕСНА» in mixed caps badges. */
+export const CAMINO_OG_FONT = "Noto Sans";
+
 /** 1200×630 share card for /ru/camino — map background + readable title for Threads image-only previews. */
 export function CaminoCommunityOgTemplate({ backgroundDataUrl }: CaminoCommunityOgTemplateProps) {
   return (
@@ -19,7 +31,7 @@ export function CaminoCommunityOgTemplate({ backgroundDataUrl }: CaminoCommunity
         height: "100%",
         display: "flex",
         position: "relative",
-        fontFamily: "ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
+        fontFamily: CAMINO_OG_FONT,
         color: "#ffffff",
       }}
     >
@@ -60,16 +72,16 @@ export function CaminoCommunityOgTemplate({ backgroundDataUrl }: CaminoCommunity
             style={{
               display: "flex",
               alignSelf: "flex-start",
+              fontFamily: CAMINO_OG_FONT,
               borderRadius: 999,
               background: "rgba(255,255,255,0.14)",
               border: "1px solid rgba(255,255,255,0.22)",
               padding: "10px 18px",
               fontSize: 20,
               fontWeight: 700,
-              letterSpacing: "0.1em",
             }}
           >
-            CAMINO PORTUGUÊS · ВЕСНА 2027
+            CAMINO PORTUGUÊS · Весна 2027
           </div>
           <div
             style={{
