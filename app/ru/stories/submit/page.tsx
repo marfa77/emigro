@@ -3,22 +3,35 @@ import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/components/SiteLayout";
 import { StorySubmitForm } from "@/components/stories/StorySubmitForm";
 import { STORIES_INDEX_PATH, STORIES_SUBMIT_PATH } from "@/lib/stories/paths";
+import {
+  getStorySubmitVariant,
+  STORY_SUBMIT_PAGE_COPY,
+} from "@/lib/stories/submit-context";
 import { pageMetadata, pageUrl } from "@/lib/seo";
 import { buildBreadcrumbSchema } from "@/lib/seo/corridor-page-seo";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Поделиться историей релокации",
-  description:
-    "Отправьте личный кейс переезда: успех, провал, спорное мнение или лайфхак. Emigro опубликует после модерации с вашим именем и ссылкой.",
-  path: STORIES_SUBMIT_PATH,
-  noIndex: true,
-});
-
 type SearchParams = { guide?: string; disagree?: string };
 
-export default function StorySubmitPage({ searchParams }: { searchParams?: SearchParams }) {
+function resolveSubmitState(searchParams?: SearchParams) {
   const guide = searchParams?.guide?.trim() || "";
   const disagree = searchParams?.disagree === "1" || searchParams?.disagree === "true";
+  const variant = disagree ? "relocation" : getStorySubmitVariant(guide);
+  const copy = STORY_SUBMIT_PAGE_COPY[variant];
+  return { guide, disagree, variant, copy };
+}
+
+export function generateMetadata({ searchParams }: { searchParams?: SearchParams }): Metadata {
+  const { copy } = resolveSubmitState(searchParams);
+  return pageMetadata({
+    title: copy.metadataTitle,
+    description: copy.metadataDescription,
+    path: STORIES_SUBMIT_PATH,
+    noIndex: true,
+  });
+}
+
+export default function StorySubmitPage({ searchParams }: { searchParams?: SearchParams }) {
+  const { guide, disagree, variant, copy } = resolveSubmitState(searchParams);
 
   const breadcrumbSchema = buildBreadcrumbSchema([
     { name: "Все направления", item: pageUrl("/ru") },
@@ -40,15 +53,12 @@ export default function StorySubmitPage({ searchParams }: { searchParams?: Searc
         </nav>
 
         <h1 className="mt-6 text-3xl font-bold text-slate-950">
-          {disagree ? "Не согласны? Дополните" : "Расскажите свою историю"}
+          {disagree ? "Не согласны? Дополните" : copy.heading}
         </h1>
-        <p className="mt-3 text-slate-600 leading-relaxed">
-          Четыре жанра на выбор. Обязательное поле «что бы сделали иначе» — чтобы следующий читатель не повторил ваши
-          ошибки. Публикация после модерации; контакт не публикуем.
-        </p>
+        <p className="mt-3 text-slate-600 leading-relaxed">{copy.intro}</p>
 
         <div className="mt-8 rounded-[2rem] border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
-          <StorySubmitForm initialGuideSlug={guide} disagree={disagree} />
+          <StorySubmitForm initialGuideSlug={guide} disagree={disagree} variant={variant} />
         </div>
       </main>
       <SiteFooter />
