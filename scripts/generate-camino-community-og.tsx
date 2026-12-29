@@ -1,5 +1,5 @@
 /**
- * Share card for /ru/camino (1200×630 JPEG). Day-one photo (Felgueiras lighthouse, Porto) + title.
+ * Share card for /ru/camino (1200×630 JPEG). Day-one photo (aqueduct, Vila do Conde) + title.
  *
  *   npx tsx scripts/generate-camino-community-og.tsx
  */
@@ -15,12 +15,12 @@ import {
 } from "../lib/brand/camino-community-og-template";
 import { googleFontTtf } from "../lib/brand/google-font";
 
-const PHOTO_REL = "images/stories/viktoria-khlystun-camino-porto/blog-5.jpg";
+const PHOTO_REL = "images/community-notes/dest-vila-do-conde.webp";
 const OUT_REL = "images/og/camino-porto-spring-2027.jpg";
 
 async function loadBackgroundDataUrl(): Promise<string> {
   const buffer = await sharp(path.join(process.cwd(), "public", PHOTO_REL))
-    .resize(1200, 630, { fit: "cover", position: "left" })
+    .resize(560, 630, { fit: "cover", position: "right" })
     .jpeg({ quality: 90, mozjpeg: true })
     .toBuffer();
   return `data:image/jpeg;base64,${buffer.toString("base64")}`;

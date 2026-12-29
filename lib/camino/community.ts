@@ -45,12 +45,6 @@ export const CAMINO_DAYS: CaminoDay[] = [
     walkKm: 27.5,
     distance: "27,5 км",
     note: "От собора Sé вниз к реке, мимо маяка и дальше по деревянным настилам вдоль океана. Если доехать на метро до Matosinhos Sul, останется 18,5 км.",
-    photo: {
-      src: "/images/community-notes/dest-vila-do-conde.webp",
-      alt: "Каменные арки акведука в Вила-ду-Конде",
-      credit: "Nmmacedo, CC BY-SA 3.0",
-      creditHref: "https://commons.wikimedia.org/wiki/File:Aqueduto_de_Vila_do_Conde.jpg",
-    },
   },
   {
     day: 2,
@@ -156,12 +150,6 @@ export const CAMINO_DAYS: CaminoDay[] = [
     walkKm: 26.5,
     distance: "26–27 км и 28 км на лодке",
     note: "Лодка по реке Улья мимо каменных крестов, Падрон и площадь Обрадойро. Если прилив поздний, ночёвка в Падроне и вход в Сантьяго утром 27-го.",
-    photo: {
-      src: "/images/stories/viktoria-khlystun-camino-porto/blog-54.jpg",
-      alt: "Паломники на площади Обрадойро в Сантьяго вечером",
-      credit: "Виктория Хлыстун",
-      creditHref: "/ru/stories/viktoria-khlystun-camino-porto",
-    },
   },
 ];
 

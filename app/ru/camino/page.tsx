@@ -19,8 +19,8 @@ import { withAiMetadata } from "@/lib/seo/llm-meta";
 import { calFontClass } from "@/lib/ui/calendar-fonts";
 import { fitMetaDescription, fitSeoTitlePart, pageMetadata, pageUrl } from "@/lib/seo";
 
-const HERO_PHOTO = "/images/stories/viktoria-khlystun-camino-porto/blog-5.jpg";
-const STORY_PHOTO = "/images/stories/viktoria-khlystun-camino-porto/blog-14.jpg";
+const HERO_PHOTO = "/images/community-notes/dest-vila-do-conde.webp";
+const HERO_CREDIT_HREF = "https://commons.wikimedia.org/wiki/File:Aqueduto_de_Vila_do_Conde.jpg";
 
 /** Answers a first-timer needs before deciding. Figures come from the Camino guide. */
 const BEFORE_YOU_DECIDE = [
@@ -61,7 +61,7 @@ export const metadata: Metadata = withAiMetadata(
     ),
     path: CAMINO_HUB_PATH,
     ogImage: CAMINO_OG_IMAGE,
-    ogImageAlt: "Камино из Порту: маяк в устье Дору, первый день пути",
+    ogImageAlt: "Камино из Порту: акведук в Вила-ду-Конде, финиш первого дня",
   }),
   { aiDescription, aiCategory: "relocation-practice", path: CAMINO_HUB_PATH }
 );
@@ -82,42 +82,46 @@ export default function CaminoCommunityPage() {
       <SiteHeader />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <main className={`${calFontClass} bg-white text-[17px] text-granite-900`}>
-        <section className="relative isolate flex min-h-[max(660px,calc(100svh-73px))] flex-col overflow-hidden bg-[#a9adbd] md:min-h-[660px]">
-          <Image
-            src={HERO_PHOTO}
-            alt="Маяк Фелгейраш и волны в устье Дору, Порту"
-            fill
-            priority
-            sizes="(min-width: 1400px) 100vw, 1600px"
-            className="-z-10 object-cover object-[27%_100%]"
-          />
-          <div className="mx-auto flex w-full max-w-5xl grow flex-col px-4 pb-5 pt-9 md:pb-16 md:pt-16">
-            {/* The lighthouse stands left of centre: text goes to its right, on phones above it. */}
-            <h1 className="max-w-xl font-cal-display text-[32px] font-bold leading-[1.15] tracking-tight text-azulejo-900 md:ml-[42%] md:text-[46px] lg:text-[52px]">
+        <section className="bg-azulejo-900 text-white md:grid md:min-h-[620px] md:grid-cols-2">
+          <div className="flex flex-col justify-center px-4 py-10 md:py-16 md:pl-[max(1rem,calc(50vw-31rem))] md:pr-10">
+            <h1 className="font-cal-display text-[32px] font-bold leading-[1.15] tracking-tight md:text-[34px] lg:text-[46px]">
               Пойдём Камино из Порту вместе
             </h1>
-            <p className="mt-4 max-w-xl text-lg font-medium leading-snug text-azulejo-900 md:ml-[42%] md:mt-5 md:text-xl md:leading-relaxed">
+            <p className="mt-4 max-w-xl text-lg leading-relaxed md:mt-5 lg:text-xl lg:leading-relaxed">
               Выходим 15 апреля 2027 года от собора в Порту. Двенадцать дней и около 265 километров: сначала вдоль океана,
               потом через Галисию до Сантьяго.
             </p>
-            <div className="mt-auto flex flex-wrap items-center gap-3 md:ml-[42%] md:mt-7">
+            <div className="mt-7 flex flex-wrap items-center gap-3">
               <a
                 href="#who"
-                className="inline-flex min-h-[52px] items-center rounded-full bg-eletrico-400 px-8 text-lg font-bold text-azulejo-900 hover:bg-eletrico-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-azulejo-900"
+                className="inline-flex min-h-[52px] items-center rounded-full bg-eletrico-400 px-8 text-lg font-bold text-azulejo-900 hover:bg-eletrico-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 Я иду
               </a>
               <a
                 href="#pohod"
-                className="inline-flex min-h-[52px] items-center rounded-full bg-white px-6 font-semibold text-azulejo-900 hover:bg-azulejo-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-azulejo-900"
+                className="inline-flex min-h-[52px] items-center rounded-full bg-white px-6 font-semibold text-azulejo-900 hover:bg-azulejo-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 Посмотреть маршрут
               </a>
             </div>
           </div>
-          <p className="self-end rounded-tl-lg bg-white/90 px-3 py-1.5 text-xs text-granite-700">
-            Порту, первый день пути. Фото: Виктория Хлыстун
-          </p>
+          <figure className="relative aspect-[5/4] md:aspect-auto">
+            <Image
+              src={HERO_PHOTO}
+              alt="Каменные арки акведука в Вила-ду-Конде уходят вдаль под синим небом"
+              fill
+              priority
+              sizes="(min-width: 768px) 60vw, 100vw"
+              className="object-cover object-right"
+            />
+            <figcaption className="absolute bottom-0 right-0 rounded-tl-lg bg-white/90 px-3 py-1.5 text-xs text-granite-700">
+              Вила-ду-Конде, финиш первого дня. Фото:{" "}
+              <a href={HERO_CREDIT_HREF} className="underline underline-offset-2">
+                Nmmacedo, CC BY-SA 3.0
+              </a>
+            </figcaption>
+          </figure>
         </section>
 
         <section id="who" className="scroll-mt-4 bg-eletrico-400">
@@ -179,28 +183,18 @@ export default function CaminoCommunityPage() {
 
         <section id="stories" className="mx-auto max-w-5xl scroll-mt-4 px-4 py-14 sm:py-20">
           {story ? (
-            <article className="grid items-center gap-8 md:grid-cols-[2fr_3fr] md:gap-12">
-              <Image
-                src={STORY_PHOTO}
-                alt="Виктория Хлыстун с рюкзаком у дорожного знака Камино"
-                width={800}
-                height={600}
-                sizes="(min-width: 768px) 400px, 100vw"
-                className="aspect-[4/3] w-full rounded-lg object-cover"
-              />
-              <div>
-                <h2 className="font-cal-display text-[26px] font-bold leading-tight sm:text-4xl">Как это было у Виктории</h2>
-                <p className="mt-4 leading-relaxed text-granite-700">
-                  В сентябре 2022 года Виктория Хлыстун прошла из Порту в Сантьяго одна, за девять дней. Шла другой дорогой,
-                  центральной, через Понте-де-Лима. В дневнике есть каждый день, рюкзак и все расходы.
-                </p>
-                <Link
-                  href={storyPath(story.slug)}
-                  className="mt-5 inline-block text-lg font-bold text-azulejo-700 underline decoration-2 underline-offset-4 hover:no-underline"
-                >
-                  Читать дневник Виктории
-                </Link>
-              </div>
+            <article className="max-w-2xl">
+              <h2 className="font-cal-display text-[26px] font-bold leading-tight sm:text-4xl">Как это было у Виктории</h2>
+              <p className="mt-4 leading-relaxed text-granite-700">
+                В сентябре 2022 года Виктория Хлыстун прошла из Порту в Сантьяго одна, за девять дней. Шла другой дорогой,
+                центральной, через Понте-де-Лима. В дневнике есть каждый день, рюкзак и все расходы.
+              </p>
+              <Link
+                href={storyPath(story.slug)}
+                className="mt-5 inline-block text-lg font-bold text-azulejo-700 underline decoration-2 underline-offset-4 hover:no-underline"
+              >
+                Читать дневник Виктории
+              </Link>
             </article>
           ) : null}
           <p id="add-story" className="mt-12 scroll-mt-4 leading-relaxed text-granite-700">
