@@ -1,3 +1,4 @@
+import { CAMINO_HUB_PATH } from "@/lib/camino/community";
 import { PORTUGAL_FEATURED_NOTES } from "@/lib/portugal/featured-notes";
 import { portugalSatelliteHubUrl } from "@/lib/portugal/hub";
 import { portugalSatellitePublicUrl } from "@/lib/site-url";
@@ -28,6 +29,10 @@ export function PortugalFeaturedNotes({ limit, className = "mt-12" }: Props = {}
           className="font-medium text-teal-800 underline hover:text-teal-950"
         >
           Афиша событий в Порту
+        </a>
+        . Весной идём{" "}
+        <a href={CAMINO_HUB_PATH} className="font-medium text-teal-800 underline hover:text-teal-950">
+          Камино из Порту в Сантьяго
         </a>
         .
       </p>

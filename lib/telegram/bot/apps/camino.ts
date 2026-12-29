@@ -7,7 +7,7 @@ import type { BotIncoming, BotUserCtx } from "@/lib/telegram/bot/types";
 export const CAMINO_START_PAYLOAD = "camino_apr2027";
 export const CAMINO_GUIDE_URL = "https://porto.emigro.online/notes/put-santyago-porto-camino-portugues-2026";
 
-const Q1 = { full: "Весь путь (12 дней)", part: "Часть: Виго → Сантьяго (6 дней)" } as const;
+const Q1 = { full: "Весь путь (12 дней)", part: "Часть: Виго → Сантьяго (5 дней)" } as const;
 const Q2 = { alb: "Альберге", room: "Отдельные комнаты" } as const;
 const Q3 = { first: "Первый Камино (спокойно)", exp: "Уже ходил многодневки" } as const;
 type K1 = keyof typeof Q1;

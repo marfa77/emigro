@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { cookies, headers } from "next/headers";
 import Image from "next/image";
 import Link from "next/link";
+import { CAMINO_HUB_PATH } from "@/lib/camino/community";
 import { CalendarLocaleProvider } from "@/components/satellite/CalendarLocale";
 import { CalendarMembers } from "@/components/satellite/CalendarMembers";
 import { CalendarPlanner } from "@/components/satellite/CalendarPlanner";
@@ -157,6 +158,15 @@ export async function PortugalCalendarPage({
           <div className="mt-3 border-granite-100 md:mt-10 md:border-t md:pt-9">{planner}</div>
           {/* On phones the faces wait below the list, so the first screen already shows events. */}
           <div className="mt-10 sm:hidden">{who}</div>
+
+          {lang === "ru" ? (
+            <p className="mt-12 text-[17px] leading-relaxed text-granite-700">
+              Собираемся в большой поход:{" "}
+              <Link href={CAMINO_HUB_PATH} className="font-semibold text-azulejo-600 underline underline-offset-4 hover:no-underline">
+                Камино из Порту в Сантьяго, 15–27 апреля 2027
+              </Link>
+            </p>
+          ) : null}
 
           <CalendarFunnel lang={lang} />
 

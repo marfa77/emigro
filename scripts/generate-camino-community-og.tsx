@@ -1,9 +1,9 @@
 /**
- * Share card for /ru/camino (1200×630 JPEG). Uses the coastal route map + readable Camino copy.
+ * Share card for /ru/camino (1200×630 JPEG). Day-one photo (Felgueiras lighthouse, Porto) + title.
  *
  *   npx tsx scripts/generate-camino-community-og.tsx
  */
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import React from "react";
 import { ImageResponse } from "next/og";
@@ -15,23 +15,19 @@ import {
 } from "../lib/brand/camino-community-og-template";
 import { googleFontTtf } from "../lib/brand/google-font";
 
-const MAP_REL = "images/community-notes/inline/camino-portugues/coastal-map.webp";
-const BG_REL = "images/og/.camino-porto-spring-2027-bg.jpg";
+const PHOTO_REL = "images/stories/viktoria-khlystun-camino-porto/blog-5.jpg";
 const OUT_REL = "images/og/camino-porto-spring-2027.jpg";
 
-async function loadMapBackgroundDataUrl(): Promise<string> {
-  const mapPath = path.join(process.cwd(), "public", MAP_REL);
-  const bgPath = path.join(process.cwd(), "public", BG_REL);
-  await sharp(mapPath)
-    .resize(1200, 630, { fit: "cover", position: "center" })
-    .jpeg({ quality: 88, mozjpeg: true })
-    .toFile(bgPath);
-  const buffer = readFileSync(bgPath);
+async function loadBackgroundDataUrl(): Promise<string> {
+  const buffer = await sharp(path.join(process.cwd(), "public", PHOTO_REL))
+    .resize(1200, 630, { fit: "cover", position: "left" })
+    .jpeg({ quality: 90, mozjpeg: true })
+    .toBuffer();
   return `data:image/jpeg;base64,${buffer.toString("base64")}`;
 }
 
 async function main() {
-  const backgroundDataUrl = await loadMapBackgroundDataUrl();
+  const backgroundDataUrl = await loadBackgroundDataUrl();
   const [body, bodyBold, bodyExtraBold] = await Promise.all([
     googleFontTtf(CAMINO_OG_FONT, 400, CAMINO_OG_GLYPHS),
     googleFontTtf(CAMINO_OG_FONT, 700, CAMINO_OG_GLYPHS),

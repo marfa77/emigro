@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CAMINO_GUIDE_SLUG, CAMINO_HUB_PATH } from "@/lib/camino/community";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Clock, PenLine } from "lucide-react";
 import { SiteFooter, SiteHeader } from "@/components/SiteLayout";
@@ -203,6 +204,13 @@ export default function StoryPage({ params }: { params: { slug: string } }) {
                   </Link>
                 </li>
               ))}
+              {relatedGuides.some((g) => g.slug === CAMINO_GUIDE_SLUG) ? (
+                <li>
+                  <Link href={CAMINO_HUB_PATH} className="text-sm font-medium text-corridor-700 hover:underline">
+                    Камино из Порту 15–27 апреля 2027: кто идёт и как присоединиться
+                  </Link>
+                </li>
+              ) : null}
             </ul>
           </section>
         ) : null}
