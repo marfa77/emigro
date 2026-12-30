@@ -96,6 +96,8 @@
     "portugal:factcheck-notas-2026-12": "tsx scripts/portugal-factcheck-notas-2026-12.ts",
     "portugal:titles-year-2026": "tsx scripts/portugal-titles-year-2026.ts",
     "portugal:merge-duplicates-2026-12": "tsx scripts/portugal-merge-duplicates-2026-12.ts",
+    "spain:merge-exchange-2026-12": "tsx scripts/spain-merge-exchange-duplicates-2026-12.ts",
+    "test:spain-exchange-consolidation": "tsx scripts/test-spain-exchange-consolidation.ts",
     "portugal:rent-nota-2026-12": "tsx scripts/portugal-rent-nota-2026-12.ts",
     "portugal:publish-license-guide": "tsx scripts/portugal-publish-driving-license-guide.ts",
     "portugal:publish-schools-guide": "tsx scripts/portugal-publish-international-schools-guide.ts",

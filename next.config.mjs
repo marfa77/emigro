@@ -1,4 +1,34 @@
 /** @type {import('next').NextConfig} */
+import { readFileSync } from "fs";
+import { dirname, join } from "path";
+import { fileURLToPath } from "url";
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+
+/** Spain exchange duplicate merge (Dec 2026) — sync with lib/spain-consolidation/exchange-merge-redirects.json */
+function spainExchangeMergeRedirects() {
+  const byCanon = JSON.parse(
+    readFileSync(join(__dirname, "lib/spain-consolidation/exchange-merge-redirects.json"), "utf8"),
+  );
+  const flat = {};
+  for (const [canon, donors] of Object.entries(byCanon)) {
+    for (const donor of donors) flat[donor] = canon;
+  }
+  return Object.entries(flat).flatMap(([from, to]) => [
+    {
+      source: `/notes/${from}`,
+      has: [{ type: "host", value: "spain.emigro.online" }],
+      destination: `/notes/${to}`,
+      permanent: true,
+    },
+    {
+      source: `/satellite/spain/notes/${from}`,
+      destination: `/satellite/spain/notes/${to}`,
+      permanent: true,
+    },
+  ]);
+}
+
 function usePortugalSubdomainFlag() {
   const flag = process.env.PORTUGAL_SATELLITE_USE_SUBDOMAIN?.trim()?.toLowerCase();
   if (flag === "false") return false;
@@ -320,6 +350,7 @@ const nextConfig = {
         permanent: true,
       },
       ...portugalArchivedNoteRedirects(),
+      ...spainExchangeMergeRedirects(),
       // Merged into digital-nomad-vizy-evropy-sravnenie-2026 (canonical DN comparison)
       {
         source: "/ru/guides/digital-nomad-portugaliya-ispaniya-italiya-2026",
