@@ -6,7 +6,7 @@ import { eventInviteText } from "@/lib/events/event-invite";
 import { getPortugalEvent } from "@/lib/events/portugal-calendar";
 import { publicSiteUrl } from "@/lib/site-url";
 import { portugalCalendarUrl } from "@/lib/satellite/paths";
-import { ebotToken } from "@/lib/telegram/ebot";
+import { ebotCall } from "@/lib/telegram/ebot";
 import { signBotEntry, type SiteUser } from "@/lib/telegram/site-session";
 
 const ASK = `Choose a language for the calendar.
@@ -65,16 +65,6 @@ function keyboard(lang: CalendarLang, url: string, user: SiteUser) {
   };
 }
 
-/** Menu button and the reply key both carry the signed user. Keyboard launches have no initData. */
-async function attachCalendar(chatId: number, lang: CalendarLang, user: SiteUser): Promise<ReturnType<typeof keyboard>> {
-  const url = calendarUrl(lang, user);
-  await call("setChatMenuButton", {
-    chat_id: chatId,
-    menu_button: { type: "web_app", text: BUTTON[lang], web_app: { url } },
-  });
-  return keyboard(lang, url, user);
-}
-
 const PICKER = {
   inline_keyboard: [
     [
@@ -89,16 +79,7 @@ const PICKER = {
 };
 
 async function call(method: string, body: Record<string, unknown>): Promise<boolean> {
-  const token = ebotToken();
-  if (!token) return false;
-  return fetch(`https://api.telegram.org/bot${token}/${method}`, {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify(body),
-  }).then(
-    (res) => res.ok,
-    () => false
-  );
+  return (await ebotCall(method, body)).ok;
 }
 
 async function rememberLang(userId: number, lang: CalendarLang): Promise<void> {
@@ -112,9 +93,15 @@ async function savedLang(userId: number): Promise<CalendarLang | null> {
   return parseCalendarLang(data?.lang);
 }
 
+/** Menu button and the reply keys carry the signed user. Keyboard launches have no initData. */
 async function sendCalendar(chatId: number, lang: CalendarLang, user: SiteUser): Promise<void> {
-  const markup = await attachCalendar(chatId, lang, user);
-  await call("sendMessage", { chat_id: chatId, text: DONE[lang], reply_markup: markup });
+  const url = calendarUrl(lang, user);
+  // The answer goes first: a slow menu button must not hold it back.
+  await call("sendMessage", { chat_id: chatId, text: DONE[lang], reply_markup: keyboard(lang, url, user) });
+  await call("setChatMenuButton", {
+    chat_id: chatId,
+    menu_button: { type: "web_app", text: BUTTON[lang], web_app: { url } },
+  });
 }
 
 function inviteSlug(text: string): string | null {

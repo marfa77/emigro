@@ -5,6 +5,38 @@ export function ebotToken(): string | undefined {
   return token || undefined;
 }
 
+const ATTEMPT_MS = 6_000;
+
+/**
+ * One Bot API call that does not fail in silence: a dropped connection is tried again, a refusal is logged.
+ * Error objects are never logged, their text can contain the token.
+ */
+export async function ebotCall<T = unknown>(
+  method: string,
+  body: Record<string, unknown>,
+  token = ebotToken()
+): Promise<{ ok: boolean; result?: T }> {
+  if (!token) return { ok: false };
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      const res = await fetch(`https://api.telegram.org/bot${token}/${method}`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(body),
+        cache: "no-store",
+        signal: AbortSignal.timeout(ATTEMPT_MS),
+      });
+      const json = (await res.json().catch(() => ({}))) as { ok?: boolean; description?: string; result?: T };
+      if (json.ok) return { ok: true, result: json.result };
+      console.error(`[ebot] ${method} refused: ${res.status} ${json.description ?? ""}`);
+      return { ok: false };
+    } catch (err) {
+      console.error(`[ebot] ${method} attempt ${attempt} failed: ${err instanceof Error ? err.name : "unknown"}`);
+    }
+  }
+  return { ok: false };
+}
+
 /** Private message from @emigro_ebot. The chat id is the person's Telegram user id. */
 export async function sendEbotMessage(
   chatId: string | number,
