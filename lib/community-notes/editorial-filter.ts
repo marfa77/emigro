@@ -186,6 +186,8 @@ export const ARCHIVE_SLUGS = new Set([
   "serye-obmenniki-valyut-kripta-ispaniya-2026",
   "serye-obmenniki-valyut-v-ispanii-riski-2026",
   "telegram-obmenniki-valyuty-ispaniya-2026",
+  // Mis-titled preview slug (Ley 10/2010) → nalichnye-ley-7-2012-ispaniya-2026
+  "nalichnye-ley-10-2010-ispaniya-2026",
 ]);
 
 /**

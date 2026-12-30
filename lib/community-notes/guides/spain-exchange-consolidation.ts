@@ -1,5 +1,5 @@
 import { SPAIN_KRIPTO_P2P_GUIDE } from "@/lib/community-notes/guides/spain-kripto-nalichnye-p2p-banki-2026";
-import { SPAIN_NALICHNYE_LEY_GUIDE } from "@/lib/community-notes/guides/spain-nalichnye-ley-10-2010-2026";
+import { SPAIN_NALICHNYE_LEY_GUIDE } from "@/lib/community-notes/guides/spain-nalichnye-ley-7-2012-2026";
 import { SPAIN_RUB_EUR_GUIDE } from "@/lib/community-notes/guides/spain-perevod-rub-eur-legal-2026";
 import { SPAIN_TELEGRAM_OBMEN_GUIDE } from "@/lib/community-notes/guides/spain-telegram-serye-obmenniki-2026";
 import type { CommunityNoteFaq, ContentKind, NoteBodySection } from "@/lib/community-notes/types";

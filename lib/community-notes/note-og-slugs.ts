@@ -27,7 +27,7 @@ export const COMMITTED_NOTE_OG_SLUGS = new Set([
   "maternity-care-law-change-portugal-2026",
   "meditsina-norte-sns-chastnaya-stomatologiya-2026",
   "meditsina-valencia-sip-sns-chastnaya-2026",
-  "nalichnye-ley-10-2010-ispaniya-2026",
+  "nalichnye-ley-7-2012-ispaniya-2026",
   "lgoty-s-vnj-kulturnye-mesta-2026",
   "mashina-portugaliya-kupit-arenda-import-2026",
   "mezhdunarodnye-shkoly-portugaliya-2026",

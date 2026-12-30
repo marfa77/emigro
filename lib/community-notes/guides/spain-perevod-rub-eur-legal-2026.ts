@@ -18,7 +18,7 @@ const bodySections: NoteBodySection[] = [
     ],
     bullets: [
       "Не финсовет: комиссии и лимиты Wise/Revolut — на сайтах провайдеров.",
-      "Fixed: «3000 € порог» из донора без привязки к Ley 10/2010 / Reg. 1889/2005 — убрано.",
+      "Fixed: «3000 € порог» из донора без привязки к Ley 7/2012 / Reg. (UE) 2018/1672 — убрано.",
     ],
   },
   {
@@ -45,7 +45,7 @@ const bodySections: NoteBodySection[] = [
       "**Wise / аналоги** (если доступны для вашего коридора): PDF confirmation + FX rate.",
       "**SWIFT** из банка, ещё подключённого к корреспондентам — дорого, но формально.",
       "**Зарплата / invoice** на autónomo или employment contract с испанским или EU payer.",
-      "**Наличные**, ввезённые с декларацией при >10 000 € — см. канон по Ley 10/2010.",
+      "**Наличные**, ввезённые с декларацией при ≥10 000 € — см. [канон по Ley 7/2012 и Reg. 2018/1672](/notes/nalichnye-ley-7-2012-ispaniya-2026).",
     ],
   },
   {
@@ -120,7 +120,7 @@ export const SPAIN_RUB_EUR_GUIDE = {
   official_links: [
     { title: "Banco de España", url: "https://www.bde.es/" },
     { title: "Agencia Tributaria", url: "https://www.agenciatributaria.gob.es/" },
-    { title: "Reglamento (CE) 1889/2005 — efectivo", url: "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32005R1889" },
+    { title: "Reglamento (UE) 2018/1672 — efectivo", url: "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32018R1672" },
   ],
   topic_tags: ["bank", "valencia", "spain"],
   hashtags: buildNoteHashtags({

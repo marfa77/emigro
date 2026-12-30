@@ -43,8 +43,12 @@ for (const slug of CANDIDATES_30) {
   if (!ARCHIVE_SLUGS.has(slug)) throw new Error(`missing ARCHIVE_SLUGS for ${slug}`);
 }
 
-if (SPAIN_EXCHANGE_DONOR_SLUGS.length !== 30) {
-  throw new Error(`expected 30 donors, got ${SPAIN_EXCHANGE_DONOR_SLUGS.length}`);
+if (SPAIN_EXCHANGE_DONOR_SLUGS.length !== 31) {
+  throw new Error(`expected 31 redirects (30 GSC + preview slug), got ${SPAIN_EXCHANGE_DONOR_SLUGS.length}`);
+}
+
+if (!ARCHIVE_SLUGS.has("nalichnye-ley-10-2010-ispaniya-2026")) {
+  throw new Error("missing ARCHIVE_SLUGS for nalichnye-ley-10-2010 preview slug");
 }
 
 for (const g of SPAIN_EXCHANGE_CANON_GUIDES) {
