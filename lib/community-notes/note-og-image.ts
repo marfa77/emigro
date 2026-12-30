@@ -16,6 +16,10 @@ export const SPAIN_SLUG_STATIC_FALLBACKS: Record<string, string> = {
   "dnv-uge-konsulstvo-2026": "/images/og/guide-digital-nomad-vizy-evropy-sravnenie-2026.jpg",
   "arenda-valencia-idealista-2026": "/images/og/guide-pervye-30-dnej-v-ispanii-2026.jpg",
   "bank-iban-nerezident-ispaniya-2026": "/images/og/guide-bank-i-iban-dlya-rossiyan-v-evrope-2026.jpg",
+  "telegram-serye-obmenniki-ispaniya-2026": "/images/og/guide-bank-i-iban-dlya-rossiyan-v-evrope-2026.jpg",
+  "kripto-nalichnye-p2p-banki-ispaniya-2026": "/images/og/guide-bank-i-iban-dlya-rossiyan-v-evrope-2026.jpg",
+  "perevod-rub-eur-legal-ispaniya-2026": "/images/og/guide-bank-i-iban-dlya-rossiyan-v-evrope-2026.jpg",
+  "nalichnye-ley-7-2012-ispaniya-2026": "/images/og/guide-bank-i-iban-dlya-rossiyan-v-evrope-2026.jpg",
   "beckham-autonomo-mify-2026": "/images/og/guide-grazhdanstvo-portugaliya-ispaniya-2026.jpg",
   "pervye-30-dnej-v-ispanii-satelit-2026": "/images/og/guide-portugaliya-vs-ispaniya-vnj-2026.jpg",
 };

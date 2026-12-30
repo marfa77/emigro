@@ -16,6 +16,7 @@ import { isRelocantSignalChannel as isThailandRelocantChannel } from "@/lib/sate
 import { CLUBS_PORTUGAL_UNDERGROUND_GUIDE } from "@/lib/community-notes/guides/clubs-portugal-underground-2026";
 import { PORTO_NEWBUILD_CLUSTERS_GUIDE } from "@/lib/community-notes/guides/porto-newbuild-clusters-2026";
 import { TOLLS_FINES_ACCIDENTS_GUIDE } from "@/lib/community-notes/guides/tolls-fines-accidents-norte-portugal";
+import { spainExchangeCanonGuide } from "@/lib/community-notes/guides/spain-exchange-consolidation";
 
 /** Ingest allowlist — third-party chats only (never owned Emigro surfaces). */
 function filterRelocantSignals<T extends { channel_username: string }>(signals: T[]): T[] {
@@ -46,25 +47,32 @@ function applyRepoHandGuides(note: CommunityNote): CommunityNote {
         : note.slug === TOLLS_FINES_ACCIDENTS_GUIDE.slug
           ? { ...TOLLS_FINES_ACCIDENTS_GUIDE, city: "porto" }
           : null;
-  if (!guide) return note;
+  const spainGuide =
+    note.country_key === "spain" ? spainExchangeCanonGuide(note.slug) : undefined;
+  const resolved = guide
+    ? guide
+    : spainGuide
+      ? { ...spainGuide, city: "valencia" }
+      : null;
+  if (!resolved) return note;
   return {
     ...note,
-    category: guide.category,
-    content_kind: guide.content_kind,
-    title: guide.title,
-    excerpt: guide.excerpt,
-    seo_title: guide.seo_title,
-    seo_description: guide.seo_description,
-    quick_answer: guide.quick_answer,
-    body_sections: guide.body_sections,
-    body_paragraphs: guide.body_paragraphs,
-    key_takeaways: guide.key_takeaways,
-    faq: guide.faq,
-    official_links: guide.official_links,
-    topic_tags: guide.topic_tags,
-    hashtags: guide.hashtags,
-    source_channel: guide.source_channel,
-    source_label: guide.source_label,
+    category: resolved.category,
+    content_kind: resolved.content_kind,
+    title: resolved.title,
+    excerpt: resolved.excerpt,
+    seo_title: resolved.seo_title,
+    seo_description: resolved.seo_description,
+    quick_answer: resolved.quick_answer,
+    body_sections: resolved.body_sections,
+    body_paragraphs: resolved.body_paragraphs,
+    key_takeaways: resolved.key_takeaways,
+    faq: resolved.faq,
+    official_links: resolved.official_links,
+    topic_tags: resolved.topic_tags,
+    hashtags: resolved.hashtags,
+    source_channel: resolved.source_channel,
+    source_label: resolved.source_label,
   };
 }
 
