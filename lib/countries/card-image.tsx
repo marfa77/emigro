@@ -69,13 +69,14 @@ export async function renderCard(card: PublicCard, link: string, format: CardFor
   const labels = !recap ? [] : column ? card.countries.map((code) => ({ flag: countryFlag(code), text: countryName(code, lang) })) : fitLabels(card.countries, lang, labelSize, story ? 940 : 1090, story ? 14 : 4);
 
   const note = letter && card.name ? copy.letterSign(card.name) : card.kind === "map" && card.yearsLeft ? copy.paceLine(card.yearsLeft) : "";
-  const low = plan || note;
+  const home = card.kind === "map" && card.lived?.length ? copy.lived(fitNames(card.lived, story ? 40 : note ? 16 : 36, lang, nameInSentence)) : "";
+  const low = plan || note || home;
   const area = recap
     ? story
       ? { x: 420, y: 560, w: 620, h: 800 }
       : { x: 500, y: 40, w: 650, h: 400 }
     : story
-      ? { x: 70, y: low ? 760 : 640, w: 940, h: low ? 740 : 860 }
+      ? { x: 70, y: note && home ? 800 : low ? 760 : 640, w: 940, h: note && home ? 700 : low ? 740 : 860 }
       : { x: 540, y: 50, w: 610, h: 390 };
 
   const lead = card.kind === "year" ? copy.yearHead(card.name, card.year) : letter ? copy.letterLead : plan ? copy.planLead(card.name) : copy.mapLead(card.name);
@@ -89,9 +90,9 @@ export async function renderCard(card: PublicCard, link: string, format: CardFor
         : `${copy.countries(count)} ${copy.continents(countContinentsOf(card.countries))}`;
   const question = card.kind === "year" ? [copy.yearCount(count), copy.yearAsk(card.year + 1)] : [letter ? copy.letterAsk : plan ? copy.planAsk : copy.mapAsk];
 
-  const glyphs = `${lead}${places}${note}${question.join("")}${copy.makeYours}${labels.map((l) => l.text).join("")}0123456789`;
+  const glyphs = `${lead}${places}${note}${home}${question.join("")}${copy.makeYours}${labels.map((l) => l.text).join("")}0123456789`;
   const [map, qr, heavy, bold] = await Promise.all([
-    png(cardMapSvg(card.countries, w, h, area, look)),
+    png(cardMapSvg(card.countries, w, h, area, look, card.kind === "map" ? card.lived : [])),
     png(qrSvg(link, qrSize)),
     googleFontTtf(FONT[lang], 800, glyphs),
     googleFontTtf(FONT[lang], 700, glyphs),
@@ -159,6 +160,7 @@ export async function renderCard(card: PublicCard, link: string, format: CardFor
               ))}
             </div>
           )}
+          {home && <div style={{ display: "flex", fontSize: story ? 44 : 28, lineHeight: 1.15, marginTop: story ? 16 : 10 }}>{home}</div>}
           {note && <div style={{ display: "flex", color: look.picked, fontSize: story ? 44 : 32, lineHeight: 1.15, marginTop: story ? 16 : 10 }}>{note}</div>}
         </div>
         <div

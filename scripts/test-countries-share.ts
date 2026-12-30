@@ -55,6 +55,14 @@ async function main() {
   assert.equal(named.token, map.token, "one link per person, not a new one each time");
   assert.equal((await loadCard(map.token, repo))?.name, "Ann");
 
+  // Where the person lived is shown only when asked
+  await call(7, "POST", { kind: "map", showLived: true });
+  const lived = (await loadCard(map.token, repo))!;
+  assert.deepEqual(lived, { kind: "map", name: null, countries: ["PT", "ES"], lived: ["PT"] });
+  assert.equal(cardText(lived, "ru"), "Посещено: 2 страны. Где жил(а): Португалия. А сколько у тебя?");
+  await call(7, "POST", { kind: "map", showName: true });
+  assert.equal("lived" in (await loadCard(map.token, repo))!, false);
+
   // Plan: only the picked countries
   const plan = (await call(7, "POST", { kind: "plan", codes: ["JP", "JP"], showName: false })).json.link!;
   const planCard = await loadCard(plan.token, repo);

@@ -12,7 +12,7 @@ import { roundYears, travelPace } from "@/lib/countries/pace";
 import { loadAge } from "@/lib/countries/store";
 import { telegramShareUrl } from "@/lib/telegram/public-url";
 
-type Link = { url: string; text: string; showName: boolean; showPace: boolean; story: string; wide: string; codes?: string[]; year?: number };
+type Link = { url: string; text: string; showName: boolean; showPace: boolean; showLived: boolean; story: string; wide: string; codes?: string[]; year?: number };
 
 const button = "min-h-12 w-full rounded-xl px-4 text-[17px] font-bold disabled:opacity-60";
 const quiet = "min-h-11 text-base font-medium text-azulejo-600 disabled:opacity-60";
@@ -43,6 +43,8 @@ export function ShareSheet({ kind, marks, onVisited, onNext, withPace, flush, on
   const [card, setCard] = useState<Link | null>(null);
   const [showName, setShowName] = useState(false);
   const [showPace, setShowPace] = useState(withPace);
+  const hasLived = kind === "map" && Object.values(marks).includes("lived");
+  const [showLived, setShowLived] = useState(true);
   const [yearsLeft] = useState(() => {
     const exact = travelPace(countVisited(marks), Number(loadAge()))?.yearsLeft;
     return kind === "map" && exact ? roundYears(exact) : null;
@@ -65,6 +67,7 @@ export function ShareSheet({ kind, marks, onVisited, onNext, withPace, flush, on
       setActive(link);
       setShowName(link.showName);
       setShowPace((on) => on || link.showPace);
+      setShowLived(link.showLived);
       const codes = link.codes;
       if (codes) {
         setPicked(codes);
@@ -111,7 +114,7 @@ export function ShareSheet({ kind, marks, onVisited, onNext, withPace, flush, on
     during(async () => {
       // The card is drawn from the account, so the last taps have to be there first.
       if (kind === "map" && !(await flush())) return copy.shareFailed;
-      const answer = await api<{ link: Link }>(`share?lang=${lang}`, "POST", { kind, showName, ...(kind !== "map" ? { codes: picked } : {}), ...(showPace && yearsLeft ? { yearsLeft } : {}) });
+      const answer = await api<{ link: Link }>(`share?lang=${lang}`, "POST", { kind, showName, ...(kind !== "map" ? { codes: picked } : {}), ...(showPace && yearsLeft ? { yearsLeft } : {}), ...(hasLived ? { showLived } : {}) });
       if (typeof answer === "number") return answer === 401 ? copy.expired : copy.shareFailed;
       setCard(answer.link);
       if (kind === "year") onVisited(picked);
@@ -273,6 +276,12 @@ export function ShareSheet({ kind, marks, onVisited, onNext, withPace, flush, on
         {copy.showName}
         <input type="checkbox" checked={showName} onChange={(e) => setShowName(e.target.checked)} className="h-6 w-6 shrink-0 accent-azulejo-600" />
       </label>
+      {hasLived && (
+        <label className="flex min-h-12 items-center justify-between gap-4 text-[17px] font-medium">
+          {copy.showLived}
+          <input type="checkbox" checked={showLived} onChange={(e) => setShowLived(e.target.checked)} className="h-6 w-6 shrink-0 accent-azulejo-600" />
+        </label>
+      )}
       {yearsLeft && (
         <label className="flex min-h-12 items-center justify-between gap-4 text-[17px] font-medium">
           {copy.showPace(yearsLeft)}

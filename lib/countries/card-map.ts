@@ -1,4 +1,5 @@
 import mapData from "@/lib/countries/map-data.json";
+import { STATUS_COLOR } from "@/lib/countries/status-color";
 
 type Box = [x0: number, y0: number, x1: number, y1: number];
 type Area = { x: number; y: number; w: number; h: number };
@@ -28,7 +29,7 @@ function mainBox(code: string): Box | null {
 const MIN_SPAN = 260;
 
 /** The whole picture is map; the picked countries sit inside `area`, clear of the text. */
-export function cardMapSvg(codes: string[], width: number, height: number, area: Area, colors: CardColors): string {
+export function cardMapSvg(codes: string[], width: number, height: number, area: Area, colors: CardColors, lived: string[] = []): string {
   const boxes = codes.map(mainBox).filter((b): b is Box => Boolean(b));
   const x0 = Math.min(...boxes.map((b) => b[0]));
   const y0 = Math.min(...boxes.map((b) => b[1]));
@@ -41,13 +42,14 @@ export function cardMapSvg(codes: string[], width: number, height: number, area:
   const top = (y0 + y1) / 2 - (area.y + area.h / 2) * unit;
 
   const picked = new Set(codes);
-  const color = (code: string | null) => (code && picked.has(code) ? colors.picked : colors.land);
+  const home = new Set(lived);
+  const color = (code: string | null) => (code && home.has(code) ? STATUS_COLOR.lived : code && picked.has(code) ? colors.picked : colors.land);
   // Picked countries go last so their borders stay on top.
   const shapes = [...mapData.shapes].sort((a, b) => Number(picked.has(a.code ?? "")) - Number(picked.has(b.code ?? "")));
   const paths = shapes.map((s) => `<path d="${s.d}" fill="${color(s.code)}"/>`).join("");
   const dots = mapData.points
     .filter((p) => picked.has(p.code))
-    .map((p) => `<circle cx="${p.x}" cy="${p.y}" r="${9 * unit}" fill="${colors.picked}"/>`)
+    .map((p) => `<circle cx="${p.x}" cy="${p.y}" r="${9 * unit}" fill="${color(p.code)}"/>`)
     .join("");
   const lit = shapes.filter((s) => picked.has(s.code ?? "")).map((s) => `<path d="${s.d}"/>`).join("") + dots;
   const glow = colors.glow

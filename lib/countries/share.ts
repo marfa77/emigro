@@ -16,6 +16,7 @@ export type ShareRow = {
   plan_year: number | null;
   plan_codes: string[] | null;
   years_left: number | null;
+  show_lived: boolean;
   disabled_at: string | null;
 };
 
@@ -44,7 +45,8 @@ export async function loadCard(token: string, repo: ShareRepo): Promise<PublicCa
   }
   const marks = await repo.marks(row.tg_user_id);
   const countries = Object.keys(marks).filter((code) => isCounted(marks[code]));
-  return { kind: "map", name: row.first_name, countries, ...(row.years_left ? { yearsLeft: row.years_left } : {}) };
+  const lived = row.show_lived ? countries.filter((code) => marks[code] === "lived") : [];
+  return { kind: "map", name: row.first_name, countries, ...(lived.length ? { lived } : {}), ...(row.years_left ? { yearsLeft: row.years_left } : {}) };
 }
 
 /** Changes with the content, so Telegram and browsers don't show an old picture. */
@@ -74,6 +76,7 @@ async function describe(row: ShareRow, repo: ShareRepo, lang: Lang) {
     text: cardText(card, lang),
     showName: Boolean(row.first_name),
     showPace: Boolean(row.years_left),
+    showLived: row.show_lived,
     story: cardImage(card, row.token, "story", lang),
     wide: cardImage(card, row.token, "wide", lang),
     ...(card.kind !== "map" ? { codes: card.countries, year: card.year } : {}),
@@ -101,7 +104,7 @@ export async function handleShare(request: Request, repo: ShareRepo): Promise<Re
       return reply(200, { map, year, plan });
     }
 
-    const body = (await request.json().catch(() => null)) as { kind?: unknown; showName?: unknown; codes?: unknown; yearsLeft?: unknown } | null;
+    const body = (await request.json().catch(() => null)) as { kind?: unknown; showName?: unknown; codes?: unknown; yearsLeft?: unknown; showLived?: unknown } | null;
     const kind = body?.kind;
     if (!isShareKind(kind)) return reply(400, { error: "Unknown card" });
     if (request.method === "DELETE") {
@@ -130,6 +133,7 @@ export async function handleShare(request: Request, repo: ShareRepo): Promise<Re
       plan_year: kind === "map" ? null : kind === "year" ? recapYear() : planYear(),
       plan_codes: codes,
       years_left: yearsLeft,
+      show_lived: kind === "map" && body?.showLived === true,
       disabled_at: null,
     };
     await repo.save(row);
@@ -143,7 +147,7 @@ export async function handleShare(request: Request, repo: ShareRepo): Promise<Re
 const SHARES = "emigro_country_shares";
 /** «y_» and any 22 characters: only links to a year are this long. */
 const YEAR_TOKEN = `y\\_${"_".repeat(22)}`;
-const COLUMNS = "token,tg_user_id,first_name,kind,plan_year,plan_codes,years_left,disabled_at";
+const COLUMNS = "token,tg_user_id,first_name,kind,plan_year,plan_codes,years_left,show_lived,disabled_at";
 
 export function supabaseShareRepo(): ShareRepo {
   const one = (result: { data: unknown; error: { message: string } | null }): ShareRow | null => {

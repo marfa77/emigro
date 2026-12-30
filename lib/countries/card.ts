@@ -8,7 +8,7 @@ export const isShareKind = (value: unknown): value is ShareKind => value === "ma
 
 /** Everything a stranger with the link may know. */
 export type PublicCard =
-  | { kind: "map"; name: string | null; countries: string[]; yearsLeft?: number }
+  | { kind: "map"; name: string | null; countries: string[]; lived?: string[]; yearsLeft?: number }
   | { kind: "year" | "plan"; name: string | null; year: number; countries: string[] };
 
 /**
@@ -71,7 +71,8 @@ export function cardText(card: PublicCard, lang: Lang, festive = isFestive()): s
   const copy = COPIES[lang];
   if (card.kind === "map") {
     const pace = card.yearsLeft ? ` ${copy.paceLine(card.yearsLeft)}.` : "";
-    return `${copy.mapText(card.name, card.countries.length)}${pace} ${copy.mapAsk}`;
+    const lived = card.lived?.length ? ` ${copy.lived(nameList(card.lived, 5, lang, nameInSentence))}.` : "";
+    return `${copy.mapText(card.name, card.countries.length)}${lived}${pace} ${copy.mapAsk}`;
   }
   if (card.kind === "year") {
     const head = `${copy.yearHead(card.name, card.year)} ${copy.yearTail}`;
