@@ -16,12 +16,12 @@ export const COMPARE_COPY = {
   ru: {
     title: "Сравнение Golden Visa 2026: Португалия, Италия, Греция и др. | Emigro",
     description:
-      "8 программ: порог, гражданство и паспорта РФ/РБ. Венгрия и ОАЭ открыты (OIF, ICP, DLD), сверка 03.11.2026. Остальные строки — 14.10.2026.",
+      "8 программ: порог, гражданство и паспорта РФ/РБ. Венгрия закрывает Guest Investor 01.01.2027; ОАЭ открыты по ICP и DLD. Сверка 03.11.2026. Остальные строки — 14.10.2026.",
     h1: "Golden Visa 2026: сравнение программ ВНЖ за инвестиции",
     intro:
-      "8 программ в одной таблице: минимальная инвестиция, допустимые маршруты, срок до гражданства и что с паспортами РФ/РБ. У каждой строки — официальный источник и дата проверки. Венгрия и ОАЭ сверены 03.11.2026: опубликованные правила OIF, ICP и DLD гражданство не исключают. Строки, которые ещё сверяются с первоисточником, помечены «уточняется».",
+      "8 программ в одной таблице: минимальная инвестиция, допустимые маршруты, срок до гражданства и что с паспортами РФ/РБ. У каждой строки — официальный источник и дата проверки. Венгрия: Guest Investor закрывается 01.01.2027 (2026. évi CXIV); ОАЭ сверены 03.11.2026 (ICP и DLD). Строки, которые ещё сверяются с первоисточником, помечены «уточняется».",
     aiDescription:
-      "Golden Visa 2026 comparison (checked 2026-10-14): Portugal ARI €500K funds, citizenship 10y since 19.05.2026; Italy €250K–€2M, suspended for RU/BY; Greece €250K/€400K/€800K, RU/BY suspended (verify); Spain closed 03.04.2025; Thailand LTR US$500K + US$1M; UAE AED 2M property; Hungary €250K fund / €1M donation; Malta MPRP. Official sources per row.",
+      "Golden Visa 2026 comparison (checked 2026-10-14): Portugal ARI €500K funds, citizenship 10y since 19.05.2026; Italy €250K–€2M, suspended for RU/BY; Greece €250K/€400K/€800K, RU/BY suspended (verify); Spain closed 03.04.2025; Thailand LTR US$500K + US$1M; UAE AED 2M property; Hungary Guest Investor closes 01.01.2027 (Act CXIV of 2026); Malta MPRP. Official sources per row.",
     back: "← Все инвестиционные маршруты",
     faqTitle: "Частые вопросы",
     pillar: "Подробный гайд: инвестиционный ВНЖ в Европе 2026",
@@ -30,12 +30,12 @@ export const COMPARE_COPY = {
   en: {
     title: "Golden Visa 2026 Comparison: Portugal, Italy, Greece & more | Emigro",
     description:
-      "8 programmes: threshold, citizenship and RU/BY passports. Hungary and the UAE stay open (OIF, ICP, DLD), checked 3 Nov 2026. Other rows: 14 Oct 2026.",
+      "8 programmes: threshold, citizenship and RU/BY passports. Hungary closes Guest Investor on 1 Jan 2027; UAE open under ICP and DLD, checked 3 Nov 2026. Other rows: 14 Oct 2026.",
     h1: "Golden Visa 2026: investment residency programmes compared",
     intro:
       "Eight programmes in one table: minimum investment, qualifying routes, time to citizenship and what applies to Russian and Belarusian passports. Every row links to the official source and shows when it was checked; rows still being matched against the primary text are marked “being verified”.",
     aiDescription:
-      "Golden Visa 2026 comparison (checked 2026-10-14): Portugal ARI €500K funds, citizenship 10y since 19.05.2026; Italy €250K–€2M, suspended for RU/BY; Greece €250K/€400K/€800K, RU/BY suspended (verify); Spain closed 03.04.2025; Thailand LTR US$500K + US$1M; UAE AED 2M property; Hungary €250K fund / €1M donation; Malta MPRP. Official sources per row.",
+      "Golden Visa 2026 comparison (checked 2026-10-14): Portugal ARI €500K funds, citizenship 10y since 19.05.2026; Italy €250K–€2M, suspended for RU/BY; Greece €250K/€400K/€800K, RU/BY suspended (verify); Spain closed 03.04.2025; Thailand LTR US$500K + US$1M; UAE AED 2M property; Hungary Guest Investor closes 01.01.2027 (Act CXIV of 2026); Malta MPRP. Official sources per row.",
     back: "← All investment routes",
     faqTitle: "FAQ",
     pillar: "In-depth guide (Russian): investment residency in Europe 2026",
@@ -58,12 +58,12 @@ export const COMPARE_FAQ: Record<InvestLocale, InvestFaqItem[]> = {
     {
       question: "Какие Golden Visa доступны с паспортом РФ?",
       answer:
-        "Опубликованные правила не исключают паспорта РФ и РБ в Венгрии (OIF, Guest Investor) и в ОАЭ (ICP и DLD, недвижимость от AED 2 млн). Одобрение и банк — отдельно. Португалия (ARI) и Таиланд (LTR) тоже не исключают гражданство законом, но банки и фонды проводят усиленную проверку. Италия приостановила Investor Visa для РФ/РБ; Греция и Мальта сейчас не принимают новые заявки РФ/РБ (циркуляр Минмиграции Греции от 21.04.2026; FAQ Residency Malta).",
+        "В Венгрии Guest Investor закрывается 01.01.2027 (2026. évi CXIV): подать заявление и оплатить сбор нужно не позднее 31.12.2026; OIF не исключает паспорта РФ и РБ по опубликованным правилам. В ОАЭ (ICP и DLD, недвижимость от AED 2 млн) гражданство в правилах тоже не исключают — одобрение и банк отдельно. Португалия (ARI) и Таиланд (LTR) не исключают гражданство законом, но банки и фонды проводят усиленную проверку. Италия приостановила Investor Visa для РФ/РБ; Греция и Мальта сейчас не принимают новые заявки РФ/РБ (циркуляр Минмиграции Греции от 21.04.2026; FAQ Residency Malta).",
     },
     {
       question: "Какая Golden Visa самая дешёвая в 2026?",
       answer:
-        "На бумаге ниже всего пороги в Венгрии (€250 000 в паи фонда недвижимости), Италии (€250 000 в инновационный стартап) и Греции (€250 000 — только перевод коммерческого объекта в жильё или реставрация). Для паспортов РФ/РБ Италия и Греция закрыты, поэтому реальный минимум зависит от паспорта.",
+        "На бумаге ниже всего пороги в Венгрии (€250 000 в паи фонда, но Guest Investor закрывается 01.01.2027), Италии (€250 000 в стартап) и Греции (€250 000 — узкое исключение). Для паспортов РФ/РБ Италия и Греция закрыты, а окно по Венгрии ограничено по времени — реальный минимум зависит от паспорта и сроков.",
     },
     {
       question: "Можно ли в 2026 получить ВНЖ ЕС за покупку недвижимости?",
@@ -85,12 +85,12 @@ export const COMPARE_FAQ: Record<InvestLocale, InvestFaqItem[]> = {
     {
       question: "Which golden visas are open to Russian passports?",
       answer:
-        "Published rules do not exclude RU or BY passports in Hungary (OIF Guest Investor) or the UAE (ICP and DLD, property from AED 2M). Approval and the bank are separate. Portugal (ARI) and Thailand (LTR) also do not exclude nationality by law, though banks and funds run enhanced source-of-funds checks. Italy suspended its Investor Visa for RU/BY; Greece and Malta currently do not accept new RU/BY applications (Greek ministry circular of 21.04.2026; Residency Malta FAQ).",
+        "Hungary's Guest Investor Programme closes on 1 January 2027 (Act CXIV of 2026); apply with the fee paid by 31 December 2026. OIF rules do not exclude RU or BY passports. In the UAE (ICP and DLD, property from AED 2M) nationality is not excluded in the published rules either — approval and the bank are separate. Portugal (ARI) and Thailand (LTR) also do not exclude nationality by law, though banks and funds run enhanced source-of-funds checks. Italy suspended its Investor Visa for RU/BY; Greece and Malta currently do not accept new RU/BY applications (Greek ministry circular of 21.04.2026; Residency Malta FAQ).",
     },
     {
       question: "What is the cheapest golden visa in 2026?",
       answer:
-        "On paper the lowest thresholds are Hungary (€250,000 in real-estate fund units), Italy (€250,000 in an innovative startup) and Greece (€250,000, only for commercial-to-residential conversion or restoration). Italy and Greece are closed to RU/BY passports, so the realistic floor depends on your passport.",
+        "On paper the lowest thresholds are Hungary (€250,000 in fund units, but Guest Investor closes 1 Jan 2027), Italy (€250,000 startup) and Greece (€250,000 conversion exception). Italy and Greece are closed to RU/BY passports and Hungary's window is time-limited, so the realistic floor depends on your passport and timeline.",
     },
     {
       question: "Does buying property still give EU residence in 2026?",

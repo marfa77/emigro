@@ -148,7 +148,7 @@ const ORIGIN_CORRIDORS: OriginCorridorEntry[] = [
     guidePath: guidePath("vnj-vengriya-2026-white-card-guest-investor"),
     programPath: "/ru/hungary/programs/hungary-white-card",
     programTitle: "White Card",
-    threshold: "White Card €3 000/мес net; Guest Investor закрывают с 01.01.2027 (голосование 22.12.2026)",
+    threshold: "White Card €3 000/мес net; Guest Investor закрывается 01.01.2027 (2026. évi CXIV)",
     consulateNote: "OIF / Enter Hungary; White Card изнутри — только visa-free; RU/BY обычно консульство",
     disambiguation: "White Card (до 2 лет, без семьи и ПМЖ) ≠ Guest Investor (закрывают; выданные карты действуют до конца срока)",
   },

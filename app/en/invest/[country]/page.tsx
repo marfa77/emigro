@@ -14,6 +14,7 @@ import {
 } from "@/components/investment/InvestPageBlocks";
 import {
   INVEST_COUNTRY_SLUGS,
+  goldenVisaProgrammeStatusLabel,
   goldenVisaRow,
   investPagePath,
   isInvestCountrySlug,
@@ -85,10 +86,12 @@ export default function EnInvestCountryPage({ params }: { params: { country: str
                 className={`rounded-full px-3 py-1 text-xs font-semibold ring-1 ${
                   row.status === "closed"
                     ? "bg-rose-300/20 text-rose-100 ring-rose-300/30"
-                    : "bg-emerald-300/20 text-emerald-100 ring-emerald-300/30"
+                    : row.status === "closing"
+                      ? "bg-amber-300/20 text-amber-50 ring-amber-300/30"
+                      : "bg-emerald-300/20 text-emerald-100 ring-emerald-300/30"
                 }`}
               >
-                {row.status === "closed" ? "Closed to new applications" : "Open"}
+                {goldenVisaProgrammeStatusLabel(row.status, "en")}
               </span>
             </div>
             <h1 className="relative text-2xl font-bold leading-tight tracking-tight sm:mt-5 sm:text-4xl">{copy.h1}</h1>

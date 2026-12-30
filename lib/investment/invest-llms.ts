@@ -18,6 +18,11 @@ import { llmMarkdownLink } from "@/lib/seo/llm-meta";
 
 function rowFact(row: GoldenVisaRow, locale: InvestLocale): string {
   if (row.status === "closed") return row.routes[locale];
+  if (row.status === "closing") {
+    return locale === "en"
+      ? `Guest Investor closes 1 Jan 2027 (Act CXIV of 2026); fee paid by 31 Dec 2026 for undecided applications. From ${row.minInvestment.en}; citizenship: ${row.citizenship.en}; RU/BY: ${row.ruBy.en}.`
+      : `Guest Investor закрывается 01.01.2027 (2026. évi CXIV); сбор до 31.12.2026 для нерассмотренных заявлений. От ${row.minInvestment.ru}; гражданство: ${row.citizenship.ru}; РФ/РБ: ${row.ruBy.ru}.`;
+  }
   const verify = locale === "en" ? " (being verified)" : " (уточняется)";
   const ruBy = isVerifyOnly(row.ruBy, locale) ? VERIFY_BADGE[locale] : `${row.ruBy[locale]}${row.ruBy.verify ? verify : ""}`;
   return locale === "en"

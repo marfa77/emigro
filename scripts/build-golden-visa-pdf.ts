@@ -66,7 +66,7 @@ const COPY = {
     checked: "Проверено",
     notChecked: "уточняется",
     more: "Разбор на сайте",
-    status: { open: "Открыта", closed: "Закрыта" },
+    status: { open: "Открыта", closed: "Закрыта", closing: "Закрывается 01.01.2027" },
     ruByPill: { open: "РФ/РБ: не исключены", restricted: "РФ/РБ: закрыта", verify: "РФ/РБ: уточняется", na: "" },
     ctaTitle: "Что дальше",
     ctaLead:
@@ -120,7 +120,7 @@ const COPY = {
     checked: "Checked",
     notChecked: "being verified",
     more: "Full guide",
-    status: { open: "Open", closed: "Closed" },
+    status: { open: "Open", closed: "Closed", closing: "Closing 1 Jan 2027" },
     ruByPill: { open: "RU/BY: not excluded", restricted: "RU/BY: closed", verify: "RU/BY: being verified", na: "" },
     ctaTitle: "What next",
     ctaLead:
@@ -179,7 +179,7 @@ function routeItems(value: FactCell, locale: InvestLocale): string {
 function statusPills(row: GoldenVisaRow, locale: InvestLocale): string {
   const t = COPY[locale];
   const pills = [
-    `<span class="pill ${row.status === "open" ? "pill-open" : "pill-closed"}">${t.status[row.status]}</span>`,
+    `<span class="pill ${row.status === "open" ? "pill-open" : row.status === "closing" ? "pill-verify" : "pill-closed"}">${t.status[row.status]}</span>`,
   ];
   const ruBy = t.ruByPill[row.ruBy.status];
   if (ruBy) {
@@ -209,7 +209,7 @@ function topBar(locale: InvestLocale, section: string): string {
 function coverPage(locale: InvestLocale, total: number): string {
   const t = COPY[locale];
   const date = displayDate(GOLDEN_VISA_LAST_CHECKED, locale);
-  const openCount = GOLDEN_VISA_ROWS.filter((row) => row.status === "open").length;
+  const openCount = GOLDEN_VISA_ROWS.filter((row) => row.status === "open" || row.status === "closing").length;
   const ruByClosed = GOLDEN_VISA_ROWS.filter((row) => row.ruBy.status === "restricted").length;
   const stats = [
     [String(GOLDEN_VISA_ROWS.length), t.stats.total],

@@ -142,7 +142,9 @@ export default function InvestmentCountryPage({ params }: { params: { country: s
       answer:
         route.status === "closed"
           ? "Эта программа закрыта для новых заявок. Смотрите актуальные маршруты в /ru/invest и официальный источник."
-          : "Статус на странице — ориентир Emigro. Перед оплатой сверьте условия на официальном сайте программы и ограничения для паспортов РФ и РБ.",
+          : route.status === "closing"
+            ? "Guest Investor закрывается 01.01.2027 (2026. évi CXIV): подать заявление и оплатить сбор нужно не позднее 31.12.2026. С 2027 года обладатели действующей визы гостя-инвестора всё ещё смогут подать на ВНЖ по этим правилам."
+            : "Статус на странице — ориентир Emigro. Перед оплатой сверьте условия на официальном сайте программы и ограничения для паспортов РФ и РБ.",
     },
     {
       question: "Куда идти дальше?",
@@ -193,7 +195,7 @@ export default function InvestmentCountryPage({ params }: { params: { country: s
           />
           <div className="relative hidden flex-wrap items-center gap-3 sm:flex">
             <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-2xl ring-1 ring-white/15 backdrop-blur sm:h-14 sm:w-14 sm:rounded-2xl sm:text-3xl" aria-hidden>{route.flag}</span>
-            <span className={`rounded-full px-3 py-1 text-xs font-semibold ${route.status === "active" && routes.length === 1 ? "bg-emerald-300/20 text-emerald-100 ring-1 ring-emerald-300/30" : route.status === "closed" ? "bg-rose-300/20 text-rose-100 ring-1 ring-rose-300/30" : "bg-amber-300/20 text-amber-100 ring-1 ring-amber-300/30"}`}>
+            <span className={`rounded-full px-3 py-1 text-xs font-semibold ${route.status === "closing" && routes.length === 1 ? "bg-amber-300/25 text-amber-50 ring-1 ring-amber-300/40" : route.status === "active" && routes.length === 1 ? "bg-emerald-300/20 text-emerald-100 ring-1 ring-emerald-300/30" : route.status === "closed" ? "bg-rose-300/20 text-rose-100 ring-1 ring-rose-300/30" : "bg-amber-300/20 text-amber-100 ring-1 ring-amber-300/30"}`}>
               {routes.length > 1 ? `${routes.length} программы, проверяются раздельно` : routeStatusLabel(route.status)}
             </span>
           </div>
@@ -319,7 +321,9 @@ export default function InvestmentCountryPage({ params }: { params: { country: s
                 className={`rounded-full px-3 py-1 text-xs font-semibold ${
                   item.status === "closed" || ruByBlocked
                     ? "bg-rose-100 text-rose-800"
-                    : "bg-slate-100 text-slate-700"
+                    : item.status === "closing"
+                      ? "bg-amber-100 text-amber-950"
+                      : "bg-slate-100 text-slate-700"
                 }`}
               >
                 {item.status === "closed"
