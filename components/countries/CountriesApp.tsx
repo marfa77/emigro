@@ -12,7 +12,7 @@ import { telegramApp } from "@/components/countries/telegram";
 import { useMarks } from "@/components/countries/useMarks";
 import { COPY } from "@/lib/countries/copy";
 import { COUNTRY_BY_CODE, REGIONS, searchCountries } from "@/lib/countries/list";
-import { nameList, planYear, type PublicCard } from "@/lib/countries/card";
+import { isFestive, nameList, planYear, type PublicCard } from "@/lib/countries/card";
 import { countContinents, countVisited, isCounted, tapMark } from "@/lib/countries/marks";
 
 // The map is large, so it loads after the count and the list are already usable.
@@ -195,7 +195,7 @@ export function CountriesApp() {
             onClick={() => setSharing("plan")}
             className="min-h-12 flex-1 rounded-xl bg-eletrico-300 px-3 text-[17px] font-bold text-azulejo-900"
           >
-            {COPY.plan(year)}
+            {isFestive() ? COPY.letter : COPY.plan(year)}
           </button>
         </div>
       </section>

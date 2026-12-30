@@ -1,4 +1,5 @@
-import { cardText } from "@/lib/countries/card";
+import { cardText, isFestive } from "@/lib/countries/card";
+import { COPY } from "@/lib/countries/copy";
 import { cardImage, loadCard, type ShareRepo } from "@/lib/countries/share";
 import { publicSiteUrl } from "@/lib/site-url";
 
@@ -17,6 +18,6 @@ export async function countriesStart(text: string, repo: ShareRepo): Promise<Rep
   return {
     text: cardText(card),
     photo: cardImage(card, token, "wide"),
-    button: { text: card.kind === "plan" ? "Make my plan" : "Make my map", web_app: { url: `${app}?from=${token}` } },
+    button: { text: card.kind === "plan" ? (isFestive() ? COPY.writeLetter : COPY.makePlan) : "Make my map", web_app: { url: `${app}?from=${token}` } },
   };
 }

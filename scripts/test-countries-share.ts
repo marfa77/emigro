@@ -105,7 +105,11 @@ async function main() {
   // Text and links
   assert.equal(cardText({ kind: "map", name: "Ann", countries: ["PT"] }), "Ann has been to 1 country. How many have you been to?");
   assert.equal(cardText({ kind: "map", name: null, countries: ["PT", "ES"] }), "I’ve been to 2 countries. How many have you been to?");
-  assert.equal(cardText({ kind: "plan", name: null, year: 2027, countries: ["JP", "BR"] }), "My 2027 plan: Japan and Brazil. Where are you going?");
+  assert.equal(cardText({ kind: "plan", name: null, year: 2027, countries: ["JP", "BR"] }, false), "My 2027 plan: Japan and Brazil. Where are you going?");
+  assert.equal(
+    cardText({ kind: "plan", name: "Ann", year: 2027, countries: ["JP", "US"] }, true),
+    "Dear Santa, in 2027 please send me to Japan and the United States. Love, Ann. What’s on your list?"
+  );
   assert.equal(shareLinks("T".repeat(22)).bot, `https://t.me/emigro_ebot?start=c_${"T".repeat(22)}`);
   process.env.EMIGRO_COUNTRIES_APP_NAME = "countries";
   assert.equal(shareLinks("T".repeat(22)).bot, `https://t.me/emigro_ebot/countries?startapp=${"T".repeat(22)}`);

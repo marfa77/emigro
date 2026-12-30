@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { api, readAccount } from "@/components/countries/account";
 import { BottomSheet } from "@/components/countries/BottomSheet";
 import { telegramApp } from "@/components/countries/telegram";
+import { isFestive } from "@/lib/countries/card";
 import { COPY } from "@/lib/countries/copy";
 import { COUNTRIES, searchCountries } from "@/lib/countries/list";
 import { countVisited, type Marks } from "@/lib/countries/marks";
@@ -64,7 +65,7 @@ export function ShareSheet({ kind, marks, year, withPace, flush, onPace, onClose
     };
   }, [kind, signedIn]);
 
-  const title = kind === "map" ? COPY.shareMap : COPY.planTitle(year);
+  const title = kind === "map" ? COPY.shareMap : isFestive() ? COPY.letterTitle(year) : COPY.planTitle(year);
 
   const during = async (work: () => Promise<string | void>) => {
     setBusy(true);
@@ -184,7 +185,7 @@ export function ShareSheet({ kind, marks, year, withPace, flush, onPace, onClose
 
   return (
     <BottomSheet title={title} onClose={onClose}>
-      <p className="mt-2 text-base">{kind === "map" ? COPY.shareMapWhat : COPY.planWhat}</p>
+      <p className="mt-2 text-base">{kind === "map" ? COPY.shareMapWhat : isFestive() ? COPY.letterWhat : COPY.planWhat}</p>
       {kind === "plan" && (
         <>
           <input

@@ -1,4 +1,5 @@
-import { cardText, type PublicCard } from "@/lib/countries/card";
+import { cardText, isFestive, type PublicCard } from "@/lib/countries/card";
+import { COPY } from "@/lib/countries/copy";
 import { reply, trackerUser } from "@/lib/countries/server";
 import { cardImage, loadCard, shareLinks, type ShareRepo } from "@/lib/countries/share";
 import { ebotToken } from "@/lib/telegram/ebot";
@@ -14,7 +15,7 @@ export function preparedCard(card: PublicCard, token: string) {
     photo_width: 1200,
     photo_height: 630,
     caption: cardText(card),
-    reply_markup: { inline_keyboard: [[{ text: card.kind === "map" ? "Compare with mine" : "Make my plan", url: shareLinks(token).bot }]] },
+    reply_markup: { inline_keyboard: [[{ text: card.kind === "map" ? "Compare with mine" : isFestive() ? COPY.writeLetter : COPY.makePlan, url: shareLinks(token).bot }]] },
   };
 }
 
