@@ -25,7 +25,7 @@ export const INVEST_EN_HUB = {
   intro:
     "Eight investment-residence programmes, one dated table and official sources. Tell us your budget, passport and goal — we show which programmes are actually open to you before you talk to a fund or a broker.",
   aiDescription:
-    "Emigro EN investment residency hub (checked 2026-10-14): Portugal ARI €500K funds only (real estate removed 2023, citizenship 10y since 19.05.2026); Italy Investor Visa €250K–€2M, suspended for RU/BY; Greece €250K/€400K/€800K, RU/BY suspended; Spain golden visa closed 03.04.2025; Thailand LTR US$500K + US$1M assets; UAE AED 2M property; Hungary €250K fund / €1M donation; Malta MPRP. Screening only, not legal advice.",
+    "Emigro EN investment residency hub (checked 2026-10-14): Portugal ARI €500K funds only (real estate removed 2023, citizenship 10y since 19.05.2026); Italy Investor Visa €250K–€2M, suspended for RU/BY; Greece €250K/€400K/€800K, RU/BY suspended; Spain golden visa closed 03.04.2025; Thailand LTR US$500K + US$1M assets; UAE AED 2M property; Hungary Guest Investor closes 01.01.2027 (Act CXIV of 2026); Malta MPRP. Screening only, not legal advice.",
 } as const;
 
 export const INVEST_EN_COUNTRY: Record<InvestCountrySlug, InvestEnCountryCopy> = {
@@ -381,7 +381,7 @@ export const INVEST_EN_COUNTRY: Record<InvestCountrySlug, InvestEnCountryCopy> =
     intro:
       "Hungary's Guest Investor programme gives a 10-year residence permit for €250,000 in units of an approved real-estate fund (held at least five years) or a €1M donation to a university. A direct €500,000 property option was announced but withdrawn before launch.",
     aiDescription:
-      "Hungary Guest Investor 2026 (OIF): €250K MNB-registered real-estate fund units held ≥5 years, or €1M donation to a higher-education institution; 10-year permit; national permanent residence possible after 3 years. €500K direct property route withdrawn before launch (Gazette 20.12.2024).",
+      "Hungary Guest Investor (Act CXIV of 2026): closes 1 Jan 2027; applications submitted with fee paid by 31 Dec 2026 processed under current rules; valid guest investor visa holders can apply for residence in 2027. €250K MNB fund (≥5 years) or €1M donation; €500K property route withdrawn before launch (Gazette 20.12.2024).",
     suits: [
       "You want an EU residence permit with a fund rather than a flat.",
       "You can lock €250,000 for at least five years.",
@@ -402,7 +402,8 @@ export const INVEST_EN_COUNTRY: Record<InvestCountrySlug, InvestEnCountryCopy> =
     faq: [
       {
         question: "Is the Hungary golden visa open in 2026?",
-        answer: "Yes, as the Guest Investor programme: €250,000 in approved real-estate fund units or a €1M university donation.",
+        answer:
+          "Under Act CXIV of 2026 the Guest Investor Programme closes on 1 January 2027. You can still apply if the application is submitted and the administrative fee is paid by 31 December 2026; from 1 January 2027 holders of a valid guest investor visa can still apply for a guest investor residence permit under those rules.",
       },
       {
         question: "What is the minimum investment?",
@@ -492,7 +493,7 @@ export const INVEST_EN_HUB_FAQ: InvestFaqItem[] = [
   {
     question: "Which golden visas are still open in 2026?",
     answer:
-      "Portugal (funds only), Italy (not for RU/BY), Greece (not for RU/BY), Hungary (fund or donation), Malta MPRP (not for RU/BY), the UAE (AED 2M property) and Thailand LTR. Spain closed its golden visa on 3 April 2025.",
+      "Portugal (funds only), Italy (not for RU/BY), Greece (not for RU/BY), Hungary (Guest Investor closes 1 Jan 2027 under Act CXIV of 2026 — apply with fee paid by 31 Dec 2026), Malta MPRP (not for RU/BY), the UAE (AED 2M property) and Thailand LTR. Spain closed its golden visa on 3 April 2025.",
   },
   {
     question: "Which golden visas are open to Russian passports?",
@@ -502,7 +503,7 @@ export const INVEST_EN_HUB_FAQ: InvestFaqItem[] = [
   {
     question: "What is the cheapest golden visa in 2026?",
     answer:
-      "On paper Hungary (€250,000 fund units), Italy (€250,000 startup) and Greece (€250,000 conversion exception) start lowest. In practice Greece's €250K tier is narrow and Italy is closed to RU/BY, so the realistic floor depends on your passport.",
+      "On paper Hungary (€250,000 fund units, but Guest Investor closes 1 Jan 2027), Italy (€250,000 startup) and Greece (€250,000 conversion exception) start lowest. In practice Greece's €250K tier is narrow, Italy is closed to RU/BY and Hungary's window is time-limited, so the realistic floor depends on your passport and timeline.",
   },
   {
     question: "Does buying property still give EU residence?",

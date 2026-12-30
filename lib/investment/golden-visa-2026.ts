@@ -32,13 +32,25 @@ export function sourceLabel(source: GoldenVisaSource, locale: InvestLocale): str
   return typeof source.label === "string" ? source.label : source.label[locale];
 }
 
+export type GoldenVisaProgrammeStatus = "open" | "closed" | "closing";
+
+export const GOLDEN_VISA_PROGRAMME_STATUS_LABEL: Record<GoldenVisaProgrammeStatus, Localized> = {
+  open: { en: "Open", ru: "Открыта" },
+  closed: { en: "Closed to new applications", ru: "Закрыта для новых заявок" },
+  closing: { en: "Closing on 1 January 2027", ru: "Закрывается 01.01.2027" },
+};
+
+export function goldenVisaProgrammeStatusLabel(status: GoldenVisaProgrammeStatus, locale: InvestLocale): string {
+  return GOLDEN_VISA_PROGRAMME_STATUS_LABEL[status][locale];
+}
+
 export type GoldenVisaRow = {
   slug: InvestCountrySlug;
   iso2: string;
   flag: string;
   country: Localized;
   programme: Localized;
-  status: "open" | "closed";
+  status: GoldenVisaProgrammeStatus;
   minInvestment: FactCell;
   routes: FactCell;
   citizenship: FactCell;
@@ -222,7 +234,7 @@ export const GOLDEN_VISA_ROWS: readonly GoldenVisaRow[] = [
     flag: "🇭🇺",
     country: { ru: "Венгрия", en: "Hungary" },
     programme: { ru: "Guest Investor", en: "Guest Investor" },
-    status: "open",
+    status: "closing",
     minInvestment: { ru: "€250 000", en: "€250,000" },
     routes: {
       ru: "Паи фонда недвижимости MNB от €250 тыс. (≥5 лет) или пожертвование €1 млн вузу. Вариант «квартира €500 тыс.» отменён до запуска (MK 20.12.2024)",
@@ -239,6 +251,13 @@ export const GOLDEN_VISA_ROWS: readonly GoldenVisaRow[] = [
     },
     sources: [
       { label: "oif.gov.hu — Guest Investor", url: "https://oif.gov.hu/en/residence-permit-for-guest-investor" },
+      {
+        label: {
+          ru: "2026. évi CXIV. törvény (закрытие Guest Investor)",
+          en: "Act CXIV of 2026 (Guest Investor closure)",
+        },
+        url: "https://njt.jog.gov.hu/jogszabaly/2026-114-00-00",
+      },
       {
         label: "Act LV of 1993 — Hungarian citizenship",
         url: "https://njt.jog.gov.hu/jogszabaly/en/1993-55-00-00",

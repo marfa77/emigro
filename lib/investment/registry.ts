@@ -1,6 +1,6 @@
 export type InvestmentAsset = "property" | "fund" | "business" | "bonds" | "donation" | "membership";
 export type InvestmentOutcome = "residence" | "permanent_residence" | "citizenship_path";
-export type InvestmentRouteStatus = "active" | "review_required" | "closed" | "comparison_only";
+export type InvestmentRouteStatus = "active" | "closing" | "review_required" | "closed" | "comparison_only";
 export type InvestmentMatch = "likely" | "review" | "budget_gap" | "blocked" | "not_property" | "closed";
 /** What happens to the applicant's capital in the typical structure. */
 export type CapitalFate = "preserved" | "at_risk" | "partially_consumed" | "spent";
@@ -212,7 +212,7 @@ export const INVESTMENT_ROUTES: readonly InvestmentRoute[] = [
     destinationIso2: "HU",
     flag: "🇭🇺",
     title: "Венгрия Guest Investor",
-    status: "active",
+    status: "closing",
     outcome: "residence",
     screeningFloorEur: 250_000,
     assets: ["fund", "donation"],
@@ -370,9 +370,15 @@ export function uniqueInvestmentCountries(): InvestmentRoute[] {
 
 export function routeStatusLabel(status: InvestmentRouteStatus): string {
   if (status === "active") return "В реестре";
+  if (status === "closing") return "Закрывается 01.01.2027";
   if (status === "closed") return "Закрыта для новых заявок";
   if (status === "comparison_only") return "Только для сравнения";
   return "Нужен ручной review";
+}
+
+/** Programmes that still accept (or transitional) applications before full closure. */
+export function investmentRouteOpenForScreening(status: InvestmentRouteStatus): boolean {
+  return status === "active" || status === "closing";
 }
 
 export function passportRestrictionLabel(route: Pick<InvestmentRoute, "restrictedPassports">): string | null {
@@ -505,7 +511,7 @@ export function qualifyInvestmentRoutes(input: {
     if (!budgetMatches) {
       return { ...route, match: "budget_gap" as const, reason: "Ниже предварительного бюджета этого маршрута." };
     }
-    if (!assetMatches || !outcomeMatches || route.status !== "active") {
+    if (!assetMatches || !outcomeMatches || !investmentRouteOpenForScreening(route.status)) {
       return {
         ...route,
         match: "review" as const,

@@ -232,11 +232,13 @@ export default function InvestmentHubPage() {
                 const statusClass =
                   route.status === "closed"
                     ? "bg-rose-50 text-rose-700 ring-1 ring-rose-100"
-                    : ruByBlocked
-                      ? "bg-rose-50 text-rose-700 ring-1 ring-rose-100"
-                      : route.status === "active"
-                        ? "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100"
-                        : "bg-amber-50 text-amber-800 ring-1 ring-amber-100";
+                    : route.status === "closing"
+                      ? "bg-amber-50 text-amber-900 ring-1 ring-amber-200"
+                      : ruByBlocked
+                        ? "bg-rose-50 text-rose-700 ring-1 ring-rose-100"
+                        : route.status === "active"
+                          ? "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100"
+                          : "bg-amber-50 text-amber-800 ring-1 ring-amber-100";
                 const statusText =
                   route.status === "closed"
                     ? routeStatusLabel(route.status)

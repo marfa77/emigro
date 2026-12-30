@@ -1,13 +1,15 @@
 import type { InvestLocale } from "@/lib/investment/golden-visa-2026";
 import { investPagePath } from "@/lib/investment/golden-visa-2026";
 
-/** Primary-source legal deltas for invest surfaces (checked 2026-12-22, Lisbon). */
+/** Primary-source legal deltas for invest surfaces (checked 2026-12-30, Lisbon). */
 
-export const INVEST_LEGAL_UPDATES_CHECKED = "2026-12-22";
+export const INVEST_LEGAL_UPDATES_CHECKED = "2026-12-30";
+
+export const HUNGARY_ACT_CXIV_LAW_URL = "https://njt.jog.gov.hu/jogszabaly/2026-114-00-00";
 
 export const HUNGARY_T1123_BODY: Record<InvestLocale, string> = {
-  ru: "Обновление (22.12.2026): Парламент Венгрии 22 декабря 2026 года проголосовал за закрытие программы Guest Investor Program (визы и ВНЖ гостя-инвестора) с 01.01.2027 (законопроект T/1123). По проекту заявки, не рассмотренные до 31.12.2026, продолжат рассматриваться по текущим правилам только при подаче и оплате административного сбора до 31.12.2026; ранее выданные ВНЖ останутся действительными до конца срока, но без права продления. До подписания президентом и публикации в Magyar Közlöny закон не вступил в силу.",
-  en: "Update (22 Dec 2026): Hungary's parliament voted on 22 December 2026 to close the Guest Investor Program (guest-investor visa and residence) from 1 Jan 2027 (bill T/1123). Under the bill, applications not decided by 31 Dec 2026 would continue under current rules only if filed and the administrative fee is paid by 31 Dec 2026; permits already issued remain valid until expiry but cannot be renewed (including family permits). Until it is signed by the President and published in Magyar Közlöny, it is not in force.",
+  ru: "Обновление (30.12.2026): По закону Венгрии 2026. évi CXIV программа Guest Investor закрывается 01.01.2027. Нерассмотренные заявления будут рассмотрены по текущим правилам, если заявление подано и административный сбор оплачен не позднее 31.12.2026. С 01.01.2027 обладатели действующей визы гостя-инвестора всё ещё смогут подать на ВНЖ гостя-инвестора по этим правилам. Ранее выданные ВНЖ действуют до конца своего срока. ВНЖ гостя-инвестора не продлеваются, кроме заявлений, подпадающих под переходные правила; связанные с ними семейные ВНЖ действуют не более 10 лет в общей сложности.",
+  en: "Update (30 Dec 2026): Under Hungary's Act CXIV of 2026, the Guest Investor Program closes on 1 January 2027. Applications that remain undecided will be processed under the current rules if the application is submitted and the administrative fee is paid by 31 December 2026. From 1 January 2027, holders of a valid guest investor visa can still apply for a guest investor residence permit under those rules. Existing permits remain valid until they expire. Guest investor residence permits cannot be renewed, apart from pending applications covered by the transitional rules; related family residence permits last no more than 10 years in total.",
 };
 
 export const PORTUGAL_OE2027_BODY: Record<InvestLocale, string> = {
@@ -36,8 +38,8 @@ export const INVEST_LEGAL_CTA: Record<
 };
 
 export const INVEST_LEGAL_HUB_TITLE: Record<InvestLocale, string> = {
-  ru: "Обновления законодательства (22.12.2026)",
-  en: "Legal updates (22 Dec 2026)",
+  ru: "Обновления законодательства (30.12.2026)",
+  en: "Legal updates (30 Dec 2026)",
 };
 
 export const INVEST_LEGAL_HUB_INTRO: Record<InvestLocale, string> = {
@@ -51,8 +53,8 @@ export const INVEST_LEGAL_UPDATES_ORDER: InvestLegalUpdateKey[] = ["hungary", "p
 
 export const INVEST_LEGAL_COMPARE_BLURB: Record<InvestLegalUpdateKey, Record<InvestLocale, string>> = {
   hungary: {
-    ru: "Венгрия: законопроект T/1123 (финальное чтение) — закрытие Guest Investor с 01.01.2027, не в силе до публикации.",
-    en: "Hungary: parliament voted on 22 Dec 2026 to close the Guest Investor Program from 1 Jan 2027; not in force until published.",
+    ru: "Венгрия: по закону 2026. évi CXIV программа Guest Investor закрывается 01.01.2027. Новое заявление нужно подать и оплатить сбор не позднее 31.12.2026; обладатели действующей визы гостя-инвестора смогут подать на ВНЖ и в 2027 году.",
+    en: "Hungary: under Act CXIV of 2026, the Guest Investor Program closes on 1 January 2027. New applications must be submitted and the fee paid by 31 December 2026; holders of a valid guest investor visa can still apply for residence in 2027.",
   },
   portugal: {
     ru: "Португалия: OE2027 одобрен парламентом, не в силе; с 01.05.2027 для фондового ARI — 70% нового/квазикапитала в PT-компаниях (сейчас 60%).",

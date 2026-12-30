@@ -7,6 +7,7 @@ import {
   PORTUGAL_2026_CALLOUT,
   PORTUGAL_2026_CALLOUT_NOTE,
   VERIFY_BADGE,
+  goldenVisaProgrammeStatusLabel,
   sourceLabel,
   investPagePath,
   type FactCell,
@@ -42,6 +43,7 @@ const L = {
     source: "Официальный источник",
     checked: "Проверено",
     closed: "закрыта",
+    closing: "закрывается 01.01.2027",
     factsTitle: "Факты программы",
     compare: "Сравнить все программы →",
     calloutSources: "Источники",
@@ -58,6 +60,7 @@ const L = {
     source: "Official source",
     checked: "Last checked",
     closed: "closed",
+    closing: "closing 1 Jan 2027",
     factsTitle: "Programme facts",
     compare: "Compare all programmes →",
     calloutSources: "Sources",
@@ -152,6 +155,10 @@ export function GoldenVisaFactTable({ row, locale }: { row: GoldenVisaRow; local
         {row.status === "closed" ? (
           <span className="ml-2 rounded-full bg-rose-100 px-2.5 py-0.5 align-middle text-xs font-semibold text-rose-800">
             {t.closed}
+          </span>
+        ) : row.status === "closing" ? (
+          <span className="ml-2 rounded-full bg-amber-100 px-2.5 py-0.5 align-middle text-xs font-semibold text-amber-950">
+            {goldenVisaProgrammeStatusLabel("closing", locale)}
           </span>
         ) : null}
       </h2>
@@ -327,7 +334,7 @@ function LegalUpdateAside({
   );
 }
 
-/** Hungary Guest Investor — bill T/1123 (not yet enacted). */
+/** Hungary Guest Investor — Act CXIV of 2026 (closing 1 Jan 2027). */
 export function HungaryGuestInvestorClosingCallout({ locale }: { locale: InvestLocale }) {
   return <LegalUpdateAside locale={locale} body={HUNGARY_T1123_BODY[locale]} ctaKey="hungaryAlt" tone="rose" />;
 }

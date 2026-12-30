@@ -627,7 +627,7 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
     ],
     seoTitle: "Венгрия White Card 2026",
     seoDescription:
-      "Коридор Венгрия: White Card от €3 000 в месяц, закрытие Guest Investor с 2027 года. Для паспортов RU/BY/UA/KZ.",
+      "Коридор Венгрия: White Card от €3 000 в месяц; Guest Investor закрывается 01.01.2027 (2026. évi CXIV). Для паспортов RU/BY/UA/KZ.",
   },
   {
     path: "/ru/guides/vnj-vengriya-2026-white-card-guest-investor",
@@ -829,7 +829,7 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
     ],
     seoTitle: "Сравнение Golden Visa 2026 — 8 программ, РФ и РБ",
     seoDescription:
-      "Таблица 8 программ: порог, гражданство и паспорта РФ/РБ. Венгрия и ОАЭ открыты по OIF, ICP и DLD. Сверка 03.11.2026.",
+      "Таблица 8 программ: порог, гражданство и паспорта РФ/РБ. Венгрия закрывает Guest Investor 01.01.2027; ОАЭ открыты по ICP и DLD. Сверка 03.11.2026.",
   },
   {
     path: "/ru/guides/investitsionnyy-vnj-evropa-golden-visa-2026",
