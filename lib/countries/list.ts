@@ -1,5 +1,7 @@
+import type { Lang } from "@/lib/countries/copy";
+
 export type Region = "Europe" | "Asia" | "Africa" | "Americas" | "Oceania";
-export type Country = { code: string; name: string; region: Region };
+export type Country = { code: string; name: string; ru: string; region: Region };
 
 /**
  * 193 UN members, Vatican City, Palestine, Kosovo (no ISO code, XK by convention) and Taiwan.
@@ -18,13 +20,46 @@ const TABLE: Record<Region, string> = {
     "AU Australia|FJ Fiji|KI Kiribati|MH Marshall Islands|FM Micronesia|NR Nauru|NZ New Zealand|PW Palau|PG Papua New Guinea|WS Samoa|SB Solomon Islands|TO Tonga|TV Tuvalu|VU Vanuatu",
 };
 
+const RUSSIAN = new Map(
+  "AL Албания|AD Андорра|AT Австрия|BY Беларусь|BE Бельгия|BA Босния и Герцеговина|BG Болгария|HR Хорватия|CY Кипр|CZ Чехия|DK Дания|EE Эстония|FI Финляндия|FR Франция|DE Германия|GR Греция|HU Венгрия|IS Исландия|IE Ирландия|IT Италия|XK Косово|LV Латвия|LI Лихтенштейн|LT Литва|LU Люксембург|MT Мальта|MD Молдова|MC Монако|ME Черногория|NL Нидерланды|MK Северная Македония|NO Норвегия|PL Польша|PT Португалия|RO Румыния|RU Россия|SM Сан-Марино|RS Сербия|SK Словакия|SI Словения|ES Испания|SE Швеция|CH Швейцария|UA Украина|GB Великобритания|VA Ватикан|AF Афганистан|AM Армения|AZ Азербайджан|BH Бахрейн|BD Бангладеш|BT Бутан|BN Бруней|KH Камбоджа|CN Китай|GE Грузия|IN Индия|ID Индонезия|IR Иран|IQ Ирак|IL Израиль|JP Япония|JO Иордания|KZ Казахстан|KW Кувейт|KG Кыргызстан|LA Лаос|LB Ливан|MY Малайзия|MV Мальдивы|MN Монголия|MM Мьянма|NP Непал|KP Северная Корея|OM Оман|PK Пакистан|PS Палестина|PH Филиппины|QA Катар|SA Саудовская Аравия|SG Сингапур|KR Южная Корея|LK Шри-Ланка|SY Сирия|TW Тайвань|TJ Таджикистан|TH Таиланд|TL Восточный Тимор|TR Турция|TM Туркменистан|AE ОАЭ|UZ Узбекистан|VN Вьетнам|YE Йемен|DZ Алжир|AO Ангола|BJ Бенин|BW Ботсвана|BF Буркина-Фасо|BI Бурунди|CM Камерун|CV Кабо-Верде|CF ЦАР|TD Чад|KM Коморы|CG Конго|CD ДР Конго|CI Кот-д’Ивуар|DJ Джибути|EG Египет|GQ Экваториальная Гвинея|ER Эритрея|SZ Эсватини|ET Эфиопия|GA Габон|GM Гамбия|GH Гана|GN Гвинея|GW Гвинея-Бисау|KE Кения|LS Лесото|LR Либерия|LY Ливия|MG Мадагаскар|MW Малави|ML Мали|MR Мавритания|MU Маврикий|MA Марокко|MZ Мозамбик|NA Намибия|NE Нигер|NG Нигерия|RW Руанда|ST Сан-Томе и Принсипи|SN Сенегал|SC Сейшелы|SL Сьерра-Леоне|SO Сомали|ZA ЮАР|SS Южный Судан|SD Судан|TZ Танзания|TG Того|TN Тунис|UG Уганда|ZM Замбия|ZW Зимбабве|AG Антигуа и Барбуда|AR Аргентина|BS Багамы|BB Барбадос|BZ Белиз|BO Боливия|BR Бразилия|CA Канада|CL Чили|CO Колумбия|CR Коста-Рика|CU Куба|DM Доминика|DO Доминикана|EC Эквадор|SV Сальвадор|GD Гренада|GT Гватемала|GY Гайана|HT Гаити|HN Гондурас|JM Ямайка|MX Мексика|NI Никарагуа|PA Панама|PY Парагвай|PE Перу|KN Сент-Китс и Невис|LC Сент-Люсия|VC Сент-Винсент и Гренадины|SR Суринам|TT Тринидад и Тобаго|US США|UY Уругвай|VE Венесуэла|AU Австралия|FJ Фиджи|KI Кирибати|MH Маршалловы Острова|FM Микронезия|NR Науру|NZ Новая Зеландия|PW Палау|PG Папуа Новая Гвинея|WS Самоа|SB Соломоновы Острова|TO Тонга|TV Тувалу|VU Вануату"
+    .split("|")
+    .map((row) => [row.slice(0, 2), row.slice(3)])
+);
+
 export const REGIONS = Object.keys(TABLE) as Region[];
 
 export const COUNTRIES: readonly Country[] = REGIONS.flatMap((region) =>
-  TABLE[region].split("|").map((row) => ({ code: row.slice(0, 2), name: row.slice(3), region }))
+  TABLE[region].split("|").map((row) => ({ code: row.slice(0, 2), name: row.slice(3), ru: RUSSIAN.get(row.slice(0, 2))!, region }))
 ).sort((a, b) => a.name.localeCompare(b.name, "en"));
 
 export const COUNTRY_BY_CODE: ReadonlyMap<string, Country> = new Map(COUNTRIES.map((c) => [c.code, c]));
+
+const BY_NAME: Record<Lang, readonly Country[]> = { en: COUNTRIES, ru: [...COUNTRIES].sort((a, b) => a.ru.localeCompare(b.ru, "ru")) };
+
+export function countryName(code: string, lang: Lang): string {
+  const country = COUNTRY_BY_CODE.get(code);
+  return (lang === "ru" ? country?.ru : country?.name) ?? code;
+}
+
+/** What people also type. */
+const ALIASES: Record<string, string> = {
+  US: "usa america америка соединенные штаты",
+  GB: "uk england scotland англия британия шотландия",
+  AE: "uae dubai эмираты дубай",
+  NL: "holland голландия",
+  KG: "киргизия",
+  BY: "белоруссия",
+  MM: "burma бирма",
+  CZ: "czech republic",
+  MD: "молдавия",
+  ZA: "южная африка",
+  CF: "центрально-африканская республика",
+  CD: "заир киншаса",
+  DO: "доминиканская республика",
+  SC: "сейшельские острова",
+  TL: "east timor",
+  TR: "turkiye",
+};
 
 const plain = (text: string) =>
   text
@@ -34,8 +69,8 @@ const plain = (text: string) =>
     .toLowerCase()
     .trim();
 
-/** Ignores case and accents: «cote» finds Côte d’Ivoire. */
-export function searchCountries(query: string, region?: Region): Country[] {
+/** Ignores case and accents: «cote» finds Côte d’Ivoire. Names work in both languages. */
+export function searchCountries(query: string, region?: Region, lang: Lang = "en"): Country[] {
   const q = plain(query);
-  return COUNTRIES.filter((c) => (!region || c.region === region) && plain(c.name).includes(q));
+  return BY_NAME[lang].filter((c) => (!region || c.region === region) && [c.name, c.ru, ALIASES[c.code] ?? ""].some((name) => plain(name).includes(q)));
 }

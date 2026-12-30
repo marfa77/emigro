@@ -9,6 +9,11 @@ import { compareMarks, countContinents, countVisited, parseMarks, setMark, tapMa
 assert.equal(COUNTRIES.length, 197);
 assert.equal(new Set(COUNTRIES.map((c) => c.code)).size, 197);
 assert.equal(new Set(COUNTRIES.map((c) => c.name)).size, 197);
+assert.equal(new Set(COUNTRIES.map((c) => c.ru)).size, 197);
+for (const c of COUNTRIES) assert.match(c.ru, /^[А-ЯЁ][А-Яа-яЁё’ -]+$/, c.code);
+for (const [query, code] of [["сша", "US"], ["америка", "US"], ["Голландия", "NL"], ["кот-д'ивуар", "CI"], ["portugal", "PT"], ["киргизия", "KG"]])
+  assert.ok(searchCountries(query!, undefined, "ru").some((c) => c.code === code), query);
+assert.equal(searchCountries("", undefined, "ru")[0]?.code, "AU");
 for (const code of ["XK", "TW", "PS", "VA", "TV", "UA"]) assert.ok(COUNTRY_BY_CODE.has(code), code);
 for (const code of ["GF", "GL", "HK"]) assert.ok(!COUNTRY_BY_CODE.has(code), code);
 assert.deepEqual(searchCountries("cote").map((c) => c.code), ["CI"]);

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import type { Marks } from "../lib/countries/marks";
 import { countriesStart } from "../lib/countries/bot";
-import { cardText, fitNames, isFestive, planYear } from "../lib/countries/card";
+import { cardText, fitNames, isFestive, isToken, planYear, recapYear } from "../lib/countries/card";
 import { isRoundYears, roundYears, travelPace } from "../lib/countries/pace";
 import { createShareToken, handleShare, loadCard, shareLinks, supabaseShareRepo, type ShareRepo, type ShareRow } from "../lib/countries/share";
 import { preparedCard } from "../lib/countries/share-message";
@@ -28,12 +28,12 @@ type Link = { token: string; url: string; showName: boolean; showPace: boolean; 
 const call = async (id: number | null, method: string, body?: unknown) => {
   const headers: Record<string, string> = id ? { "x-emigro-bot-entry": signBotEntry({ id, first_name: "Ann" })! } : {};
   const res = await handleShare(new Request("https://x.test", { method, headers, body: body ? JSON.stringify(body) : undefined }), repo);
-  return { status: res.status, json: (await res.json()) as { link?: Link; map?: Link | null; plan?: Link | null } };
+  return { status: res.status, json: (await res.json()) as { link?: Link; map?: Link | null; year?: Link | null; plan?: Link | null } };
 };
 
 async function main() {
   // Tokens fit Telegram's startapp and start values and can't be guessed
-  const tokens = new Set(Array.from({ length: 500 }, createShareToken));
+  const tokens = new Set(Array.from({ length: 500 }, () => createShareToken()));
   assert.equal(tokens.size, 500);
   for (const t of tokens) assert.match(t, /^[A-Za-z0-9_-]{22}$/);
 
@@ -44,7 +44,7 @@ async function main() {
   assert.equal(planYear(new Date("2027-11-02")), 2028);
 
   assert.equal((await call(null, "POST", { kind: "map" })).status, 401);
-  assert.deepEqual((await call(7, "GET")).json, { map: null, plan: null });
+  assert.deepEqual((await call(7, "GET")).json, { map: null, year: null, plan: null });
 
   // Map: visited only, name only when asked
   const map = (await call(7, "POST", { kind: "map", showName: false })).json.link!;
@@ -65,15 +65,15 @@ async function main() {
 
   for (const [day, festive] of [["2026-12-14", false], ["2026-12-30", true], ["2027-01-14", true], ["2027-01-15", false]] as const)
     assert.equal(isFestive(new Date(day)), festive, day);
-  assert.equal(fitNames(["JP", "GE"], 58), "Japan and Georgia");
-  assert.equal(fitNames(["JP", "VC", "CF", "GE"], 30), "Japan and 3 more");
+  assert.equal(fitNames(["JP", "GE"], 58, "en"), "Japan and Georgia");
+  assert.equal(fitNames(["JP", "VC", "CF", "GE"], 30, "en"), "Japan and 3 more");
 
   // Pace: only a rounded number gets in, and it leaves the card as soon as it is switched off
   const paced = (await call(7, "POST", { kind: "map", yearsLeft: 150 })).json.link!;
   assert.equal(paced.showPace, true);
   const pacedCard = (await loadCard(paced.token, repo))!;
   assert.deepEqual(pacedCard, { kind: "map", name: null, countries: ["PT", "ES"], yearsLeft: 150 });
-  assert.equal(cardText(pacedCard), "I’ve been to 2 countries. The rest will take about 150 more years. How many have you been to?");
+  assert.equal(cardText(pacedCard, "en"), "I’ve been to 2 countries. The rest will take about 150 more years. How many have you been to?");
   for (const yearsLeft of [146, 0, -10, 10.5, "150", 1e9]) assert.equal((await call(7, "POST", { kind: "map", yearsLeft })).status, 400, String(yearsLeft));
   assert.equal((await call(7, "POST", { kind: "plan", codes: ["JP"], yearsLeft: 150 })).status, 400);
   await call(7, "POST", { kind: "map", showName: true });
@@ -86,6 +86,20 @@ async function main() {
       const fits = Array.from({ length: 110 }, (_, i) => i + 1).filter((a) => roundYears(travelPace(visited, a)!.yearsLeft) === shown);
       assert.ok(fits.includes(age) && fits.length >= 8, `${visited} countries, age ${age}: ${fits.length} ages fit`);
     }
+
+  // Year: its own link next to the plan, only the picked countries, and it can be turned off alone
+  assert.equal(recapYear(new Date("2026-12-30")), 2026);
+  assert.equal(recapYear(new Date("2027-01-10")), 2026);
+  const recap = (await call(7, "POST", { kind: "year", codes: ["PT", "MA"] })).json.link!;
+  assert.match(recap.token, /^y_[A-Za-z0-9_-]{22}$/);
+  assert.ok(isToken(recap.token) && !isToken(`x_${"T".repeat(22)}`));
+  assert.ok(`c_${recap.token}`.length <= 64 && `ce_${recap.token}`.length <= 64, "fits Telegram's start value");
+  assert.deepEqual(await loadCard(recap.token, repo), { kind: "year", name: null, year: recapYear(), countries: ["PT", "MA"] });
+  assert.ok((await countriesStart(`/start c_${recap.token}`, repo))?.photo);
+  assert.equal((await call(7, "POST", { kind: "year", codes: [] })).status, 400);
+  await call(7, "DELETE", { kind: "year" });
+  assert.equal(await loadCard(recap.token, repo), null);
+  assert.ok(await loadCard(plan.token, repo));
 
   // Refused
   for (const body of [{ kind: "plan", codes: [] }, { kind: "plan", codes: ["ZZ"] }, { kind: "plan" }, { kind: "x" }, { kind: "plan", codes: "JP" }])
@@ -103,28 +117,40 @@ async function main() {
   assert.notEqual(again.token, map.token);
 
   // Text and links
-  assert.equal(cardText({ kind: "map", name: "Ann", countries: ["PT"] }), "Ann has been to 1 country. How many have you been to?");
-  assert.equal(cardText({ kind: "map", name: null, countries: ["PT", "ES"] }), "I’ve been to 2 countries. How many have you been to?");
-  assert.equal(cardText({ kind: "plan", name: null, year: 2027, countries: ["JP", "BR"] }, false), "My 2027 plan: Japan and Brazil. Where are you going?");
+  assert.equal(cardText({ kind: "map", name: "Ann", countries: ["PT"] }, "en"), "Ann has been to 1 country. How many have you been to?");
+  assert.equal(cardText({ kind: "map", name: null, countries: ["PT", "ES"] }, "en"), "I’ve been to 2 countries. How many have you been to?");
+  assert.equal(cardText({ kind: "plan", name: null, year: 2027, countries: ["JP", "BR"] }, "en", false), "My 2027 plan: Japan and Brazil. Where are you going?");
   assert.equal(
-    cardText({ kind: "plan", name: "Ann", year: 2027, countries: ["JP", "US"] }, true),
+    cardText({ kind: "plan", name: "Ann", year: 2027, countries: ["JP", "US"] }, "en", true),
     "Dear Santa, in 2027 please send me to Japan and the United States. Love, Ann. What’s on your list?"
   );
-  assert.equal(shareLinks("T".repeat(22)).bot, `https://t.me/emigro_ebot?start=c_${"T".repeat(22)}`);
+  assert.equal(shareLinks("T".repeat(22), "ru").bot, `https://t.me/emigro_ebot?start=c_${"T".repeat(22)}`);
+  assert.equal(shareLinks("T".repeat(22), "en").bot, `https://t.me/emigro_ebot?start=ce_${"T".repeat(22)}`);
   process.env.EMIGRO_COUNTRIES_APP_NAME = "countries";
-  assert.equal(shareLinks("T".repeat(22)).bot, `https://t.me/emigro_ebot/countries?startapp=${"T".repeat(22)}`);
+  assert.equal(shareLinks("T".repeat(22), "ru").bot, `https://t.me/emigro_ebot/countries?startapp=${"T".repeat(22)}`);
 
-  const message = preparedCard({ kind: "map", name: "Ann", countries: ["PT"] }, "T".repeat(22));
-  assert.match(message.photo_url, /^https:\/\/.+\.jpg\?format=wide&v=\w+$/);
+  const message = preparedCard({ kind: "map", name: "Ann", countries: ["PT"] }, "T".repeat(22), "en");
+  assert.match(message.photo_url, /^https:\/\/.+\.jpg\?format=wide&lang=en&v=\w+$/);
   assert.equal(message.reply_markup.inline_keyboard[0]![0]!.text, "Compare with mine");
 
   // Bot: a friend's card opens the app with that card; other messages are left to the calendar
   const start = await countriesStart(`/start c_${plan.token}`, repo);
-  assert.equal(start?.button.web_app.url.endsWith(`/en/countries?from=${plan.token}`), true);
+  assert.equal(start?.button.web_app.url.endsWith(`/ru/countries?from=${plan.token}`), true);
+  assert.match((await countriesStart(`/start ce_${plan.token}`, repo))!.button.web_app.url, /\/en\/countries\?from=/);
+  assert.match((await countriesStart("/start map_en", repo))!.button.web_app.url, /\/en\/countries$/);
   assert.ok(start?.photo);
   assert.equal((await countriesStart(`/start c_${map.token}`, repo))?.photo, null, "a link that is off shows nothing");
   assert.ok(await countriesStart("/start map", repo));
   for (const other of ["/start", "/start porto-jazz-night-2027", "map", "/start c_short"]) assert.equal(await countriesStart(other, repo), null, other);
+
+  // Russian
+  const inRussian = (n: number) => cardText({ kind: "map", name: null, countries: Array(n).fill("PT") }, "ru");
+  assert.deepEqual([1, 3, 11, 22].map((n) => inRussian(n).split(". ")[0]), ["Посещено: 1 страна", "Посещено: 3 страны", "Посещено: 11 стран", "Посещено: 22 страны"]);
+  assert.equal(
+    cardText({ kind: "year", name: null, year: 2026, countries: ["PT", "KR"] }, "ru"),
+    "Мой 2026 в странах: Португалия и Южная Корея. 2 страны за год. Куда дальше в 2027?"
+  );
+  assert.equal(cardText({ kind: "plan", name: null, year: 2027, countries: ["JP"] }, "ru", true), "Дорогой Дед Мороз, в 2027 хочу сюда: Япония. А что в твоём письме?");
 
   // Pace
   assert.deepEqual(travelPace(34, 34, 2026), { yearsLeft: 163, finish: 2189, oneMore: 82 });

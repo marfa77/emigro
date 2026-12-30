@@ -1,10 +1,11 @@
 "use client";
 
+import { useCopy } from "@/components/countries/lang";
 import { useState } from "react";
 import { BottomSheet } from "@/components/countries/BottomSheet";
-import { COPY } from "@/lib/countries/copy";
 
 export function DeleteSheet({ onDelete, onClose }: { onDelete: () => Promise<boolean>; onClose: () => void }) {
+  const copy = useCopy();
   const [state, setState] = useState<"ask" | "working" | "failed">("ask");
 
   const run = async () => {
@@ -14,11 +15,11 @@ export function DeleteSheet({ onDelete, onClose }: { onDelete: () => Promise<boo
   };
 
   return (
-    <BottomSheet title={COPY.deleteTitle} onClose={onClose}>
-      <p className="mt-3 text-base">{COPY.deleteText}</p>
+    <BottomSheet title={copy.deleteTitle} onClose={onClose}>
+      <p className="mt-3 text-base">{copy.deleteText}</p>
       {state === "failed" && (
         <p role="alert" className="mt-3 text-base font-bold text-red-700">
-          {COPY.deleteFailed}
+          {copy.deleteFailed}
         </p>
       )}
       <button
@@ -27,7 +28,7 @@ export function DeleteSheet({ onDelete, onClose }: { onDelete: () => Promise<boo
         onClick={run}
         className="mt-5 min-h-12 w-full rounded-xl bg-red-700 px-4 text-[17px] font-bold text-white disabled:opacity-60"
       >
-        {state === "working" ? COPY.deleting : COPY.deleteData}
+        {state === "working" ? copy.deleting : copy.deleteData}
       </button>
     </BottomSheet>
   );

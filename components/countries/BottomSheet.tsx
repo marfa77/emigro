@@ -1,10 +1,11 @@
 "use client";
 
+import { useCopy } from "@/components/countries/lang";
 import { useEffect, useRef, type ReactNode } from "react";
-import { COPY } from "@/lib/countries/copy";
 
 /** Native dialog: focus stays inside, Escape and a tap outside close it. */
 export function BottomSheet({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
+  const copy = useCopy();
   const dialog = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -26,7 +27,7 @@ export function BottomSheet({ title, onClose, children }: { title: string; onClo
             {title}
           </h2>
           <button type="button" onClick={() => dialog.current?.close()} className="-mr-2 -mt-1 min-h-11 px-2 text-base font-medium text-azulejo-600">
-            {COPY.close}
+            {copy.close}
           </button>
         </div>
         {children}

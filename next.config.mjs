@@ -169,7 +169,8 @@ const nextConfig = {
         statusCode: 302,
       })),
       // Printed on the shared country cards.
-      { source: "/map", destination: "/en/countries", statusCode: 302 },
+      { source: "/map", destination: "/ru/countries", statusCode: 302 },
+      { source: "/map/en", destination: "/en/countries", statusCode: 302 },
       { source: "/d7", destination: "/ru/portugal/programs/portugal-d7-passive-income", permanent: true },
       { source: "/d8", destination: "/ru/portugal/programs/portugal-d8-digital-nomad", permanent: true },
       { source: "/ru/d7", destination: "/ru/portugal/programs/portugal-d7-passive-income", permanent: true },

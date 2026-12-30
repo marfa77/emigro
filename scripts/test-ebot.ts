@@ -30,12 +30,12 @@ const send = async (text: string) => {
 async function main() {
   await send("/start");
   assert.equal(calls[0]!.method, "sendMessage", "the answer goes before the menu button");
-  assert.deepEqual(calls[0]!.body.reply_markup!.keyboard![0]!.map((b) => b.text), ["Calendar", "My countries"]);
+  assert.deepEqual(calls[0]!.body.reply_markup!.keyboard![0]!.map((b) => b.text), ["Calendar", "Мои страны"]);
   assert.equal(calls[1]!.method, "setChatMenuButton");
 
   await send("/start map");
   assert.deepEqual(calls.map((c) => c.method), ["sendMessage"]);
-  assert.equal(calls[0]!.body.reply_markup!.inline_keyboard![0]![0]!.text, "Make my map");
+  assert.equal(calls[0]!.body.reply_markup!.inline_keyboard![0]![0]!.text, "Сделать свою карту");
 
   drops = 1;
   await send("/start map");

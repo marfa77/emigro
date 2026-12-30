@@ -1,5 +1,6 @@
 "use client";
 
+import { isToken } from "@/lib/countries/card";
 import { botEntry, webAppInitData } from "@/components/satellite/webapp-session";
 
 export type Account = { id: string; headers: Record<string, string> };
@@ -46,5 +47,5 @@ export async function api<T>(path: string, method = "GET", body?: unknown): Prom
 /** The friend's link this visit came from: ?from= or Telegram's startapp value. */
 export function friendToken(): string | null {
   const token = new URLSearchParams(window.location.search).get("from") || new URLSearchParams(webAppInitData()).get("start_param") || "";
-  return /^[A-Za-z0-9_-]{22}$/.test(token) ? token : null;
+  return isToken(token) ? token : null;
 }

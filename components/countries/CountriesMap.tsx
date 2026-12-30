@@ -1,7 +1,7 @@
 "use client";
 
+import { useCopy } from "@/components/countries/lang";
 import { memo, useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
-import { COPY } from "@/lib/countries/copy";
 import { COUNTRY_BY_CODE, type Region } from "@/lib/countries/list";
 import mapData from "@/lib/countries/map-data.json";
 import type { Marks } from "@/lib/countries/marks";
@@ -46,6 +46,7 @@ type Props = {
 };
 
 export default function CountriesMap({ marks, region, onTap, onRegion }: Props) {
+  const copy = useCopy();
   const svg = useRef<SVGSVGElement>(null);
   const [size, setSize] = useState<{ w: number; h: number } | null>(null);
   const [view, setView] = useState<View>(WORLD);
@@ -165,7 +166,7 @@ export default function CountriesMap({ marks, region, onTap, onRegion }: Props) 
     <svg
       ref={svg}
       role="img"
-      aria-label={COPY.mapLabel}
+      aria-label={copy.mapLabel}
       viewBox={view.join(" ")}
       className="block h-full w-full cursor-pointer touch-none select-none"
       onPointerDown={down}

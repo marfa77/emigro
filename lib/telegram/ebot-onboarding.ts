@@ -44,22 +44,15 @@ function calendarUrl(lang: CalendarLang, user: SiteUser): string {
   return auth ? `${base}&auth=${encodeURIComponent(auth)}` : base;
 }
 
-const COUNTRIES_BUTTON: Record<CalendarLang, string> = {
-  orig: "My countries",
-  en: "My countries",
-  ru: "Мои страны",
-  pt: "Meus países",
-};
-
 function countriesUrl(user: SiteUser): string {
   const auth = signBotEntry(user);
-  const base = `${publicSiteUrl()}/en/countries`;
+  const base = `${publicSiteUrl()}/ru/countries`;
   return auth ? `${base}?auth=${encodeURIComponent(auth)}` : base;
 }
 
 function keyboard(lang: CalendarLang, url: string, user: SiteUser) {
   return {
-    keyboard: [[{ text: BUTTON[lang], web_app: { url } }, { text: COUNTRIES_BUTTON[lang], web_app: { url: countriesUrl(user) } }]],
+    keyboard: [[{ text: BUTTON[lang], web_app: { url } }, { text: "Мои страны", web_app: { url: countriesUrl(user) } }]],
     resize_keyboard: true,
     is_persistent: true,
   };
