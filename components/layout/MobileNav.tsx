@@ -191,7 +191,7 @@ function isWizardFormPath(pathname: string | null): boolean {
         // The event calendar: the bar covered the list and the «Я иду» button.
         /^\/ru\/portugal\/calendar(\/|$)/.test(pathname) ||
         // The Camino hub invites people to a walk; visa buttons do not belong there.
-        /^\/ru\/camino\/?$/.test(pathname))
+        /^\/(?:ru|en)\/camino\/?$/.test(pathname))
   );
 }
 

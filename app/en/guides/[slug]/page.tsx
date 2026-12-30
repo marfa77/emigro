@@ -20,6 +20,9 @@ import { buildBreadcrumbSchema } from "@/lib/seo/corridor-page-seo";
 import { buildGuideRecommendedCitation } from "@/lib/seo/llm-citation-prompts";
 import { EMIGRO_PUBLISHER, emigroAuthorOrg, schemaImage } from "@/lib/seo/schema";
 import { resolvePrep2GoOfferForGuide, shouldShowPrep2GoOnGuide } from "@/lib/uniprep2go/catalog";
+import { GuideRelatedStories } from "@/components/stories/GuideRelatedStories";
+import { countStoriesForGuide, listStoriesForGuide } from "@/lib/stories/load";
+import { caminoHubPath } from "@/lib/camino/community";
 
 export const revalidate = 3600;
 
@@ -85,6 +88,9 @@ export default function EnGuidePage({ params }: { params: { slug: string } }) {
 
   const showPrep2Go = shouldShowPrep2GoOnGuide(guide);
   const prepOffer = showPrep2Go ? resolvePrep2GoOfferForGuide(guide) : null;
+  const relatedStories = listStoriesForGuide(guide.slug, 3);
+  const relatedStoryCount = countStoriesForGuide(guide.slug);
+  const isCaminoGuide = guide.slug === "camino-portugues-porto-to-santiago-2026";
 
   const topicOffer = prepOffer ? (
     <UniPrep2GoPromo placement="guide_article" offer={prepOffer} contentId={guide.slug} />
@@ -187,6 +193,28 @@ export default function EnGuidePage({ params }: { params: { slug: string } }) {
         nextStep={nextStep}
         helpHref="#help"
         related={related.map((g) => ({ href: enGuidePath(g.slug), title: g.title }))}
+        more={
+          relatedStories.length > 0 ? (
+            <GuideRelatedStories
+              stories={relatedStories}
+              totalCount={relatedStoryCount}
+              guideSlug={guide.slug}
+              locale="en"
+              className="mt-8"
+            />
+          ) : isCaminoGuide ? (
+            <section className="mt-8 rounded-[2rem] border border-slate-200 bg-white p-6 sm:p-8">
+              <h2 className="text-2xl font-bold text-slate-950">Spring 2027 walk from Porto</h2>
+              <p className="mt-2 text-slate-700 leading-relaxed">
+                See who is going, the day-by-day route, and the shared Telegram hike chat on the{" "}
+                <Link href={caminoHubPath("en")} className="font-medium text-corridor-700 underline underline-offset-2">
+                  Camino community page
+                </Link>
+                .
+              </p>
+            </section>
+          ) : null
+        }
         footer={
           <>
             <GuideFeedbackButtons slug={guide.slug} title={guide.title} path={path} className="mt-8" />

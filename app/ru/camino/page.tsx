@@ -7,10 +7,12 @@ import { SiteFooter, SiteHeader } from "@/components/SiteLayout";
 import {
   CAMINO_GUIDE_SLUG,
   CAMINO_HUB_PATH,
+  caminoHubAlternates,
   CAMINO_OG_IMAGE,
   CAMINO_TELEGRAM_GROUP_URL,
   CAMINO_VIKTORIA_STORY_SLUG,
 } from "@/lib/camino/community";
+import { CAMINO_BEFORE_YOU_DECIDE } from "@/lib/camino/hub-copy";
 import { guidePath, loadGuide } from "@/lib/guides/load";
 import { loadStory } from "@/lib/stories/load";
 import { storyPath, storySubmitPath } from "@/lib/stories/paths";
@@ -21,26 +23,6 @@ import { fitMetaDescription, fitSeoTitlePart, pageMetadata, pageUrl } from "@/li
 
 const HERO_PHOTO = "/images/community-notes/dest-vila-do-conde.webp";
 const HERO_CREDIT_HREF = "https://commons.wikimedia.org/wiki/File:Aqueduto_de_Vila_do_Conde.jpg";
-
-/** Answers a first-timer needs before deciding. Figures come from the Camino guide. */
-const BEFORE_YOU_DECIDE = [
-  {
-    q: "Это платный тур?",
-    a: "Нет, участие бесплатное. Организатор не берёт денег и ничего не собирает на поход. Гида нет, ночлег каждый бронирует и оплачивает сам. Днём идём кто как хочет, вечером можно поужинать вместе.",
-  },
-  {
-    q: "Сколько каждый потратит на себя?",
-    a: "По расчётам из гайда, €500–690 за двенадцать дней с ночлегом в альберге или €1 140–1 610 с отдельными комнатами. Это ваши личные расходы: ночлег, еда, две лодки и автобус обратно в Порту. Платите напрямую альберге, кафе и перевозчикам.",
-  },
-  {
-    q: "Справлюсь, если никогда так не ходил?",
-    a: "Автор гайда тоже идёт впервые. В день выходит 15–27 км, серьёзный подъём один, на десятый день. Идти можно в своём темпе: догонять никого не нужно.",
-  },
-  {
-    q: "Что забронировать заранее?",
-    a: "К началу марта ночлег в Ойе или Моугаше и в Сантьяго. Лодку по Улье примерно за неделю, когда известно время прилива. Остальное за день-два.",
-  },
-] as const;
 
 function formatRuDate(iso: string): string {
   return new Date(`${iso}T12:00:00Z`).toLocaleDateString("ru-RU", {
@@ -62,6 +44,7 @@ export const metadata: Metadata = withAiMetadata(
     path: CAMINO_HUB_PATH,
     ogImage: CAMINO_OG_IMAGE,
     ogImageAlt: "Камино из Порту: акведук в Вила-ду-Конде, финиш первого дня",
+    alternates: caminoHubAlternates("ru"),
   }),
   { aiDescription, aiCategory: "relocation-practice", path: CAMINO_HUB_PATH }
 );
@@ -146,21 +129,21 @@ export default function CaminoCommunityPage() {
               </p>
             </div>
             <div className="self-start rounded-2xl bg-white px-5 pb-6 sm:px-6">
-              <CaminoGoingSection />
+              <CaminoGoingSection locale="ru" />
             </div>
           </div>
         </section>
 
         <section id="pohod" className="mx-auto max-w-5xl scroll-mt-4 px-4 py-14 sm:py-20">
           <h2 className="font-cal-display text-[26px] font-bold leading-tight sm:text-4xl">Двенадцать дней до Сантьяго</h2>
-          <CaminoRoute />
+          <CaminoRoute locale="ru" />
         </section>
 
         <section className="bg-azulejo-50">
           <div className="mx-auto max-w-5xl px-4 py-14 sm:py-20">
             <h2 className="font-cal-display text-[26px] font-bold leading-tight sm:text-4xl">Прежде чем решиться</h2>
             <dl className="mt-8 grid gap-x-12 gap-y-9 md:grid-cols-2">
-              {BEFORE_YOU_DECIDE.map((item) => (
+              {CAMINO_BEFORE_YOU_DECIDE.ru.map((item) => (
                 <div key={item.q}>
                   <dt className="text-xl font-bold leading-snug">{item.q}</dt>
                   <dd className="mt-2 leading-relaxed text-granite-700">{item.a}</dd>

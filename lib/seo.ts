@@ -310,6 +310,8 @@ export function pageMetadata(input: {
   esHreflang?: { originIso?: string; destinationIso?: string };
   /** FR-only regional tags (fr-MA, fr-FR). Ignored for ru/es. */
   frHreflang?: { originIso?: string; destinationIso?: string };
+  /** When set, replaces default single-locale hreflang. */
+  alternates?: Metadata["alternates"];
 }): Metadata {
   const locale =
     input.locale ??
@@ -322,13 +324,14 @@ export function pageMetadata(input: {
   const title = input.titleAbsolute ? { absolute: titleValue } : titleValue;
   const ogImage = input.ogImage ?? DEFAULT_OG_IMAGE;
   const alternates =
-    locale === "es"
+    input.alternates ??
+    (locale === "es"
       ? esHreflangAlternates(input.path, input.esHreflang)
       : locale === "fr"
         ? frHreflangAlternates(input.path, input.frHreflang)
         : locale === "en"
           ? { canonical: url, languages: { en: url, "x-default": url } }
-          : hreflangAlternates(input.path, input.countrySegment);
+          : hreflangAlternates(input.path, input.countrySegment));
   const ogLocale =
     locale === "es"
       ? input.esHreflang?.originIso

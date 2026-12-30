@@ -11,7 +11,7 @@ author_display: "Виктория Хлыстун"
 author_name: "Виктория Хлыстун"
 author_blog_url: "https://vika95viktoria.github.io/blog/2022/10/06/camino.html"
 author_telegram_url: "https://t.me/vika_creates"
-related_guide_slugs: [put-santyago-porto-camino-portugues-2026]
+related_guide_slugs: [put-santyago-porto-camino-portugues-2026, camino-portugues-porto-to-santiago-2026]
 verification: emigro_reviewed
 cover_image: "/images/stories/viktoria-khlystun-camino-porto/blog-20.jpg"
 estimated_minutes: 32

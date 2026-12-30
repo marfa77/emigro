@@ -1,13 +1,47 @@
+import type { Metadata } from "next";
+import { CAMINO_DAYS_EN } from "@/lib/camino/days-en";
+import type { CaminoDay, CaminoHubLocale } from "@/lib/camino/types";
 import { CAMINO_STORY_GUIDE_SLUG } from "@/lib/stories/submit-context";
+import { pageUrl } from "@/lib/seo";
 
-/** Dedicated event_going slug — not mixed with Porto calendar Meetup slugs. */
+/**
+ * Single `event_going.event_slug` for every Camino hub locale (/ru/camino, /en/camino, …).
+ * `GoingBlock` loads and writes this slug only; UI language does not fork the participant list.
+ */
 export const CAMINO_COMMUNITY_GOING_SLUG = "camino-porto-apr-2027";
 
 export const CAMINO_TELEGRAM_GROUP_URL = "https://t.me/+4f0nrnkqeq1kYjYy";
 
+export const CAMINO_TELEGRAM_BOT_URL = "https://t.me/emigro_chat_bot?start=camino_apr2027";
+
 export const CAMINO_GUIDE_SLUG = CAMINO_STORY_GUIDE_SLUG;
 
-export const CAMINO_HUB_PATH = "/ru/camino";
+export { CAMINO_STORY_GUIDE_SLUG_EN as CAMINO_GUIDE_SLUG_EN } from "@/lib/stories/submit-context";
+
+export const CAMINO_HUB_PATH_RU = "/ru/camino";
+export const CAMINO_HUB_PATH_EN = "/en/camino";
+
+/** @deprecated Prefer caminoHubPath(locale) */
+export const CAMINO_HUB_PATH = CAMINO_HUB_PATH_RU;
+
+export function caminoHubPath(locale: CaminoHubLocale): string {
+  return locale === "en" ? CAMINO_HUB_PATH_EN : CAMINO_HUB_PATH_RU;
+}
+
+export function caminoHubAlternates(locale: CaminoHubLocale): Metadata["alternates"] {
+  const ruUrl = pageUrl(CAMINO_HUB_PATH_RU);
+  const enUrl = pageUrl(CAMINO_HUB_PATH_EN);
+  const canonical = locale === "en" ? enUrl : ruUrl;
+  return {
+    canonical,
+    languages: {
+      ru: ruUrl,
+      "ru-RU": ruUrl,
+      en: enUrl,
+      "x-default": enUrl,
+    },
+  };
+}
 
 /** Dedicated OG share card — not the default visa hero. */
 export const CAMINO_OG_IMAGE = "/images/og/camino-porto-spring-2027.jpg";
@@ -17,24 +51,7 @@ export const CAMINO_VIKTORIA_STORY_SLUG = "viktoria-khlystun-camino-porto";
 /** The day whose start is Vigo: the last 100 km, enough for the Compostela, begin here. */
 export const CAMINO_VIGO_START_DAY = 8;
 
-export type CaminoPhoto = {
-  src: string;
-  alt: string;
-  credit: string;
-  creditHref: string;
-};
-
-export type CaminoDay = {
-  day: number;
-  date: string;
-  from: string;
-  to: string;
-  /** Kilometres on foot, boats excluded. Same figures as the guide's day table. */
-  walkKm: number;
-  distance: string;
-  note: string;
-  photo?: CaminoPhoto;
-};
+export type { CaminoDay, CaminoHubLocale, CaminoPhoto } from "@/lib/camino/types";
 
 export const CAMINO_DAYS: CaminoDay[] = [
   {
@@ -153,7 +170,12 @@ export const CAMINO_DAYS: CaminoDay[] = [
   },
 ];
 
+export function getCaminoDays(locale: CaminoHubLocale): CaminoDay[] {
+  return locale === "en" ? CAMINO_DAYS_EN : CAMINO_DAYS;
+}
+
 /** Walking kilometres left to Santiago at the start of each day, as on the Galician waymarks. */
-export function caminoKmLeft(day: number): number {
-  return Math.round(CAMINO_DAYS.filter((row) => row.day >= day).reduce((sum, row) => sum + row.walkKm, 0));
+export function caminoKmLeft(day: number, locale: CaminoHubLocale = "ru"): number {
+  const days = getCaminoDays(locale);
+  return Math.round(days.filter((row) => row.day >= day).reduce((sum, row) => sum + row.walkKm, 0));
 }
