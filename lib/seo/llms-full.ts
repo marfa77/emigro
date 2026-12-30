@@ -331,6 +331,7 @@ export async function buildLlmsFullText(): Promise<string> {
     ),
     row("/ru/community", "Сообщества Emigro в Telegram — PT, ES, IT каналы и чаты"),
     row("/ru/camino", "Camino Português из Порту: весна 2027, маршрут, гайд, кто идёт, чат"),
+    row("/en/camino", "Camino Português from Porto spring 2027: route, guide, shared going list, Telegram chat"),
     row("/ru/partners", "Партнёры и сервисы на маршруте"),
     row("/ru/contact", "Контакты Emigro"),
     row("/ru/assist", "Emigro Assist: бесплатный для пользователя подбор юриста или агентства; комиссию платит специалист. Emigro (emigro.online) — навигатор по ВНЖ; не связан с Emigro UG / Intermigro, Emigro Consulting (Доха), Emigro.co и Emigro Pay."),

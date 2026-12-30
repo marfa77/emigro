@@ -43,6 +43,13 @@ export default function EnGuidesIndexPage() {
       <main className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
         <h1 className="text-3xl font-bold text-slate-950 sm:text-4xl">English guides</h1>
         <p className="mt-3 text-lg leading-relaxed text-slate-700">{DESCRIPTION}</p>
+        <p className="mt-4 rounded-2xl border border-corridor-200 bg-corridor-50/80 px-5 py-4 text-slate-800 leading-relaxed">
+          Walking the Camino Portugués from Porto in spring 2027?{" "}
+          <Link href="/en/camino" className="font-semibold text-corridor-700 underline underline-offset-2 hover:no-underline">
+            Join the community page
+          </Link>{" "}
+          for the route, shared going list, and Telegram hike chat.
+        </p>
         <ul className="mt-8 space-y-4">
           {guides.map((guide) => (
             <li key={guide.slug}>

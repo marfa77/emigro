@@ -11,7 +11,9 @@ import {
 } from "@/lib/stories/genres";
 import {
   CAMINO_ROUTE_OPTIONS,
+  CAMINO_ROUTE_OPTIONS_EN,
   CAMINO_STORY_GUIDE_SLUG,
+  isCaminoStoryGuideSlug,
   getStorySubmitVariant,
   type StorySubmitVariant,
 } from "@/lib/stories/submit-context";
@@ -42,16 +44,19 @@ type Props = {
   initialGuideSlug?: string;
   disagree?: boolean;
   variant?: StorySubmitVariant;
+  formLocale?: "ru" | "en";
 };
 
 export function StorySubmitForm({
   initialGuideSlug = "",
   disagree = false,
   variant: variantProp,
+  formLocale = "ru",
 }: Props) {
   const variant =
     variantProp ?? getStorySubmitVariant(disagree ? "" : initialGuideSlug.trim());
   const isCamino = variant === "camino";
+  const enCaminoForm = formLocale === "en" && isCamino;
 
   const [title, setTitle] = useState(
     disagree ? "Контрапункт: у меня другой опыт по этому гайду" : ""
@@ -59,7 +64,9 @@ export function StorySubmitForm({
   const [role, setRole] = useState<StoryRole>("it");
   const [country, setCountry] = useState("Португалия");
   const [countryOther, setCountryOther] = useState("");
-  const [caminoRoute, setCaminoRoute] = useState<string>(CAMINO_ROUTE_OPTIONS[0]);
+  const caminoRoutes = formLocale === "en" ? CAMINO_ROUTE_OPTIONS_EN : CAMINO_ROUTE_OPTIONS;
+  const caminoOtherLabel = formLocale === "en" ? "Other" : "Другой";
+  const [caminoRoute, setCaminoRoute] = useState<string>(caminoRoutes[0]);
   const [caminoRouteOther, setCaminoRouteOther] = useState("");
   const [genre, setGenre] = useState<StoryGenre>(
     disagree ? "hot_take" : isCamino ? "triumph" : "lifehack"
@@ -83,13 +90,13 @@ export function StorySubmitForm({
 
     const validated = validateLeadEmail(contact);
     if (!validated.ok) {
-      setEmailError(leadEmailErrorMessage(validated.code, "ru"));
+      setEmailError(leadEmailErrorMessage(validated.code, formLocale === "en" ? "en" : "ru"));
       setStatus("idle");
       return;
     }
 
     const resolvedCountry = isCamino
-      ? caminoRoute === "Другой"
+      ? caminoRoute === caminoOtherLabel
         ? caminoRouteOther.trim()
         : caminoRoute
       : country === "Другая"
@@ -158,15 +165,15 @@ export function StorySubmitForm({
         </p>
       ) : isCamino ? (
         <p className="rounded-xl border border-sky-200 bg-sky-50 px-4 py-3 text-sm text-sky-950">
-          История пойдёт в раздел читательских историй рядом с гайдом{" "}
-          <span className="font-medium">«Путь Сантьяго из Порту»</span>. Можно приложить ссылку на свой блог или Telegram
-          — опубликуем с вашего разрешения.
+          {formLocale === "en"
+            ? "Your story will sit next to the Camino Portugués from Porto guide. You can add a blog or social link; we publish with your permission."
+            : "История пойдёт в раздел читательских историй рядом с гайдом «Путь Сантьяго из Порту». Можно приложить ссылку на свой блог или Telegram — опубликуем с вашего разрешения."}
         </p>
       ) : null}
 
       <div>
         <label htmlFor="story-title" className="block text-sm font-medium text-slate-800">
-          Заголовок
+          {formLocale === "en" && isCamino ? "Title" : "Заголовок"}
         </label>
         <input
           id="story-title"
@@ -175,7 +182,11 @@ export function StorySubmitForm({
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           placeholder={
-            isCamino ? "250 км из Порту за 9 дней: мой Camino" : "Как я… за … дней / месяцев / евро"
+            isCamino
+              ? formLocale === "en"
+                ? "250 km from Porto in 9 days: my Camino"
+                : "250 км из Порту за 9 дней: мой Camino"
+              : "Как я… за … дней / месяцев / евро"
           }
           className={`mt-1.5 ${formFieldWhite}`}
         />
@@ -184,7 +195,7 @@ export function StorySubmitForm({
       {isCamino ? (
         <div>
           <label htmlFor="story-camino-route" className="block text-sm font-medium text-slate-800">
-            Маршрут
+            {formLocale === "en" ? "Route" : "Маршрут"}
           </label>
           <select
             id="story-camino-route"
@@ -192,19 +203,19 @@ export function StorySubmitForm({
             onChange={(e) => setCaminoRoute(e.target.value)}
             className={`mt-1.5 ${formFieldWhite}`}
           >
-            {CAMINO_ROUTE_OPTIONS.map((c) => (
+            {caminoRoutes.map((c) => (
               <option key={c} value={c}>
                 {c}
               </option>
             ))}
           </select>
-          {caminoRoute === "Другой" ? (
+          {caminoRoute === caminoOtherLabel ? (
             <input
               required
               maxLength={80}
               value={caminoRouteOther}
               onChange={(e) => setCaminoRouteOther(e.target.value)}
-              placeholder="Какой маршрут проходили?"
+              placeholder={formLocale === "en" ? "Which route did you walk?" : "Какой маршрут проходили?"}
               className={`mt-2 ${formFieldWhite}`}
             />
           ) : null}
@@ -287,7 +298,7 @@ export function StorySubmitForm({
 
       <div>
         <label htmlFor="story-body" className="block text-sm font-medium text-slate-800">
-          Текст истории
+          {enCaminoForm ? "Your story" : "Текст истории"}
         </label>
         <textarea
           id="story-body"
@@ -298,7 +309,9 @@ export function StorySubmitForm({
           onChange={(e) => setBody(e.target.value)}
           placeholder={
             isCamino
-              ? "Дни по маршруту, километраж, сборы, альберге, расходы, соло или компания. Можно черновик — редактор поможет со структурой, голос оставим ваш."
+              ? enCaminoForm
+                ? "Days on the trail, kilometres, packing, albergues, costs, solo or group. A draft is fine — we help with structure and keep your voice."
+                : "Дни по маршруту, километраж, сборы, альберге, расходы, соло или компания. Можно черновик — редактор поможет со структурой, голос оставим ваш."
               : "Таймлайн, цифры, что случилось. Можно без идеального стиля — редактор поможет структурировать, голос оставим ваш."
           }
           className={`mt-1.5 ${formFieldWhite} resize-y`}
@@ -308,7 +321,7 @@ export function StorySubmitForm({
 
       <div>
         <label htmlFor="story-differently" className="block text-sm font-medium text-slate-800">
-          Что бы вы сделали иначе?
+          {enCaminoForm ? "What would you do differently?" : "Что бы вы сделали иначе?"}
         </label>
         <textarea
           id="story-differently"
@@ -319,7 +332,9 @@ export function StorySubmitForm({
           onChange={(e) => setWouldDoDifferently(e.target.value)}
           placeholder={
             isCamino
-              ? "Маршрут, темп, снаряжение, бронь альберге — что бы вы изменили для следующего паломника"
+              ? enCaminoForm
+                ? "Route, pace, gear, albergue bookings — what you would change for the next pilgrim"
+                : "Маршрут, темп, снаряжение, бронь альберге — что бы вы изменили для следующего паломника"
               : "Обязательное поле — именно это чаще всего спасает следующего читателя"
           }
           className={`mt-1.5 ${formFieldWhite} resize-y`}
@@ -339,7 +354,7 @@ export function StorySubmitForm({
         <p className="mt-1 text-xs text-slate-500">Не публикуем. Нужен, чтобы согласовать правки и ответить вам.</p>
       </div>
 
-      {initialGuideSlug.trim() === CAMINO_STORY_GUIDE_SLUG ? (
+      {isCaminoStoryGuideSlug(initialGuideSlug) ? (
         <input type="hidden" name="related_guide_slug" value={CAMINO_STORY_GUIDE_SLUG} />
       ) : (
         <div>
@@ -404,7 +419,7 @@ export function StorySubmitForm({
         className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-corridor-700 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-corridor-800 disabled:opacity-60"
       >
         {status === "loading" ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : null}
-        Отправить на модерацию
+        {enCaminoForm ? "Send for review" : "Отправить на модерацию"}
       </button>
     </form>
   );

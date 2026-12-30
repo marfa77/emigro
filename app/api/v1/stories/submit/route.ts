@@ -37,7 +37,7 @@ function clientIp(request: Request): string {
 
 function knownGuideSlug(slug: string): boolean {
   if (!slug) return true;
-  return listGuides().some((g) => g.slug === slug);
+  return listGuides("ru").some((g) => g.slug === slug) || listGuides("en").some((g) => g.slug === slug);
 }
 
 function formatDm(input: {
