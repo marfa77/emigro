@@ -1,7 +1,7 @@
 "use client";
 
-import { useCopy } from "@/components/countries/lang";
 import { useEffect, useRef, type ReactNode } from "react";
+import { useCopy } from "@/components/countries/lang";
 
 /** Native dialog: focus stays inside, Escape and a tap outside close it. */
 export function BottomSheet({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {

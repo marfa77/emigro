@@ -1,7 +1,7 @@
 "use client";
 
-import { useCopy } from "@/components/countries/lang";
 import { useState } from "react";
+import { useCopy } from "@/components/countries/lang";
 import { BottomSheet } from "@/components/countries/BottomSheet";
 import { roundYears, travelPace } from "@/lib/countries/pace";
 import { loadAge, saveAge } from "@/lib/countries/store";

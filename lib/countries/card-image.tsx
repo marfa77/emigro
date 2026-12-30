@@ -4,7 +4,8 @@ import { cardMapSvg, type CardColors } from "@/lib/countries/card-map";
 import { COPIES, type Lang } from "@/lib/countries/copy";
 import { countryFlag, countryName } from "@/lib/countries/list";
 import { qrMatrix } from "@/lib/countries/qr";
-import { countContinentsOf, fitNames, isFestive, nameInSentence, type PublicCard } from "@/lib/countries/card";
+import { isFestive, type PublicCard } from "@/lib/countries/card";
+import { cardContent, type CardContent } from "@/lib/countries/card-content";
 
 export type CardFormat = "story" | "wide";
 
@@ -13,7 +14,7 @@ const SIZE = { story: { w: 1080, h: 1920 }, wide: { w: 1200, h: 630 } } as const
 const FONT = { en: "Schibsted Grotesk", ru: "Onest" } as const;
 const INK = "#0F2A57";
 /** A plan is the map turned inside out: tram yellow sea, cobalt countries. */
-const LOOK: Record<"map" | "plan" | "newYear", CardColors & { text: string; accent: string }> = {
+const LOOK: Record<CardContent["look"], CardColors & { text: string; accent: string }> = {
   map: { sea: "#1D4E9E", land: "#4774BA", picked: "#F5C542", text: "#FFFFFF", accent: "#FFFFFF" },
   plan: { sea: "#F5C542", land: "#F9DB8B", picked: "#1D4E9E", text: INK, accent: INK },
   // Midnight, and the places on the list are lit.
@@ -32,9 +33,11 @@ function qrSvg(link: string, px: number): string {
 
 type Label = { flag: string; text: string };
 
+const labelsOf = (codes: string[], lang: Lang): Label[] => codes.map((code) => ({ flag: countryFlag(code), text: countryName(code, lang) }));
+
 /** Labels run in rows like words in a line. What doesn't fit becomes «5 more». */
 function fitLabels(codes: string[], lang: Lang, size: number, width: number, rows: number): Label[] {
-  const labels = codes.map((code) => ({ flag: countryFlag(code), text: countryName(code, lang) }));
+  const labels = labelsOf(codes, lang);
   const fits = (list: Label[]) => {
     let [row, x] = [1, 0];
     for (const label of list) {
@@ -51,6 +54,14 @@ function fitLabels(codes: string[], lang: Lang, size: number, width: number, row
   return labels.slice(0, 1);
 }
 
+/** Where the picked countries sit, clear of the text above them. */
+function mapArea(kind: PublicCard["kind"], story: boolean, low: boolean, lower: boolean) {
+  if (kind === "year") return story ? { x: 420, y: 560, w: 620, h: 800 } : { x: 500, y: 40, w: 650, h: 400 };
+  if (!story) return { x: 540, y: 50, w: 610, h: 390 };
+  if (lower) return { x: 70, y: 800, w: 940, h: 700 };
+  return low ? { x: 70, y: 760, w: 940, h: 740 } : { x: 70, y: 640, w: 940, h: 860 };
+}
+
 /** JPEG, because Telegram takes nothing else for a photo in a prepared message. */
 export async function renderCard(card: PublicCard, link: string, format: CardFormat, lang: Lang, festive = isFestive()): Promise<Buffer> {
   const { w, h } = SIZE[format];
@@ -58,38 +69,17 @@ export async function renderCard(card: PublicCard, link: string, format: CardFor
   const story = format === "story";
   const plan = card.kind === "plan";
   const recap = card.kind === "year";
-  const letter = plan && festive;
-  const look = LOOK[plan ? (festive ? "newYear" : "plan") : "map"];
+  const { lead, big, places, home, note, question, ...content } = cardContent(card, lang, story, festive);
+  const look = LOOK[content.look];
   const qrSize = story ? 236 : 150;
   const count = card.countries.length;
 
   // The year is a list: one country per line while they fit, then in rows.
   const column = recap && story && count <= 11;
   const labelSize = !story ? 28 : column ? Math.min(56, Math.floor(830 / count / 1.72)) : 38;
-  const labels = !recap ? [] : column ? card.countries.map((code) => ({ flag: countryFlag(code), text: countryName(code, lang) })) : fitLabels(card.countries, lang, labelSize, story ? 940 : 1090, story ? 14 : 4);
+  const labels = !recap ? [] : column ? labelsOf(card.countries, lang) : fitLabels(card.countries, lang, labelSize, story ? 940 : 1090, story ? 14 : 4);
 
-  const note = letter && card.name ? copy.letterSign(card.name) : card.kind === "map" && card.yearsLeft ? copy.paceLine(card.yearsLeft) : "";
-  const home = card.kind === "map" && card.lived?.length ? copy.lived(fitNames(card.lived, story ? 40 : note ? 16 : 36, lang, nameInSentence)) : "";
-  const low = plan || note || home;
-  const area = recap
-    ? story
-      ? { x: 420, y: 560, w: 620, h: 800 }
-      : { x: 500, y: 40, w: 650, h: 400 }
-    : story
-      ? { x: 70, y: note && home ? 800 : low ? 760 : 640, w: 940, h: note && home ? 700 : low ? 740 : 860 }
-      : { x: 540, y: 50, w: 610, h: 390 };
-
-  const lead = card.kind === "year" ? copy.yearHead(card.name, card.year) : letter ? copy.letterLead : plan ? copy.planLead(card.name) : copy.mapLead(card.name);
-  const big = card.kind === "map" ? String(count) : card.kind === "plan" ? String(card.year) : "";
-  const places = recap
-    ? copy.yearTail
-    : letter
-      ? copy.letterPlaces(fitNames(card.countries, story ? 66 : 44, lang, nameInSentence))
-      : plan
-        ? fitNames(card.countries, story ? 84 : 58, lang)
-        : `${copy.countries(count)} ${copy.continents(countContinentsOf(card.countries))}`;
-  const question = card.kind === "year" ? [copy.yearCount(count), copy.yearAsk(card.year + 1)] : [letter ? copy.letterAsk : plan ? copy.planAsk : copy.mapAsk];
-
+  const area = mapArea(card.kind, story, Boolean(plan || note || home), Boolean(note && home));
   const glyphs = `${lead}${places}${note}${home}${question.join("")}${copy.makeYours}${labels.map((l) => l.text).join("")}0123456789`;
   const [map, qr, heavy, bold] = await Promise.all([
     png(cardMapSvg(card.countries, w, h, area, look, card.kind === "map" ? card.lived : [])),

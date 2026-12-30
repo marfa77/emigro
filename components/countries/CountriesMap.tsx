@@ -1,7 +1,7 @@
 "use client";
 
-import { useCopy } from "@/components/countries/lang";
 import { memo, useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
+import { useCopy } from "@/components/countries/lang";
 import { COUNTRY_BY_CODE, type Region } from "@/lib/countries/list";
 import mapData from "@/lib/countries/map-data.json";
 import type { Marks } from "@/lib/countries/marks";

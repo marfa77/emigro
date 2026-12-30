@@ -155,13 +155,15 @@ export function supabaseShareRepo(): ShareRepo {
     const row = (result.data as ShareRow | null) ?? null;
     return row && { ...row, kind: row.token.length > 22 ? "year" : row.kind };
   };
+  // A year is stored as a plan, its token tells them apart.
   const stored = (kind: ShareKind) => (kind === "map" ? "map" : "plan");
+  const yearly = (kind: ShareKind) => (kind === "year" ? "like" : "not.like");
+  const mine = (userId: number, kind: ShareKind) => ({ tg_user_id: userId, kind: stored(kind) });
   return {
     marks: (userId) => supabaseMarksRepo().load(userId),
     async active(userId, kind) {
-      const query = trackerDb().from(SHARES).select(COLUMNS).eq("tg_user_id", userId).eq("kind", stored(kind)).is("disabled_at", null);
-      const ofKind = kind === "year" ? query.like("token", YEAR_TOKEN) : query.not("token", "like", YEAR_TOKEN);
-      return one(await ofKind.order("created_at", { ascending: false }).limit(1).maybeSingle());
+      const found = trackerDb().from(SHARES).select(COLUMNS).match(mine(userId, kind)).filter("token", yearly(kind), YEAR_TOKEN);
+      return one(await found.is("disabled_at", null).order("created_at", { ascending: false }).limit(1).maybeSingle());
     },
     async save(row) {
       const { error } = await trackerDb().from(SHARES).upsert({ ...row, kind: stored(row.kind) }, { onConflict: "token" });
@@ -171,13 +173,8 @@ export function supabaseShareRepo(): ShareRepo {
       return one(await trackerDb().from(SHARES).select(COLUMNS).eq("token", token).maybeSingle());
     },
     async disable(userId, kind) {
-      const query = trackerDb()
-        .from(SHARES)
-        .update({ disabled_at: new Date().toISOString() })
-        .eq("tg_user_id", userId)
-        .eq("kind", stored(kind))
-        .is("disabled_at", null);
-      const { error } = await (kind === "year" ? query.like("token", YEAR_TOKEN) : query.not("token", "like", YEAR_TOKEN));
+      const off = trackerDb().from(SHARES).update({ disabled_at: new Date().toISOString() }).match(mine(userId, kind));
+      const { error } = await off.filter("token", yearly(kind), YEAR_TOKEN).is("disabled_at", null);
       if (error) throw new Error(error.message);
     },
   };

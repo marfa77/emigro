@@ -1,14 +1,15 @@
 "use client";
 
-import { openLang, rememberedLang, useCopy, useLang } from "@/components/countries/lang";
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { openLang, rememberedLang, useCopy, useLang } from "@/components/countries/lang";
 import type { MapRegion } from "@/components/countries/CountriesMap";
 import { DeleteSheet } from "@/components/countries/DeleteSheet";
 import { PaceSheet } from "@/components/countries/PaceSheet";
 import { ShareSheet } from "@/components/countries/ShareSheet";
 import { StatusSheet } from "@/components/countries/StatusSheet";
 import { api, friendToken, readAccount } from "@/components/countries/account";
+import { TappedCountry } from "@/components/countries/TappedCountry";
 import { telegramApp } from "@/components/countries/telegram";
 import { useMarks } from "@/components/countries/useMarks";
 import { COUNTRY_BY_CODE, countryFlag, countryName, REGIONS, searchCountries } from "@/lib/countries/list";
@@ -87,23 +88,23 @@ export function CountriesApp() {
       <header className="px-5 pt-[calc(1rem+var(--tg-safe-area-inset-top,0px)+var(--tg-content-safe-area-inset-top,0px))]">
         <h1 className="sr-only">{copy.title}</h1>
         <div className="flex items-start justify-between gap-3">
-        <div className="flex min-h-[68px] items-end gap-3" aria-live="polite">
-          {marks &&
-            (total ? (
-              <>
-                <span className="text-[68px] font-extrabold leading-[0.9] tracking-[-0.03em] tabular-nums">{total}</span>
-                <span className="pb-0.5 text-lg font-medium leading-snug">
-                  {copy.countries(total)}
-                  <br />
-                  {copy.continents(countContinents(shown))}
+          <div className="flex min-h-[68px] items-end gap-3" aria-live="polite">
+            {marks &&
+              (total ? (
+                <>
+                  <span className="text-[68px] font-extrabold leading-[0.9] tracking-[-0.03em] tabular-nums">{total}</span>
+                  <span className="pb-0.5 text-lg font-medium leading-snug">
+                    {copy.countries(total)}
+                    <br />
+                    {copy.continents(countContinents(shown))}
+                  </span>
+                </>
+              ) : (
+                <span className="text-[30px] font-extrabold leading-[1.05] tracking-[-0.02em]">
+                  {copy.empty}
                 </span>
-              </>
-            ) : (
-              <span className="text-[30px] font-extrabold leading-[1.05] tracking-[-0.02em]">
-                {copy.empty}
-              </span>
-            ))}
-        </div>
+              ))}
+          </div>
           <button
             type="button"
             lang={lang === "ru" ? "en" : "ru"}
@@ -119,22 +120,14 @@ export function CountriesApp() {
         <CountriesMap marks={shown} region={region} onTap={tap} onRegion={setRegion} />
         <div role="status" className="pointer-events-none absolute inset-x-3 bottom-1 flex justify-center">
           {tapped && (
-            <div className="pointer-events-auto flex max-w-full items-center gap-3 rounded-lg bg-white pl-4 text-azulejo-900">
-              <span className="py-2 text-base leading-tight">
-                <span aria-hidden className="mr-2">{countryFlag(tapped.code)}</span>
-                <b>{countryName(tapped.code, lang)}</b> {shown[tapped.code] ? copy.status[shown[tapped.code]!] : copy.removed}
-              </span>
-              <button
-                type="button"
-                onClick={() => {
-                  edit(tapped.code, tapped.before);
-                  setTapped(null);
-                }}
-                className="min-h-11 shrink-0 px-4 text-base font-bold text-azulejo-600"
-              >
-                {copy.undo}
-              </button>
-            </div>
+            <TappedCountry
+              code={tapped.code}
+              status={shown[tapped.code]}
+              onUndo={() => {
+                edit(tapped.code, tapped.before);
+                setTapped(null);
+              }}
+            />
           )}
         </div>
       </div>
@@ -277,14 +270,17 @@ export function CountriesApp() {
           }}
         />
       )}
-      {pacing && <PaceSheet
+      {pacing && (
+        <PaceSheet
           visited={total}
           onShare={() => {
             setPacing(false);
             setWithPace(true);
             setSharing("map");
           }}
-          onClose={() => setPacing(false)} />}
+          onClose={() => setPacing(false)}
+        />
+      )}
 
       {deleting && <DeleteSheet onDelete={wipe} onClose={() => setDeleting(false)} />}
 
