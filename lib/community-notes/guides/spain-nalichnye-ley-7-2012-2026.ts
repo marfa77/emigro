@@ -110,7 +110,7 @@ export const SPAIN_NALICHNYE_LEY_GUIDE = {
     "1 000 € наличными профессионалу (Ley 7/2012), 10 000 € на границе EU (Reg. 2018/1672), банкомат и origen de fondos.",
   seo_title: "Наличные Испания 2026 — Ley 7/2012 лимит",
   seo_description:
-    "Наличные в Испании 2026: лимит 1 000 € (Ley 7/2012 art. 7), декларация 10 000 € (Reg. UE 2018/1672), origen de fondos. Valencia — RU/BY.",
+    "Наличные в Испании 2026: лимит 1 000 € (Ley 7/2012 art. 7), декларация 10 000 € (Reg. UE 2018/1672), origen de fondos у банка. Valencia — RU/BY.",
   quick_answer:
     "Лимит **1 000 €** на наличный платёж, где участвует empresario/profesional — **Ley 7/2012**, art. 7 (BOE-A-2012-13416), не Ley 10/2010. Ley 10/2010 — закон о PBC/AML и определение «efectivo». При ввозе **≥10 000 €** — декларация по **Reg. (UE) 2018/1672** (с 3.06.2021). Банк может запросить origen при любом cash deposit.",
   body_sections: bodySections,
@@ -119,6 +119,7 @@ export const SPAIN_NALICHNYE_LEY_GUIDE = {
     "OK: 1 000 € — Ley 7/2012 art. 7 (empresario/profesional).",
     "OK: 10 000 € — Reg. (UE) 2018/1672 en frontera.",
     "Ley 10/2010 — PBC/AML, no el tope del 1 000 €.",
+    "Soft: банк может запросить origen de fondos при cash deposit.",
   ],
   faq,
   official_links: [

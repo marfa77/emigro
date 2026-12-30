@@ -1,4 +1,5 @@
 import { ARCHIVE_SLUGS } from "@/lib/community-notes/editorial-filter";
+import { validateNoteDraft } from "@/lib/community-notes/editorial-quality";
 import { SPAIN_EXCHANGE_CANON_GUIDES } from "@/lib/community-notes/guides/spain-exchange-consolidation";
 import {
   SPAIN_EXCHANGE_DONOR_SLUGS,
@@ -55,6 +56,24 @@ for (const g of SPAIN_EXCHANGE_CANON_GUIDES) {
   if (g.seo_title.length > 60) throw new Error(`seo_title too long: ${g.slug}`);
   if (g.seo_description.length > 170) throw new Error(`seo_description too long: ${g.slug}`);
   if (g.faq.length < 5) throw new Error(`FAQ <5: ${g.slug}`);
+  const qualityErrors = validateNoteDraft(
+    {
+      content_kind: g.content_kind,
+      slug: g.slug,
+      seo_title: g.seo_title,
+      seo_description: g.seo_description,
+      quick_answer: g.quick_answer,
+      body_sections: g.body_sections,
+      body_paragraphs: g.body_paragraphs,
+      faq: g.faq,
+      key_takeaways: g.key_takeaways,
+      official_links: g.official_links,
+    },
+    "spain",
+  );
+  if (qualityErrors.length) {
+    throw new Error(`${g.slug} validateNoteDraft(spain): ${qualityErrors.join("; ")}`);
+  }
 }
 
 console.log("test-spain-exchange-consolidation: ok");

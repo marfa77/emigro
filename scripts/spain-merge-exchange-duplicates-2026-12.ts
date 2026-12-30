@@ -43,18 +43,21 @@ function toRow(guide: (typeof SPAIN_EXCHANGE_CANON_GUIDES)[number], now: string)
     status: "published",
     published_at: now,
   };
-  const errors = validateNoteDraft({
-    content_kind: note.content_kind,
-    slug: note.slug,
-    seo_title: note.seo_title,
-    seo_description: note.seo_description,
-    quick_answer: note.quick_answer,
-    body_sections: note.body_sections,
-    body_paragraphs: note.body_paragraphs,
-    faq: note.faq,
-    key_takeaways: note.key_takeaways,
-    official_links: note.official_links,
-  });
+  const errors = validateNoteDraft(
+    {
+      content_kind: note.content_kind,
+      slug: note.slug,
+      seo_title: note.seo_title,
+      seo_description: note.seo_description,
+      quick_answer: note.quick_answer,
+      body_sections: note.body_sections,
+      body_paragraphs: note.body_paragraphs,
+      faq: note.faq,
+      key_takeaways: note.key_takeaways,
+      official_links: note.official_links,
+    },
+    "spain",
+  );
   if (errors.length) throw new Error(`${guide.slug}: ${errors.join("; ")}`);
   return note;
 }

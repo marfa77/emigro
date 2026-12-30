@@ -16,7 +16,11 @@ import { isRelocantSignalChannel as isThailandRelocantChannel } from "@/lib/sate
 import { CLUBS_PORTUGAL_UNDERGROUND_GUIDE } from "@/lib/community-notes/guides/clubs-portugal-underground-2026";
 import { PORTO_NEWBUILD_CLUSTERS_GUIDE } from "@/lib/community-notes/guides/porto-newbuild-clusters-2026";
 import { TOLLS_FINES_ACCIDENTS_GUIDE } from "@/lib/community-notes/guides/tolls-fines-accidents-norte-portugal";
-import { spainExchangeCanonGuide } from "@/lib/community-notes/guides/spain-exchange-consolidation";
+import {
+  SPAIN_EXCHANGE_CANON_GUIDES,
+  spainExchangeCanonCommunityNote,
+  spainExchangeCanonGuide,
+} from "@/lib/community-notes/guides/spain-exchange-consolidation";
 
 /** Ingest allowlist — third-party chats only (never owned Emigro surfaces). */
 function filterRelocantSignals<T extends { channel_username: string }>(signals: T[]): T[] {
@@ -74,6 +78,29 @@ function applyRepoHandGuides(note: CommunityNote): CommunityNote {
     source_channel: resolved.source_channel,
     source_label: resolved.source_label,
   };
+}
+
+function finalizeSpainHandCanon(note: CommunityNote): CommunityNote {
+  return stripPaidAssist(
+    applyRepoHandGuides(removeEditorialScaffolding(finalizeCommunityNote(note, "spain"))),
+  );
+}
+
+function injectSpainExchangeCanonHandNotes(notes: CommunityNote[]): CommunityNote[] {
+  const have = new Set(notes.map((n) => n.slug));
+  const extras: CommunityNote[] = [];
+  for (const { slug } of SPAIN_EXCHANGE_CANON_GUIDES) {
+    if (have.has(slug)) continue;
+    const hand = spainExchangeCanonCommunityNote(slug);
+    if (hand) extras.push(finalizeSpainHandCanon(hand));
+  }
+  if (extras.length === 0) return notes;
+  const merged = [...extras, ...notes];
+  return merged.sort((a, b) => {
+    const aTime = a.published_at ? Date.parse(a.published_at) : 0;
+    const bTime = b.published_at ? Date.parse(b.published_at) : 0;
+    return bTime - aTime;
+  });
 }
 
 function removeEditorialScaffolding(note: CommunityNote): CommunityNote {
@@ -146,9 +173,12 @@ async function fetchPublishedCommunityNotesFromDb(countryKey: string): Promise<C
     throw new Error(`community_notes empty for ${countryKey}`);
   }
 
-  const notes = rows.map((row) =>
+  let notes = rows.map((row) =>
     stripPaidAssist(applyRepoHandGuides(removeEditorialScaffolding(finalizeCommunityNote(row, countryKey)))),
   );
+  if (countryKey === "spain") {
+    notes = injectSpainExchangeCanonHandNotes(notes);
+  }
   const merged = mergePublishedNotesWithSeed(notes, countryKey);
   if (isCommunityNotesSeedOnly(merged)) {
     throw new Error(`community_notes seed-only for ${countryKey}`);
@@ -237,10 +267,18 @@ async function fetchPublishedCommunityNoteBySlugUncached(
       .maybeSingle();
 
     if (error || !data) {
+      if (countryKey === "spain") {
+        const hand = spainExchangeCanonCommunityNote(slug);
+        if (hand) return finalizeSpainHandCanon(hand);
+      }
       return noteSeedFallback(countryKey).find((n) => n.slug === slug) ?? null;
     }
     return stripPaidAssist(applyRepoHandGuides(removeEditorialScaffolding(finalizeCommunityNote(data, countryKey))));
   } catch {
+    if (countryKey === "spain") {
+      const hand = spainExchangeCanonCommunityNote(slug);
+      if (hand) return finalizeSpainHandCanon(hand);
+    }
     return noteSeedFallback(countryKey).find((n) => n.slug === slug) ?? null;
   }
 }
