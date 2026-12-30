@@ -15,6 +15,7 @@ import { telegramShareUrl } from "@/lib/telegram/public-url";
 type Link = { url: string; text: string; showName: boolean; showPace: boolean; story: string; wide: string; codes?: string[]; year?: number };
 
 const button = "min-h-12 w-full rounded-xl px-4 text-[17px] font-bold disabled:opacity-60";
+const quiet = "min-h-11 text-base font-medium text-azulejo-600 disabled:opacity-60";
 const local = (url: string) => {
   const { pathname, search } = new URL(url);
   return pathname + search;
@@ -53,11 +54,9 @@ export function ShareSheet({ kind, marks, onVisited, onNext, withPace, flush, on
   const [query, setQuery] = useState("");
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState("");
-  const [canShare, setCanShare] = useState(false);
   const [picture, setPicture] = useState<File | null>(null);
 
   useEffect(() => {
-    setCanShare(typeof navigator.share === "function");
     if (!signedIn) return;
     let open = true;
     void api<Record<ShareKind, Link | null>>(`share?lang=${lang}`).then((links) => {
@@ -209,32 +208,25 @@ export function ShareSheet({ kind, marks, onVisited, onNext, withPace, flush, on
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={local(card.story)} alt={card.text} width={1080} height={1920} className="mx-auto mt-4 h-[38dvh] w-auto bg-azulejo-100" />
         {problem}
+        {/* Two ways out, the rest stays quiet. */}
         <button type="button" disabled={busy} onClick={() => send(card)} className={`${button} mt-4 bg-azulejo-600 text-white`}>
           {copy.send}
         </button>
-        <div className="mt-2 grid grid-cols-2 gap-2">
+        <button type="button" disabled={busy} onClick={() => void instagram(card)} className={`${button} mt-2 bg-azulejo-100`}>
+          {copy.instagram}
+        </button>
+        <div className="mt-1 flex justify-center gap-8">
           {telegramApp("7.8") && (
-            <button type="button" disabled={busy} onClick={() => postStory(card)} className={`${button} bg-azulejo-100`}>
+            <button type="button" disabled={busy} onClick={() => postStory(card)} className={quiet}>
               {copy.story}
             </button>
           )}
-          <button type="button" disabled={busy} onClick={() => void instagram(card)} className={`${button} bg-azulejo-100`}>
-            {copy.instagram}
-          </button>
-          {canShare && (
-            <button type="button" onClick={() => void navigator.share({ text: card.text, url: card.url }).catch(() => undefined)} className={`${button} bg-azulejo-100`}>
-              {copy.otherApps}
-            </button>
-          )}
-          <button type="button" onClick={() => save(card)} className={`${button} bg-azulejo-100`}>
-            {copy.savePicture}
-          </button>
-          <button type="button" onClick={() => during(async () => ((await copyUrl(card)) ? copy.copied : card.url))} className={`${button} bg-azulejo-100`}>
+          <button type="button" onClick={() => during(async () => ((await copyUrl(card)) ? copy.copied : card.url))} className={quiet}>
             {copy.copyLink}
           </button>
         </div>
         {kind === "year" && (
-          <button type="button" onClick={onNext} className={`${button} mt-2 bg-eletrico-300 text-azulejo-900`}>
+          <button type="button" onClick={onNext} className={`${button} mt-1 bg-eletrico-300 text-azulejo-900`}>
             {isFestive() ? copy.thenLetter : copy.thenPlan(planYear())}
           </button>
         )}
