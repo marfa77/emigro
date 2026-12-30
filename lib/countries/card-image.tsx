@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { googleFontTtf } from "@/lib/brand/google-font";
 import { cardMapSvg, type CardColors } from "@/lib/countries/card-map";
 import { COPIES, type Lang } from "@/lib/countries/copy";
-import { countryName } from "@/lib/countries/list";
+import { countryFlag, countryName } from "@/lib/countries/list";
 import { qrMatrix } from "@/lib/countries/qr";
 import { countContinentsOf, fitNames, isFestive, nameInSentence, type PublicCard } from "@/lib/countries/card";
 
@@ -30,14 +30,11 @@ function qrSvg(link: string, px: number): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}" viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges"><rect width="${n}" height="${n}" fill="#fff"/><path d="${cells}" fill="${INK}"/></svg>`;
 }
 
-/** Two letters of the code become the flag. */
-const flag = (code: string) => String.fromCodePoint(...[...code].map((c) => 0x1f1a5 + c.charCodeAt(0)));
-
 type Label = { flag: string; text: string };
 
 /** Labels run in rows like words in a line. What doesn't fit becomes «5 more». */
 function fitLabels(codes: string[], lang: Lang, size: number, width: number, rows: number): Label[] {
-  const labels = codes.map((code) => ({ flag: flag(code), text: countryName(code, lang) }));
+  const labels = codes.map((code) => ({ flag: countryFlag(code), text: countryName(code, lang) }));
   const fits = (list: Label[]) => {
     let [row, x] = [1, 0];
     for (const label of list) {
@@ -69,7 +66,7 @@ export async function renderCard(card: PublicCard, link: string, format: CardFor
   // The year is a list: one country per line while they fit, then in rows.
   const column = recap && story && count <= 11;
   const labelSize = !story ? 28 : column ? Math.min(56, Math.floor(830 / count / 1.72)) : 38;
-  const labels = !recap ? [] : column ? card.countries.map((code) => ({ flag: flag(code), text: countryName(code, lang) })) : fitLabels(card.countries, lang, labelSize, story ? 940 : 1090, story ? 14 : 4);
+  const labels = !recap ? [] : column ? card.countries.map((code) => ({ flag: countryFlag(code), text: countryName(code, lang) })) : fitLabels(card.countries, lang, labelSize, story ? 940 : 1090, story ? 14 : 4);
 
   const note = letter && card.name ? copy.letterSign(card.name) : card.kind === "map" && card.yearsLeft ? copy.paceLine(card.yearsLeft) : "";
   const low = plan || note;

@@ -41,6 +41,9 @@ export function countryName(code: string, lang: Lang): string {
   return (lang === "ru" ? country?.ru : country?.name) ?? code;
 }
 
+/** The two letters of the code become the flag. Windows has no flags and shows the letters. */
+export const countryFlag = (code: string) => String.fromCodePoint(...[...code].map((c) => 0x1f1a5 + c.charCodeAt(0)));
+
 /** What people also type. */
 const ALIASES: Record<string, string> = {
   US: "usa america америка соединенные штаты",

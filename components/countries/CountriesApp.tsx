@@ -11,7 +11,7 @@ import { StatusSheet } from "@/components/countries/StatusSheet";
 import { api, friendToken, readAccount } from "@/components/countries/account";
 import { telegramApp } from "@/components/countries/telegram";
 import { useMarks } from "@/components/countries/useMarks";
-import { COUNTRY_BY_CODE, countryName, REGIONS, searchCountries } from "@/lib/countries/list";
+import { COUNTRY_BY_CODE, countryFlag, countryName, REGIONS, searchCountries } from "@/lib/countries/list";
 import { isFestive, isRecapSeason, nameList, planYear, recapYear, type PublicCard, type ShareKind } from "@/lib/countries/card";
 import { countContinents, countVisited, isCounted, tapMark, type Status } from "@/lib/countries/marks";
 
@@ -121,6 +121,7 @@ export function CountriesApp() {
           {tapped && (
             <div className="pointer-events-auto flex max-w-full items-center gap-3 rounded-lg bg-white pl-4 text-azulejo-900">
               <span className="py-2 text-base leading-tight">
+                <span aria-hidden className="mr-2">{countryFlag(tapped.code)}</span>
                 <b>{countryName(tapped.code, lang)}</b> {shown[tapped.code] ? copy.status[shown[tapped.code]!] : copy.removed}
               </span>
               <button
@@ -200,7 +201,10 @@ export function CountriesApp() {
                     onClick={() => setChoosing(c.code)}
                     className="flex min-h-[52px] w-full items-center justify-between gap-4 text-left text-[17px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-azulejo-600"
                   >
-                    <span className="font-medium">{countryName(c.code, lang)}</span>
+                    <span className="font-medium">
+                      <span aria-hidden className="mr-3">{countryFlag(c.code)}</span>
+                      {countryName(c.code, lang)}
+                    </span>
                     <span className={status ? "shrink-0 font-bold" : "shrink-0 text-granite-700"}>{status ? copy.status[status] : copy.add}</span>
                   </button>
                 </li>

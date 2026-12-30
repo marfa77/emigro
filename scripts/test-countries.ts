@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { COUNTRIES, COUNTRY_BY_CODE, searchCountries } from "../lib/countries/list";
+import { COUNTRIES, COUNTRY_BY_CODE, countryFlag, searchCountries } from "../lib/countries/list";
 import { clampView, fitFrame, zoomView } from "../lib/countries/view";
 import { compareMarks, countContinents, countVisited, parseMarks, setMark, tapMark, type Marks } from "../lib/countries/marks";
 
@@ -10,6 +10,7 @@ assert.equal(COUNTRIES.length, 197);
 assert.equal(new Set(COUNTRIES.map((c) => c.code)).size, 197);
 assert.equal(new Set(COUNTRIES.map((c) => c.name)).size, 197);
 assert.equal(new Set(COUNTRIES.map((c) => c.ru)).size, 197);
+assert.equal(countryFlag("PT"), "🇵🇹");
 for (const c of COUNTRIES) assert.match(c.ru, /^[А-ЯЁ][А-Яа-яЁё’ -]+$/, c.code);
 for (const [query, code] of [["сша", "US"], ["америка", "US"], ["Голландия", "NL"], ["кот-д'ивуар", "CI"], ["portugal", "PT"], ["киргизия", "KG"]])
   assert.ok(searchCountries(query!, undefined, "ru").some((c) => c.code === code), query);

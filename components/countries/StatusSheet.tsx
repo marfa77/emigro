@@ -2,7 +2,7 @@
 
 import { useCopy, useLang } from "@/components/countries/lang";
 import { BottomSheet } from "@/components/countries/BottomSheet";
-import { countryName, type Country } from "@/lib/countries/list";
+import { countryFlag, countryName, type Country } from "@/lib/countries/list";
 import { isCounted, STATUSES, type Status } from "@/lib/countries/marks";
 import { STATUS_COLOR } from "@/lib/countries/status-color";
 
@@ -17,7 +17,7 @@ export function StatusSheet({ country, current, onPick, onClose }: Props) {
   const copy = useCopy();
   const lang = useLang();
   return (
-    <BottomSheet title={countryName(country.code, lang)} onClose={onClose}>
+    <BottomSheet title={`${countryFlag(country.code)} ${countryName(country.code, lang)}`} onClose={onClose}>
       <ul className="mt-3">
         {STATUSES.map((status) => (
           <li key={status} className="border-b border-azulejo-100">

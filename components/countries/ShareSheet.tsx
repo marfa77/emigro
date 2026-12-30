@@ -6,7 +6,7 @@ import { api, readAccount } from "@/components/countries/account";
 import { BottomSheet } from "@/components/countries/BottomSheet";
 import { telegramApp } from "@/components/countries/telegram";
 import { isFestive, planYear, recapYear, type ShareKind } from "@/lib/countries/card";
-import { COUNTRIES, countryName, searchCountries } from "@/lib/countries/list";
+import { COUNTRIES, countryFlag, countryName, searchCountries } from "@/lib/countries/list";
 import { countVisited, isCounted, type Marks } from "@/lib/countries/marks";
 import { roundYears, travelPace } from "@/lib/countries/pace";
 import { loadAge } from "@/lib/countries/store";
@@ -253,7 +253,10 @@ export function ShareSheet({ kind, marks, onVisited, onNext, withPace, flush, on
               .map((c) => (
                 <li key={c.code} className="border-b border-azulejo-100">
                   <label className="flex min-h-12 items-center justify-between gap-4 text-[17px] font-medium">
-                    {countryName(c.code, lang)}
+                    <span>
+                      <span aria-hidden className="mr-3">{countryFlag(c.code)}</span>
+                      {countryName(c.code, lang)}
+                    </span>
                     <input
                       type="checkbox"
                       checked={picked.includes(c.code)}
