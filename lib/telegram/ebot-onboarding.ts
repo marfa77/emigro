@@ -1,7 +1,10 @@
 import { createAdminClient } from "@/lib/admin/supabase";
+import { countriesStart } from "@/lib/countries/bot";
+import { supabaseShareRepo } from "@/lib/countries/share";
 import { parseCalendarLang, type CalendarLang } from "@/lib/events/calendar-locale";
 import { eventInviteText } from "@/lib/events/event-invite";
 import { getPortugalEvent } from "@/lib/events/portugal-calendar";
+import { publicSiteUrl } from "@/lib/site-url";
 import { portugalCalendarUrl } from "@/lib/satellite/paths";
 import { ebotToken } from "@/lib/telegram/ebot";
 import { signBotEntry, type SiteUser } from "@/lib/telegram/site-session";
@@ -41,9 +44,22 @@ function calendarUrl(lang: CalendarLang, user: SiteUser): string {
   return auth ? `${base}&auth=${encodeURIComponent(auth)}` : base;
 }
 
-function keyboard(lang: CalendarLang, url: string) {
+const COUNTRIES_BUTTON: Record<CalendarLang, string> = {
+  orig: "My countries",
+  en: "My countries",
+  ru: "Мои страны",
+  pt: "Meus países",
+};
+
+function countriesUrl(user: SiteUser): string {
+  const auth = signBotEntry(user);
+  const base = `${publicSiteUrl()}/en/countries`;
+  return auth ? `${base}?auth=${encodeURIComponent(auth)}` : base;
+}
+
+function keyboard(lang: CalendarLang, url: string, user: SiteUser) {
   return {
-    keyboard: [[{ text: BUTTON[lang], web_app: { url } }]],
+    keyboard: [[{ text: BUTTON[lang], web_app: { url } }, { text: COUNTRIES_BUTTON[lang], web_app: { url: countriesUrl(user) } }]],
     resize_keyboard: true,
     is_persistent: true,
   };
@@ -56,7 +72,7 @@ async function attachCalendar(chatId: number, lang: CalendarLang, user: SiteUser
     chat_id: chatId,
     menu_button: { type: "web_app", text: BUTTON[lang], web_app: { url } },
   });
-  return keyboard(lang, url);
+  return keyboard(lang, url, user);
 }
 
 const PICKER = {
@@ -72,14 +88,17 @@ const PICKER = {
   ],
 };
 
-async function call(method: string, body: Record<string, unknown>): Promise<void> {
+async function call(method: string, body: Record<string, unknown>): Promise<boolean> {
   const token = ebotToken();
-  if (!token) return;
-  await fetch(`https://api.telegram.org/bot${token}/${method}`, {
+  if (!token) return false;
+  return fetch(`https://api.telegram.org/bot${token}/${method}`, {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify(body),
-  }).catch(() => undefined);
+  }).then(
+    (res) => res.ok,
+    () => false
+  );
 }
 
 async function rememberLang(userId: number, lang: CalendarLang): Promise<void> {
@@ -129,6 +148,16 @@ async function sendEventInvite(chatId: number, text: string, from?: Person): Pro
   return true;
 }
 
+/** The countries tracker: /start map, or a friend's card. */
+async function sendCountries(chatId: number, text: string): Promise<boolean> {
+  const answer = await countriesStart(text, supabaseShareRepo());
+  if (!answer) return false;
+  const reply_markup = { inline_keyboard: [[answer.button]] };
+  if (answer.photo && (await call("sendPhoto", { chat_id: chatId, photo: answer.photo, caption: answer.text, reply_markup }))) return true;
+  await call("sendMessage", { chat_id: chatId, text: answer.text, reply_markup });
+  return true;
+}
+
 /** /start in @emigro_ebot asks for a language, then opens the Porto calendar. */
 export async function handleEbotUpdate(update: Update): Promise<void> {
   const callback = update.callback_query;
@@ -149,6 +178,7 @@ export async function handleEbotUpdate(update: Update): Promise<void> {
   const message = update.message;
   const chatId = message?.chat?.id;
   if (!chatId || message?.chat?.type !== "private" || !message.text) return;
+  if (await sendCountries(chatId, message.text)) return;
   const invited = await sendEventInvite(chatId, message.text, message.from);
   if (invited) return;
   const restart = /^\/language(?:@\w+)?(?:\s|$)/i.test(message.text.trim());

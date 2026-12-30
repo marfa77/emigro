@@ -2,6 +2,8 @@
 export function shouldSkipMarketingAnalytics(): boolean {
   if (typeof window === "undefined") return false;
   try {
+    // Session recorders must never see which countries a person marks.
+    if (/^\/en\/countries(?:\/|$)/.test(window.location.pathname)) return true;
     if (document.documentElement.classList.contains("tg-calendar")) return true;
     if (/[?&]app=1(?:&|$)/.test(window.location.search)) return true;
     if (/(?:^|; )emigro_cal_app=1(?:;|$)/.test(document.cookie)) return true;

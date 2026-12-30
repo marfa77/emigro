@@ -1,0 +1,89 @@
+import { trackerDb } from "@/lib/countries/db";
+import { parseMarks, type Marks } from "@/lib/countries/marks";
+import { parseChanges, type Changes } from "@/lib/countries/sync";
+import { readBotEntry } from "@/lib/telegram/site-session";
+import { openWebAppSession } from "@/lib/telegram/webapp-auth";
+
+export type MarksRepo = {
+  load(userId: number): Promise<Marks>;
+  apply(userId: number, changes: Changes): Promise<void>;
+  /** Adds marks for countries the account does not have yet. */
+  merge(userId: number, marks: Marks): Promise<void>;
+  /** Everything the tracker knows about the person. */
+  wipe(userId: number): Promise<void>;
+};
+
+/** Only a Telegram signature or our own signed button says who is asking. */
+export function trackerUser(request: Request): { id: number; first_name?: string; botToken?: string } | null {
+  const session = openWebAppSession(request.headers.get("x-telegram-init-data"));
+  if (session) return { id: session.user.id, first_name: session.user.first_name, botToken: session.token };
+  const entry = readBotEntry(request.headers.get("x-emigro-bot-entry"));
+  return entry && { id: entry.id, first_name: entry.first_name };
+}
+
+export const reply = (status: number, body: Record<string, unknown>) => Response.json(body, { status, headers: { "cache-control": "private, no-store" } });
+
+export async function handleMarks(request: Request, repo: MarksRepo): Promise<Response> {
+  const userId = trackerUser(request)?.id;
+  if (!userId) return reply(401, { error: "Open the app from Telegram" });
+
+  let changes: Changes = {};
+  let merge: Marks = {};
+  if (request.method === "POST") {
+    const body = (await request.json().catch(() => null)) as { changes?: unknown; merge?: unknown } | null;
+    const parsedChanges = parseChanges(body?.changes);
+    const parsedMerge = body?.merge === undefined ? {} : parseChanges(body.merge);
+    if (!parsedChanges || !parsedMerge || Object.values(parsedMerge).includes(null)) return reply(400, { error: "Unknown country or status" });
+    changes = parsedChanges;
+    merge = parsedMerge as Marks;
+  }
+
+  try {
+    if (request.method === "DELETE") {
+      await repo.wipe(userId);
+      return reply(200, { marks: {} });
+    }
+    if (Object.keys(merge).length) await repo.merge(userId, merge);
+    if (Object.keys(changes).length) await repo.apply(userId, changes);
+    return reply(200, { marks: await repo.load(userId) });
+  } catch (err) {
+    console.warn("[countries] marks failed:", err instanceof Error ? err.message : "unknown");
+    return reply(503, { error: "Could not reach the database" });
+  }
+}
+
+const MARKS = "emigro_country_marks";
+
+function check(result: { error: { message: string } | null }): void {
+  if (result.error) throw new Error(result.error.message);
+}
+
+export function supabaseMarksRepo(): MarksRepo {
+  const rows = (userId: number, marks: Marks) =>
+    Object.entries(marks).map(([code, status]) => ({ tg_user_id: userId, code, status, updated_at: new Date().toISOString() }));
+
+  return {
+    async load(userId) {
+      const { data, error } = await trackerDb().from(MARKS).select("code,status").eq("tg_user_id", userId);
+      if (error) throw new Error(error.message);
+      return parseMarks(Object.fromEntries((data ?? []).map((row) => [row.code, row.status])));
+    },
+    async apply(userId, changes) {
+      const db = trackerDb();
+      const upserts = Object.fromEntries(Object.entries(changes).filter(([, status]) => status)) as Marks;
+      const removed = Object.keys(changes).filter((code) => !changes[code]);
+      if (Object.keys(upserts).length) check(await db.from(MARKS).upsert(rows(userId, upserts), { onConflict: "tg_user_id,code" }));
+      if (removed.length) check(await db.from(MARKS).delete().eq("tg_user_id", userId).in("code", removed));
+    },
+    async merge(userId, marks) {
+      check(await trackerDb().from(MARKS).upsert(rows(userId, marks), { onConflict: "tg_user_id,code", ignoreDuplicates: true }));
+    },
+    async wipe(userId) {
+      const db = trackerDb();
+      check(await db.from("emigro_country_compares").delete().eq("friend_tg_user_id", userId));
+      // Comparisons made through the person's links go with the links.
+      check(await db.from("emigro_country_shares").delete().eq("tg_user_id", userId));
+      check(await db.from(MARKS).delete().eq("tg_user_id", userId));
+    },
+  };
+}

@@ -1,0 +1,50 @@
+"use client";
+
+import { botEntry, webAppInitData } from "@/components/satellite/webapp-session";
+
+export type Account = { id: string; headers: Record<string, string> };
+
+/** The id only names the copy on this phone. The server checks the signature itself. */
+export function readAccount(): Account | null {
+  try {
+    const initData = webAppInitData();
+    if (initData) {
+      const id = (JSON.parse(new URLSearchParams(initData).get("user") || "{}") as { id?: number }).id;
+      if (id) return { id: String(id), headers: { "x-telegram-init-data": initData } };
+    }
+    const entry = botEntry();
+    if (entry) {
+      const body = entry.split(".")[0]!.replace(/-/g, "+").replace(/_/g, "/");
+      const id = /"id":(\d+)/.exec(atob(body))?.[1];
+      if (id) return { id, headers: { "x-emigro-bot-entry": entry } };
+    }
+  } catch {
+    /* not signed in */
+  }
+  return null;
+}
+
+/** JSON answer, or the status when it failed (0 for no connection). */
+export async function api<T>(path: string, method = "GET", body?: unknown): Promise<T | number> {
+  const abort = new AbortController();
+  const timer = setTimeout(() => abort.abort(), 12_000);
+  try {
+    const res = await fetch(`/api/v1/countries/${path}`, {
+      method,
+      headers: { ...readAccount()?.headers, ...(body ? { "content-type": "application/json" } : {}) },
+      body: body ? JSON.stringify(body) : undefined,
+      signal: abort.signal,
+    });
+    return res.ok ? ((await res.json()) as T) : res.status;
+  } catch {
+    return 0;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/** The friend's link this visit came from: ?from= or Telegram's startapp value. */
+export function friendToken(): string | null {
+  const token = new URLSearchParams(window.location.search).get("from") || new URLSearchParams(webAppInitData()).get("start_param") || "";
+  return /^[A-Za-z0-9_-]{22}$/.test(token) ? token : null;
+}

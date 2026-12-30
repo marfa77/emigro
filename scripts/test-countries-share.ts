@@ -1,0 +1,149 @@
+import assert from "node:assert/strict";
+import type { Marks } from "../lib/countries/marks";
+import { countriesStart } from "../lib/countries/bot";
+import { cardText, fitNames, isFestive, planYear } from "../lib/countries/card";
+import { isRoundYears, roundYears, travelPace } from "../lib/countries/pace";
+import { createShareToken, handleShare, loadCard, shareLinks, supabaseShareRepo, type ShareRepo, type ShareRow } from "../lib/countries/share";
+import { preparedCard } from "../lib/countries/share-message";
+import { signBotEntry } from "../lib/telegram/site-session";
+
+for (const name of ["EMIGRO_EBOT_TOKEN", "EMIGRO_CHAT_BOT_TOKEN"]) process.env[name] = "1:test";
+delete process.env.EMIGRO_COUNTRIES_APP_NAME;
+
+const marks: Record<number, Marks> = { 7: { PT: "lived", ES: "been", JP: "want", BR: "want", BE: "through" }, 9: { JP: "want" } };
+const rows: ShareRow[] = [];
+const repo: ShareRepo = {
+  marks: async (id) => marks[id] ?? {},
+  active: async (id, kind) => rows.find((r) => r.tg_user_id === id && r.kind === kind && !r.disabled_at) ?? null,
+  save: async (row) => {
+    const at = rows.findIndex((r) => r.token === row.token);
+    if (at < 0) rows.push(row);
+    else rows[at] = row;
+  },
+  byToken: async (token) => rows.find((r) => r.token === token) ?? null,
+  disable: async (id, kind) => rows.forEach((r) => r.tg_user_id === id && r.kind === kind && (r.disabled_at = "now")),
+};
+
+type Link = { token: string; url: string; showName: boolean; showPace: boolean; codes?: string[]; year?: number };
+const call = async (id: number | null, method: string, body?: unknown) => {
+  const headers: Record<string, string> = id ? { "x-emigro-bot-entry": signBotEntry({ id, first_name: "Ann" })! } : {};
+  const res = await handleShare(new Request("https://x.test", { method, headers, body: body ? JSON.stringify(body) : undefined }), repo);
+  return { status: res.status, json: (await res.json()) as { link?: Link; map?: Link | null; plan?: Link | null } };
+};
+
+async function main() {
+  // Tokens fit Telegram's startapp and start values and can't be guessed
+  const tokens = new Set(Array.from({ length: 500 }, createShareToken));
+  assert.equal(tokens.size, 500);
+  for (const t of tokens) assert.match(t, /^[A-Za-z0-9_-]{22}$/);
+
+  // The plan is for the year people are talking about
+  assert.equal(planYear(new Date("2026-12-30")), 2027);
+  assert.equal(planYear(new Date("2027-01-15")), 2027);
+  assert.equal(planYear(new Date("2027-09-30")), 2027);
+  assert.equal(planYear(new Date("2027-11-02")), 2028);
+
+  assert.equal((await call(null, "POST", { kind: "map" })).status, 401);
+  assert.deepEqual((await call(7, "GET")).json, { map: null, plan: null });
+
+  // Map: visited only, name only when asked
+  const map = (await call(7, "POST", { kind: "map", showName: false })).json.link!;
+  const card = await loadCard(map.token, repo);
+  assert.deepEqual(card, { kind: "map", name: null, countries: ["PT", "ES"] });
+  assert.doesNotMatch(JSON.stringify(card), /JP|BR|BE|lived|want|7/);
+  const named = (await call(7, "POST", { kind: "map", showName: true })).json.link!;
+  assert.equal(named.token, map.token, "one link per person, not a new one each time");
+  assert.equal((await loadCard(map.token, repo))?.name, "Ann");
+
+  // Plan: only the picked countries
+  const plan = (await call(7, "POST", { kind: "plan", codes: ["JP", "JP"], showName: false })).json.link!;
+  const planCard = await loadCard(plan.token, repo);
+  assert.deepEqual(planCard, { kind: "plan", name: null, year: planYear(new Date()), countries: ["JP"] });
+  assert.doesNotMatch(JSON.stringify(planCard), /BR|PT|ES/);
+  assert.notEqual(plan.token, map.token);
+  assert.deepEqual((await call(7, "GET")).json.plan?.codes, ["JP"]);
+
+  for (const [day, festive] of [["2026-12-14", false], ["2026-12-30", true], ["2027-01-14", true], ["2027-01-15", false]] as const)
+    assert.equal(isFestive(new Date(day)), festive, day);
+  assert.equal(fitNames(["JP", "GE"], 58), "Japan and Georgia");
+  assert.equal(fitNames(["JP", "VC", "CF", "GE"], 30), "Japan and 3 more");
+
+  // Pace: only a rounded number gets in, and it leaves the card as soon as it is switched off
+  const paced = (await call(7, "POST", { kind: "map", yearsLeft: 150 })).json.link!;
+  assert.equal(paced.showPace, true);
+  const pacedCard = (await loadCard(paced.token, repo))!;
+  assert.deepEqual(pacedCard, { kind: "map", name: null, countries: ["PT", "ES"], yearsLeft: 150 });
+  assert.equal(cardText(pacedCard), "I’ve been to 2 countries. The rest will take about 150 more years. How many have you been to?");
+  for (const yearsLeft of [146, 0, -10, 10.5, "150", 1e9]) assert.equal((await call(7, "POST", { kind: "map", yearsLeft })).status, 400, String(yearsLeft));
+  assert.equal((await call(7, "POST", { kind: "plan", codes: ["JP"], yearsLeft: 150 })).status, 400);
+  await call(7, "POST", { kind: "map", showName: true });
+  assert.equal("yearsLeft" in (await loadCard(paced.token, repo))!, false);
+  // From the card alone, an adult's age stays at least eight years wide
+  for (const visited of [5, 34, 60, 120])
+    for (const age of [25, 34, 48, 70]) {
+      const shown = roundYears(travelPace(visited, age)!.yearsLeft);
+      assert.ok(isRoundYears(shown));
+      const fits = Array.from({ length: 110 }, (_, i) => i + 1).filter((a) => roundYears(travelPace(visited, a)!.yearsLeft) === shown);
+      assert.ok(fits.includes(age) && fits.length >= 8, `${visited} countries, age ${age}: ${fits.length} ages fit`);
+    }
+
+  // Refused
+  for (const body of [{ kind: "plan", codes: [] }, { kind: "plan", codes: ["ZZ"] }, { kind: "plan" }, { kind: "x" }, { kind: "plan", codes: "JP" }])
+    assert.equal((await call(7, "POST", body)).status, 400, JSON.stringify(body));
+  assert.equal((await call(9, "POST", { kind: "map" })).status, 400, "nothing visited, nothing to share");
+  assert.equal(await loadCard("nope", repo), null);
+
+  // Turning a link off stops it for good; a new share gets a new link
+  assert.equal((await call(9, "DELETE", { kind: "map" })).status, 200);
+  assert.ok(await loadCard(map.token, repo), "another person can't turn it off");
+  await call(7, "DELETE", { kind: "map" });
+  assert.equal(await loadCard(map.token, repo), null);
+  assert.ok(await loadCard(plan.token, repo));
+  const again = (await call(7, "POST", { kind: "map", showName: false })).json.link!;
+  assert.notEqual(again.token, map.token);
+
+  // Text and links
+  assert.equal(cardText({ kind: "map", name: "Ann", countries: ["PT"] }), "Ann has been to 1 country. How many have you been to?");
+  assert.equal(cardText({ kind: "map", name: null, countries: ["PT", "ES"] }), "I’ve been to 2 countries. How many have you been to?");
+  assert.equal(cardText({ kind: "plan", name: null, year: 2027, countries: ["JP", "BR"] }), "My 2027 plan: Japan and Brazil. Where are you going?");
+  assert.equal(shareLinks("T".repeat(22)).bot, `https://t.me/emigro_ebot?start=c_${"T".repeat(22)}`);
+  process.env.EMIGRO_COUNTRIES_APP_NAME = "countries";
+  assert.equal(shareLinks("T".repeat(22)).bot, `https://t.me/emigro_ebot/countries?startapp=${"T".repeat(22)}`);
+
+  const message = preparedCard({ kind: "map", name: "Ann", countries: ["PT"] }, "T".repeat(22));
+  assert.match(message.photo_url, /^https:\/\/.+\.jpg\?format=wide&v=\w+$/);
+  assert.equal(message.reply_markup.inline_keyboard[0]![0]!.text, "Compare with mine");
+
+  // Bot: a friend's card opens the app with that card; other messages are left to the calendar
+  const start = await countriesStart(`/start c_${plan.token}`, repo);
+  assert.equal(start?.button.web_app.url.endsWith(`/en/countries?from=${plan.token}`), true);
+  assert.ok(start?.photo);
+  assert.equal((await countriesStart(`/start c_${map.token}`, repo))?.photo, null, "a link that is off shows nothing");
+  assert.ok(await countriesStart("/start map", repo));
+  for (const other of ["/start", "/start porto-jazz-night-2027", "map", "/start c_short"]) assert.equal(await countriesStart(other, repo), null, other);
+
+  // Pace
+  assert.deepEqual(travelPace(34, 34, 2026), { yearsLeft: 163, finish: 2189, oneMore: 82 });
+  assert.equal(travelPace(197, 40, 2026)?.yearsLeft, 0);
+  for (const [n, y] of [[0, 30], [5, 0], [5, 111], [5, NaN]] as const) assert.equal(travelPace(n, y, 2026), null);
+
+  // Every read skips Next's cache, or a link that is off would still open
+  process.env.NEXT_PUBLIC_SUPABASE_URL = "https://db.test";
+  process.env.SUPABASE_SERVICE_ROLE_KEY = "test";
+  const realFetch = globalThis.fetch;
+  const modes: unknown[] = [];
+  globalThis.fetch = async (_input, init) => {
+    modes.push(init?.cache);
+    return Response.json([]);
+  };
+  await supabaseShareRepo().byToken(plan.token);
+  await supabaseShareRepo().marks(7);
+  globalThis.fetch = realFetch;
+  assert.deepEqual(modes, ["no-store", "no-store"]);
+
+  console.log("countries share: ok");
+}
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});
