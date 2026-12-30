@@ -16,7 +16,7 @@ const text = formatComoStayClickTelegram(
 assert.match(text, /ComoStay — клик/);
 assert.match(text, /Tulipani 11/);
 assert.match(text, /lake-como-hiking-best-trails/);
-assert.match(text, /EMIGRO5/);
+assert.doesNotMatch(text, /EMIGRO5/);
 assert.match(text, /Германия/);
 
 const inventory = formatComoStayClickTelegram({

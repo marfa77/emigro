@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
-import { COMO_GUIDES, COMO_MERCATINO_TG, COMO_STAY_OFFER, comoStayUrl } from "../lib/italy/como-guides";
+import { COMO_GUIDES, COMO_MERCATINO_TG, comoStayUrl } from "../lib/italy/como-guides";
 import { COMO_EDITORIAL_ASSETS, COMO_GUIDE_MEDIA } from "../lib/italy/como-media";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -18,6 +18,7 @@ const ALLOWED_CREDIT_HOSTS = new Set([
   "unsplash.com",
   "www.unsplash.com",
   "comostay.net",
+  "www.comostay.net",
 ]);
 const MAP_BASES: Record<string, string> = {
   "lake-como-hiking-best-trails": "/images/como/maps/hiking-base.webp",
@@ -39,15 +40,13 @@ for (const placement of ["early", "context", "final", "property-image"] as const
     assert.equal(url.searchParams.get("utm_medium"), "guide");
     assert.equal(url.searchParams.get("utm_campaign"), "lake_como_2026");
     assert.equal(url.searchParams.get("utm_content"), `test-guide-${placement}-${destination}`);
-    assert.equal(url.searchParams.get("coupon"), "EMIGRO5");
+    assert.equal(url.searchParams.has("coupon"), false);
     assert.equal(
       url.pathname,
-      destination === "tulipani" ? "/en/apartment-tulipani-11---tremezzo" : "/",
+      destination === "tulipani" ? "/real-estate/60788" : "/",
     );
   }
 }
-assert.equal(COMO_STAY_OFFER.percent, 5);
-assert.equal(COMO_STAY_OFFER.code, "EMIGRO5");
 assert.equal(COMO_MERCATINO_TG.url, "https://t.me/comomercatino");
 assert.equal(COMO_MERCATINO_TG.handle, "@comomercatino");
 const yellowPages = COMO_GUIDES.find((g) => g.slug === "lake-como-yellow-pages-transport-services");
@@ -158,7 +157,7 @@ for (const guide of COMO_GUIDES) {
           url.searchParams.get("utm_content"),
           `${guide.slug}-property-image-${destination}`,
         );
-        assert.equal(url.searchParams.get("coupon"), "EMIGRO5");
+        assert.equal(url.searchParams.has("coupon"), false);
       }
     } else {
       const asset = COMO_EDITORIAL_ASSETS.find((item) => item.src === photo.src);
@@ -173,7 +172,7 @@ for (const guide of COMO_GUIDES) {
 
     if (photo.src.endsWith("hiking-greenway-ossuccio.webp")) {
       assert.match(photo.caption, /Sacro Monte/);
-      assert.match(photo.caption, /not the lakeside Greenway/);
+      assert.match(photo.caption, /climb above the village/);
     }
     if (photo.src.endsWith("madesimo-groppera.webp")) {
       assert.match(photo.caption, /unavailable/);
@@ -181,19 +180,13 @@ for (const guide of COMO_GUIDES) {
       assert.doesNotMatch(photo.caption, /open lift|groomed piste/i);
     }
     if (photo.src.endsWith("madesimo-larici.webp")) {
-      assert.match(photo.caption, /green season/);
-      assert.match(photo.caption, /not a snow photograph/);
+      assert.match(photo.caption, /summer/);
     }
     if (photo.src.endsWith("madesimo-alpe-motta.webp")) {
       assert.match(photo.caption, /[Ss]ummer/);
-      assert.match(photo.caption, /not a groomed winter piste/);
     }
     if (photo.src.endsWith("madesimo-ss36.webp")) {
       assert.match(photo.caption, /Passo dello Spluga/);
-      assert.match(photo.caption, /not a live road report/);
-    }
-    if (photo.src.endsWith("madesimo-piste.webp")) {
-      assert.match(photo.caption, /not a live lift-status report/);
     }
   }
 

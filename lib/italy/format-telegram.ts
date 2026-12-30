@@ -27,7 +27,6 @@ export function formatComoStayClickTelegram(
     `Куда: ${destination}`,
     props.guide_slug ? `Гайд: ${props.guide_slug}` : null,
     props.placement ? `Где на странице: ${props.placement}` : null,
-    "Офер: 5% · код EMIGRO5",
     context.length ? `\nКонтекст:\n${context.join("\n")}` : null,
   ]
     .filter((line): line is string => line !== null)

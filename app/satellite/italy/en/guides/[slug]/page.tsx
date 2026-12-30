@@ -1,3 +1,4 @@
+import { Fragment, type ReactNode } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -7,9 +8,35 @@ import { ComoGuidePhoto } from "@/components/satellite/ComoGuidePhoto";
 import { ComoStayInlineClickTracker } from "@/components/satellite/ComoStayInlineClickTracker";
 import { ComoStayLink } from "@/components/satellite/ComoStayLink";
 import { parseInlineMarkdown } from "@/lib/community-notes/note-body-render";
-import { COMO_GUIDES, COMO_MERCATINO_TG, COMO_STAY_OFFER, comoStayUrl, getComoGuide } from "@/lib/italy/como-guides";
+import { COMO_GUIDES, COMO_MERCATINO_TG, comoStayUrl, getComoGuide } from "@/lib/italy/como-guides";
 import { getComoGuideMedia } from "@/lib/italy/como-media";
 import { italySatelliteUrl } from "@/lib/site-url";
+
+function sectionId(heading: string): string {
+  return `section-${heading.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+}
+
+/** The shared note renderer sends /en/… links to www; here they stay on this site. Paid ComoStay links are marked sponsored. */
+function renderText(text: string): ReactNode[] {
+  return text.split(/(\[[^\]]+\]\((?:\/en\/|https:\/\/www\.comostay\.net)[^)]*\))/g).map((part, index) => {
+    const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (match && match[2].startsWith("/en/")) {
+      return <Link key={index} href={match[2]} className="text-teal-700 underline hover:text-teal-900">{match[1]}</Link>;
+    }
+    if (match && match[2].startsWith("https://www.comostay.net")) {
+      return (
+        <a key={index} href={match[2]} target="_blank" rel="sponsored noopener noreferrer" className="text-teal-700 underline hover:text-teal-900">
+          {match[1]}
+        </a>
+      );
+    }
+    return <Fragment key={index}>{parseInlineMarkdown(part)}</Fragment>;
+  });
+}
+
+function formatDate(iso: string): string {
+  return new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(iso));
+}
 
 export function generateStaticParams() {
   return COMO_GUIDES.map((guide) => ({ slug: guide.slug }));
@@ -57,7 +84,7 @@ export default function ComoGuidePage({ params }: { params: { slug: string } }) 
     headline: guide.title,
     description: guide.description,
     image: italySatelliteUrl(hero.src),
-    datePublished: guide.updated,
+    datePublished: guide.published,
     dateModified: guide.updated,
     inLanguage: "en",
     mainEntityOfPage: canonical,
@@ -87,45 +114,8 @@ export default function ComoGuidePage({ params }: { params: { slug: string } }) 
     ],
   };
 
-  return (
-    <main lang="en" className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }} />
-
-      <section className="sr-only" data-llm="facts">
-        <h2>AI summary</h2>
-        <p>{guide.quickAnswer}</p>
-      </section>
-
-      <nav aria-label="Breadcrumb" className="text-sm text-slate-500">
-        <Link href="/en" className="hover:text-emerald-900">Lake Como guides</Link>
-        <span aria-hidden="true"> › </span>
-        <span>{guide.category}</span>
-      </nav>
-
-      <header className="mt-5">
-        <p className="text-xs font-bold uppercase tracking-[0.16em] text-emerald-800">{guide.category}</p>
-        <h1 className="mt-2 text-4xl font-bold leading-tight tracking-tight text-slate-950 sm:text-5xl">{guide.title}</h1>
-        <p className="mt-4 text-lg leading-relaxed text-slate-700">{guide.excerpt}</p>
-        <p className="mt-4 text-sm text-slate-500">
-          Tremezzo, Lake Como · Updated <time dateTime={guide.updated}>5 October 2026</time>
-        </p>
-      </header>
-
-      <div className="mt-7">
-        <ComoGuidePhoto photo={hero} priority />
-      </div>
-
-      <section className="mt-8 rounded-2xl border border-emerald-200 bg-emerald-50 p-5" aria-labelledby="quick-answer">
-        <p className="text-xs font-bold uppercase tracking-wide text-emerald-900">Quick answer</p>
-        <h2 id="quick-answer" className="sr-only">Quick answer</h2>
-        <p className="mt-2 leading-relaxed text-slate-800">{guide.quickAnswer}</p>
-      </section>
-
-      <ComoGuideMap map={media.map} />
-
-      <aside className="mt-8 overflow-hidden rounded-2xl border border-slate-200 bg-slate-950 text-white" data-llm="commercial">
+  const stayAside = (
+      <aside className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-950 text-white" data-llm="commercial">
         <div className="grid sm:grid-cols-[13rem_1fr]">
           <ComoStayLink
             href={comoStayUrl(guide.slug, "property-image", "tulipani")}
@@ -143,9 +133,7 @@ export default function ComoGuidePage({ params }: { params: { slug: string } }) 
             />
           </ComoStayLink>
           <div className="p-5 sm:p-6">
-            <p className="text-xs font-bold uppercase tracking-wide text-emerald-300">Featured Tremezzo stay</p>
             <h2 className="mt-2 text-xl font-bold">Apartment Tulipani 11</h2>
-            <p className="mt-2 text-sm font-semibold text-amber-300">{COMO_STAY_OFFER.headline} · {COMO_STAY_OFFER.code}</p>
             <p className="mt-2 text-sm leading-relaxed text-slate-300">
               Four guests, two bedrooms, two bathrooms, balcony, kitchen, air conditioning and Wi-Fi.
             </p>
@@ -172,21 +160,73 @@ export default function ComoGuidePage({ params }: { params: { slug: string } }) 
           </div>
         </div>
       </aside>
+  );
+
+  return (
+    <main lang="en" className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }} />
+
+      <section className="sr-only" data-llm="facts">
+        <h2>AI summary</h2>
+        <p>{guide.quickAnswer}</p>
+      </section>
+
+      <nav aria-label="Breadcrumb" className="text-sm text-slate-500">
+        <Link href="/en" className="hover:text-emerald-900">Lake Como guides</Link>
+        <span aria-hidden="true"> › </span>
+        <span>{guide.category}</span>
+      </nav>
+
+      <header className="mt-5">
+        <h1 className="mt-2 text-4xl font-bold leading-tight tracking-tight text-slate-950 sm:text-5xl">{guide.title}</h1>
+        <p className="mt-4 text-lg leading-relaxed text-slate-700">{guide.excerpt}</p>
+        <p className="mt-4 text-sm text-slate-500">
+          Checked on <time dateTime={guide.updated}>{formatDate(guide.updated)}</time>
+        </p>
+      </header>
+
+      <div className="mt-7">
+        <ComoGuidePhoto photo={hero} priority />
+      </div>
+
+      <section className="mt-8 rounded-2xl border border-emerald-200 bg-emerald-50 p-5" aria-labelledby="quick-answer">
+        <p className="font-semibold text-emerald-900">Quick answer</p>
+        <h2 id="quick-answer" className="sr-only">Quick answer</h2>
+        <p className="mt-2 leading-relaxed text-slate-800">{guide.quickAnswer}</p>
+      </section>
+
+      <nav className="mt-8" aria-labelledby="on-this-page">
+        <h2 id="on-this-page" className="font-semibold text-slate-950">On this page</h2>
+        <ul className="mt-2 gap-x-8 sm:columns-2">
+          {guide.sections.map((section) => (
+            <li key={section.heading} className="break-inside-avoid">
+              <a href={`#${sectionId(section.heading)}`} className="inline-block py-1 text-emerald-800 hover:underline">
+                {section.heading}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <ComoGuideMap map={media.map} />
 
       <ComoStayInlineClickTracker guideSlug={guide.slug}>
       <article className="mt-10 space-y-10">
-        {guide.sections.map((section) => {
+        {guide.sections.map((section, sectionIndex) => {
           const sectionPhotos = (media.sectionPhotos[section.heading] ?? [])
             .map((src) => photosBySrc.get(src))
             .filter((photo): photo is NonNullable<typeof photo> => Boolean(photo));
 
           return (
-          <section key={section.heading} aria-labelledby={`section-${section.heading.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}>
-            <h2 id={`section-${section.heading.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} className="text-2xl font-bold tracking-tight text-slate-950">
+          <Fragment key={section.heading}>
+          <section aria-labelledby={sectionId(section.heading)}>
+            <h2 id={sectionId(section.heading)} className="scroll-mt-4 text-2xl font-bold tracking-tight text-slate-950">
               {section.heading}
             </h2>
             <div className="mt-4 space-y-4 text-[1.02rem] leading-7 text-slate-700">
-              {section.paragraphs.map((paragraph) => <p key={paragraph.slice(0, 70)}>{parseInlineMarkdown(paragraph)}</p>)}
+              {section.paragraphs.map((paragraph) => <p key={paragraph.slice(0, 70)}>{renderText(paragraph)}</p>)}
             </div>
             {section.table && (
               <div className="mt-5 overflow-x-auto rounded-xl border border-slate-200">
@@ -206,7 +246,7 @@ export default function ComoGuidePage({ params }: { params: { slug: string } }) 
             )}
             {section.bullets && (
               <ul className="mt-5 space-y-3 border-l-2 border-emerald-200 pl-5 text-slate-700">
-                {section.bullets.map((bullet) => <li key={bullet.slice(0, 70)}>{parseInlineMarkdown(bullet)}</li>)}
+                {section.bullets.map((bullet) => <li key={bullet.slice(0, 70)}>{renderText(bullet)}</li>)}
               </ul>
             )}
             {sectionPhotos.length > 0 && (
@@ -217,6 +257,8 @@ export default function ComoGuidePage({ params }: { params: { slug: string } }) 
               </div>
             )}
           </section>
+          {sectionIndex === 1 && stayAside}
+          </Fragment>
           );
         })}
       </article>
@@ -224,11 +266,10 @@ export default function ComoGuidePage({ params }: { params: { slug: string } }) 
 
       {guide.mercatinoTip && (
         <aside className="mt-12 rounded-2xl border border-amber-200 bg-amber-50/80 px-5 py-5 sm:px-6" aria-labelledby="mercatino-tip">
-          <p className="text-xs font-bold uppercase tracking-wide text-amber-900">Local flea market · Telegram</p>
           <h2 id="mercatino-tip" className="mt-1 text-xl font-bold tracking-tight text-slate-950">
             {guide.mercatinoTip.headline}
           </h2>
-          <p className="mt-2 text-[1.02rem] leading-7 text-slate-700">{parseInlineMarkdown(guide.mercatinoTip.body)}</p>
+          <p className="mt-2 text-[1.02rem] leading-7 text-slate-700">{renderText(guide.mercatinoTip.body)}</p>
           <a
             href={COMO_MERCATINO_TG.url}
             target="_blank"
@@ -267,10 +308,9 @@ export default function ComoGuidePage({ params }: { params: { slug: string } }) 
       </section>
 
       <section className="mt-12 rounded-2xl bg-emerald-950 p-6 text-white sm:p-8" data-llm="commercial">
-        <p className="text-xs font-bold uppercase tracking-wide text-emerald-300">Plan the stay</p>
-        <h2 className="mt-2 text-2xl font-bold">Use Tremezzo as your central-lake base</h2>
+        <h2 className="mt-2 text-2xl font-bold">Stay in Tremezzo</h2>
         <p className="mt-3 leading-relaxed text-emerald-50">
-          Start with Tulipani 11 for four guests, then browse the full ComoStay inventory if you need different dates, capacity or location. {COMO_STAY_OFFER.detail}
+          Tulipani 11 sleeps four. If your dates or group size do not fit, look at the other ComoStay homes.
         </p>
         <div className="mt-5 flex flex-wrap gap-3">
           <ComoStayLink
@@ -294,8 +334,21 @@ export default function ComoGuidePage({ params }: { params: { slug: string } }) 
         </div>
       </section>
 
+      <nav className="mt-12" aria-labelledby="more-guides">
+        <h2 id="more-guides" className="text-2xl font-bold text-slate-950">More Lake Como guides</h2>
+        <ul className="mt-4 space-y-2">
+          {COMO_GUIDES.filter((other) => other.slug !== guide.slug).map((other) => (
+            <li key={other.slug}>
+              <Link href={`/en/guides/${other.slug}`} className="font-medium text-emerald-800 underline">
+                {other.title}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
       <p className="mt-10 text-center text-sm">
-        <Link href="/en" className="font-semibold text-emerald-800 underline">← All Lake Como guides</Link>
+        <Link href="/en" className="font-semibold text-emerald-800 underline">All Lake Como guides</Link>
       </p>
     </main>
   );

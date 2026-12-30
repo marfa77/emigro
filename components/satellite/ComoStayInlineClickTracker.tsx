@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { trackEvent } from "@/lib/analytics/client";
+import { TULIPANI_LISTING_PATH } from "@/lib/italy/como-stay-path";
 
 function placementFromContent(utmContent: string | null): "early" | "context" | "final" | "property-image" {
   if (!utmContent) return "context";
@@ -12,7 +13,7 @@ function placementFromContent(utmContent: string | null): "early" | "context" | 
 }
 
 function destinationFromPath(pathname: string): "tulipani" | "inventory" {
-  return pathname.includes("tulipani") ? "tulipani" : "inventory";
+  return pathname.includes(TULIPANI_LISTING_PATH) ? "tulipani" : "inventory";
 }
 
 function guideSlugFromContent(utmContent: string | null, fallback: string): string {

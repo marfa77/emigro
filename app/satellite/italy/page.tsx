@@ -20,7 +20,7 @@ import { DEFAULT_OG_IMAGE, fitMetaDescription, socialImageMetadata } from "@/lib
 import { italySatelliteUrl } from "@/lib/site-url";
 import { heroTitle, satelliteMain } from "@/lib/ui/mobile";
 import { ComoStayLink } from "@/components/satellite/ComoStayLink";
-import { COMO_STAY_OFFER, comoStayUrl } from "@/lib/italy/como-guides";
+import { comoStayUrl } from "@/lib/italy/como-guides";
 import { previewHubNotes, SATELLITE_HUB_FEED_PREVIEW_LIMIT, SATELLITE_HUB_GUIDE_PREVIEW_LIMIT } from "@/lib/satellite/hub-preview";
 
 export const revalidate = 300;
@@ -195,7 +195,6 @@ export default async function ItalySatelliteHomePage() {
               Tulipani 11: до 4 гостей, 2 спальни, 2 ванные, балкон, кухня и Wi-Fi. Для поездки — отдельный
               англоязычный раздел с паромами, хайкингом, Madesimo и достопримечательностями.
             </p>
-            <p className="mt-2 text-sm font-semibold text-amber-900">{COMO_STAY_OFFER.detailRu}</p>
             <div className="mt-4 flex flex-wrap gap-3">
               <ComoStayLink
                 href={comoStayUrl("italy-ru-hub", "early", "tulipani")}

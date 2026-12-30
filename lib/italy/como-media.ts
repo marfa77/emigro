@@ -290,32 +290,32 @@ export const COMO_GUIDE_MEDIA: Record<string, ComoGuideMedia> = {
       editorialPhoto(
         "ferry-bellagio",
         "Lario ferry at the Bellagio waterfront on Lake Como",
-        "The vehicle ferry Lario at the Bellagio waterfront. Hotel signs on the buildings are part of the street scene.",
+        "The car ferry Lario at the Bellagio waterfront.",
       ),
       editorialPhoto(
         "ferry-triangle",
         "Bellagio point seen from the Menaggio–Varenna ferry",
-        "Lake Como from the Menaggio–Varenna ferry, looking toward the wooded Bellagio point. The view is wide and slightly hazy, not a close pier timetable.",
+        "The wooded tip of Bellagio seen from the Menaggio–Varenna ferry.",
       ),
       editorialPhoto(
         "villa-carlotta",
         "Lake façade of Villa Carlotta at Tremezzo",
-        "Lake façade, gardens and landing of Villa Carlotta at Tremezzo, beside the passenger-boat shore. A small waterfront sign is part of the scene.",
+        "Villa Carlotta seen from the water, about 400 m from its boat stop in Tremezzo.",
       ),
       editorialPhoto(
         "varenna",
         "Hotel Olivedo and the ferry landing at Varenna",
-        "Hotel Olivedo and the ferry landing at Varenna. The dock towers mark the east-shore stop, not the railway station itself.",
+        "The ferry landing at Varenna, on the eastern shore.",
       ),
       editorialPhoto(
         "villa-balbianello",
         "Aerial view of Villa del Balbianello on the Lenno peninsula",
-        "Aerial of Villa del Balbianello on the Lenno peninsula, with the loggia and gardens. A small aircraft-window edge remains in the corner. The villa boat, when it runs, is separate from the Navigazione Laghi timetable.",
+        "Villa del Balbianello from the air. The taxi boat from Lenno to the villa is not part of the public ferry service.",
       ),
       editorialPhoto(
         "ferry-lario",
         "Car ferry Lario with an open vehicle deck at Cadenabbia",
-        "Vehicle ferry Lario at Cadenabbia with the car deck open. This is the Traghetto, not a Tremezzo passenger boat.",
+        "The car ferry at Cadenabbia with its deck open. Foot passengers use it too.",
       ),
       stayPhoto(
         "lake-como-ferry-guide-timetables",
@@ -331,17 +331,17 @@ export const COMO_GUIDE_MEDIA: Record<string, ComoGuideMedia> = {
       ),
     ],
     sectionPhotos: {
-      "The four stops that matter from Tremezzo": [
+      "Ferries from Tremezzo: which pier to use": [
         "/images/como/editorial/ferry-central-triangle.webp",
         "/images/como/editorial/attraction-villa-carlotta.webp",
       ],
-      "Three useful day-trip patterns": [
+      "Three easy day trips by boat": [
         "/images/como/editorial/ferry-bellagio-lario.webp",
         "/images/como/editorial/attraction-varenna.webp",
         "/images/como/editorial/attraction-balbianello.webp",
       ],
-      "Tickets, cars and accessibility": ["/images/como/editorial/ferry-cadenabbia-traghetto.webp"],
-      "Stay where the central lake is usable": [
+      "Tickets, cars and step-free access": ["/images/como/editorial/ferry-cadenabbia-traghetto.webp"],
+      "Where to stay for the ferries": [
         "/images/como/tulipani-11-balcony.webp",
         "/images/como/tulipani-11-living.webp",
       ],
@@ -424,32 +424,32 @@ export const COMO_GUIDE_MEDIA: Record<string, ComoGuideMedia> = {
       editorialPhoto(
         "san-martino",
         "Church of San Martino on the cliff above Griante",
-        "Church of San Martino on the cliff above Griante, with the tower plaque on the building. People on the path are incidental. The descent is steep when the stone is wet.",
+        "The church of San Martino on the cliff above Griante. Take care on the way down when the stone is wet.",
       ),
       editorialPhoto(
         "sacro-monte",
         "Chapel interior at Sacro Monte di Ossuccio",
-        "Chapel interior at Sacro Monte di Ossuccio, with its statue groups. This is the sanctuary climb above the village, not the lakeside Greenway.",
+        "Statues inside a chapel of the Sacro Monte di Ossuccio, on the climb above the village.",
       ),
       editorialPhoto(
         "villa-carlotta",
         "Villa Carlotta where the Greenway passes Tremezzo",
-        "Lake façade of Villa Carlotta at Tremezzo. The Greenway passes the villa, and this frame is the building and garden, not the path surface.",
+        "The Greenway passes Villa Carlotta in Tremezzo.",
       ),
       editorialPhoto(
         "monte-crocione",
         "Summit view from Pizzo della Croce on Monte Crocione",
-        "View from the summit area of Pizzo della Croce on the Monte Crocione ridge, looking over the lake toward a summit marker. This is not a photograph of the mountain taken from the shore.",
+        "The lake from Pizzo della Croce, on the Monte Crocione ridge.",
       ),
       editorialPhoto(
         "monte-grona",
         "Monte Grona summit and autumn birches from the south",
-        "Rocky summit of Monte Grona and autumn birches, seen from the south in October 2015. This is not a summer conditions report.",
+        "The rocky summit of Monte Grona in October, seen from the south.",
       ),
       editorialPhoto(
         "varenna",
         "Varenna ferry landing used toward Sentiero del Viandante",
-        "Hotel Olivedo and the Varenna ferry landing, the east-shore gateway toward Sentiero del Viandante. This frame is the waterfront, not the trail.",
+        "The ferry landing at Varenna, the easiest way to the Sentiero del Viandante from the western shore.",
       ),
       stayPhoto(
         "lake-como-hiking-best-trails",
@@ -465,15 +465,15 @@ export const COMO_GUIDE_MEDIA: Record<string, ComoGuideMedia> = {
       ),
     ],
     sectionPhotos: {
-      "1. Greenway del Lario": [
+      "1. Greenway del Lario: the easy walk": [
         "/images/como/editorial/hiking-greenway-ossuccio.webp",
         "/images/como/editorial/attraction-villa-carlotta.webp",
       ],
-      "2. San Martino above Griante": ["/images/como/editorial/hiking-san-martino.webp"],
-      "3. Monte Crocione": ["/images/como/editorial/hiking-monte-crocione.webp"],
-      "4. Rifugio Menaggio and Monte Grona": ["/images/como/editorial/hiking-monte-grona.webp"],
-      "5. Sentiero del Viandante": ["/images/como/editorial/attraction-varenna.webp"],
-      "A practical hiking base in Tremezzo": [
+      "2. San Martino above Griante: the quick view": ["/images/como/editorial/hiking-san-martino.webp"],
+      "3. Monte Crocione: the big day above Tremezzo": ["/images/como/editorial/hiking-monte-crocione.webp"],
+      "4. Rifugio Menaggio and Monte Grona: hut and summit": ["/images/como/editorial/hiking-monte-grona.webp"],
+      "5. Sentiero del Viandante: walk one way, return by train": ["/images/como/editorial/attraction-varenna.webp"],
+      "Where to stay for hiking": [
         "/images/como/tulipani-11-balcony.webp",
         "/images/como/tulipani-11-living.webp",
       ],
@@ -577,32 +577,32 @@ export const COMO_GUIDE_MEDIA: Record<string, ComoGuideMedia> = {
       editorialPhoto(
         "madesimo-piste",
         "Groomed Madesimo runs seen through a gondola window",
-        "Groomed runs and ski tracks seen through a Madesimo gondola window, with a reflection in the sky. The runs are readable, and the frame is not a live lift-status report.",
+        "Groomed runs at Madesimo, seen from a gondola.",
       ),
       editorialPhoto(
         "madesimo-larici",
         "Lower Larici gondola station in Madesimo in summer",
-        "Lower Larici gondola station in Madesimo in the green season, with cabins on the line. Banners on the building are local signage. This is not a snow photograph and not a live lift-status report.",
+        "The lower station of the Larici cabin lift in Madesimo village, photographed in summer.",
       ),
       editorialPhoto(
         "madesimo-groppera",
         "Snow couloir above Madesimo with no ski lifts",
-        "Snow couloir and peak above Madesimo, with no lifts in the frame. Val di Lei and the Groppera infrastructure are unavailable during lift redevelopment.",
+        "A snow gully above Madesimo. The lifts at Groppera and Val di Lei are unavailable during redevelopment.",
       ),
       editorialPhoto(
         "madesimo-motta",
         "Summer pastures and stone huts at Alpe Motta",
-        "Summer pastures and stone huts at Alpe Motta above Madesimo. The place is correct, and the frame is not a groomed winter piste or a report of which lifts are running.",
+        "Stone huts at Alpe Motta in summer. In winter this is where the Sky Express arrives.",
       ),
       editorialPhoto(
         "madesimo-road",
         "Wet SS36 at Passo dello Spluga above Madesimo",
-        "Wet Strada Statale 36 at Passo dello Spluga in August 2025, with fog on the slopes. This is the pass above Madesimo, not the village street, and not a live road report.",
+        "The SS36 at Passo dello Spluga, above Madesimo, on a wet summer day.",
       ),
       editorialPhoto(
         "villa-carlotta",
         "Villa Carlotta at Tremezzo before the drive north",
-        "Lake façade of Villa Carlotta at Tremezzo, the shore a ski day leaves behind for the drive north. This frame is not the Madesimo ski area.",
+        "Tremezzo, where the drive north to Madesimo starts.",
       ),
       stayPhoto(
         "madesimo-ski-trip-from-lake-como",
@@ -618,19 +618,19 @@ export const COMO_GUIDE_MEDIA: Record<string, ComoGuideMedia> = {
       ),
     ],
     sectionPhotos: {
-      "Is Madesimo a day trip from Tremezzo?": [
+      "Is Madesimo a day trip from Lake Como?": [
         "/images/como/editorial/madesimo-ss36.webp",
         "/images/como/editorial/attraction-villa-carlotta.webp",
       ],
-      "Two doors into the ski area: Madesimo vs Campodolcino": [
+      "Where to start: Madesimo village or Campodolcino": [
         "/images/como/editorial/madesimo-larici.webp",
         "/images/como/editorial/madesimo-alpe-motta.webp",
       ],
-      "What the ski area actually offers": [
+      "Slopes, snowpark and closed areas": [
         "/images/como/editorial/madesimo-piste.webp",
         "/images/como/editorial/madesimo-groppera.webp",
       ],
-      "Where to sleep before and after the ski day": [
+      "Where to stay": [
         "/images/como/tulipani-11-balcony.webp",
         "/images/como/tulipani-11-living.webp",
       ],
@@ -721,32 +721,32 @@ export const COMO_GUIDE_MEDIA: Record<string, ComoGuideMedia> = {
       editorialPhoto(
         "ferry-lario",
         "Car ferry Lario docked at Cadenabbia on Lake Como",
-        "Vehicle ferry Lario at Cadenabbia with the car deck open. Use a stop marked Traghetto when a car has to cross. This is not the Tremezzo passenger pier.",
+        "The car ferry at Cadenabbia. Cars can only cross at stops marked Traghetto.",
       ),
       editorialPhoto(
         "ferry-bellagio",
         "Passenger and vehicle ferry Lario at Bellagio",
-        "The ferry Lario at the Bellagio waterfront, the central-lake crossing from Cadenabbia. Hotel signs belong to the buildings. The sailing still has to be checked on the day.",
+        "The ferry at Bellagio, about 10 minutes from Cadenabbia.",
       ),
       editorialPhoto(
         "varenna",
         "Varenna ferry landing beside Hotel Olivedo",
-        "Hotel Olivedo and the Varenna ferry landing. Use it with Varenna-Esino for the train. The photograph does not show the station platforms.",
+        "The ferry landing at Varenna, a walk from Varenna-Esino station.",
       ),
       editorialPhoto(
         "ferry-triangle",
         "View toward Bellagio from a central-lake ferry",
-        "The wooded Bellagio point from the Menaggio–Varenna ferry. Schedules that look like this view still expire. Open the operator page for the travel date.",
+        "The tip of Bellagio from the Menaggio–Varenna ferry.",
       ),
       editorialPhoto(
         "villa-carlotta",
         "Villa Carlotta at the Tremezzo C110 stop name",
-        "Lake façade of Villa Carlotta at Tremezzo. ASF lists a C110 stop by this name. The photograph shows the villa, not a bus.",
+        "Villa Carlotta in Tremezzo has its own C110 bus stop.",
       ),
       editorialPhoto(
         "villa-monastero",
         "Lakeside terrace of Villa Monastero in Varenna",
-        "Lakeside terrace and garden of Villa Monastero in Varenna. The guide points to the official hours page because month-by-month opening changes. A small notice hangs on the chain.",
+        "The lakeside garden of Villa Monastero in Varenna. Its opening hours change by month.",
       ),
       stayPhoto(
         "lake-como-yellow-pages-transport-services",
@@ -762,17 +762,17 @@ export const COMO_GUIDE_MEDIA: Record<string, ComoGuideMedia> = {
       ),
     ],
     sectionPhotos: {
-      "Transport links to save": [
+      "Bus, train and boat at a glance": [
         "/images/como/editorial/ferry-cadenabbia-traghetto.webp",
         "/images/como/editorial/ferry-bellagio-lario.webp",
         "/images/como/editorial/attraction-varenna.webp",
       ],
-      "Do not copy a timetable into your notes": ["/images/como/editorial/ferry-central-triangle.webp"],
-      "Tourist offices and attraction contacts": [
+      "Boats across the lake": ["/images/como/editorial/ferry-central-triangle.webp"],
+      "Shops, tourist offices and opening hours": [
         "/images/como/editorial/attraction-villa-carlotta.webp",
         "/images/como/editorial/attraction-villa-monastero.webp",
       ],
-      "A host link worth saving": [
+      "Where to stay without a car": [
         "/images/como/tulipani-11-balcony.webp",
         "/images/como/tulipani-11-living.webp",
       ],
@@ -866,37 +866,37 @@ export const COMO_GUIDE_MEDIA: Record<string, ComoGuideMedia> = {
       editorialPhoto(
         "villa-carlotta",
         "Villa Carlotta lake façade and gardens at Tremezzo",
-        "Lake façade, gardens and landing of Villa Carlotta at Tremezzo. The official 2026 main season runs 20 March–18 October, 10:00–19:00, with the last ticket at 18:00.",
+        "Villa Carlotta and its garden in Tremezzo. The main season runs from March to October.",
       ),
       editorialPhoto(
         "villa-balbianello",
         "Villa del Balbianello on its Lenno peninsula",
-        "Aerial of Villa del Balbianello on the Lenno peninsula, loggia and gardens included. A window edge remains in the corner. Reserve through FAI and check closure days before the visit.",
+        "Villa del Balbianello from the air. Booking through FAI is required.",
       ),
       editorialPhoto(
         "ferry-bellagio",
         "Lario ferry along the Bellagio waterfront",
-        "The ferry Lario at the Bellagio waterfront. Hotel signs are on the buildings. Bellagio is a ferry stop on the promontory, not a second car destination from Tremezzo.",
+        "The ferry at the Bellagio waterfront. From the Tremezzo side, come by boat and leave the car.",
       ),
       editorialPhoto(
         "villa-monastero",
         "Villa Monastero terrace facing Lake Como at Varenna",
-        "Lakeside terrace, twisted columns and garden at Villa Monastero in Varenna. A small notice hangs on the chain. The 2026 hours change by month, and some shoulder-season house days close on Tuesday.",
+        "The lakeside terrace at Villa Monastero in Varenna. The house closes on Tuesdays in spring and autumn.",
       ),
       editorialPhoto(
         "varenna",
         "Varenna waterfront and Hotel Olivedo by the ferry",
-        "Hotel Olivedo and the Varenna waterfront, the ferry side of a Bellagio and Varenna day. Villa Monastero is the separate garden terrace in the same town.",
+        "The Varenna waterfront by the ferry landing.",
       ),
       editorialPhoto(
         "isola-comacina",
         "Isola Comacina and its church seen from the water",
-        "Isola Comacina from the water, with the church and autumn trees. Sala Comacina’s shore is on the right. Landing boats and archaeological access are seasonal.",
+        "Isola Comacina in autumn, with the shore of Sala Comacina on the right.",
       ),
       editorialPhoto(
         "sacro-monte",
         "Statue groups inside a Sacro Monte di Ossuccio chapel",
-        "Chapel interior at Sacro Monte di Ossuccio, with its statue groups. This is the sanctuary climb above the village, not the lakeside Greenway.",
+        "Statues inside a chapel of the Sacro Monte di Ossuccio, on the climb above the village.",
       ),
       stayPhoto(
         "best-things-to-do-lake-como-tremezzo",
@@ -912,11 +912,9 @@ export const COMO_GUIDE_MEDIA: Record<string, ComoGuideMedia> = {
       ),
     ],
     sectionPhotos: {
-      "1–3. The Tremezzina essentials": [
-        "/images/como/editorial/attraction-villa-carlotta.webp",
-        "/images/como/editorial/attraction-balbianello.webp",
-      ],
-      "4–6. Bellagio, Varenna and Menaggio": [
+      "1. Villa Carlotta": ["/images/como/editorial/attraction-villa-carlotta.webp"],
+      "2. Villa del Balbianello": ["/images/como/editorial/attraction-balbianello.webp"],
+      "4–6. Bellagio, Varenna and Menaggio by ferry": [
         "/images/como/editorial/ferry-bellagio-lario.webp",
         "/images/como/editorial/attraction-villa-monastero.webp",
         "/images/como/editorial/attraction-varenna.webp",
@@ -925,7 +923,7 @@ export const COMO_GUIDE_MEDIA: Record<string, ComoGuideMedia> = {
         "/images/como/editorial/attraction-isola-comacina.webp",
         "/images/como/editorial/hiking-greenway-ossuccio.webp",
       ],
-      "Why Tremezzo works as a base": [
+      "Where to stay": [
         "/images/como/tulipani-11-balcony.webp",
         "/images/como/tulipani-11-living.webp",
       ],
@@ -935,7 +933,7 @@ export const COMO_GUIDE_MEDIA: Record<string, ComoGuideMedia> = {
       alt: "Illustrated planning map of Lake Como sights around Tremezzo",
       caption:
         "Planning overview of the Tremezzo sights and the Greenway corridor. The base is illustrated, not a booking map. Opening hours and island boats stay on the official pages.",
-      officialLabel: "Villa Carlotta — 2026 visit information",
+      officialLabel: "Villa Carlotta: opening dates and tickets",
       officialUrl: "https://www.villacarlotta.it/en/visit/",
       points: [
         {
@@ -944,7 +942,7 @@ export const COMO_GUIDE_MEDIA: Record<string, ComoGuideMedia> = {
           x: 302,
           y: 302,
           description:
-            "Villa Carlotta is the easiest major sight from Tremezzo. Its official 2026 main season runs 20 March–18 October, 10:00–19:00, last ticket 18:00. Autumn and special winter dates use shorter hours.",
+            "Villa Carlotta is the easiest major sight from Tremezzo. The main season runs from March to October, with shorter hours in autumn and a few special winter dates.",
         },
         {
           id: 2,
@@ -968,7 +966,7 @@ export const COMO_GUIDE_MEDIA: Record<string, ComoGuideMedia> = {
           x: 626,
           y: 252,
           description:
-            "Varenna adds Villa Monastero and the rail gateway. Monastero’s 2026 hours change by month, and shoulder-season house access can close on Tuesdays. Use the month page.",
+            "Varenna adds Villa Monastero and the rail gateway. Its hours change by month, and the house closes on Tuesdays in spring and autumn.",
         },
         {
           id: 5,

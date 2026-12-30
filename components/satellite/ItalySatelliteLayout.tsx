@@ -13,11 +13,22 @@ const PORTUGAL_HUB_URL = mainSiteUrl(portugalHubPaths.landing);
 const SPAIN_HUB_URL = mainSiteUrl(spainHubPaths.landing);
 
 export function ItalySatelliteHeader() {
-  return (
-    <header
-      className="border-b border-slate-200 bg-white"
-      style={safeAreaTopStyle}
-    >
+  const englishHeader = (
+    <header className="border-b border-slate-200 bg-white" style={safeAreaTopStyle}>
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
+        <Link href="/en" className="font-semibold text-[#12384B]">
+          Emigro Lake Como
+        </Link>
+        <nav className="flex items-center gap-5 text-sm text-slate-700" aria-label="Lake Como sections">
+          <Link href="/en#apartment" className="py-1 hover:text-[#12384B] hover:underline">Apartment</Link>
+          <Link href="/en#guides" className="py-1 hover:text-[#12384B] hover:underline">Guides</Link>
+        </nav>
+      </div>
+    </header>
+  );
+
+  const russianHeader = (
+    <header className="border-b border-slate-200 bg-white" style={safeAreaTopStyle}>
       <div className="mx-auto max-w-3xl space-y-4 px-4 py-4">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0 flex-1">
@@ -35,28 +46,24 @@ export function ItalySatelliteHeader() {
             </a>
           </nav>
         </div>
-        <ItalySatelliteRouteChrome
-          english={null}
-          russian={
-            <div className={layoutContain}>
-              <ItalyHubShell active="practice" variant="satellite" className="mt-0 border-0 bg-transparent p-0" />
-            </div>
-          }
-        />
+        <div className={layoutContain}>
+          <ItalyHubShell active="practice" variant="satellite" className="mt-0 border-0 bg-transparent p-0" />
+        </div>
       </div>
     </header>
   );
+
+  return <ItalySatelliteRouteChrome english={englishHeader} russian={russianHeader} />;
 }
 
 export function ItalySatelliteFooter() {
   const englishFooter = (
-      <footer className="mt-16 border-t border-slate-200 bg-slate-50">
-        <div className="mx-auto max-w-5xl px-4 py-8 text-sm text-slate-600 sm:px-6">
+      <footer className="border-t border-slate-200 bg-white">
+        <div className="mx-auto max-w-6xl px-4 py-8 text-sm text-slate-600 sm:px-6">
           <p>
             Lake Como guides are editorial content checked against official sources. Seasonal transport and opening
             hours can change; verify the linked operator page for your date. ComoStay accommodation links are
-            commercial links to the owner&apos;s site. Emigro readers get 5% off any ComoStay apartment with code
-            EMIGRO5.
+            commercial links to the owner&apos;s site.
           </p>
           <p className="mt-4">
             <Link href="/en" className="font-semibold text-emerald-900 underline">Lake Como guides</Link>
@@ -98,8 +105,7 @@ export function ItalySatelliteFooter() {
         <p>
           Lake Como travel guides are editorial content checked against official sources. Seasonal transport and
           opening hours can change; verify the linked operator page for your date. ComoStay accommodation links are
-          commercial links to the owner&apos;s site. Emigro readers get 5% off any ComoStay apartment with code
-          EMIGRO5.
+          commercial links to the owner&apos;s site.
         </p>
         <p>
           <a href={ITALY_SATELLITE.wizardUrl} className="font-medium text-emerald-900 underline">
