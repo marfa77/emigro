@@ -1,5 +1,6 @@
 import { trackerDb } from "@/lib/countries/db";
 import { parseMarks, type Marks } from "@/lib/countries/marks";
+import type { NewUser } from "@/lib/countries/new-user";
 import { parseChanges, type Changes } from "@/lib/countries/sync";
 import { readBotEntry } from "@/lib/telegram/site-session";
 import { openWebAppSession } from "@/lib/telegram/webapp-auth";
@@ -14,19 +15,21 @@ export type MarksRepo = {
 };
 
 /** Only a Telegram signature or our own signed button says who is asking. */
-export function trackerUser(request: Request): { id: number; first_name?: string; botToken?: string } | null {
+export function trackerUser(request: Request): { id: number; first_name?: string; username?: string; botToken?: string } | null {
   const session = openWebAppSession(request.headers.get("x-telegram-init-data"));
-  if (session) return { id: session.user.id, first_name: session.user.first_name, botToken: session.token };
+  if (session) return { id: session.user.id, first_name: session.user.first_name, username: session.user.username, botToken: session.token };
   const entry = readBotEntry(request.headers.get("x-emigro-bot-entry"));
-  return entry && { id: entry.id, first_name: entry.first_name };
+  return entry && { id: entry.id, first_name: entry.first_name, username: entry.username };
 }
 
 export const reply = (status: number, body: Record<string, unknown>) => Response.json(body, { status, headers: { "cache-control": "private, no-store" } });
 
-export async function handleMarks(request: Request, repo: MarksRepo): Promise<Response> {
-  const userId = trackerUser(request)?.id;
-  if (!userId) return reply(401, { error: "Open the app from Telegram" });
+/** onNew hears about a person whose map just got its first mark. */
+export async function handleMarks(request: Request, repo: MarksRepo, onNew?: (user: NewUser) => void): Promise<Response> {
+  const user = trackerUser(request);
+  if (!user) return reply(401, { error: "Open the app from Telegram" });
 
+  const userId = user.id;
   let changes: Changes = {};
   let merge: Marks = {};
   if (request.method === "POST") {
@@ -43,9 +46,12 @@ export async function handleMarks(request: Request, repo: MarksRepo): Promise<Re
       await repo.wipe(userId);
       return reply(200, { marks: {} });
     }
+    const wasEmpty = Boolean(onNew) && request.method === "POST" && !Object.keys(await repo.load(userId)).length;
     if (Object.keys(merge).length) await repo.merge(userId, merge);
     if (Object.keys(changes).length) await repo.apply(userId, changes);
-    return reply(200, { marks: await repo.load(userId) });
+    const marks = await repo.load(userId);
+    if (wasEmpty && Object.keys(marks).length) onNew?.({ id: userId, first_name: user.first_name, username: user.username });
+    return reply(200, { marks });
   } catch (err) {
     console.warn("[countries] marks failed:", err instanceof Error ? err.message : "unknown");
     return reply(503, { error: "Could not reach the database" });

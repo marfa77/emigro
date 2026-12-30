@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
 import { handleMarks, type MarksRepo } from "../lib/countries/server";
+import { newTrackerUserText, tellOwner, type NewUser } from "../lib/countries/new-user";
 import { applyChanges, dropSent, parseChanges } from "../lib/countries/sync";
 import type { Marks } from "../lib/countries/marks";
 import { signBotEntry } from "../lib/telegram/site-session";
@@ -18,6 +19,7 @@ function initData(id: number, ageSeconds = 0, token = TOKEN): string {
 
 const store = new Map<number, Marks>();
 let broken = false;
+const newcomers: NewUser[] = [];
 const repo: MarksRepo = {
   async load(id) {
     if (broken) throw new Error("db down: secret detail");
@@ -37,13 +39,27 @@ const repo: MarksRepo = {
 const call = async (method: string, headers: Record<string, string>, body?: unknown) => {
   const res = await handleMarks(
     new Request("https://x.test/api", { method, headers, body: body === undefined ? undefined : typeof body === "string" ? body : JSON.stringify(body) }),
-    repo
+    repo,
+    (user) => newcomers.push(user)
   );
   return { status: res.status, cache: res.headers.get("cache-control"), json: (await res.json()) as { marks?: Marks; error?: string } };
 };
 const as = (id: number) => ({ "x-telegram-init-data": initData(id) });
 
 async function main() {
+  // The owner's message: who, never where
+  assert.equal(newTrackerUserText({ id: 7, first_name: "Ann", username: "ann" }), "🗺 Новый человек в «Моих странах»: Ann\nhttps://t.me/ann");
+  Object.assign(process.env, { EMIGRO_NEWS_BOT_TOKEN: "2:test", TELEGRAM_PRIVATE_CHAT_ID: "1" });
+  const realFetch = globalThis.fetch;
+  const sentTo: string[] = [];
+  globalThis.fetch = async (_url, init) => {
+    sentTo.push(JSON.parse(String(init?.body)).chat_id);
+    return Response.json({ ok: true });
+  };
+  for (const id of [1, 7, 7]) await tellOwner({ id, first_name: "Ann" });
+  globalThis.fetch = realFetch;
+  assert.deepEqual(sentTo, ["1"], "one message per person, none about the owner");
+
   // Pure sync rules
   assert.deepEqual(applyChanges({ PT: "been", ES: "been" }, { ES: null, FR: "want" }), { PT: "been", FR: "want" });
   assert.deepEqual(parseChanges({ PT: "been", ES: null }), { PT: "been", ES: null });
@@ -65,6 +81,11 @@ async function main() {
   assert.match(saved.cache ?? "", /no-store/);
   assert.equal(store.has(8), false);
   assert.deepEqual((await call("GET", as(8))).json.marks, {});
+
+  // The first mark announces the person once; opening the app or adding more does not
+  assert.deepEqual(newcomers.map((u) => [u.id, u.first_name]), [[7, "Ann"]]);
+  await call("POST", as(7), { changes: { PT: "lived" } });
+  assert.equal(newcomers.length, 1);
 
   // Marks made before sign-in never override the account
   const merged = await call("POST", as(7), { changes: {}, merge: { PT: "been", ES: "been" } });
