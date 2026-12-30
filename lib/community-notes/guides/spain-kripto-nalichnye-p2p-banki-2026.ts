@@ -107,7 +107,7 @@ export const SPAIN_KRIPTO_P2P_GUIDE = {
     "USDT, P2P и cash-in на карту в Валенсии/Барселоне: SEPBLAC, KYC банков, MiCA и как не потерять счёт SEPA.",
   seo_title: "Крипта и P2P Испания 2026 — AML банки",
   seo_description:
-    "Криптообмен и P2P в Испании 2026: SEPBLAC, блокировка CaixaBank/BBVA, MiCA, легальный вывод на свой IBAN. Для RU/BY в Valencia и Barcelona.",
+    "Криптообмен и P2P в Испании 2026: SEPBLAC, блокировка CaixaBank/BBVA, MiCA, легальный вывод на свой IBAN. Для RU/BY в Valencia и Barcelona, SEPA.",
   quick_answer:
     "Обмен USDT/рублей через P2P и пополнение испанской карты «чужими» переводами в 2026 запускают AML-проверку: SEPBLAC и банки отслеживают нетипичные cash и third-party transfers. Крипта легальна с прозрачным KYC и выводом на свой счёт; курьеры и чатовые схемы — нет. MiCA задаёт рамку для crypto-провайдеров в ЕС.",
   body_sections: bodySections,
@@ -115,6 +115,7 @@ export const SPAIN_KRIPTO_P2P_GUIDE = {
   key_takeaways: [
     "OK: PBC/AML через SEPBLAC + банковский KYC.",
     "OK: вывод crypto→**свой** IBAN с EU-регистрированного провайдера — базовый легальный контур.",
+    "Действие: имя на бирже совпадает с titular банковского счёта.",
     "Dropped: фиксированные пороги ATM 500 € и штраф 150% из доноров без BOE.",
   ],
   faq,

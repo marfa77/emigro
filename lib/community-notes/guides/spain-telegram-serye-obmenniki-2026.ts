@@ -114,6 +114,7 @@ export const SPAIN_TELEGRAM_OBMEN_GUIDE = {
   body_paragraphs: flattenBodySections(bodySections),
   key_takeaways: [
     "OK: валютный/платёжный сервис для публики — под надзором Banco de España; Telegram-курьер не заменяет.",
+    "OK: SEPBLAC требует AML у банков — нет «белого списка» частных курьеров в чатах.",
     "Soft: истории блокировок счёта после непрозрачных поступлений — типичны в @spain_granitsa, сроки у каждого банка свои.",
     "Действие: не пополнять ES карту через третьих лиц; готовить легальный перевод до релокации.",
   ],

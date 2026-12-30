@@ -106,7 +106,7 @@ export const SPAIN_RUB_EUR_GUIDE = {
     "Как довезти евро для renta и TIE без Telegram-обменников: SEPA, Wise, SWIFT и пакет документов для extranjería.",
   seo_title: "Перевод рублей в Евро Испания 2026 — легально",
   seo_description:
-    "RUB/UAH→EUR в Валенсию/Барселону 2026: SEPA, Wise, SWIFT, документы для extranjería. Почему чатовый обмен опасен для RU/BY релокантов.",
+    "RUB/UAH→EUR в Валенсию/Барселону 2026: SEPA, Wise, SWIFT, документы для extranjería и TIE. Почему чатовый обмен опасен для RU/BY релокантов.",
   quick_answer:
     "Для renta и TIE нужны евро на счёте с выпиской, а не наличные с курьера. Легальные пути: SEPA из EU, regulated EMI (Wise где доступно), SWIFT из ещё подключённого банка, зарплата/invoice. Telegram «обмен RUB→EUR» не даёт документов для Hacienda и extranjería.",
   body_sections: bodySections,
@@ -114,6 +114,7 @@ export const SPAIN_RUB_EUR_GUIDE = {
   key_takeaways: [
     "Планируйте коридор до fianza — sanctions меняют доступность RU банков (soft).",
     "Сохраняйте confirmations на своё имя; titular = NIE/TIE.",
+    "OK: для renta и TIE нужна выписка с понятным origin, не курьерский кэш.",
     "Серый обмен — отдельный канон; не смешивать с «медленным, но белым» SWIFT.",
   ],
   faq,
