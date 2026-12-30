@@ -13,7 +13,7 @@ import { telegramApp } from "@/components/countries/telegram";
 import { useMarks } from "@/components/countries/useMarks";
 import { COUNTRY_BY_CODE, countryName, REGIONS, searchCountries } from "@/lib/countries/list";
 import { isFestive, isRecapSeason, nameList, planYear, recapYear, type PublicCard, type ShareKind } from "@/lib/countries/card";
-import { countContinents, countVisited, isCounted, tapMark } from "@/lib/countries/marks";
+import { countContinents, countVisited, isCounted, tapMark, type Status } from "@/lib/countries/marks";
 
 // The map is large, so it loads after the count and the list are already usable.
 const CountriesMap = dynamic(() => import("@/components/countries/CountriesMap"), { ssr: false });
@@ -36,6 +36,8 @@ export function CountriesApp() {
   const { marks, problem, edit, retry, wipe, flush } = useMarks();
   const [region, setRegion] = useState<MapRegion>("World");
   const [query, setQuery] = useState("");
+  /** The last country tapped on the map: borders are small and the map has no names. */
+  const [tapped, setTapped] = useState<{ code: string; before: Status | null } | null>(null);
   const [choosing, setChoosing] = useState<string | null>(null);
   const [deleting, setDeleting] = useState(false);
   const [sharing, setSharing] = useState<ShareKind | null>(null);
@@ -69,8 +71,13 @@ export function CountriesApp() {
   const tap = (code: string) => {
     if (!marks) return;
     const result = tapMark(marks, code);
-    if ("choose" in result) setChoosing(result.choose);
-    else edit(code, result.marks[code] ?? null);
+    if ("choose" in result) {
+      setTapped(null);
+      setChoosing(result.choose);
+      return;
+    }
+    setTapped({ code, before: marks[code] ?? null });
+    edit(code, result.marks[code] ?? null);
   };
 
   const country = choosing ? COUNTRY_BY_CODE.get(choosing) : undefined;
@@ -108,8 +115,27 @@ export function CountriesApp() {
         </div>
       </header>
 
-      <div className="mt-3 h-[34%] min-h-[180px] shrink-0">
+      <div className="relative mt-3 h-[34%] min-h-[180px] shrink-0">
         <CountriesMap marks={shown} region={region} onTap={tap} onRegion={setRegion} />
+        <div role="status" className="pointer-events-none absolute inset-x-3 bottom-1 flex justify-center">
+          {tapped && (
+            <div className="pointer-events-auto flex max-w-full items-center gap-3 rounded-lg bg-white pl-4 text-azulejo-900">
+              <span className="py-2 text-base leading-tight">
+                <b>{countryName(tapped.code, lang)}</b> {shown[tapped.code] ? copy.status[shown[tapped.code]!] : copy.removed}
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  edit(tapped.code, tapped.before);
+                  setTapped(null);
+                }}
+                className="min-h-11 shrink-0 px-4 text-base font-bold text-azulejo-600"
+              >
+                {copy.undo}
+              </button>
+            </div>
+          )}
+        </div>
       </div>
 
       <div role="group" aria-label={copy.regionsLabel} className="flex shrink-0 gap-1 overflow-x-auto px-3 [scrollbar-width:none]">
