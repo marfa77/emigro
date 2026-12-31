@@ -10,6 +10,7 @@ import {
   caminoHubAlternates,
   CAMINO_OG_IMAGE,
   CAMINO_TELEGRAM_GROUP_URL,
+  CAMINO_IRINA_STORY_SLUG,
   CAMINO_VIKTORIA_STORY_SLUG,
 } from "@/lib/camino/community";
 import { CAMINO_BEFORE_YOU_DECIDE } from "@/lib/camino/hub-copy";
@@ -52,7 +53,8 @@ export const metadata: Metadata = withAiMetadata(
 export default function CaminoCommunityPage() {
   const guide = loadGuide(CAMINO_GUIDE_SLUG);
   const guideHref = guidePath(CAMINO_GUIDE_SLUG);
-  const story = loadStory(CAMINO_VIKTORIA_STORY_SLUG);
+  const viktoriaStory = loadStory(CAMINO_VIKTORIA_STORY_SLUG);
+  const irinaStory = loadStory(CAMINO_IRINA_STORY_SLUG);
   const guideModified = guide?.date_modified ? formatRuDate(guide.date_modified) : null;
 
   const breadcrumbSchema = buildBreadcrumbSchema([
@@ -166,21 +168,36 @@ export default function CaminoCommunityPage() {
         </section>
 
         <section id="stories" className="mx-auto max-w-5xl scroll-mt-4 px-4 py-14 sm:py-20">
-          {story ? (
-            <article className="max-w-2xl">
-              <h2 className="font-cal-display text-[26px] font-bold leading-tight sm:text-4xl">Как это было у Виктории</h2>
-              <p className="mt-4 leading-relaxed text-granite-700">
-                В сентябре 2022 года Виктория Хлыстун прошла из Порту в Сантьяго одна, за девять дней. Шла другой дорогой,
-                центральной, через Понте-де-Лима. В дневнике есть каждый день, рюкзак и все расходы.
-              </p>
-              <Link
-                href={storyPath(story.slug)}
-                className="mt-5 inline-block text-lg font-bold text-azulejo-700 underline decoration-2 underline-offset-4 hover:no-underline"
-              >
-                Читать дневник Виктории
-              </Link>
-            </article>
-          ) : null}
+          <h2 className="font-cal-display text-[26px] font-bold leading-tight sm:text-4xl">Истории паломников</h2>
+          <div className="mt-8 grid gap-10 md:grid-cols-2">
+            {viktoriaStory ? (
+              <article className="max-w-xl">
+                <h3 className="text-xl font-bold leading-snug">Португальский путь из Порту</h3>
+                <p className="mt-4 leading-relaxed text-granite-700">
+                  В сентябре 2022 года Виктория Хлыстун прошла из Порту в Сантьяго одна, за девять дней. Шла другой дорогой,
+                  центральной, через Понте-де-Лима. В дневнике есть каждый день, рюкзак и все расходы.
+                </p>
+                <Link
+                  href={storyPath(viktoriaStory.slug)}
+                  className="mt-5 inline-block text-lg font-bold text-azulejo-700 underline decoration-2 underline-offset-4 hover:no-underline"
+                >
+                  Читать дневник Виктории
+                </Link>
+              </article>
+            ) : null}
+            {irinaStory ? (
+              <article className="max-w-xl">
+                <h3 className="text-xl font-bold leading-snug">{irinaStory.title}</h3>
+                <p className="mt-4 leading-relaxed text-granite-700">{irinaStory.excerpt ?? irinaStory.seo_description}</p>
+                <Link
+                  href={storyPath(irinaStory.slug)}
+                  className="mt-5 inline-block text-lg font-bold text-azulejo-700 underline decoration-2 underline-offset-4 hover:no-underline"
+                >
+                  Читать историю Ирины
+                </Link>
+              </article>
+            ) : null}
+          </div>
           <p id="add-story" className="mt-12 scroll-mt-4 leading-relaxed text-granite-700">
             Уже прошли Камино?{" "}
             <Link

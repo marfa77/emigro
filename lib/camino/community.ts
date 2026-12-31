@@ -47,6 +47,7 @@ export function caminoHubAlternates(locale: CaminoHubLocale): Metadata["alternat
 export const CAMINO_OG_IMAGE = "/images/og/camino-porto-spring-2027.jpg";
 
 export const CAMINO_VIKTORIA_STORY_SLUG = "viktoria-khlystun-camino-porto";
+export const CAMINO_IRINA_STORY_SLUG = "irina-savina-camino-norte";
 
 /** The day whose start is Vigo: the last 100 km, enough for the Compostela, begin here. */
 export const CAMINO_VIGO_START_DAY = 8;
