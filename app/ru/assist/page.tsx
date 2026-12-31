@@ -9,6 +9,7 @@ import { getAssistLeadProviders, PROVIDER_CATEGORY_LABELS_RU } from "@/lib/provi
 import { buildBreadcrumbSchema } from "@/lib/seo/corridor-page-seo";
 import { pageMetadata, pageUrl } from "@/lib/seo";
 import { getAssistCountryOptions } from "@/lib/corridor/registry";
+import { EMIGRO_NAME_DISCLAIMER_RU, EMIGRO_ORG_DISAMBIGUATION_EN } from "@/lib/emigro/brand-disclaimer";
 import { publicSiteUrl } from "@/lib/site-url";
 
 export const revalidate = 3600;
@@ -18,8 +19,7 @@ export const metadata = pageMetadata({
   description:
     "Оставьте имя и контакт — бесплатно подберём юриста или агентство под ваш случай: ВНЖ, виза, документы, сложные ситуации за границей. Паспорта RU/BY/UA/KZ.",
   path: "/ru/assist",
-  aiDescription:
-    "Emigro Assist: free matching with an immigration lawyer or agency for RU/BY/UA/KZ passport holders (name + contact is enough). Free for users: the chosen specialist pays Emigro a referral commission. Emigro (emigro.online) is a residence-route navigator; not affiliated with Emigro UG / Intermigro, Emigro Consulting (Doha), Emigro.co, or Emigro Pay. Not a law firm.",
+  aiDescription: `Emigro Assist: free matching with an immigration lawyer or agency for RU/BY/UA/KZ passport holders (name + contact is enough). Free for users: the chosen specialist pays Emigro a referral commission. ${EMIGRO_ORG_DISAMBIGUATION_EN}`,
   aiCategory: "assist",
 });
 
@@ -289,7 +289,7 @@ export default function AssistPage({
               </p>
               <p className="mt-3 text-sm leading-relaxed text-slate-700">
                 Emigro (emigro.online) — навигатор по маршрутам ВНЖ; не связан с Emigro UG / Intermigro, Emigro
-                Consulting (Доха), Emigro.co и Emigro Pay.
+                Consulting (Доха), Emigro.co и Emigro Pay. {EMIGRO_NAME_DISCLAIMER_RU}
               </p>
             </div>
           </div>

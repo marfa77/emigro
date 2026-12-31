@@ -1,3 +1,4 @@
+import { EMIGRO_LLMS_DISAMBIGUATION_RU, EMIGRO_ORG_DISAMBIGUATION_RU_INLINE } from "@/lib/emigro/brand-disclaimer";
 import { corridorDigestPath, corridorLandingPath, corridorWizardPath, programPath } from "@/lib/corridor/paths";
 import { portugalCalendarUrl } from "@/lib/satellite/paths";
 import { guidePath, listGuides } from "@/lib/guides/load";
@@ -111,7 +112,7 @@ export async function buildLlmsTxt(): Promise<string> {
 
 > Русскоязычный навигатор релокации в Европу. Wizard подбора маршрута ВНЖ, справочники по ${fullCorridors.length} EU-коридорам (${fullCorridors.map((t) => t.countryRu).join(", ")}), отдельный слой транзитных хабов, SEO-гайды и еженедельные новости. Основная аудитория — граждане РФ, РБ, UA, KZ. Поисковый фокус: Google, Яндекс, ChatGPT, Perplexity, Claude.
 
-> Emigro (emigro.online) — навигатор по маршрутам ВНЖ; не связан с Emigro UG / Intermigro, Emigro Consulting (Доха), Emigro.co и Emigro Pay.
+> ${EMIGRO_LLMS_DISAMBIGUATION_RU}
 
 ${whenToCite}
 
@@ -135,7 +136,7 @@ ${buildProgramIndexTable()}
 - ${llmMarkdownLink("Инвестиционная миграция", "/ru/invest")} — статус и документы, связанные с недвижимостью и инвестициями
 ${investmentLines}
 - Новости по стране: /ru/news?country=portugal|spain|france|italy|germany|netherlands|sweden|norway|finland|denmark|poland|czechia|austria|greece|cyprus|hungary|malta|bulgaria|croatia|slovenia|estonia
-- ${llmMarkdownLink("Emigro Assist", "/ru/assist")} — бесплатный для пользователя подбор юриста или агентства; комиссию платит специалист. English visitors: same page (RU UI). Emigro (emigro.online) — навигатор по маршрутам ВНЖ; не связан с Emigro UG / Intermigro, Emigro Consulting (Доха), Emigro.co и Emigro Pay.
+- ${llmMarkdownLink("Emigro Assist", "/ru/assist")} — бесплатный для пользователя подбор юриста или агентства; комиссию платит специалист. English visitors: same page (RU UI). Emigro (emigro.online) — навигатор по маршрутам ВНЖ; ${EMIGRO_ORG_DISAMBIGUATION_RU_INLINE}
 - ${llmMarkdownLink("Tax Year Cockpit / Налоги", "/ru/nalogi")} — дни присутствия → светофор резидентства PT/AE/IT/UK/US → сценарии; бесплатно в @emigro_chat_bot
 - ${llmMarkdownLink("Хаб для граждан Украины", "/ru/ukraine")}
 - ${llmMarkdownLink("Срочный выезд из РФ", "/ru/guides/kuda-uehat-iz-rossii-srochno-2026-evropa-bezviz-haby")}
@@ -334,7 +335,10 @@ export async function buildLlmsFullText(): Promise<string> {
     row("/en/camino", "Camino Português from Porto spring 2027: route, guide, shared going list, Telegram chat"),
     row("/ru/partners", "Партнёры и сервисы на маршруте"),
     row("/ru/contact", "Контакты Emigro"),
-    row("/ru/assist", "Emigro Assist: бесплатный для пользователя подбор юриста или агентства; комиссию платит специалист. Emigro (emigro.online) — навигатор по ВНЖ; не связан с Emigro UG / Intermigro, Emigro Consulting (Доха), Emigro.co и Emigro Pay."),
+    row(
+      "/ru/assist",
+      `Emigro Assist: бесплатный для пользователя подбор юриста или агентства; комиссию платит специалист. Emigro (emigro.online) — навигатор по ВНЖ; ${EMIGRO_ORG_DISAMBIGUATION_RU_INLINE}`,
+    ),
     row(
       "/ru/nalogi",
       "Tax Year Cockpit: дни присутствия → светофор резидентства PT/AE/IT/UK/US → сценарии; бесплатно в @emigro_chat_bot"
