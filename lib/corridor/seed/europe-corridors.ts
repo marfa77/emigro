@@ -833,11 +833,11 @@ export const EUROPE_CORRIDORS: CorridorSeed[] = [
           and: [
             { "==": [{ var: "passport_iso2" }, "RU"] },
             { "==": [{ var: "has_job_offer" }, "yes"] },
-            { ">=": [{ var: "annual_salary_eur" }, 45934] },
+            { ">=": [{ var: "annual_salary_eur" }, 48108.6] },
           ],
         },
         requirements: [
-          { type: "income", labelEn: "Minimum gross salary", labelRu: "Минимальная брутто-зарплата", value: "€50 700/год (общий порог 2026); €45 934,20/год — дефицитные профессии (IT, инженерия, медицина и др.), выпускники (<3 лет) и IT-специалисты без диплома (3+ года опыта за 7 лет); для сниженного порога нужно согласие BA" },
+          { type: "income", labelEn: "Minimum gross salary", labelRu: "Минимальная брутто-зарплата", value: "€53 100/год брутто — общий порог 2027; €48 108,60/год брутто с 2027 — дефицитные профессии (IT, инженерия, медицина и др.), выпускники (<3 лет) и IT-специалисты без диплома (3+ года опыта за 7 лет); для сниженного порога нужно согласие BA. В 2026 году — €50 700 и €45 934,20/год. Пороги публикуются на каждый календарный год. При продлении Blue Card действуют те же правила, что и при её выдаче, включая зарплатный порог (§ 8 Abs. 1 и § 18g Abs. 6–7 AufenthG)" },
           { type: "documents", labelEn: "University degree", labelRu: "Диплом вуза", value: "Recognised degree or comparable qualification" },
           { type: "documents", labelEn: "Employment contract", labelRu: "Трудовой договор", value: "Binding job offer with German employer" },
         ],
@@ -852,10 +852,10 @@ export const EUROPE_CORRIDORS: CorridorSeed[] = [
         ],
         sources: [
           {
-            url: "https://www.arbeitsagentur.de/vor-ort/zav/working-and-living-in-germany/newsletter-iss/03-2026/blaue-karte",
-            excerpt: "Mindestbruttojahresgehalt 2026: 50.700 Euro („große“ Blaue Karte). Mangelberufe und Berufseinsteigende: 45.934,20 Euro, Zustimmung der BA erforderlich. (BMI Bekanntmachung zu § 18g AufenthG, BAnz AT 18.12.2025 B3.)",
-            labelEn: "Bundesagentur für Arbeit — Blaue Karte EU 2026",
-            labelRu: "Bundesagentur für Arbeit — Blue Card 2026",
+            url: "https://www.bundesanzeiger.de/pub/publication/A27XnceQ8Ml0GZYYyQ9/content/A27XnceQ8Ml0GZYYyQ9/BAnz%20AT%2022.12.2026%20B2.pdf",
+            excerpt: "Mindestbruttogehälter für die Blaue Karte EU 2027: 53 100 Euro jährlich nach § 18g Absatz 1 Satz 1 AufenthG; 48 108,60 Euro jährlich nach § 18g Absatz 1 Satz 2 sowie Absatz 2 AufenthG. (BMI, Bekanntmachung vom 25.11.2026, Bundesanzeiger, BAnz AT 22.12.2026 B2.) Пороги Blue Card на 2027 год; проверено 31.12.2026.",
+            labelEn: "Bundesministerium des Innern — Blaue Karte EU 2027 (BAnz AT 22.12.2026 B2)",
+            labelRu: "BMI — пороги Blue Card на 2027 год (BAnz AT 22.12.2026 B2)",
           },
         ],
       },

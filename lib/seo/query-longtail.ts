@@ -148,7 +148,7 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
     queries: ["blue card германия 2026", "eu blue card germany 2026", "миграция через blue card eu"],
     seoTitle: "EU Blue Card Германия 2026 — коридор релокации",
     seoDescription:
-      "Blue Card и Chancenkarte Германия: пороги €50 700 / €45 934, с 2027 года около €53 100 / €48 109. Документы, ПМЖ за 21–27 мес., паспорта RU/BY/UA/KZ.",
+      "Blue Card и Chancenkarte Германия: €53 100 / €48 108,60 в 2027 году. BMI, Bundesanzeiger 22.12.2026; проверено 31.12.2026.",
   },
   {
     path: "/ru/guides/vnj-germaniya-2026",
@@ -171,7 +171,7 @@ export const QUERY_LONG_TAIL_TARGETS: QueryLongTailTarget[] = [
     queries: ["eu blue card германия 2026", "blue card germany salary threshold 2026"],
     seoTitle: "EU Blue Card Германия 2026 — пороги и документы",
     seoDescription:
-      "EU Blue Card Германия: от €50 700 или €45 934 (дефицит, IT) в 2026, с 2027 года около €53 100 и €48 109. Оффер, диплом, паспорта RU/BY/UA/KZ.",
+      "EU Blue Card Германия: €53 100 или €48 108,60 (дефицит, IT) в 2027 году. BMI, Bundesanzeiger 22.12.2026; проверено 31.12.2026.",
   },
   // —— Belarus ——
   {
