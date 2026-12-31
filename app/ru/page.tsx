@@ -23,6 +23,8 @@ import { portugalSatellitePublicUrl, portugalSatelliteUrl, spainSatelliteUrl } f
 import { TRANSIT_HUBS, hubKindLabel } from "@/lib/transit-hubs";
 import { heroTitle } from "@/lib/ui/mobile";
 import { EmigroEsimPromo } from "@/components/sponsors/EmigroEsimPromo";
+import { ReadMoreFirstScreen } from "@/components/hub/ReadMoreFirstScreen";
+import { resolveReadMoreLinks, RU_HUB_READ_MORE_SLUGS } from "@/lib/hub/read-more-first-screen";
 
 export const revalidate = 3600;
 
@@ -53,6 +55,7 @@ export default async function RuHubPage() {
     })),
   ];
 
+  const readMoreLinks = resolveReadMoreLinks(RU_HUB_READ_MORE_SLUGS);
   const hubUrl = pageUrl("/ru");
   const collectionSchema = buildCollectionPageItemListSchema({
     name: "Направления релокации Emigro",
@@ -77,11 +80,12 @@ export default async function RuHubPage() {
             {destinationCount} направлений
           </div>
           <h1 className={`mt-4 ${heroTitle}`}>Подбор ВНЖ в Европе по паспорту и вашей ситуации</h1>
-          <p className="mt-4 max-w-2xl text-lg text-corridor-100">
+          <p className="mt-4 max-w-2xl text-lg text-corridor-100 line-clamp-3 sm:line-clamp-none">
             Сопоставьте гражданство, доход, работу и состав семьи с программами переезда. Emigro объединяет подбор маршрута,
             сравнение инвестиционных программ и практические инструкции по странам.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <ReadMoreFirstScreen links={readMoreLinks} compact onHero className="mt-5 max-w-2xl" />
+          <div className="mt-5 flex flex-wrap gap-3 sm:mt-8">
             <Link
               href="/ru/portugal/wizard"
               data-placement="ru_hero_portugal_wizard"
