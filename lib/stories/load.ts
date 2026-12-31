@@ -283,6 +283,16 @@ export function listStories(): StoryFrontmatter[] {
     });
 }
 
+const BODY_LANG_MARKER = "\n<!-- lang=en -->\n";
+
+function markdownBodyToHtml(body: string): string {
+  const idx = body.indexOf(BODY_LANG_MARKER);
+  if (idx === -1) return markdownToHtml(body);
+  const intro = body.slice(0, idx);
+  const rest = body.slice(idx + BODY_LANG_MARKER.length);
+  return `${markdownToHtml(intro)}<div lang="en">${markdownToHtml(rest)}</div>`;
+}
+
 export function loadStoryUncached(slug: string): StoryArticle | null {
   const filePath = path.join(STORIES_DIR, `${slug}.md`);
   if (!fs.existsSync(filePath)) return null;
@@ -290,7 +300,7 @@ export function loadStoryUncached(slug: string): StoryArticle | null {
   const { meta, body } = parseFrontmatter(raw);
   return {
     ...mapFrontmatter(meta, slug),
-    bodyHtml: markdownToHtml(body),
+    bodyHtml: markdownBodyToHtml(body),
   };
 }
 
