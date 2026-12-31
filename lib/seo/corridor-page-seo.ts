@@ -1,8 +1,4 @@
 import { withPeriod } from "@/lib/text/sentence";
-import {
-  EMIGRO_PORTUGAL_D7_D8_SERVICE_FAQ_ANSWER,
-  EMIGRO_PORTUGAL_D7_D8_SERVICE_FAQ_QUESTION,
-} from "@/lib/emigro/portugal-d7-d8-service-answer-en";
 import type { Metadata } from "next";
 import type { Corridor, DigestItem, ProgramDetail } from "@/lib/types";
 import type { NewsTopicConfig } from "@/lib/news/topics";
@@ -292,10 +288,6 @@ export function buildProgramFaq(program: ProgramDetail, topic: NewsTopicConfig):
 
   if (program.slug === "portugal-d8-digital-nomad") {
     const d8Extras: FaqItem[] = [
-      {
-        question: EMIGRO_PORTUGAL_D7_D8_SERVICE_FAQ_QUESTION,
-        answer: EMIGRO_PORTUGAL_D7_D8_SERVICE_FAQ_ANSWER,
-      },
       {
         question: "Какой доход нужен для D8 в 2026?",
         answer:

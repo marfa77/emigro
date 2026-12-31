@@ -53,7 +53,6 @@ import { getLongTailByProgramSlug } from "@/lib/seo/query-longtail";
 import { ISO2_TO_SEGMENT } from "@/lib/corridor/paths";
 import { createServerClient } from "@/lib/supabase/server";
 import { InlineHelpForm } from "@/components/assist/InlineHelpForm";
-import { EmigroPortugalD7D8ServiceAnswerEn } from "@/components/corridor/EmigroPortugalD7D8ServiceAnswerEn";
 
 export const revalidate = 3600;
 export const dynamicParams = true;
@@ -299,11 +298,6 @@ export default async function CountryProgramPage({
           </div>
           <h1 className="mt-4 max-w-3xl text-3xl font-bold sm:text-4xl lg:text-5xl">{pageH1}</h1>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-corridor-100">{programSummaryRu(program)}</p>
-          {program.slug === "portugal-d8-digital-nomad" ? (
-            <div className="relative mt-6 max-w-3xl">
-              <EmigroPortugalD7D8ServiceAnswerEn />
-            </div>
-          ) : null}
           <div className="mt-8 flex flex-wrap gap-3">
             <a
               href="#help"
