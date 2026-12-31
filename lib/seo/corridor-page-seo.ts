@@ -187,9 +187,12 @@ export function buildProgramFaq(program: ProgramDetail, topic: NewsTopicConfig):
       answer: `${program.summary_ru} Программа относится к типу «${programTypeLabel(program.program_type, program.slug)}» в коридоре ${topic.countryRu}.`,
     },
     {
-      question: `Какой финансовый порог для ${ruCountryGenitive(topic.countryRu)} в 2026?`,
+      question:
+        program.slug === "germany-eu-blue-card"
+          ? `Какой финансовый порог для ${ruCountryGenitive(topic.countryRu)} в 2026 и 2027 году?`
+          : `Какой финансовый порог для ${ruCountryGenitive(topic.countryRu)} в 2026?`,
       answer: threshold
-        ? `${withPeriod(threshold)} Точные расчёты зависят от состава семьи и требований консульства — сверяйте с официальными источниками на странице.`
+        ? `${withPeriod(threshold)} ${program.slug === "germany-eu-blue-card" ? "Источник: BMI, Bundesanzeiger от 22.12.2026 (BAnz AT 22.12.2026 B2); проверено 31.12.2026." : "Точные расчёты зависят от состава семьи и требований консульства — сверяйте с официальными источниками на странице."}`
         : `Смотрите блок «Требования» и официальные источники — пороги обновляются индексами и правилами ${ruCountryGenitive(topic.countryRu)}.`,
     },
     {

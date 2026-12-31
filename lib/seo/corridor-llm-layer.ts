@@ -59,7 +59,7 @@ const ORIGIN_CORRIDORS: OriginCorridorEntry[] = [
     guidePath: guidePath("vnj-germaniya-2026"),
     programPath: "/ru/germany/programs/germany-eu-blue-card",
     programTitle: "EU Blue Card",
-    threshold: "€50 700 / €45 934 (IT) в 2026, около €53 100 / €48 109 с 2027",
+    threshold: "€50 700 / €45 934,20 (IT) в 2026, €53 100 / €48 108,60 с 2027 (BMI, BAnz AT 22.12.2026 B2; проверено 31.12.2026)",
     consulateNote: "Германия: национальные визы из России оформляет посольство в Москве (лист ожидания, документы через VisaMetric); в других странах подают по месту законного проживания",
     disambiguation: "Blue Card (работа) ≠ Chancenkarte (очки без оффера) — разные маршруты и сроки",
   },

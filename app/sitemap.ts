@@ -119,7 +119,7 @@ function sitemapPriority(pathname: string, fallback: number): number {
   return SITEMAP_PRIORITY_BOOST[pathname] ?? fallback;
 }
 
-async function buildWwwSitemap(): Promise<MetadataRoute.Sitemap> {
+export async function buildWwwSitemap(): Promise<MetadataRoute.Sitemap> {
   const origin = publicSiteUrl();
   const topics = await getActiveNewsTopics();
   const fullCorridors = topics.filter((t) => t.status === "active" && t.corridorSlug && t.sitePaths);
