@@ -28,6 +28,8 @@ import { getUniPrepOfferForTopic, withPrep2GoUtm } from "@/lib/uniprep2go/catalo
 import { ruCountryGenitive, ruCountryIn, ruCountryTo } from "@/lib/ru-country-cases";
 import { shouldShowEmigroEsimOnCorridor, withEmigroEsimUtm } from "@/lib/emigro-esim";
 import { EmigroEsimPromo } from "@/components/sponsors/EmigroEsimPromo";
+import { ReadMoreFirstScreen } from "@/components/hub/ReadMoreFirstScreen";
+import { resolveReadMoreLinks, RU_PORTUGAL_READ_MORE_SLUGS } from "@/lib/hub/read-more-first-screen";
 
 /** Visible FAQ and FAQPage schema stay identical. */
 const FAQ_LIMIT = 6;
@@ -69,6 +71,13 @@ export async function CorridorLanding({ country }: { country: string }) {
       ? withPrep2GoUtm("/ciple-a2", { medium: "portugal_hub", campaign: "ciple_a2" })
       : (uniPrepOffer?.mock?.path ?? uniPrepOffer?.deck?.path);
 
+  const portugalReadMoreLinks = isPortugalHubTopic(topic)
+    ? resolveReadMoreLinks(RU_PORTUGAL_READ_MORE_SLUGS)
+    : [];
+  const corridorHeroVisual = (
+    <CorridorHeroVisual segment={topic.urlSegment} alt={corridor.title_ru} />
+  );
+
   return (
     <>
       <SiteHeader />
@@ -92,19 +101,35 @@ export async function CorridorLanding({ country }: { country: string }) {
           </div>
         )}
 
-        <HeroShell visual={<CorridorHeroVisual segment={topic.urlSegment} alt={corridor.title_ru} />}>
+        <HeroShell
+          className={isPortugalHubTopic(topic) ? "!px-5 !py-8 sm:!px-8 sm:!py-12" : ""}
+          visual={
+            isPortugalHubTopic(topic) ? (
+              <div className="hidden justify-center md:flex">{corridorHeroVisual}</div>
+            ) : (
+              corridorHeroVisual
+            )
+          }
+        >
           <p className="text-sm uppercase tracking-wide text-corridor-100">ВНЖ · {topic.countryRu} · 2026</p>
           <h1 className={`mt-2 ${heroTitle}`}>
             ВНЖ {ruCountryIn(topic.countryRu)} для граждан России, Беларуси, Украины и Казахстана
           </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-corridor-50 sm:text-lg">
+          <p
+            className={`mt-4 max-w-2xl text-base leading-relaxed text-corridor-50 sm:text-lg ${
+              isPortugalHubTopic(topic) ? "line-clamp-3 sm:line-clamp-none" : ""
+            }`}
+          >
             {buildCorridorLandingQuickAnswer(topic, corridor)}
           </p>
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          {portugalReadMoreLinks.length > 0 && (
+            <ReadMoreFirstScreen links={portugalReadMoreLinks} compact onHero className="mt-5 max-w-2xl" />
+          )}
+          <div className="mt-5 flex flex-col gap-3 sm:mt-7 sm:flex-row sm:flex-wrap">
             {isFull && topic.sitePaths?.wizard && (
               <Link
                 href={topic.sitePaths.wizard}
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-white px-5 py-3 font-semibold text-corridor-900 hover:bg-corridor-50"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-white px-5 py-2.5 font-semibold text-corridor-900 hover:bg-corridor-50 sm:min-h-12 sm:py-3"
               >
                 Подобрать маршрут за 2 минуты
                 <ArrowRight className="h-4 w-4" aria-hidden />
@@ -112,7 +137,7 @@ export async function CorridorLanding({ country }: { country: string }) {
             )}
             <Link
               href={assistHref}
-              className="inline-flex min-h-12 items-center justify-center rounded-lg border border-white/50 px-5 py-3 font-medium text-white hover:bg-white/10"
+              className="inline-flex min-h-11 items-center justify-center rounded-lg border border-white/50 px-5 py-2.5 font-medium text-white hover:bg-white/10 sm:min-h-12 sm:py-3"
             >
               Подобрать специалиста — бесплатно
             </Link>
