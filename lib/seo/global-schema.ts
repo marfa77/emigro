@@ -1,3 +1,4 @@
+import { EMIGRO_ORG_DISAMBIGUATION_EN } from "@/lib/emigro/brand-disclaimer";
 import { publicSiteUrl } from "@/lib/site-url";
 import { EMIGRO_LOGO_URL, EMIGRO_PUBLISHER } from "@/lib/seo/schema";
 
@@ -39,8 +40,7 @@ export function emigroGlobalJsonLd(): Record<string, unknown>[] {
     url,
     logo: EMIGRO_LOGO_URL,
     description: SERVICE_TAGLINE,
-    disambiguatingDescription:
-      "Emigro (emigro.online) is a relocation-route navigator for residence visas. It is not affiliated with Emigro UG / Intermigro, Emigro Consulting (Doha), the Emigro.co neobank, or Emigro Pay, and it is not an immigration law firm.",
+    disambiguatingDescription: EMIGRO_ORG_DISAMBIGUATION_EN,
     sameAs: [
       "https://www.linkedin.com/company/emigro-online/",
       "https://www.threads.com/@emigro_portugal",
