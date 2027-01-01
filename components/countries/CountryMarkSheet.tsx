@@ -7,8 +7,8 @@ import { useCopy, useLang } from "@/components/countries/lang";
 import { telegramApp } from "@/components/countries/telegram";
 import { BUTTON, TaskNote } from "@/components/countries/ui";
 import { useTask } from "@/components/countries/useTask";
-import { countryMarkImageUrl } from "@/lib/countries/country-mark-card";
-import { countryMarkShareText } from "@/lib/countries/country-photos";
+import { countryMarkShareText } from "@/lib/countries/country-mark-copy";
+import { countryMarkImageUrl } from "@/lib/countries/country-mark-url";
 import { countryFlag, countryName } from "@/lib/countries/list";
 import { telegramShareUrl } from "@/lib/telegram/public-url";
 

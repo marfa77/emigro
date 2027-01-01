@@ -1,5 +1,5 @@
-import { countryMarkImageUrl } from "@/lib/countries/country-mark-card";
-import { countryMarkShareText } from "@/lib/countries/country-photos";
+import { countryMarkShareText } from "@/lib/countries/country-mark-copy";
+import { countryMarkImageUrl } from "@/lib/countries/country-mark-url";
 import { COUNTRY_BY_CODE } from "@/lib/countries/list";
 import { COPIES } from "@/lib/countries/copy";
 import { reply, trackerUser } from "@/lib/countries/server";

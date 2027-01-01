@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
-import { auditCountryPhotos, countryPhotoPath, countryMarkShareText } from "../lib/countries/country-photos";
+import { countryMarkShareText } from "../lib/countries/country-mark-copy";
+import { auditCountryPhotos, countryPhotoPath } from "../lib/countries/country-photos";
 import { renderCountryMarkCard } from "../lib/countries/country-mark-card";
 
 async function main() {

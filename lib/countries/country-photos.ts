@@ -1,7 +1,6 @@
 import fs from "fs";
 import path from "path";
 import { COUNTRY_ACCENTS } from "@/lib/brand/country-accents";
-import { COPIES, type Lang } from "@/lib/countries/copy";
 import { COUNTRIES, COUNTRY_BY_CODE, countryName, type Country } from "@/lib/countries/list";
 
 /** Emigro hub `url_segment` → ISO 3166-1 alpha-2 (tracker list uses the same codes). */
@@ -104,11 +103,4 @@ export function missingCountryPhotoCodes(): string[] {
 
 export function countryPhotoAbsPath(webPath: string): string {
   return path.join(PUBLIC, webPath.replace(/^\//, ""));
-}
-
-export function countryMarkShareText(code: string, lang: Lang): string {
-  const copy = COPIES[lang];
-  const lead =
-    lang === "ru" ? `Новая страна на карте: ${countryName(code, lang)}.` : `New country on my map: ${countryName(code, lang)}.`;
-  return `${lead} ${copy.mapAsk}`;
 }

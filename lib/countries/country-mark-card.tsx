@@ -5,8 +5,7 @@ import { googleFontTtf } from "@/lib/brand/google-font";
 import { cardMapSvg } from "@/lib/countries/card-map";
 import { COPIES, type Lang } from "@/lib/countries/copy";
 import { countryFlag, countryName } from "@/lib/countries/list";
-import { countryMarkShareText, countryPhotoAbsPath, countryPhotoPath } from "@/lib/countries/country-photos";
-import { publicSiteUrl } from "@/lib/site-url";
+import { countryPhotoAbsPath, countryPhotoPath } from "@/lib/countries/country-photos";
 import type { CardFormat } from "@/lib/countries/card-image";
 
 const SIZE = { story: { w: 1080, h: 1920 }, wide: { w: 1200, h: 630 } } as const;
@@ -138,6 +137,4 @@ export async function renderCountryMarkCard(code: string, lang: Lang, format: Ca
   return sharp(Buffer.from(await image.arrayBuffer())).jpeg({ quality: 90, chromaSubsampling: "4:4:4" }).toBuffer();
 }
 
-export function countryMarkImageUrl(code: string, lang: Lang, format: CardFormat): string {
-  return `${publicSiteUrl()}/api/og/countries/mark/${code}.jpg?format=${format}&lang=${lang}`;
-}
+export { countryMarkImageUrl } from "@/lib/countries/country-mark-url";
