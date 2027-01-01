@@ -25,13 +25,88 @@ function fromHash(): string {
   return "";
 }
 
+export function userIdFromInitData(initData: string): number | null {
+  if (!initData) return null;
+  try {
+    const id = (JSON.parse(new URLSearchParams(initData).get("user") || "{}") as { id?: number }).id;
+    return typeof id === "number" && id > 0 ? id : null;
+  } catch {
+    return null;
+  }
+}
+
+export function userIdFromBotEntry(entry: string): number | null {
+  if (!entry) return null;
+  try {
+    const body = entry.split(".")[0]!.replace(/-/g, "+").replace(/_/g, "/");
+    const padded = body + "=".repeat((4 - (body.length % 4)) % 4);
+    const id = (JSON.parse(atob(padded)) as { id?: number }).id;
+    return typeof id === "number" && id > 0 ? id : null;
+  } catch {
+    return null;
+  }
+}
+
+function clearStoredAuth(): void {
+  try {
+    sessionStorage.removeItem(INIT_KEY);
+    sessionStorage.removeItem(AUTH_KEY);
+  } catch {
+    /* private mode */
+  }
+}
+
+/** Drop stale credentials when Telegram reports a different person than we cached. */
+function reconcileStoredIdentity(liveInitData: string, authFromUrl: string): void {
+  const liveId = userIdFromInitData(liveInitData);
+  let storedInit = "";
+  let storedAuth = "";
+  try {
+    storedInit = sessionStorage.getItem(INIT_KEY) || "";
+    storedAuth = sessionStorage.getItem(AUTH_KEY) || "";
+  } catch {
+    return;
+  }
+  const storedInitId = userIdFromInitData(storedInit);
+  const storedAuthId = userIdFromBotEntry(storedAuth);
+  const urlAuthId = userIdFromBotEntry(authFromUrl);
+
+  const canonical = liveId ?? urlAuthId;
+  if (!canonical) return;
+
+  if (storedInitId && storedInitId !== canonical) clearStoredAuth();
+  else if (storedAuthId && storedAuthId !== canonical) {
+    try {
+      sessionStorage.removeItem(AUTH_KEY);
+    } catch {
+      /* ignore */
+    }
+  }
+  if (liveId && storedAuthId && storedAuthId !== liveId) {
+    try {
+      sessionStorage.removeItem(AUTH_KEY);
+    } catch {
+      /* ignore */
+    }
+  }
+}
+
 /** The bot signs the person into the button. A keyboard launch has no initData. */
 export function botEntry(): string {
   if (typeof window === "undefined") return "";
   try {
     const query = new URLSearchParams(window.location.search).get("auth") || "";
+    const liveInit = (() => {
+      const w = window as Window & { Telegram?: { WebApp?: { initData?: string } } };
+      return w.Telegram?.WebApp?.initData || fromHash() || "";
+    })();
+    reconcileStoredIdentity(liveInit, query);
     if (query) sessionStorage.setItem(AUTH_KEY, query);
-    return sessionStorage.getItem(AUTH_KEY) || "";
+    const stored = sessionStorage.getItem(AUTH_KEY) || "";
+    const initId = userIdFromInitData(liveInit || sessionStorage.getItem(INIT_KEY) || "");
+    const authId = userIdFromBotEntry(stored);
+    if (initId && authId && initId !== authId) return "";
+    return stored;
   } catch {
     return "";
   }
@@ -47,17 +122,30 @@ function remember(initData: string): string {
   return initData;
 }
 
-function telegramWindow(): { initData: string; proxy: boolean } {
+function telegramWindow(): { initData: string; proxy: boolean; inTelegram: boolean } {
   const w = window as Window & { Telegram?: { WebApp?: { initData?: string } }; TelegramWebviewProxy?: unknown };
-  const stored = (() => {
-    try {
-      return sessionStorage.getItem(INIT_KEY) || "";
-    } catch {
-      return "";
-    }
-  })();
-  const initData = remember(w.Telegram?.WebApp?.initData || fromHash() || stored);
-  return { initData, proxy: Boolean(w.TelegramWebviewProxy) };
+  const proxy = Boolean(w.TelegramWebviewProxy);
+  const inTelegram = proxy || /Telegram/i.test(navigator.userAgent);
+  const live = w.Telegram?.WebApp?.initData || fromHash() || "";
+  let stored = "";
+  try {
+    stored = sessionStorage.getItem(INIT_KEY) || "";
+  } catch {
+    stored = "";
+  }
+
+  if (live) {
+    reconcileStoredIdentity(live, new URLSearchParams(window.location.search).get("auth") || "");
+    return { initData: remember(live), proxy, inTelegram };
+  }
+
+  // Inside Telegram with empty initData: never resurrect another person's cached initData.
+  if (inTelegram) {
+    if (stored) clearStoredAuth();
+    return { initData: "", proxy, inTelegram };
+  }
+
+  return { initData: stored, proxy, inTelegram };
 }
 
 export function webAppInitData(): string {
@@ -67,8 +155,7 @@ export function webAppInitData(): string {
 
 export function insideTelegramApp(): boolean {
   if (typeof window === "undefined") return false;
-  const tg = telegramWindow();
-  return tg.proxy || Boolean(tg.initData) || /Telegram/i.test(navigator.userAgent);
+  return telegramWindow().inTelegram || Boolean(telegramWindow().initData);
 }
 
 function loadTelegramWebApp(): Promise<void> {

@@ -1,7 +1,7 @@
 "use client";
 
 import { isToken } from "@/lib/countries/card";
-import { botEntry, webAppInitData } from "@/components/satellite/webapp-session";
+import { botEntry, userIdFromBotEntry, userIdFromInitData, webAppInitData } from "@/components/satellite/webapp-session";
 
 export type Account = { id: string; headers: Record<string, string> };
 
@@ -9,15 +9,17 @@ export type Account = { id: string; headers: Record<string, string> };
 export function readAccount(): Account | null {
   try {
     const initData = webAppInitData();
-    if (initData) {
-      const id = (JSON.parse(new URLSearchParams(initData).get("user") || "{}") as { id?: number }).id;
-      if (id) return { id: String(id), headers: { "x-telegram-init-data": initData } };
-    }
     const entry = botEntry();
-    if (entry) {
-      const body = entry.split(".")[0]!.replace(/-/g, "+").replace(/_/g, "/");
-      const id = /"id":(\d+)/.exec(atob(body))?.[1];
-      if (id) return { id, headers: { "x-emigro-bot-entry": entry } };
+    const initId = initData ? userIdFromInitData(initData) : null;
+    const entryId = entry ? userIdFromBotEntry(entry) : null;
+    if (initId && entryId && initId !== entryId) {
+      return { id: String(initId), headers: { "x-telegram-init-data": initData! } };
+    }
+    if (initData && initId) {
+      return { id: String(initId), headers: { "x-telegram-init-data": initData } };
+    }
+    if (entry && entryId) {
+      return { id: String(entryId), headers: { "x-emigro-bot-entry": entry } };
     }
   } catch {
     /* not signed in */

@@ -56,7 +56,6 @@ export function useMarks() {
       const pending = dropSent(saved.current.pending, sent);
       saved.current = { marks: applyChanges(answer, pending), pending };
       saveSaved(who.id, saved.current);
-      if (hasBefore) clearSaved(null);
       setMarks(saved.current.marks);
       setProblem(null);
     };
@@ -67,10 +66,6 @@ export function useMarks() {
     account.current = readAccount();
     const id = account.current?.id ?? null;
     saved.current = loadSaved(id);
-    if (id) {
-      const { marks: cached, pending } = saved.current;
-      saved.current = { marks: applyChanges({ ...loadSaved(null).marks, ...cached }, pending), pending };
-    }
     setMarks(saved.current.marks);
     sync();
     const back = () => document.visibilityState === "visible" && sync();

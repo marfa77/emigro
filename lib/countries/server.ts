@@ -17,8 +17,9 @@ export type MarksRepo = {
 /** Only a Telegram signature or our own signed button says who is asking. */
 export function trackerUser(request: Request): { id: number; first_name?: string; username?: string; botToken?: string } | null {
   const session = openWebAppSession(request.headers.get("x-telegram-init-data"));
-  if (session) return { id: session.user.id, first_name: session.user.first_name, username: session.user.username, botToken: session.token };
   const entry = readBotEntry(request.headers.get("x-emigro-bot-entry"));
+  if (session && entry && session.user.id !== entry.id) return null;
+  if (session) return { id: session.user.id, first_name: session.user.first_name, username: session.user.username, botToken: session.token };
   return entry && { id: entry.id, first_name: entry.first_name, username: entry.username };
 }
 

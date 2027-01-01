@@ -124,7 +124,9 @@ async function main() {
   assert.ok(isToken(recapToken) && !isToken(`x_${"T".repeat(22)}`));
   assert.ok(`c_${recapToken}`.length <= 64 && `ce_${recapToken}`.length <= 64, "fits Telegram's start value");
   assert.deepEqual(await loadCard(recapToken, repo), { kind: "year", name: null, year: recapYear(), countries: ["PT", "MA"] });
-  assert.ok((await countriesStart(`/start c_${recapToken}`, repo))?.photo);
+  const recapBot = await countriesStart(`/start c_${recapToken}`, repo);
+  assert.equal(recapBot?.photo, null, "legacy year cards are not pushed in the bot anymore");
+  assert.equal(recapBot?.button.text, "Сделать свою карту");
   await call(7, "DELETE", { kind: "year" });
   assert.equal(await loadCard(recapToken, repo), null);
   assert.ok(await loadCard(planToken, repo));
@@ -166,10 +168,10 @@ async function main() {
 
   // Bot: a friend's card opens the app with that card; other messages are left to the calendar
   const start = await countriesStart(`/start c_${planToken}`, repo);
-  assert.equal(start?.button.web_app.url.endsWith(`/ru/countries?from=${planToken}`), true);
-  assert.match((await countriesStart(`/start ce_${planToken}`, repo))!.button.web_app.url, /\/en\/countries\?from=/);
+  assert.equal(start?.photo, null, "legacy plan cards are not pushed in the bot anymore");
+  assert.match(start!.button.web_app.url, /\/ru\/countries$/);
+  assert.match((await countriesStart(`/start ce_${planToken}`, repo))!.button.web_app.url, /\/en\/countries$/);
   assert.match((await countriesStart("/start map_en", repo))!.button.web_app.url, /\/en\/countries$/);
-  assert.ok(start?.photo);
   assert.equal((await countriesStart(`/start c_${map.token}`, repo))?.photo, null, "a link that is off shows nothing");
   assert.ok(await countriesStart("/start map", repo));
   for (const other of ["/start", "/start porto-jazz-night-2027", "map", "/start c_short"]) assert.equal(await countriesStart(other, repo), null, other);
