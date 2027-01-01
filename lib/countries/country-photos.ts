@@ -96,6 +96,8 @@ function resolvePaths(): Record<string, Partial<Record<CountryPhotoVariant, stri
 export function countryPhotoPath(code: string, variant: CountryPhotoVariant = "story"): string | null {
   const iso = code.toUpperCase();
   if (!COUNTRY_BY_CODE.has(iso)) return null;
+  // Popular heroes are always on CDN after deploy; do not fall back to map if manifest/trace misses.
+  if (isPopularCountry(iso)) return dedicatedPath(iso, variant);
   // Manifest-backed assets ship to public/ on deploy; lambdas may not have them on disk (tracing exclude).
   if (manifestEntry(iso)) {
     const dedicated = dedicatedPath(iso, variant);

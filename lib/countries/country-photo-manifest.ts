@@ -46,5 +46,9 @@ export function saveCountryPhotoManifest(manifest: CountryPhotoManifest): void {
 }
 
 export function manifestEntry(iso: string): CountryPhotoManifestEntry | undefined {
-  return loadCountryPhotoManifest().entries[iso.toUpperCase()];
+  try {
+    return loadCountryPhotoManifest().entries[iso.toUpperCase()];
+  } catch {
+    return undefined;
+  }
 }

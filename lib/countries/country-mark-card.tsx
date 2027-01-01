@@ -41,8 +41,7 @@ async function photoPngFromWebPath(webPath: string, maxW: number, maxH: number):
   } catch {
     /* fallback to CDN */
   }
-  const origin = process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : publicSiteUrl();
-  const url = `${origin}${webPath}`;
+  const url = `${publicSiteUrl()}${webPath}`;
   try {
     const res = await fetch(url, { cache: "force-cache" });
     if (!res.ok) return null;
