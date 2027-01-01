@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { readAccount, type Account } from "@/components/countries/account";
+import { insideTelegramApp, loadTelegramWebApp, webAppInitData } from "@/components/satellite/webapp-session";
 import { parseMarks, type Marks, type Status } from "@/lib/countries/marks";
 import { clearSaved, loadSaved, saveAge, saveSaved, type Saved } from "@/lib/countries/store";
 import { applyChanges, dropSent } from "@/lib/countries/sync";
@@ -63,15 +64,34 @@ export function useMarks() {
   }, []);
 
   useEffect(() => {
-    account.current = readAccount();
-    const id = account.current?.id ?? null;
-    saved.current = loadSaved(id);
-    setMarks(saved.current.marks);
-    sync();
-    const back = () => document.visibilityState === "visible" && sync();
+    let active = true;
+    const refreshAccount = () => {
+      account.current = readAccount();
+      return account.current?.id ?? null;
+    };
+
+    const boot = async () => {
+      if (insideTelegramApp() && !webAppInitData()) {
+        await loadTelegramWebApp();
+        for (let i = 0; i < 8 && active && !webAppInitData(); i++) await new Promise((r) => setTimeout(r, 150));
+      }
+      if (!active) return;
+      const id = refreshAccount();
+      saved.current = loadSaved(id);
+      setMarks(saved.current.marks);
+      sync();
+    };
+    void boot();
+
+    const back = () => {
+      if (document.visibilityState !== "visible") return;
+      refreshAccount();
+      sync();
+    };
     window.addEventListener("online", back);
     document.addEventListener("visibilitychange", back);
     return () => {
+      active = false;
       window.removeEventListener("online", back);
       document.removeEventListener("visibilitychange", back);
     };

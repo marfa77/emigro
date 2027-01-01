@@ -9,17 +9,14 @@ export type Account = { id: string; headers: Record<string, string> };
 export function readAccount(): Account | null {
   try {
     const initData = webAppInitData();
+    if (initData) {
+      const initId = userIdFromInitData(initData);
+      if (initId) return { id: String(initId), headers: { "x-telegram-init-data": initData } };
+    }
     const entry = botEntry();
-    const initId = initData ? userIdFromInitData(initData) : null;
-    const entryId = entry ? userIdFromBotEntry(entry) : null;
-    if (initId && entryId && initId !== entryId) {
-      return { id: String(initId), headers: { "x-telegram-init-data": initData! } };
-    }
-    if (initData && initId) {
-      return { id: String(initId), headers: { "x-telegram-init-data": initData } };
-    }
-    if (entry && entryId) {
-      return { id: String(entryId), headers: { "x-emigro-bot-entry": entry } };
+    if (entry) {
+      const entryId = userIdFromBotEntry(entry);
+      if (entryId) return { id: String(entryId), headers: { "x-emigro-bot-entry": entry } };
     }
   } catch {
     /* not signed in */

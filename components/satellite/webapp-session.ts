@@ -91,22 +91,17 @@ function reconcileStoredIdentity(liveInitData: string, authFromUrl: string): voi
   }
 }
 
-/** The bot signs the person into the button. A keyboard launch has no initData. */
+/** Signed ?auth= for keyboard launches. Ignored when Telegram already sent initData. */
 export function botEntry(): string {
   if (typeof window === "undefined") return "";
   try {
+    const w = window as Window & { Telegram?: { WebApp?: { initData?: string } } };
+    const liveInit = w.Telegram?.WebApp?.initData || fromHash() || "";
+    if (liveInit && userIdFromInitData(liveInit)) return "";
     const query = new URLSearchParams(window.location.search).get("auth") || "";
-    const liveInit = (() => {
-      const w = window as Window & { Telegram?: { WebApp?: { initData?: string } } };
-      return w.Telegram?.WebApp?.initData || fromHash() || "";
-    })();
     reconcileStoredIdentity(liveInit, query);
     if (query) sessionStorage.setItem(AUTH_KEY, query);
-    const stored = sessionStorage.getItem(AUTH_KEY) || "";
-    const initId = userIdFromInitData(liveInit || sessionStorage.getItem(INIT_KEY) || "");
-    const authId = userIdFromBotEntry(stored);
-    if (initId && authId && initId !== authId) return "";
-    return stored;
+    return sessionStorage.getItem(AUTH_KEY) || "";
   } catch {
     return "";
   }
@@ -139,9 +134,15 @@ function telegramWindow(): { initData: string; proxy: boolean; inTelegram: boole
     return { initData: remember(live), proxy, inTelegram };
   }
 
-  // Inside Telegram with empty initData: never resurrect another person's cached initData.
+  // Inside Telegram before initData arrives: keep ?auth= but drop stale cached initData only.
   if (inTelegram) {
-    if (stored) clearStoredAuth();
+    if (stored) {
+      try {
+        sessionStorage.removeItem(INIT_KEY);
+      } catch {
+        /* private mode */
+      }
+    }
     return { initData: "", proxy, inTelegram };
   }
 
@@ -158,7 +159,8 @@ export function insideTelegramApp(): boolean {
   return telegramWindow().inTelegram || Boolean(telegramWindow().initData);
 }
 
-function loadTelegramWebApp(): Promise<void> {
+/** Loads telegram-web-app.js so initData is available on menu / inline launches. */
+export function loadTelegramWebApp(): Promise<void> {
   const w = window as Window & { Telegram?: { WebApp?: { initData?: string } } };
   if (w.Telegram?.WebApp) return Promise.resolve();
   const existing = document.querySelector("script[data-tg-webapp]");

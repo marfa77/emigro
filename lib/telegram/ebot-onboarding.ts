@@ -7,29 +7,39 @@ import { getPortugalEvent } from "@/lib/events/portugal-calendar";
 import { publicSiteUrl } from "@/lib/site-url";
 import { portugalCalendarUrl } from "@/lib/satellite/paths";
 import { ebotCall } from "@/lib/telegram/ebot";
+import {
+  BTN_CALENDAR,
+  calendarHint,
+  calendarLang,
+  countriesUi,
+  MENU_COUNTRIES,
+  welcomeText,
+  type CountriesUi,
+} from "@/lib/telegram/ebot-ui";
 import { signBotEntry, type SiteUser } from "@/lib/telegram/site-session";
-
-const WELCOME = `Emigro: карта стран и календарь Порту.
-Countries map & Porto calendar — pick a button below.`;
 
 const ASK = `Choose a language for the calendar.
 Выберите язык календаря.
 Escolha a língua do calendário.`;
 
-const MENU_COUNTRIES_RU = "🌍 Мои страны";
-const MENU_COUNTRIES_EN = "🌍 My countries";
-const BTN_CALENDAR_RU = "📅 Календарь";
-const BTN_CALENDAR_EN = "📅 Calendar";
-
-type Person = { id?: number; first_name?: string; username?: string };
+type Person = { id?: number; first_name?: string; username?: string; language_code?: string };
 
 type Update = {
-  message?: { chat?: { id?: number; type?: string }; text?: string; from?: Person };
+  message?: { chat?: { id?: number; type?: string }; text?: string; from?: Person; language_code?: string };
   callback_query?: { id?: string; data?: string; from?: Person; message?: { chat?: { id?: number; type?: string } } };
 };
 
 function asUser(id: number, from?: Person): SiteUser {
   return { id, first_name: from?.first_name, username: from?.username };
+}
+
+function tgLanguage(message?: { from?: Person; language_code?: string }): string | undefined {
+  return message?.from?.language_code || message?.language_code;
+}
+
+/** Telegram injects initData; no per-user token in the URL. */
+function countriesWebApp(ui: CountriesUi): string {
+  return `${publicSiteUrl()}/${ui}/countries`;
 }
 
 function calendarUrl(lang: CalendarLang, user: SiteUser): string {
@@ -38,31 +48,21 @@ function calendarUrl(lang: CalendarLang, user: SiteUser): string {
   return auth ? `${base}&auth=${encodeURIComponent(auth)}` : base;
 }
 
-function countriesUrl(user: SiteUser, lang: "ru" | "en"): string {
-  const auth = signBotEntry(user);
-  const base = `${publicSiteUrl()}/${lang}/countries`;
-  return auth ? `${base}?auth=${encodeURIComponent(auth)}` : base;
-}
-
-/** Mini-app menu button always opens the countries map (signed per person). */
-async function pinCountriesMenu(chatId: number, user: SiteUser, label = MENU_COUNTRIES_RU): Promise<void> {
+/** Mini-app menu button opens the countries map (locale only; initData identifies the user). */
+async function pinCountriesMenu(chatId: number, ui: CountriesUi): Promise<void> {
   await call("setChatMenuButton", {
     chat_id: chatId,
-    menu_button: { type: "web_app", text: label, web_app: { url: countriesUrl(user, "ru") } },
+    menu_button: { type: "web_app", text: MENU_COUNTRIES[ui], web_app: { url: countriesWebApp(ui) } },
   });
 }
 
-function startInline(user: SiteUser, calLang: CalendarLang) {
-  const enUi = calLang === "en" || calLang === "orig";
+function startInline(user: SiteUser, ui: CountriesUi, calLang: CalendarLang) {
   return {
     inline_keyboard: [
       [
-        { text: enUi ? MENU_COUNTRIES_EN : MENU_COUNTRIES_RU, web_app: { url: countriesUrl(user, enUi ? "en" : "ru") } },
-        { text: enUi ? BTN_CALENDAR_EN : BTN_CALENDAR_RU, web_app: { url: calendarUrl(calLang === "orig" ? "en" : calLang, user) } },
+        { text: MENU_COUNTRIES[ui], web_app: { url: countriesWebApp(ui) } },
+        { text: BTN_CALENDAR[ui], web_app: { url: calendarUrl(calLang === "orig" ? "en" : calLang, user) } },
       ],
-      ...(enUi
-        ? []
-        : [[{ text: MENU_COUNTRIES_EN, web_app: { url: countriesUrl(user, "en") } }]]),
     ],
   };
 }
@@ -95,19 +95,26 @@ async function savedLang(userId: number): Promise<CalendarLang | null> {
   return parseCalendarLang(data?.lang);
 }
 
-async function calendarLangFor(userId: number): Promise<CalendarLang> {
-  return (await savedLang(userId)) || "ru";
+async function uiFor(userId: number, from?: Person, message?: { language_code?: string }): Promise<{ ui: CountriesUi; cal: CalendarLang }> {
+  const saved = await savedLang(userId);
+  const ui = countriesUi(saved, tgLanguage({ from, language_code: message?.language_code }));
+  return { ui, cal: calendarLang(saved, ui) };
 }
 
 /** Main menu: countries first, calendar second. Resets a stale per-chat menu button. */
-async function sendHome(chatId: number, user: SiteUser, text = WELCOME): Promise<void> {
-  const lang = await calendarLangFor(user.id);
+async function sendHome(
+  chatId: number,
+  user: SiteUser,
+  ui: CountriesUi,
+  cal: CalendarLang,
+  text = welcomeText(ui)
+): Promise<void> {
   await call("sendMessage", {
     chat_id: chatId,
     text,
-    reply_markup: startInline(user, lang),
+    reply_markup: startInline(user, ui, cal),
   });
-  await pinCountriesMenu(chatId, user, lang === "en" || lang === "orig" ? MENU_COUNTRIES_EN : MENU_COUNTRIES_RU);
+  await pinCountriesMenu(chatId, ui);
 }
 
 function inviteSlug(text: string): string | null {
@@ -123,7 +130,6 @@ function eventInviteUrl(slug: string, user: SiteUser): string {
   return auth ? `${base}&auth=${encodeURIComponent(auth)}` : base;
 }
 
-/** A friend opened the invite link. Show the event inside the bot, not the website. */
 async function sendEventInvite(chatId: number, text: string, from?: Person): Promise<boolean> {
   const slug = inviteSlug(text);
   if (!slug) return false;
@@ -138,23 +144,24 @@ async function sendEventInvite(chatId: number, text: string, from?: Person): Pro
       inline_keyboard: [[{ text: "Открыть", web_app: { url: webAppUrl } }]],
     },
   });
-  const user = asUser(userId, from);
-  await pinCountriesMenu(chatId, user);
+  const { ui } = await uiFor(userId, from);
+  await pinCountriesMenu(chatId, ui);
   return true;
 }
 
-/** The countries tracker: /start map, or a friend's card. */
 async function sendCountries(chatId: number, text: string, from?: Person): Promise<boolean> {
   const answer = await countriesStart(text, supabaseShareRepo());
   if (!answer) return false;
   const userId = from?.id ?? chatId;
   const reply_markup = { inline_keyboard: [[answer.button]] };
   if (answer.photo && (await call("sendPhoto", { chat_id: chatId, photo: answer.photo, caption: answer.text, reply_markup }))) {
-    await pinCountriesMenu(chatId, asUser(userId, from));
+    const { ui } = await uiFor(userId, from);
+    await pinCountriesMenu(chatId, ui);
     return true;
   }
   await call("sendMessage", { chat_id: chatId, text: answer.text, reply_markup });
-  await pinCountriesMenu(chatId, asUser(userId, from));
+  const { ui } = await uiFor(userId, from);
+  await pinCountriesMenu(chatId, ui);
   return true;
 }
 
@@ -162,7 +169,6 @@ function commandBody(text: string): string {
   return text.trim().split(/\s+/)[0]!.replace(/@\w+$/, "").toLowerCase();
 }
 
-/** /start in @emigro_ebot — countries map by default, calendar on the same screen. */
 export async function handleEbotUpdate(update: Update): Promise<void> {
   const callback = update.callback_query;
   if (callback?.id) {
@@ -171,11 +177,14 @@ export async function handleEbotUpdate(update: Update): Promise<void> {
     await call("answerCallbackQuery", { callback_query_id: callback.id });
     if (!chatId || !userId || callback.message?.chat?.type !== "private") return;
     const picked = parseCalendarLang(callback.data?.replace(/^cl:/, ""));
-    if (picked) await rememberLang(userId, picked);
-    else if (!callback.data?.startsWith("cc:")) return;
-    const lang = picked || (await savedLang(userId)) || "ru";
+    if (!picked) {
+      if (!callback.data?.startsWith("cc:")) return;
+    } else {
+      await rememberLang(userId, picked);
+    }
     const user = asUser(userId, callback.from);
-    await sendHome(chatId, user, `Calendar language: ${lang}. Open the calendar from the button below.`);
+    const { ui, cal } = await uiFor(userId, callback.from);
+    await sendHome(chatId, user, ui, cal);
     return;
   }
 
@@ -191,36 +200,31 @@ export async function handleEbotUpdate(update: Update): Promise<void> {
   if (await sendEventInvite(chatId, text, message.from)) return;
 
   const user = asUser(userId, message.from);
+  const { ui, cal } = await uiFor(userId, message.from, message);
 
   if (cmd === "/countries" || cmd === "/countries@emigro_ebot") {
-    await sendHome(chatId, user);
+    await sendHome(chatId, user, ui, cal);
     return;
   }
 
   if (cmd === "/calendar" || cmd === "/calendar@emigro_ebot") {
-    const lang = await calendarLangFor(userId);
-    if (!(await savedLang(userId))) {
-      await call("sendMessage", { chat_id: chatId, text: ASK, reply_markup: PICKER });
-      await pinCountriesMenu(chatId, user);
-      return;
-    }
-    await sendHome(chatId, user, "Porto calendar — tap 📅 below.");
+    await sendHome(chatId, user, ui, cal, calendarHint(ui));
     return;
   }
 
   const plainStart = /^\/start(?:@\w+)?(?:\s*)$/i.test(text);
   const languageCmd = cmd === "/language" || /^\/language@/i.test(text);
 
-  if (plainStart || languageCmd) {
-    if (languageCmd && !plainStart) {
-      await call("sendMessage", { chat_id: chatId, text: ASK, reply_markup: PICKER });
-      await pinCountriesMenu(chatId, user);
-      return;
-    }
-    await sendHome(chatId, user);
+  if (languageCmd && !plainStart) {
+    await call("sendMessage", { chat_id: chatId, text: ASK, reply_markup: PICKER });
+    await pinCountriesMenu(chatId, ui);
     return;
   }
 
-  // Any other private message still fixes a calendar-only menu button left from an older build.
-  await pinCountriesMenu(chatId, user);
+  if (plainStart) {
+    await sendHome(chatId, user, ui, cal);
+    return;
+  }
+
+  await pinCountriesMenu(chatId, ui);
 }
