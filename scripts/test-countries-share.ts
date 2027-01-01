@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import type { Marks } from "../lib/countries/marks";
 import { countriesStart } from "../lib/countries/bot";
-import { cardText, fitNames, isFestive, isToken, planYear, recapYear } from "../lib/countries/card";
+import { cardText, fitNames, isToken, planYear, recapYear } from "../lib/countries/card";
 import { isRoundYears, roundYears, travelPace } from "../lib/countries/pace";
 import { createShareToken, handleShare, loadCard, shareLinks, supabaseShareRepo, type ShareRepo, type ShareRow } from "../lib/countries/share";
 import { preparedCard } from "../lib/countries/share-message";
@@ -63,16 +63,26 @@ async function main() {
   await call(7, "POST", { kind: "map", showName: true });
   assert.equal("lived" in (await loadCard(map.token, repo))!, false);
 
-  // Plan: only the picked countries
-  const plan = (await call(7, "POST", { kind: "plan", codes: ["JP", "JP"], showName: false })).json.link!;
-  const planCard = await loadCard(plan.token, repo);
+  assert.equal((await call(7, "POST", { kind: "plan", codes: ["JP"], showName: false })).status, 400, "new plan cards are disabled");
+  assert.equal((await call(7, "POST", { kind: "year", codes: ["PT"] })).status, 400, "new year recap cards are disabled");
+
+  const planToken = createShareToken("plan");
+  await repo.save({
+    token: planToken,
+    tg_user_id: 7,
+    first_name: null,
+    kind: "plan",
+    plan_year: planYear(new Date()),
+    plan_codes: ["JP"],
+    years_left: null,
+    show_lived: false,
+    disabled_at: null,
+  });
+  const planCard = await loadCard(planToken, repo);
   assert.deepEqual(planCard, { kind: "plan", name: null, year: planYear(new Date()), countries: ["JP"] });
   assert.doesNotMatch(JSON.stringify(planCard), /BR|PT|ES/);
-  assert.notEqual(plan.token, map.token);
-  assert.deepEqual((await call(7, "GET")).json.plan?.codes, ["JP"]);
+  assert.notEqual(planToken, map.token);
 
-  for (const [day, festive] of [["2026-12-14", false], ["2026-12-30", true], ["2027-01-14", true], ["2027-01-15", false]] as const)
-    assert.equal(isFestive(new Date(day)), festive, day);
   assert.equal(fitNames(["JP", "GE"], 58, "en"), "Japan and Georgia");
   assert.equal(fitNames(["JP", "VC", "CF", "GE"], 30, "en"), "Japan and 3 more");
 
@@ -95,22 +105,32 @@ async function main() {
       assert.ok(fits.includes(age) && fits.length >= 8, `${visited} countries, age ${age}: ${fits.length} ages fit`);
     }
 
-  // Year: its own link next to the plan, only the picked countries, and it can be turned off alone
+  // Legacy year recap links still load; new ones can't be created
   assert.equal(recapYear(new Date("2026-12-30")), 2026);
   assert.equal(recapYear(new Date("2027-01-10")), 2026);
-  const recap = (await call(7, "POST", { kind: "year", codes: ["PT", "MA"] })).json.link!;
-  assert.match(recap.token, /^y_[A-Za-z0-9_-]{22}$/);
-  assert.ok(isToken(recap.token) && !isToken(`x_${"T".repeat(22)}`));
-  assert.ok(`c_${recap.token}`.length <= 64 && `ce_${recap.token}`.length <= 64, "fits Telegram's start value");
-  assert.deepEqual(await loadCard(recap.token, repo), { kind: "year", name: null, year: recapYear(), countries: ["PT", "MA"] });
-  assert.ok((await countriesStart(`/start c_${recap.token}`, repo))?.photo);
-  assert.equal((await call(7, "POST", { kind: "year", codes: [] })).status, 400);
+  const recapToken = createShareToken("year");
+  await repo.save({
+    token: recapToken,
+    tg_user_id: 7,
+    first_name: null,
+    kind: "year",
+    plan_year: recapYear(),
+    plan_codes: ["PT", "MA"],
+    years_left: null,
+    show_lived: false,
+    disabled_at: null,
+  });
+  assert.match(recapToken, /^y_[A-Za-z0-9_-]{22}$/);
+  assert.ok(isToken(recapToken) && !isToken(`x_${"T".repeat(22)}`));
+  assert.ok(`c_${recapToken}`.length <= 64 && `ce_${recapToken}`.length <= 64, "fits Telegram's start value");
+  assert.deepEqual(await loadCard(recapToken, repo), { kind: "year", name: null, year: recapYear(), countries: ["PT", "MA"] });
+  assert.ok((await countriesStart(`/start c_${recapToken}`, repo))?.photo);
   await call(7, "DELETE", { kind: "year" });
-  assert.equal(await loadCard(recap.token, repo), null);
-  assert.ok(await loadCard(plan.token, repo));
+  assert.equal(await loadCard(recapToken, repo), null);
+  assert.ok(await loadCard(planToken, repo));
 
   // Refused
-  for (const body of [{ kind: "plan", codes: [] }, { kind: "plan", codes: ["ZZ"] }, { kind: "plan" }, { kind: "x" }, { kind: "plan", codes: "JP" }])
+  for (const body of [{ kind: "x" }, { kind: "plan", codes: ["JP"] }, { kind: "year", codes: ["PT"] }])
     assert.equal((await call(7, "POST", body)).status, 400, JSON.stringify(body));
   assert.equal((await call(9, "POST", { kind: "map" })).status, 400, "nothing visited, nothing to share");
   assert.equal(await loadCard("nope", repo), null);
@@ -120,17 +140,20 @@ async function main() {
   assert.ok(await loadCard(map.token, repo), "another person can't turn it off");
   await call(7, "DELETE", { kind: "map" });
   assert.equal(await loadCard(map.token, repo), null);
-  assert.ok(await loadCard(plan.token, repo));
+  assert.ok(await loadCard(planToken, repo));
   const again = (await call(7, "POST", { kind: "map", showName: false })).json.link!;
   assert.notEqual(again.token, map.token);
 
   // Text and links
   assert.equal(cardText({ kind: "map", name: "Ann", countries: ["PT"] }, "en"), "Ann has been to 1 country. How many have you been to?");
   assert.equal(cardText({ kind: "map", name: null, countries: ["PT", "ES"] }, "en"), "I’ve been to 2 countries. How many have you been to?");
-  assert.equal(cardText({ kind: "plan", name: null, year: 2027, countries: ["JP", "BR"] }, "en", false), "My 2027 plan: Japan and Brazil. Where are you going?");
   assert.equal(
-    cardText({ kind: "plan", name: "Ann", year: 2027, countries: ["JP", "US"] }, "en", true),
-    "Dear Santa, in 2027 please send me to Japan and the United States. Love, Ann. What’s on your list?"
+    cardText({ kind: "plan", name: null, year: 2027, countries: ["JP", "BR"] }, "en"),
+    "My 2027 plan: Japan and Brazil. Where are you going?"
+  );
+  assert.equal(
+    cardText({ kind: "plan", name: "Ann", year: 2027, countries: ["JP", "US"] }, "en"),
+    "Ann’s 2027 plan: Japan and United States. Where are you going?"
   );
   assert.equal(shareLinks("T".repeat(22), "ru").bot, `https://t.me/emigro_ebot?start=c_${"T".repeat(22)}`);
   assert.equal(shareLinks("T".repeat(22), "en").bot, `https://t.me/emigro_ebot?start=ce_${"T".repeat(22)}`);
@@ -142,9 +165,9 @@ async function main() {
   assert.equal(message.reply_markup.inline_keyboard[0]![0]!.text, "Compare with mine");
 
   // Bot: a friend's card opens the app with that card; other messages are left to the calendar
-  const start = await countriesStart(`/start c_${plan.token}`, repo);
-  assert.equal(start?.button.web_app.url.endsWith(`/ru/countries?from=${plan.token}`), true);
-  assert.match((await countriesStart(`/start ce_${plan.token}`, repo))!.button.web_app.url, /\/en\/countries\?from=/);
+  const start = await countriesStart(`/start c_${planToken}`, repo);
+  assert.equal(start?.button.web_app.url.endsWith(`/ru/countries?from=${planToken}`), true);
+  assert.match((await countriesStart(`/start ce_${planToken}`, repo))!.button.web_app.url, /\/en\/countries\?from=/);
   assert.match((await countriesStart("/start map_en", repo))!.button.web_app.url, /\/en\/countries$/);
   assert.ok(start?.photo);
   assert.equal((await countriesStart(`/start c_${map.token}`, repo))?.photo, null, "a link that is off shows nothing");
@@ -158,7 +181,7 @@ async function main() {
     cardText({ kind: "year", name: null, year: 2026, countries: ["PT", "KR"] }, "ru"),
     "Мой 2026 в странах: Португалия и Южная Корея. 2 страны за год. Куда дальше в 2027?"
   );
-  assert.equal(cardText({ kind: "plan", name: null, year: 2027, countries: ["JP"] }, "ru", true), "Дорогой Дед Мороз, в 2027 хочу сюда: Япония. А что в твоём письме?");
+  assert.equal(cardText({ kind: "plan", name: null, year: 2027, countries: ["JP"] }, "ru"), "Мой план на 2027: Япония. А ты куда?");
 
   // Pace
   assert.deepEqual(travelPace(34, 34, 2026), { yearsLeft: 163, finish: 2189, oneMore: 82 });
@@ -174,7 +197,7 @@ async function main() {
     modes.push(init?.cache);
     return Response.json([]);
   };
-  await supabaseShareRepo().byToken(plan.token);
+  await supabaseShareRepo().byToken(planToken);
   await supabaseShareRepo().marks(7);
   globalThis.fetch = realFetch;
   assert.deepEqual(modes, ["no-store", "no-store"]);

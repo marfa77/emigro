@@ -4,7 +4,7 @@ import { cardMapSvg, type CardColors } from "@/lib/countries/card-map";
 import { COPIES, type Lang } from "@/lib/countries/copy";
 import { countryFlag, countryName } from "@/lib/countries/list";
 import { qrMatrix } from "@/lib/countries/qr";
-import { isFestive, type PublicCard } from "@/lib/countries/card";
+import type { PublicCard } from "@/lib/countries/card";
 import { cardContent, type CardContent } from "@/lib/countries/card-content";
 
 export type CardFormat = "story" | "wide";
@@ -17,8 +17,6 @@ const INK = "#0F2A57";
 const LOOK: Record<CardContent["look"], CardColors & { text: string; accent: string }> = {
   map: { sea: "#1D4E9E", land: "#4774BA", picked: "#F5C542", text: "#FFFFFF", accent: "#FFFFFF" },
   plan: { sea: "#F5C542", land: "#F9DB8B", picked: "#1D4E9E", text: INK, accent: INK },
-  // Midnight, and the places on the list are lit.
-  newYear: { sea: "#0A1838", land: "#1D3462", picked: "#F8D77A", glow: true, text: "#FFFFFF", accent: "#F5C542" },
 };
 
 const png = (svg: string) => import("sharp").then(({ default: sharp }) => sharp(Buffer.from(svg)).png().toBuffer());
@@ -63,13 +61,13 @@ function mapArea(kind: PublicCard["kind"], story: boolean, low: boolean, lower: 
 }
 
 /** JPEG, because Telegram takes nothing else for a photo in a prepared message. */
-export async function renderCard(card: PublicCard, link: string, format: CardFormat, lang: Lang, festive = isFestive()): Promise<Buffer> {
+export async function renderCard(card: PublicCard, link: string, format: CardFormat, lang: Lang): Promise<Buffer> {
   const { w, h } = SIZE[format];
   const copy = COPIES[lang];
   const story = format === "story";
   const plan = card.kind === "plan";
   const recap = card.kind === "year";
-  const { lead, big, places, home, note, question, ...content } = cardContent(card, lang, story, festive);
+  const { lead, big, places, home, note, question, ...content } = cardContent(card, lang, story);
   const look = LOOK[content.look];
   const qrSize = story ? 236 : 150;
   const count = card.countries.length;

@@ -1,0 +1,617 @@
+{
+  "version": 1,
+  "variants": {
+    "story": {
+      "w": 1080,
+      "h": 1920
+    },
+    "wide": {
+      "w": 1200,
+      "h": 630
+    },
+    "square": {
+      "w": 1080,
+      "h": 1080
+    }
+  },
+  "entries": {
+    "AD": {
+      "iso": "AD",
+      "subject": "Andorra la Vella",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Andorra_la_Vella_-_view.jpg",
+      "license": "CC-BY-SA-3.0",
+      "commonsFile": "Andorra_la_Vella_-_view.jpg"
+    },
+    "AE": {
+      "iso": "AE",
+      "subject": "Burj Khalifa skyline, Dubai",
+      "sourceUrl": "https://unsplash.com/photos/kB6zmSsB5Jg",
+      "license": "Unsplash License",
+      "author": "Zoltan Tasi",
+      "downloadUrl": "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=2400&q=85"
+    },
+    "AL": {
+      "iso": "AL",
+      "subject": "Berat, Albania",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Berat_View_from_the_Castle.jpg",
+      "license": "CC-BY-SA-4.0",
+      "commonsFile": "Berat_Albania.jpg"
+    },
+    "AM": {
+      "iso": "AM",
+      "subject": "Tatev Monastery, Armenia",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tatev_Monastery_from_a_distance.jpg",
+      "license": "CC-BY-SA-3.0",
+      "commonsFile": "Tatev_Monastery_from_a_distance.jpg"
+    },
+    "AR": {
+      "iso": "AR",
+      "subject": "Perito Moreno Glacier",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Perito_Moreno_Glacier_Patagonia_Argentina.jpg",
+      "license": "CC-BY-SA-3.0",
+      "commonsFile": "Perito_Moreno_Glacier.jpg"
+    },
+    "AT": {
+      "iso": "AT",
+      "subject": "Emigro corridor hero (AT)",
+      "sourceUrl": "https://www.emigro.info/images/corridor-austria.webp",
+      "license": "Emigro corridor asset (in-repo)",
+      "reuseWebPath": "/images/corridor-austria.webp"
+    },
+    "AU": {
+      "iso": "AU",
+      "subject": "Sydney Opera House and harbour",
+      "sourceUrl": "https://www.pexels.com/photo/sydney-opera-house-2434267/",
+      "license": "Pexels License",
+      "author": "Tiff Ng",
+      "downloadUrl": "https://images.pexels.com/photos/2434267/pexels-photo-2434267.jpeg?auto=compress&cs=tinysrgb&w=2400"
+    },
+    "BA": {
+      "iso": "BA",
+      "subject": "Stari Most, Mostar",
+      "sourceUrl": "https://www.pexels.com/photo/the-famous-bridge-in-the-town-of-mostar-7910529/",
+      "license": "Pexels License",
+      "author": "abdullah çadırcı",
+      "downloadUrl": "https://images.pexels.com/photos/7910529/pexels-photo-7910529.jpeg?auto=compress&cs=tinysrgb&w=2400"
+    },
+    "BE": {
+      "iso": "BE",
+      "subject": "Atomium, Brussels",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Grand_Place,_Brussels_-_panorama.jpg",
+      "license": "CC-BY-SA-3.0",
+      "commonsFile": "Atomium_Brussels.jpg"
+    },
+    "BG": {
+      "iso": "BG",
+      "subject": "Emigro corridor hero (BG)",
+      "sourceUrl": "https://www.emigro.info/images/corridor-bulgaria.webp",
+      "license": "Emigro corridor asset (in-repo)",
+      "reuseWebPath": "/images/corridor-bulgaria.webp"
+    },
+    "BR": {
+      "iso": "BR",
+      "subject": "Christ the Redeemer, Rio",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Christ_the_Redeemer_-_Cristo_Redentor.jpg",
+      "license": "CC-BY-2.0",
+      "commonsFile": "Christ_the_Redeemer_-_Cristo_Redentor.jpg"
+    },
+    "BY": {
+      "iso": "BY",
+      "subject": "Mir Castle, Belarus",
+      "sourceUrl": "https://www.pexels.com/photo/mir-castle-in-belarus-13086995/",
+      "license": "Pexels License",
+      "author": "Sarazh Izmailov",
+      "downloadUrl": "https://images.pexels.com/photos/13086995/pexels-photo-13086995.jpeg?auto=compress&cs=tinysrgb&w=2400"
+    },
+    "CA": {
+      "iso": "CA",
+      "subject": "Moraine Lake, Banff",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moraine_Lake,_Banff_National_Park.jpg",
+      "license": "CC-BY-SA-3.0",
+      "commonsFile": "Moraine_Lake,_Banff_National_Park.jpg"
+    },
+    "CH": {
+      "iso": "CH",
+      "subject": "Emigro corridor hero (CH)",
+      "sourceUrl": "https://www.emigro.info/images/corridor-switzerland.webp",
+      "license": "Emigro corridor asset (in-repo)",
+      "reuseWebPath": "/images/corridor-switzerland.webp"
+    },
+    "CL": {
+      "iso": "CL",
+      "subject": "Torres del Paine",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Torres_del_Paine,_Chile.jpg",
+      "license": "CC-BY-SA-3.0",
+      "commonsFile": "Torres_del_Paine,_Chile.jpg"
+    },
+    "CN": {
+      "iso": "CN",
+      "subject": "Great Wall of China",
+      "sourceUrl": "https://unsplash.com/photos/cY4Q7n79x-Q",
+      "license": "Unsplash License",
+      "author": "Hanny Naibaho",
+      "downloadUrl": "https://images.unsplash.com/photo-1508804185872-d7badad00f7d?w=2400&q=85"
+    },
+    "CO": {
+      "iso": "CO",
+      "subject": "Ciudad Perdida",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ciudad_Perdida_-_Colombia.jpg",
+      "license": "CC-BY-SA-2.0",
+      "commonsFile": "Cartagena_de_Indias_Colombia.jpg"
+    },
+    "CR": {
+      "iso": "CR",
+      "subject": "Arenal Volcano",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arenal_Volcano,_Costa_Rica.jpg",
+      "license": "CC-BY-SA-3.0",
+      "commonsFile": "Arenal_Volcano.jpg"
+    },
+    "CY": {
+      "iso": "CY",
+      "subject": "Emigro corridor hero (CY)",
+      "sourceUrl": "https://www.emigro.info/images/corridor-cyprus.webp",
+      "license": "Emigro corridor asset (in-repo)",
+      "reuseWebPath": "/images/corridor-cyprus.webp"
+    },
+    "CZ": {
+      "iso": "CZ",
+      "subject": "Emigro corridor hero (CZ)",
+      "sourceUrl": "https://www.emigro.info/images/corridor-czechia.webp",
+      "license": "Emigro corridor asset (in-repo)",
+      "reuseWebPath": "/images/corridor-czechia.webp"
+    },
+    "DE": {
+      "iso": "DE",
+      "subject": "Emigro corridor hero (DE)",
+      "sourceUrl": "https://www.emigro.info/images/corridor-germany.webp",
+      "license": "Emigro corridor asset (in-repo)",
+      "reuseWebPath": "/images/corridor-germany.webp"
+    },
+    "DK": {
+      "iso": "DK",
+      "subject": "Emigro corridor hero (DK)",
+      "sourceUrl": "https://www.emigro.info/images/corridor-scandinavia.webp",
+      "license": "Emigro corridor asset (in-repo)",
+      "reuseWebPath": "/images/corridor-scandinavia.webp"
+    },
+    "DO": {
+      "iso": "DO",
+      "subject": "Zona Colonial, Santo Domingo",
+      "sourceUrl": "https://www.pexels.com/photo/zona-colonial-santo-domingo-21299440/",
+      "license": "Pexels License",
+      "author": "Saúl Sigüenza",
+      "downloadUrl": "https://images.pexels.com/photos/21299440/pexels-photo-21299440.jpeg?auto=compress&cs=tinysrgb&w=2400"
+    },
+    "EE": {
+      "iso": "EE",
+      "subject": "Emigro corridor hero (EE)",
+      "sourceUrl": "https://www.emigro.info/images/corridor-estonia.webp",
+      "license": "Emigro corridor asset (in-repo)",
+      "reuseWebPath": "/images/corridor-estonia.webp"
+    },
+    "EG": {
+      "iso": "EG",
+      "subject": "Giza pyramids",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:All_Gizah_Pyramids.jpg",
+      "license": "CC-BY-SA-3.0",
+      "commonsFile": "All_Gizah_Pyramids.jpg"
+    },
+    "ES": {
+      "iso": "ES",
+      "subject": "Emigro corridor hero (ES)",
+      "sourceUrl": "https://www.emigro.info/images/corridor-spain.webp",
+      "license": "Emigro corridor asset (in-repo)",
+      "reuseWebPath": "/images/corridor-spain.webp"
+    },
+    "FI": {
+      "iso": "FI",
+      "subject": "Emigro corridor hero (FI)",
+      "sourceUrl": "https://www.emigro.info/images/corridor-scandinavia.webp",
+      "license": "Emigro corridor asset (in-repo)",
+      "reuseWebPath": "/images/corridor-scandinavia.webp"
+    },
+    "FR": {
+      "iso": "FR",
+      "subject": "Emigro corridor hero (FR)",
+      "sourceUrl": "https://www.emigro.info/images/corridor-france.webp",
+      "license": "Emigro corridor asset (in-repo)",
+      "reuseWebPath": "/images/corridor-france.webp"
+    },
+    "GB": {
+      "iso": "GB",
+      "subject": "Tower Bridge, London",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tower_Bridge,_London,_England.jpg",
+      "license": "CC-BY-SA-3.0",
+      "commonsFile": "Tower_Bridge,_London,_England.jpg"
+    },
+    "GE": {
+      "iso": "GE",
+      "subject": "Gergeti Trinity Church, Kazbegi",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gergeti_Trinity_Church,_Georgia.jpg",
+      "license": "CC-BY-SA-3.0",
+      "commonsFile": "Gergeti_Trinity_Church,_Georgia.jpg"
+    },
+    "GR": {
+      "iso": "GR",
+      "subject": "Parthenon, Athens",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Parthenon_in_Athens.jpg",
+      "license": "CC-BY-SA-3.0",
+      "commonsFile": "The_Parthenon_in_Athens.jpg"
+    },
+    "HR": {
+      "iso": "HR",
+      "subject": "Emigro corridor hero (HR)",
+      "sourceUrl": "https://www.emigro.info/images/corridor-croatia.webp",
+      "license": "Emigro corridor asset (in-repo)",
+      "reuseWebPath": "/images/corridor-croatia.webp"
+    },
+    "HU": {
+      "iso": "HU",
+      "subject": "Emigro corridor hero (HU)",
+      "sourceUrl": "https://www.emigro.info/images/corridor-hungary.webp",
+      "license": "Emigro corridor asset (in-repo)",
+      "reuseWebPath": "/images/corridor-hungary.webp"
+    },
+    "ID": {
+      "iso": "ID",
+      "subject": "Borobudur, Indonesia",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Borobudur-Nothwest-view.jpg",
+      "license": "CC-BY-SA-3.0",
+      "commonsFile": "Borobudur-Nothwest-view.jpg"
+    },
+    "IE": {
+      "iso": "IE",
+      "subject": "Cliffs of Moher",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cliffs_of_Moher,_Ireland.jpg",
+      "license": "CC-BY-SA-3.0",
+      "commonsFile": "Cliffs_of_Moher.jpg"
+    },
+    "IL": {
+      "iso": "IL",
+      "subject": "Western Wall, Jerusalem",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Western_Wall,_Jerusalem,_%28by_Poco_a_poco%29.jpg",
+      "license": "CC-BY-SA-3.0",
+      "commonsFile": "Western_Wall_Jerusalem.jpg"
+    },
+    "IN": {
+      "iso": "IN",
+      "subject": "Taj Mahal",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_(Edited).jpg",
+      "license": "CC-BY-SA-3.0",
+      "commonsFile": "Taj_Mahal.jpg"
+    },
+    "IS": {
+      "iso": "IS",
+      "subject": "Gullfoss waterfall",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gullfoss_is_an_icelandic_waterfall.jpg",
+      "license": "CC-BY-SA-3.0",
+      "commonsFile": "Gullfoss_Iceland.jpg"
+    },
+    "IT": {
+      "iso": "IT",
+      "subject": "Colosseum, Rome",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Colosseum_in_Rome,_Italy_-_April_2007.jpg",
+      "license": "CC-BY-SA-3.0",
+      "commonsFile": "Colosseum_in_Rome,_Italy_-_April_2007.jpg"
+    },
+    "JP": {
+      "iso": "JP",
+      "subject": "Chureito Pagoda and Mt Fuji",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chureito_Pagoda_and_Mt._Fuji.jpg",
+      "license": "CC-BY-SA-4.0",
+      "commonsFile": "Chureito_Pagoda_and_Mount_Fuji.jpg"
+    },
+    "KE": {
+      "iso": "KE",
+      "subject": "Amboseli elephants",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kenya_-_Amboseli_National_Park_Elephants.jpg",
+      "license": "CC-BY-SA-2.0",
+      "commonsFile": "Mount_Kenya.jpg"
+    },
+    "KR": {
+      "iso": "KR",
+      "subject": "Gyeongbokgung area, Seoul",
+      "sourceUrl": "https://unsplash.com/photos/AQk3WZUek_Q",
+      "license": "Unsplash License",
+      "author": "Mathew Schwartz",
+      "downloadUrl": "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=2400&q=85"
+    },
+    "KZ": {
+      "iso": "KZ",
+      "subject": "Emigro corridor hero (KZ)",
+      "sourceUrl": "https://www.emigro.info/images/corridor-kazakhstan.webp",
+      "license": "Emigro corridor asset (in-repo)",
+      "reuseWebPath": "/images/corridor-kazakhstan.webp"
+    },
+    "LI": {
+      "iso": "LI",
+      "subject": "Vaduz Castle",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vaduz_Castle_Liechtenstein.jpg",
+      "license": "CC-BY-SA-3.0",
+      "commonsFile": "Vaduz_Castle.jpg"
+    },
+    "LK": {
+      "iso": "LK",
+      "subject": "Sigiriya",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sigiriya_(Lion_Rock)_Sri_Lanka.jpg",
+      "license": "CC-BY-SA-3.0",
+      "commonsFile": "Sigiriya_Sri_Lanka.jpg"
+    },
+    "LT": {
+      "iso": "LT",
+      "subject": "Vilnius Old Town",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vilnius_old_town_from_the_hill_of_the_Three_Crosses.jpg",
+      "license": "CC-BY-SA-3.0",
+      "commonsFile": "Gediminas_Tower_Vilnius.jpg"
+    },
+    "LU": {
+      "iso": "LU",
+      "subject": "Luxembourg City Old Town",
+      "sourceUrl": "https://www.pexels.com/photo/scenic-view-of-luxembourg-city-old-town-in-summer-38633942/",
+      "license": "Pexels License",
+      "author": "Stephan Leuzinger",
+      "downloadUrl": "https://images.pexels.com/photos/38633942/pexels-photo-38633942.jpeg?auto=compress&cs=tinysrgb&w=2400"
+    },
+    "LV": {
+      "iso": "LV",
+      "subject": "Riga Old Town",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Riga_old_town_panorama.jpg",
+      "license": "CC-BY-SA-3.0",
+      "commonsFile": "House_of_the_Blackheads_Riga.jpg"
+    },
+    "MA": {
+      "iso": "MA",
+      "subject": "Chefchaouen blue medina",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Blue_alley_in_Chfchaouen.jpg",
+      "license": "CC-BY-SA-4.0",
+      "author": "Galanda23",
+      "commonsFile": "Blue_alley_in_Chfchaouen.jpg"
+    },
+    "MC": {
+      "iso": "MC",
+      "subject": "Monaco harbor",
+      "sourceUrl": "https://www.pexels.com/photo/scenic-monaco-harbor-with-luxurious-yachts-and-cityscape-29038681/",
+      "license": "Pexels License",
+      "author": "Balázs Gábor",
+      "downloadUrl": "https://images.pexels.com/photos/29038681/pexels-photo-29038681.jpeg?auto=compress&cs=tinysrgb&w=2400"
+    },
+    "MD": {
+      "iso": "MD",
+      "subject": "Old Orhei, Moldova",
+      "sourceUrl": "https://www.pexels.com/photo/old-orhei-in-moldavia-16928303/",
+      "license": "Pexels License",
+      "author": "Liviu Gorincioi",
+      "downloadUrl": "https://images.pexels.com/photos/16928303/pexels-photo-16928303.jpeg?auto=compress&cs=tinysrgb&w=2400"
+    },
+    "ME": {
+      "iso": "ME",
+      "subject": "Emigro corridor hero (ME)",
+      "sourceUrl": "https://www.emigro.info/images/corridor-montenegro.webp",
+      "license": "Emigro corridor asset (in-repo)",
+      "reuseWebPath": "/images/corridor-montenegro.webp"
+    },
+    "MK": {
+      "iso": "MK",
+      "subject": "Matka Canyon",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Matka_Canyon,_Skopje.jpg",
+      "license": "CC-BY-SA-3.0",
+      "commonsFile": "Matka_Canyon.jpg"
+    },
+    "MT": {
+      "iso": "MT",
+      "subject": "Emigro corridor hero (MT)",
+      "sourceUrl": "https://www.emigro.info/images/corridor-malta.webp",
+      "license": "Emigro corridor asset (in-repo)",
+      "reuseWebPath": "/images/corridor-malta.webp"
+    },
+    "MU": {
+      "iso": "MU",
+      "subject": "Le Morne Beach",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Le_Morne_Beach_Mauritius.jpg",
+      "license": "CC-BY-SA-3.0",
+      "commonsFile": "Mauritius_beach.jpg"
+    },
+    "MV": {
+      "iso": "MV",
+      "subject": "Maldives atoll",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Maldives_resort.jpg",
+      "license": "CC-BY-SA-3.0",
+      "commonsFile": "Maldives_resort.jpg"
+    },
+    "MX": {
+      "iso": "MX",
+      "subject": "Chichen Itza",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chichen_Itza_3.jpg",
+      "license": "CC-BY-SA-3.0",
+      "commonsFile": "Chichen_Itza_Mexico.jpg"
+    },
+    "MY": {
+      "iso": "MY",
+      "subject": "Petronas Towers",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Petronas_Twin_Towers,_Kuala_Lumpur.jpg",
+      "license": "CC-BY-SA-3.0",
+      "commonsFile": "Petronas_Twin_Towers,_Kuala_Lumpur.jpg"
+    },
+    "NL": {
+      "iso": "NL",
+      "subject": "Emigro corridor hero (NL)",
+      "sourceUrl": "https://www.emigro.info/images/corridor-netherlands.webp",
+      "license": "Emigro corridor asset (in-repo)",
+      "reuseWebPath": "/images/corridor-netherlands.webp"
+    },
+    "NO": {
+      "iso": "NO",
+      "subject": "Geirangerfjord",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Geirangerfjord.jpg",
+      "license": "CC-BY-SA-3.0",
+      "commonsFile": "Geirangerfjord.jpg"
+    },
+    "NZ": {
+      "iso": "NZ",
+      "subject": "Milford Sound",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Milford_Sound_New_Zealand.jpg",
+      "license": "CC-BY-SA-3.0",
+      "commonsFile": "Queenstown_New_Zealand.jpg"
+    },
+    "PE": {
+      "iso": "PE",
+      "subject": "Machu Picchu",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Machu_Picchu,_Peru.jpg",
+      "license": "CC-BY-SA-3.0",
+      "commonsFile": "Machu_Picchu,_Peru.jpg"
+    },
+    "PH": {
+      "iso": "PH",
+      "subject": "Chocolate Hills, Bohol",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chocolate_Hills_Bohol_Philippines.jpg",
+      "license": "CC-BY-SA-3.0",
+      "commonsFile": "Chocolate_Hills_Bohol_Philippines.jpg"
+    },
+    "PL": {
+      "iso": "PL",
+      "subject": "St Mary's Basilica, Kraków",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Krakow_-_Kosciol_Mariacki.jpg",
+      "license": "CC-BY-SA-3.0",
+      "commonsFile": "Krakow_-_Kosciol_Mariacki.jpg"
+    },
+    "PT": {
+      "iso": "PT",
+      "subject": "Belém Tower, Lisbon",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Torre_de_Belem,_Lisboa.jpg",
+      "license": "CC-BY-SA-3.0",
+      "commonsFile": "Torre_de_Belem,_Lisboa.jpg"
+    },
+    "RO": {
+      "iso": "RO",
+      "subject": "Bran Castle, Romania",
+      "sourceUrl": "https://www.pexels.com/photo/bran-castle-in-romania-19487462/",
+      "license": "Pexels License",
+      "author": "Paul Bill",
+      "downloadUrl": "https://images.pexels.com/photos/19487462/pexels-photo-19487462.jpeg?auto=compress&cs=tinysrgb&w=2400"
+    },
+    "RS": {
+      "iso": "RS",
+      "subject": "Emigro corridor hero (RS)",
+      "sourceUrl": "https://www.emigro.info/images/corridor-serbia.webp",
+      "license": "Emigro corridor asset (in-repo)",
+      "reuseWebPath": "/images/corridor-serbia.webp"
+    },
+    "RU": {
+      "iso": "RU",
+      "subject": "Saint Basil's Cathedral, Moscow",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saint_Basil's_Cathedral_in_Moscow.jpg",
+      "license": "CC-BY-SA-3.0",
+      "commonsFile": "Saint_Basil's_Cathedral_in_Moscow.jpg"
+    },
+    "SC": {
+      "iso": "SC",
+      "subject": "Anse Source d'Argent",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anse_Source_d'Argent,_La_Digue,_Seychelles.jpg",
+      "license": "CC-BY-SA-3.0",
+      "commonsFile": "Anse_Source_d'Argent,_La_Digue,_Seychelles.jpg"
+    },
+    "SE": {
+      "iso": "SE",
+      "subject": "Emigro corridor hero (SE)",
+      "sourceUrl": "https://www.emigro.info/images/corridor-scandinavia.webp",
+      "license": "Emigro corridor asset (in-repo)",
+      "reuseWebPath": "/images/corridor-scandinavia.webp"
+    },
+    "SG": {
+      "iso": "SG",
+      "subject": "Marina Bay Sands",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Marina_Bay_Sands,_Singapore.jpg",
+      "license": "CC-BY-SA-3.0",
+      "commonsFile": "Marina_Bay_Sands,_Singapore.jpg"
+    },
+    "SI": {
+      "iso": "SI",
+      "subject": "Emigro corridor hero (SI)",
+      "sourceUrl": "https://www.emigro.info/images/corridor-slovenia.webp",
+      "license": "Emigro corridor asset (in-repo)",
+      "reuseWebPath": "/images/corridor-slovenia.webp"
+    },
+    "SK": {
+      "iso": "SK",
+      "subject": "Bratislava Castle",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bratislava_Castle.jpg",
+      "license": "CC-BY-SA-3.0",
+      "commonsFile": "Bratislava_Castle.jpg"
+    },
+    "SM": {
+      "iso": "SM",
+      "subject": "Guaita Castle, San Marino",
+      "sourceUrl": "https://www.pexels.com/photo/san-marino-s-guaita-castle-on-mountainous-hill-32092747/",
+      "license": "Pexels License",
+      "author": "Ivanna Lebediuk",
+      "downloadUrl": "https://images.pexels.com/photos/32092747/pexels-photo-32092747.jpeg?auto=compress&cs=tinysrgb&w=2400"
+    },
+    "TH": {
+      "iso": "TH",
+      "subject": "Wat Arun temple, Bangkok",
+      "sourceUrl": "https://unsplash.com/photos/w6YsYN-JH0Y",
+      "license": "Unsplash License",
+      "author": "Will Truettner",
+      "downloadUrl": "https://images.unsplash.com/photo-1528181304800-259b08848526?w=2400&q=85"
+    },
+    "TN": {
+      "iso": "TN",
+      "subject": "El Jem amphitheatre",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Amphitheater_of_El_Jem.jpg",
+      "license": "CC-BY-SA-3.0",
+      "commonsFile": "Amphitheater_of_El_Jem.jpg"
+    },
+    "TR": {
+      "iso": "TR",
+      "subject": "Cappadocia hot-air balloons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cappadocia_balloons.jpg",
+      "license": "CC-BY-SA-2.0",
+      "commonsFile": "Cappadocia_balloons.jpg"
+    },
+    "UA": {
+      "iso": "UA",
+      "subject": "Saint Sophia Cathedral, Kyiv",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saint_Sophia_Cathedral,_Kiev.jpg",
+      "license": "CC-BY-SA-3.0",
+      "commonsFile": "Saint_Sophia_Cathedral,_Kiev.jpg"
+    },
+    "US": {
+      "iso": "US",
+      "subject": "Yosemite Valley",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Grand_Canyon_view_from_Pima_Point_2010.jpg",
+      "license": "CC-BY-SA-3.0",
+      "commonsFile": "Yosemite_Valley_from_Tunnel_View.jpg"
+    },
+    "VA": {
+      "iso": "VA",
+      "subject": "St Peter's Basilica, Vatican",
+      "sourceUrl": "https://unsplash.com/photos/nvZBO6_BjFs",
+      "license": "Unsplash License",
+      "author": "Robert Lukeman",
+      "downloadUrl": "https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=2400&q=85"
+    },
+    "VN": {
+      "iso": "VN",
+      "subject": "Ha Long Bay",
+      "sourceUrl": "https://unsplash.com/photos/dYsh-ZSqr4g",
+      "license": "Unsplash License",
+      "author": "Tran Mau Tri Tam",
+      "downloadUrl": "https://images.unsplash.com/photo-1528127269322-539801943592?w=2400&q=85"
+    },
+    "XK": {
+      "iso": "XK",
+      "subject": "Prizren, Kosovo",
+      "sourceUrl": "https://www.pexels.com/photo/scenic-view-of-prizren-with-stone-bridge-and-mosque-34061705/",
+      "license": "Pexels License",
+      "author": "Muhammed Fatih Beki",
+      "downloadUrl": "https://images.pexels.com/photos/34061705/pexels-photo-34061705.jpeg?auto=compress&cs=tinysrgb&w=2400"
+    },
+    "ZA": {
+      "iso": "ZA",
+      "subject": "Emigro corridor hero (ZA)",
+      "sourceUrl": "https://www.emigro.info/images/corridor-south-africa.webp",
+      "license": "Emigro corridor asset (in-repo)",
+      "reuseWebPath": "/images/corridor-south-africa.webp"
+    }
+  }
+}

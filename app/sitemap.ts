@@ -194,6 +194,8 @@ export async function buildWwwSitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${origin}/ru/community`, changeFrequency: "monthly", priority: 0.75 },
     { url: `${origin}/ru/camino`, changeFrequency: "weekly", priority: 0.78 },
     { url: `${origin}/en/camino`, changeFrequency: "weekly", priority: 0.78 },
+    { url: `${origin}/en/map`, changeFrequency: "monthly", priority: 0.82 },
+    { url: `${origin}/ru/map`, changeFrequency: "monthly", priority: 0.82 },
     { url: `${origin}/ru/ukraine`, changeFrequency: "monthly", priority: 0.82 },
     { url: newsHubUrl(), changeFrequency: "daily", priority: 0.9 },
     { url: `${origin}/ru/partners`, changeFrequency: "monthly", priority: 0.7 },

@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { openLang, rememberedLang, useCopy, useLang } from "@/components/countries/lang";
 import type { MapRegion } from "@/components/countries/CountriesMap";
+import { CountryMarkSheet } from "@/components/countries/CountryMarkSheet";
 import { DeleteSheet } from "@/components/countries/DeleteSheet";
 import { PaceSheet } from "@/components/countries/PaceSheet";
 import { ShareSheet } from "@/components/countries/ShareSheet";
@@ -13,7 +14,8 @@ import { TappedCountry } from "@/components/countries/TappedCountry";
 import { telegramApp } from "@/components/countries/telegram";
 import { useMarks } from "@/components/countries/useMarks";
 import { COUNTRY_BY_CODE, countryFlag, countryName, REGIONS, searchCountries } from "@/lib/countries/list";
-import { isFestive, isRecapSeason, nameList, planYear, recapYear, type PublicCard, type ShareKind } from "@/lib/countries/card";
+import { nameList, type PublicCard, type ShareKind } from "@/lib/countries/card";
+import type { CountryMarkStats } from "@/lib/countries/country-mark-types";
 import { countContinents, countVisited, isCounted, tapMark, type Status } from "@/lib/countries/marks";
 
 // The map is large, so it loads after the count and the list are already usable.
@@ -42,6 +44,13 @@ export function CountriesApp() {
   const [choosing, setChoosing] = useState<string | null>(null);
   const [deleting, setDeleting] = useState(false);
   const [sharing, setSharing] = useState<ShareKind | null>(null);
+  const [countryShare, setCountryShare] = useState<{ code: string; stats: CountryMarkStats } | null>(null);
+
+  const markStats = (nextMarks: NonNullable<typeof marks>): CountryMarkStats => {
+    const total = countVisited(nextMarks);
+    const continents = countContinents(nextMarks);
+    return { ordinal: total, total, continents };
+  };
   const [pacing, setPacing] = useState(false);
   const [withPace, setWithPace] = useState(false);
   const [friend, setFriend] = useState<PublicCard | null>(null);
@@ -55,8 +64,6 @@ export function CountriesApp() {
     if (token) void api<{ card: PublicCard }>(`card/${token}`).then((answer) => {
       if (typeof answer === "number") return;
       setFriend(answer.card);
-      // Whoever came from a year or a plan wants to make the same card.
-      if (answer.card.kind !== "map" && readAccount()) setSharing(answer.card.kind);
     });
   }, [lang]);
 
@@ -67,8 +74,6 @@ export function CountriesApp() {
   const rows = useMemo(() => searchCountries(query, region === "World" ? undefined : region, lang), [query, region, lang]);
   const shown = marks ?? {};
   const total = countVisited(shown);
-  const year = planYear();
-
   const tap = (code: string) => {
     if (!marks) return;
     const result = tapMark(marks, code);
@@ -77,8 +82,20 @@ export function CountriesApp() {
       setChoosing(result.choose);
       return;
     }
-    setTapped({ code, before: marks[code] ?? null });
-    edit(code, result.marks[code] ?? null);
+    const before = marks[code] ?? null;
+    const next = result.marks[code] ?? null;
+    setTapped({ code, before });
+    edit(code, next);
+    if (next === "been" && !isCounted(before)) setCountryShare({ code, stats: markStats(result.marks) });
+  };
+
+  const pickStatus = (status: Status | null, code: string) => {
+    const before = shown[code];
+    edit(code, status);
+    if (status && isCounted(status) && !isCounted(before) && marks) {
+      setCountryShare({ code, stats: markStats({ ...marks, [code]: status }) });
+    }
+    setChoosing(null);
   };
 
   const country = choosing ? COUNTRY_BY_CODE.get(choosing) : undefined;
@@ -224,31 +241,13 @@ export function CountriesApp() {
             </button>
           )}
         </div>
-        <div className="flex shrink-0 gap-2 border-t border-azulejo-100 px-5 pb-[calc(0.75rem+var(--tg-safe-area-inset-bottom,env(safe-area-inset-bottom)))] pt-3">
-          {total > 0 && (
-            <button type="button" onClick={() => setSharing("map")} className="min-h-12 flex-1 whitespace-nowrap rounded-xl bg-azulejo-600 px-1 text-base font-bold text-white">
+        {total > 0 && (
+          <div className="shrink-0 border-t border-azulejo-100 px-5 pb-[calc(0.75rem+var(--tg-safe-area-inset-bottom,env(safe-area-inset-bottom)))] pt-3">
+            <button type="button" onClick={() => setSharing("map")} className="min-h-12 w-full rounded-xl bg-azulejo-600 text-base font-bold text-white">
               {copy.shareButton}
             </button>
-          )}
-          {isRecapSeason() && (
-            <button
-              type="button"
-              disabled={!marks}
-              onClick={() => setSharing("year")}
-              className="min-h-12 flex-1 whitespace-nowrap rounded-xl bg-azulejo-100 px-1 text-base font-bold text-azulejo-900"
-            >
-              {copy.yearButton(recapYear())}
-            </button>
-          )}
-          <button
-            type="button"
-            disabled={!marks}
-            onClick={() => setSharing("plan")}
-            className="min-h-12 flex-1 whitespace-nowrap rounded-xl bg-eletrico-300 px-1 text-base font-bold text-azulejo-900"
-          >
-            {isFestive() ? copy.letterButton : copy.planButton(year)}
-          </button>
-        </div>
+          </div>
+        )}
       </section>
 
       {sharing && marks && (
@@ -257,7 +256,6 @@ export function CountriesApp() {
           kind={sharing}
           marks={shown}
           onVisited={(codes) => codes.forEach((code) => (!shown[code] || shown[code] === "want") && edit(code, "been"))}
-          onNext={() => setSharing("plan")}
           withPace={withPace}
           flush={flush}
           onPace={() => {
@@ -282,6 +280,10 @@ export function CountriesApp() {
         />
       )}
 
+      {countryShare && (
+        <CountryMarkSheet code={countryShare.code} stats={countryShare.stats} onClose={() => setCountryShare(null)} />
+      )}
+
       {deleting && <DeleteSheet onDelete={wipe} onClose={() => setDeleting(false)} />}
 
       {country && (
@@ -290,10 +292,7 @@ export function CountriesApp() {
           country={country}
           current={shown[country.code]}
           onClose={() => setChoosing(null)}
-          onPick={(status) => {
-            edit(country.code, status);
-            setChoosing(null);
-          }}
+          onPick={(status) => pickStatus(status, country.code)}
         />
       )}
     </main>

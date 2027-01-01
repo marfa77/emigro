@@ -34,19 +34,21 @@ const en = {
 
   botLink: "https://t.me/emigro_ebot?start=map_en",
   shareButton: "Share map",
+  shareCountry: "Share country card",
+  countryMarkTitle: "New country unlocked",
+  countryUnlockedTitle: "New country unlocked",
+  countryOrdinal: (n: number) => `Country #${n}`,
+  countryMarkTotals: (total: number, continents: number) =>
+    `${total} ${total === 1 ? "country" : "countries"} · ${continents} ${continents === 1 ? "continent" : "continents"}`,
+  countryMarkCta: "Track your countries free in Telegram",
+  saveImage: "Save image",
+  saveSquare: "Save square image",
   shareMap: "Share my map",
   shareMapWhat: "Anyone with the link sees the countries you’ve visited. Your wish list stays private.",
-  yearButton: (year: number) => `My ${year}`,
   yearTitle: (year: number) => `My ${year} in countries`,
   yearWhat: "Pick where you were this year. New ones are added to your map. Only these countries are shown, without dates.",
-  planButton: (year: number) => `${year} plan`,
   planTitle: (year: number) => `My ${year} plan`,
   planWhat: "Pick where you want to go. Only these countries are shown, without dates.",
-  letterButton: "Dear Santa",
-  letterTitle: (year: number) => `Dear Santa, my ${year} list`,
-  letterWhat: "Pick where Santa should send you. Only these countries are shown, without dates.",
-  thenLetter: "Now write to Santa",
-  thenPlan: (year: number) => `Now plan ${year}`,
   showName: "Show my first name",
   showLived: "Show where I’ve lived",
   makeCard: "Make my card",
@@ -72,14 +74,11 @@ const en = {
   linkYearHow: "Pick your countries of the year and send your own card.",
   linkPlan: "Where are you going?",
   linkPlanHow: "Pick your countries for the year and send your own plan.",
-  linkLetter: "What’s on your list?",
-  linkLetterHow: "Pick your countries for the year and send Santa your own letter.",
   linkGone: "This link doesn’t work anymore",
   compare: "Compare with mine",
   makeMap: "Make my map",
   makeYear: (year: number) => `Make my ${year}`,
   makePlan: "Make my plan",
-  writeLetter: "Write my letter",
   withoutTelegram: "Start here without Telegram",
   friendMap: (name: string | null, total: number, both: number) => `${name ?? "Your friend"} has been to ${total}. You’ve both been to ${both}.`,
   friendYear: (name: string | null, year: number, places: string) => `${name ? `${name}’s` : "Your friend’s"} ${year}: ${places}.`,
@@ -101,7 +100,7 @@ const en = {
   // Words on the pictures and in the messages around them
   and: "and",
   more: (n: number) => `${n} more`,
-  makeYours: "Make yours: emigro.online/map/en",
+  makeYours: "Track yours: emigro.online/en/map",
   mapLead: (name: string | null) => (name ? `${name} has been to` : "I’ve been to"),
   mapText: (name: string | null, n: number) => `${name ? `${name} has` : "I’ve"} been to ${n} ${n === 1 ? "country" : "countries"}.`,
   lived: (places: string) => `Lived in ${places}`,
@@ -114,11 +113,6 @@ const en = {
   planLead: (name: string | null) => `${name ? `${name}’s` : "My"} plan for`,
   planText: (name: string | null, year: number, places: string) => `${name ? `${name}’s` : "My"} ${year} plan: ${places}.`,
   planAsk: "Where are you going?",
-  letterLead: "Dear Santa, in",
-  letterPlaces: (places: string) => `please send me to ${places}.`,
-  letterSign: (name: string) => `Love, ${name}`,
-  letterText: (year: number, places: string) => `Dear Santa, in ${year} please send me to ${places}.`,
-  letterAsk: "What’s on your list?",
 };
 
 type Texts<T> = { [K in keyof T]: T[K] extends (...args: infer A) => string ? (...args: A) => string : T[K] extends string ? string : Texts<T[K]> };
@@ -132,6 +126,7 @@ function plural(n: number, one: string, few: string, many: string): string {
 }
 
 const countriesRu = (n: number) => plural(n, "страна", "страны", "стран");
+const nContinentsRu = (n: number) => plural(n, "континент", "континента", "континентов");
 const yearsRu = (n: number) => plural(n, "год", "года", "лет");
 
 const ru: Copy = {
@@ -166,19 +161,21 @@ const ru: Copy = {
 
   botLink: "https://t.me/emigro_ebot?start=map",
   shareButton: "Поделиться",
+  shareCountry: "Поделиться карточкой",
+  countryMarkTitle: "Новая страна",
+  countryUnlockedTitle: "Новая страна",
+  countryOrdinal: (n: number) => `Страна №${n}`,
+  countryMarkTotals: (total: number, continents: number) =>
+    `${total} ${countriesRu(total)} · ${continents} ${nContinentsRu(continents)}`,
+  countryMarkCta: "Отмечай страны бесплатно в Telegram",
+  saveImage: "Сохранить картинку",
+  saveSquare: "Сохранить квадрат",
   shareMap: "Поделиться картой",
   shareMapWhat: "По ссылке видны посещённые страны. Список желаний никто не увидит.",
-  yearButton: (year) => `Мой ${year}`,
   yearTitle: (year) => `Мой ${year} в странах`,
   yearWhat: "Выберите, где вы были в этом году. Новые страны появятся на карте. Видны только они, без дат.",
-  planButton: (year) => `План ${year}`,
   planTitle: (year) => `Мой план на ${year}`,
   planWhat: "Выберите, куда хотите. Видны только эти страны, без дат.",
-  letterButton: "Деду Морозу",
-  letterTitle: (year) => `Деду Морозу: мой ${year}`,
-  letterWhat: "Выберите, куда просите Деда Мороза вас отправить. Видны только эти страны, без дат.",
-  thenLetter: "Теперь письмо Деду Морозу",
-  thenPlan: (year) => `Теперь план на ${year}`,
   showName: "Показать моё имя",
   showLived: "Показать, где жил(а)",
   makeCard: "Сделать карточку",
@@ -204,14 +201,11 @@ const ru: Copy = {
   linkYearHow: "Выбери страны этого года и отправь друзьям свою карточку.",
   linkPlan: "А ты куда?",
   linkPlanHow: "Выбери страны на год и отправь друзьям свой план.",
-  linkLetter: "А что в твоём письме?",
-  linkLetterHow: "Выбери страны на год и напиши Деду Морозу своё письмо.",
   linkGone: "Эта ссылка больше не работает",
   compare: "Сравнить с моей",
   makeMap: "Сделать свою карту",
   makeYear: (year) => `Сделать свой ${year}`,
   makePlan: "Сделать свой план",
-  writeLetter: "Написать своё письмо",
   withoutTelegram: "Начать здесь, без Telegram",
   friendMap: (name, total, both) => `${name ?? "Карта друга"}: ${total} ${countriesRu(total)}. Общих с вами: ${both}.`,
   friendYear: (name, year, places) => `${name ? `${name}, ${year}` : `${year} у друга`}: ${places}.`,
@@ -232,7 +226,7 @@ const ru: Copy = {
 
   and: "и",
   more: (n) => `ещё ${n}`,
-  makeYours: "Сделай свою: emigro.online/map",
+  makeYours: "Своя карта: emigro.online/ru/map",
   mapLead: (name) => (name ? `${name}. Посещено` : "Посещено"),
   mapText: (name, n) => `${name ? `${name}. ` : ""}Посещено: ${n} ${countriesRu(n)}.`,
   lived: (places) => `Где жил(а): ${places}`,
@@ -245,11 +239,6 @@ const ru: Copy = {
   planLead: (name) => (name ? `${name}. План на` : "Мой план на"),
   planText: (name, year, places) => `${name ? `${name}. План` : "Мой план"} на ${year}: ${places}.`,
   planAsk: "А ты куда?",
-  letterLead: "Дед Мороз, в",
-  letterPlaces: (places) => `хочу сюда: ${places}.`,
-  letterSign: (name) => name,
-  letterText: (year, places) => `Дорогой Дед Мороз, в ${year} хочу сюда: ${places}.`,
-  letterAsk: "А что в твоём письме?",
 };
 
 export const COPIES: Record<Lang, Copy> = { ru, en };

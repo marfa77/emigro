@@ -6,7 +6,7 @@ import { useCopy, useLang } from "@/components/countries/lang";
 import { telegramApp } from "@/components/countries/telegram";
 import { BUTTON, TaskNote } from "@/components/countries/ui";
 import { useTask } from "@/components/countries/useTask";
-import { isFestive, planYear, type ShareKind } from "@/lib/countries/card";
+import type { ShareKind } from "@/lib/countries/card";
 import { telegramShareUrl } from "@/lib/telegram/public-url";
 
 /** A card the server has made: its link, its pictures and what was switched on. */
@@ -36,7 +36,7 @@ const copyUrl = (url: string) =>
   ) ?? Promise.resolve(false);
 
 /** The finished card and the ways to send it. */
-export function ShareResult({ kind, link, onNext }: { kind: ShareKind; link: CardLink; onNext: () => void }) {
+export function ShareResult({ kind, link }: { kind: ShareKind; link: CardLink }) {
   const copy = useCopy();
   const lang = useLang();
   const { busy, note, setNote, run } = useTask();
@@ -129,11 +129,6 @@ export function ShareResult({ kind, link, onNext }: { kind: ShareKind; link: Car
           {copy.copyLink}
         </button>
       </div>
-      {kind === "year" && (
-        <button type="button" onClick={onNext} className={`${BUTTON} mt-1 bg-eletrico-300 text-azulejo-900`}>
-          {isFestive() ? copy.thenLetter : copy.thenPlan(planYear())}
-        </button>
-      )}
     </>
   );
 }
