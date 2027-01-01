@@ -24,10 +24,11 @@
     },
     "AE": {
       "iso": "AE",
-      "subject": "Emigro corridor hero (AE)",
-      "sourceUrl": "https://www.emigro.info/images/corridor-uae.webp",
-      "license": "Emigro corridor asset (in-repo)",
-      "reuseWebPath": "/images/corridor-uae.webp"
+      "subject": "Burj Khalifa skyline, Dubai",
+      "sourceUrl": "https://unsplash.com/photos/kB6zmSsB5Jg",
+      "license": "Unsplash License",
+      "author": "Zoltan Tasi",
+      "downloadUrl": "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=2400&q=85"
     },
     "AL": {
       "iso": "AL",
@@ -38,10 +39,10 @@
     },
     "AM": {
       "iso": "AM",
-      "subject": "Emigro corridor hero (AM)",
-      "sourceUrl": "https://www.emigro.info/images/corridor-armenia.webp",
-      "license": "Emigro corridor asset (in-repo)",
-      "reuseWebPath": "/images/corridor-armenia.webp"
+      "subject": "Tatev Monastery, Armenia",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tatev_Monastery_from_a_distance.jpg",
+      "license": "CC-BY-SA-3.0",
+      "commonsFile": "Tatev_Monastery_from_a_distance.jpg"
     },
     "AR": {
       "iso": "AR",
@@ -218,24 +219,24 @@
     },
     "GB": {
       "iso": "GB",
-      "subject": "Emigro corridor hero (GB)",
-      "sourceUrl": "https://www.emigro.info/images/corridor-uk.webp",
-      "license": "Emigro corridor asset (in-repo)",
-      "reuseWebPath": "/images/corridor-uk.webp"
+      "subject": "Tower Bridge, London",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tower_Bridge,_London,_England.jpg",
+      "license": "CC-BY-SA-3.0",
+      "commonsFile": "Tower_Bridge,_London,_England.jpg"
     },
     "GE": {
       "iso": "GE",
-      "subject": "Emigro corridor hero (GE)",
-      "sourceUrl": "https://www.emigro.info/images/corridor-georgia.webp",
-      "license": "Emigro corridor asset (in-repo)",
-      "reuseWebPath": "/images/corridor-georgia.webp"
+      "subject": "Gergeti Trinity Church, Kazbegi",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gergeti_Trinity_Church,_Georgia.jpg",
+      "license": "CC-BY-SA-3.0",
+      "commonsFile": "Gergeti_Trinity_Church,_Georgia.jpg"
     },
     "GR": {
       "iso": "GR",
-      "subject": "Emigro corridor hero (GR)",
-      "sourceUrl": "https://www.emigro.info/images/corridor-greece.webp",
-      "license": "Emigro corridor asset (in-repo)",
-      "reuseWebPath": "/images/corridor-greece.webp"
+      "subject": "Parthenon, Athens",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Parthenon_in_Athens.jpg",
+      "license": "CC-BY-SA-3.0",
+      "commonsFile": "The_Parthenon_in_Athens.jpg"
     },
     "HR": {
       "iso": "HR",
@@ -253,10 +254,10 @@
     },
     "ID": {
       "iso": "ID",
-      "subject": "Emigro corridor hero (ID)",
-      "sourceUrl": "https://www.emigro.info/images/corridor-indonesia.webp",
-      "license": "Emigro corridor asset (in-repo)",
-      "reuseWebPath": "/images/corridor-indonesia.webp"
+      "subject": "Borobudur, Indonesia",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Borobudur-Nothwest-view.jpg",
+      "license": "CC-BY-SA-3.0",
+      "commonsFile": "Borobudur-Nothwest-view.jpg"
     },
     "IE": {
       "iso": "IE",
@@ -288,10 +289,10 @@
     },
     "IT": {
       "iso": "IT",
-      "subject": "Emigro corridor hero (IT)",
-      "sourceUrl": "https://www.emigro.info/images/corridor-italy.webp",
-      "license": "Emigro corridor asset (in-repo)",
-      "reuseWebPath": "/images/corridor-italy.webp"
+      "subject": "Colosseum, Rome",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Colosseum_in_Rome,_Italy_-_April_2007.jpg",
+      "license": "CC-BY-SA-3.0",
+      "commonsFile": "Colosseum_in_Rome,_Italy_-_April_2007.jpg"
     },
     "JP": {
       "iso": "JP",
@@ -360,10 +361,11 @@
     },
     "MA": {
       "iso": "MA",
-      "subject": "Jemaa el-Fnaa, Marrakesh",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jemaa_el-Fnaa_night.jpg",
-      "license": "CC-BY-SA-3.0",
-      "commonsFile": "Jemaa_el-Fnaa.jpg"
+      "subject": "Chefchaouen blue medina",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Blue_alley_in_Chfchaouen.jpg",
+      "license": "CC-BY-SA-4.0",
+      "author": "Galanda23",
+      "commonsFile": "Blue_alley_in_Chfchaouen.jpg"
     },
     "MC": {
       "iso": "MC",
@@ -439,10 +441,10 @@
     },
     "NO": {
       "iso": "NO",
-      "subject": "Emigro corridor hero (NO)",
-      "sourceUrl": "https://www.emigro.info/images/corridor-scandinavia.webp",
-      "license": "Emigro corridor asset (in-repo)",
-      "reuseWebPath": "/images/corridor-scandinavia.webp"
+      "subject": "Geirangerfjord",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Geirangerfjord.jpg",
+      "license": "CC-BY-SA-3.0",
+      "commonsFile": "Geirangerfjord.jpg"
     },
     "NZ": {
       "iso": "NZ",
@@ -467,17 +469,17 @@
     },
     "PL": {
       "iso": "PL",
-      "subject": "Emigro corridor hero (PL)",
-      "sourceUrl": "https://www.emigro.info/images/corridor-poland.webp",
-      "license": "Emigro corridor asset (in-repo)",
-      "reuseWebPath": "/images/corridor-poland.webp"
+      "subject": "St Mary's Basilica, Kraków",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Krakow_-_Kosciol_Mariacki.jpg",
+      "license": "CC-BY-SA-3.0",
+      "commonsFile": "Krakow_-_Kosciol_Mariacki.jpg"
     },
     "PT": {
       "iso": "PT",
-      "subject": "Emigro corridor hero (PT)",
-      "sourceUrl": "https://www.emigro.info/images/corridor-portugal.webp",
-      "license": "Emigro corridor asset (in-repo)",
-      "reuseWebPath": "/images/corridor-portugal.webp"
+      "subject": "Belém Tower, Lisbon",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Torre_de_Belem,_Lisboa.jpg",
+      "license": "CC-BY-SA-3.0",
+      "commonsFile": "Torre_de_Belem,_Lisboa.jpg"
     },
     "RO": {
       "iso": "RO",
@@ -546,10 +548,11 @@
     },
     "TH": {
       "iso": "TH",
-      "subject": "Emigro corridor hero (TH)",
-      "sourceUrl": "https://www.emigro.info/images/corridor-thailand.webp",
-      "license": "Emigro corridor asset (in-repo)",
-      "reuseWebPath": "/images/corridor-thailand.webp"
+      "subject": "Wat Arun temple, Bangkok",
+      "sourceUrl": "https://unsplash.com/photos/w6YsYN-JH0Y",
+      "license": "Unsplash License",
+      "author": "Will Truettner",
+      "downloadUrl": "https://images.unsplash.com/photo-1528181304800-259b08848526?w=2400&q=85"
     },
     "TN": {
       "iso": "TN",
@@ -560,10 +563,10 @@
     },
     "TR": {
       "iso": "TR",
-      "subject": "Emigro corridor hero (TR)",
-      "sourceUrl": "https://www.emigro.info/images/corridor-turkey.webp",
-      "license": "Emigro corridor asset (in-repo)",
-      "reuseWebPath": "/images/corridor-turkey.webp"
+      "subject": "Cappadocia hot-air balloons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cappadocia_balloons.jpg",
+      "license": "CC-BY-SA-2.0",
+      "commonsFile": "Cappadocia_balloons.jpg"
     },
     "UA": {
       "iso": "UA",

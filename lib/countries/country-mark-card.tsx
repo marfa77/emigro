@@ -34,7 +34,7 @@ function qrPng(link: string, px: number) {
 
 async function photoPngFromWebPath(webPath: string, maxW: number, maxH: number): Promise<Buffer | null> {
   const { default: sharp } = await import("sharp");
-  const resize = (input: Buffer) => sharp(input).resize(maxW, maxH, { fit: "cover" }).png().toBuffer();
+  const resize = (input: Buffer) => sharp(input).resize(maxW, maxH, { fit: "cover", position: "attention" }).png().toBuffer();
   const abs = countryPhotoAbsPath(webPath);
   try {
     if (fs.existsSync(abs)) return resize(fs.readFileSync(abs));
@@ -65,7 +65,7 @@ function nameFontSize(name: string, story: boolean, square: boolean): number {
   return len > 32 ? 44 : len > 22 ? 56 : len > 16 ? 64 : 72;
 }
 
-/** Unlock celebration card: photo/map, country #n, totals, stranger CTA + QR. */
+/** Unlock celebration card: iconic photo hero, optional map only without photo. */
 export async function renderCountryMarkCard(
   code: string,
   lang: Lang,
@@ -87,20 +87,20 @@ export async function renderCountryMarkCard(
   const cta = copy.countryMarkCta;
   const qrLink = countryMarkCardQrUrl(lang);
 
-  const photoHeight = story ? 720 : square ? 540 : 0;
+  const hasPhoto = Boolean(photo);
   const mapArea = story
-    ? { x: 70, y: photo ? 1120 : 720, w: 940, h: photo ? 520 : 920 }
+    ? { x: 70, y: 720, w: 940, h: 920 }
     : square
-      ? { x: 80, y: photo ? 560 : 320, w: 920, h: photo ? 420 : 640 }
-      : { x: photo ? 640 : 520, y: 48, w: photo ? 520 : 640, h: 520 };
+      ? { x: 80, y: 320, w: 920, h: 640 }
+      : { x: 520, y: 48, w: 640, h: 520 };
 
   const [map, photoPng, qr] = await Promise.all([
-    mapPng(code, w, h, mapArea),
-    photo ? photoPngFromWebPath(photo, w, photoHeight || h) : Promise.resolve(null),
+    hasPhoto ? Promise.resolve(null) : mapPng(code, w, h, mapArea),
+    photo ? photoPngFromWebPath(photo, w, h) : Promise.resolve(null),
     qrPng(qrLink, story ? 220 : square ? 180 : 140),
   ]);
 
-  const glyphs = `${title}${ordinalLabel}${name}${flag}${statsLine}${cta}${COUNTRIES_BOT_HANDLE}${copy.mapAsk}`;
+  const glyphs = `${title}${ordinalLabel}${name}${flag}${statsLine}${cta}${COUNTRIES_BOT_HANDLE}`;
   const [heavy, bold] = await Promise.all([
     googleFontTtf(FONT[lang], 800, glyphs),
     googleFontTtf(FONT[lang], 700, glyphs),
@@ -111,9 +111,10 @@ export async function renderCountryMarkCard(
   ].filter((f): f is Exclude<typeof f, null | false> => Boolean(f));
 
   const nameSize = nameFontSize(name, story, square);
-  const textLeft = story || square ? 70 : photo ? 600 : 56;
-  const textTop = story ? (photo ? 760 : 120) : square ? (photo ? 580 : 100) : 48;
-  const textWidth = story || square ? 940 : photo ? 560 : 480;
+  const textLeft = 70;
+  const textWidth = story || square ? 940 : hasPhoto ? 560 : 480;
+  const bottomBand = story ? 620 : square ? 520 : 0;
+  const footerBottom = story ? 88 : square ? 52 : 40;
 
   const image = new ImageResponse(
     (
@@ -125,85 +126,144 @@ export async function renderCountryMarkCard(
           position: "relative",
           fontFamily: "Card",
           color: "#FFFFFF",
-          background: SEA,
+          background: hasPhoto ? "#0a1628" : SEA,
         }}
       >
-        {photo && photoPng && (story || square) && (
+        {hasPhoto && photoPng && (story || square) && (
           <>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={dataUrl(photoPng, "image/png")}
               alt=""
               width={w}
-              height={photoHeight}
+              height={h}
               style={{ position: "absolute", top: 0, left: 0 }}
             />
             <div
               style={{
                 position: "absolute",
-                top: 0,
                 left: 0,
+                bottom: 0,
                 width: w,
-                height: photoHeight,
-                background: "rgba(29,78,158,0.5)",
+                height: bottomBand,
+                background: "linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.18) 35%, rgba(0,0,0,0.72) 100%)",
               }}
             />
           </>
         )}
-        {photo && photoPng && wide && (
+        {hasPhoto && photoPng && wide && (
           <>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={dataUrl(photoPng, "image/png")} alt="" width={560} height={h} style={{ position: "absolute", top: 0, left: 0 }} />
-            <div style={{ position: "absolute", top: 0, left: 0, width: 560, height: h, background: "rgba(29,78,158,0.45)" }} />
+            <img src={dataUrl(photoPng, "image/png")} alt="" width={620} height={h} style={{ position: "absolute", top: 0, left: 0 }} />
+            <div
+              style={{
+                position: "absolute",
+                left: 520,
+                top: 0,
+                width: 120,
+                height: h,
+                background: "linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(29,78,158,0.85) 100%)",
+              }}
+            />
+            <div style={{ position: "absolute", left: 620, top: 0, width: w - 620, height: h, background: SEA }} />
           </>
+        )}
+        {!hasPhoto && map && (
+          <div
+            style={{
+              position: "absolute",
+              left: mapArea.x,
+              top: mapArea.y,
+              width: mapArea.w,
+              height: mapArea.h,
+              display: "flex",
+              overflow: "hidden",
+              borderRadius: story || square ? 24 : 16,
+            }}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={dataUrl(map, "image/png")} alt="" width={w} height={h} style={{ position: "absolute", left: -mapArea.x, top: -mapArea.y }} />
+          </div>
+        )}
+        {(story || square) && hasPhoto && (
+          <div
+            style={{
+              position: "absolute",
+              left: textLeft,
+              bottom: footerBottom + 168,
+              width: textWidth,
+              display: "flex",
+              flexDirection: "column",
+            }}
+          >
+            <div style={{ display: "flex", fontSize: story ? 38 : 30, opacity: 0.95 }}>{title}</div>
+            <div
+              style={{
+                display: "flex",
+                fontWeight: 800,
+                fontSize: story ? 112 : 80,
+                lineHeight: 0.95,
+                letterSpacing: "-0.04em",
+                marginTop: 6,
+              }}
+            >
+              {ordinalLabel}
+            </div>
+            <div style={{ display: "flex", alignItems: "center", marginTop: 10 }}>
+              <div style={{ display: "flex", fontSize: story ? 68 : square ? 48 : 48, marginRight: 14 }}>{flag}</div>
+              <div style={{ display: "flex", fontWeight: 800, fontSize: nameSize, lineHeight: 1.02, letterSpacing: "-0.03em" }}>{name}</div>
+            </div>
+            <div style={{ display: "flex", fontSize: story ? 34 : 26, marginTop: 12, opacity: 0.98 }}>{statsLine}</div>
+          </div>
+        )}
+        {!hasPhoto && (
+          <div
+            style={{
+              position: "absolute",
+              left: textLeft,
+              top: story ? 120 : square ? 100 : 48,
+              width: textWidth,
+              display: "flex",
+              flexDirection: "column",
+            }}
+          >
+            <div style={{ display: "flex", fontSize: story ? 40 : square ? 32 : 26, opacity: 0.92 }}>{title}</div>
+            <div
+              style={{
+                display: "flex",
+                fontWeight: 800,
+                fontSize: story ? 120 : square ? 88 : 64,
+                lineHeight: 0.95,
+                letterSpacing: "-0.04em",
+                marginTop: 8,
+              }}
+            >
+              {ordinalLabel}
+            </div>
+            <div style={{ display: "flex", alignItems: "center", marginTop: 12 }}>
+              <div style={{ display: "flex", fontSize: story ? 72 : square ? 52 : 48, marginRight: 16 }}>{flag}</div>
+              <div style={{ display: "flex", fontWeight: 800, fontSize: nameSize, lineHeight: 1.02, letterSpacing: "-0.03em" }}>{name}</div>
+            </div>
+            <div style={{ display: "flex", fontSize: story ? 36 : square ? 28 : 24, marginTop: 16, opacity: 0.95 }}>{statsLine}</div>
+          </div>
+        )}
+        {wide && hasPhoto && (
+          <div style={{ position: "absolute", left: 660, top: 48, width: 500, display: "flex", flexDirection: "column" }}>
+            <div style={{ display: "flex", fontSize: 26, opacity: 0.92 }}>{title}</div>
+            <div style={{ display: "flex", fontWeight: 800, fontSize: 64, lineHeight: 0.95, marginTop: 6 }}>{ordinalLabel}</div>
+            <div style={{ display: "flex", alignItems: "center", marginTop: 8 }}>
+              <div style={{ display: "flex", fontSize: 48, marginRight: 10 }}>{flag}</div>
+              <div style={{ display: "flex", fontWeight: 800, fontSize: nameSize }}>{name}</div>
+            </div>
+            <div style={{ display: "flex", fontSize: 24, marginTop: 10 }}>{statsLine}</div>
+          </div>
         )}
         <div
           style={{
             position: "absolute",
-            left: mapArea.x,
-            top: mapArea.y,
-            width: mapArea.w,
-            height: mapArea.h,
-            display: "flex",
-            overflow: "hidden",
-            borderRadius: story || square ? 24 : 16,
-          }}
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={dataUrl(map, "image/png")}
-            alt=""
-            width={w}
-            height={h}
-            style={{ position: "absolute", left: -mapArea.x, top: -mapArea.y }}
-          />
-        </div>
-        <div
-          style={{
-            position: "absolute",
-            left: textLeft,
-            top: textTop,
-            width: textWidth,
-            display: "flex",
-            flexDirection: "column",
-          }}
-        >
-          <div style={{ display: "flex", fontSize: story ? 40 : square ? 32 : 26, opacity: 0.92 }}>{title}</div>
-          <div style={{ display: "flex", fontWeight: 800, fontSize: story ? 120 : square ? 88 : 64, lineHeight: 0.95, letterSpacing: "-0.04em", marginTop: story ? 8 : 6 }}>
-            {ordinalLabel}
-          </div>
-          <div style={{ display: "flex", alignItems: "center", marginTop: story ? 12 : 8 }}>
-            <div style={{ display: "flex", fontSize: story ? 72 : square ? 52 : 48, marginRight: story ? 16 : 10 }}>{flag}</div>
-            <div style={{ display: "flex", fontWeight: 800, fontSize: nameSize, lineHeight: 1.02, letterSpacing: "-0.03em" }}>{name}</div>
-          </div>
-          <div style={{ display: "flex", fontSize: story ? 36 : square ? 28 : 24, marginTop: story ? 16 : 10, opacity: 0.95 }}>{statsLine}</div>
-        </div>
-        <div
-          style={{
-            position: "absolute",
-            left: textLeft,
+            left: hasPhoto && wide ? 660 : textLeft,
             right: story || square ? 70 : 48,
-            bottom: story ? 100 : square ? 56 : 40,
+            bottom: footerBottom,
             display: "flex",
             justifyContent: "space-between",
             alignItems: "flex-end",
@@ -216,21 +276,6 @@ export async function renderCountryMarkCard(
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={dataUrl(qr, "image/png")} alt="" width={story ? 220 : square ? 180 : 140} height={story ? 220 : square ? 180 : 140} />
         </div>
-        {!photo && !square && (
-          <div
-            style={{
-              position: "absolute",
-              right: story ? 70 : 56,
-              bottom: story ? 360 : 44,
-              display: "flex",
-              fontSize: story ? 100 : 72,
-              opacity: 0.35,
-              color: PICKED,
-            }}
-          >
-            {flag}
-          </div>
-        )}
       </div>
     ),
     { width: w, height: h, ...(fonts.length ? { fonts } : {}) }

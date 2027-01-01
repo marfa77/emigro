@@ -170,10 +170,11 @@ export const COMMONS_HERO: Record<
     sourceUrl: "https://commons.wikimedia.org/wiki/File:Riga_old_town_panorama.jpg",
   },
   MA: {
-    commonsFile: "Jemaa_el-Fnaa.jpg",
-    subject: "Jemaa el-Fnaa, Marrakesh",
-    license: "CC-BY-SA-3.0",
-    sourceUrl: "https://commons.wikimedia.org/wiki/File:Jemaa_el-Fnaa_night.jpg",
+    commonsFile: "Blue_alley_in_Chfchaouen.jpg",
+    subject: "Chefchaouen blue medina",
+    license: "CC-BY-SA-4.0",
+    author: "Galanda23",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Blue_alley_in_Chfchaouen.jpg",
   },
   MC: {
     commonsFile: "Monaco_Monte_Carlo_1.jpg",

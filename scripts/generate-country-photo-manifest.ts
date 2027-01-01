@@ -5,6 +5,12 @@ import { COUNTRY_ACCENTS } from "../lib/brand/country-accents";
 import { popularCountryCodes } from "../lib/countries/country-photo-popular";
 import type { CountryPhotoManifest } from "../lib/countries/country-photo-manifest";
 import { COMMONS_HERO } from "./country-photo-commons-sources";
+import { EUROPE_ICONIC_COMMONS } from "./country-photo-europe-iconic";
+
+const ALL_COMMONS_HERO = { ...COMMONS_HERO, ...EUROPE_ICONIC_COMMONS };
+
+/** Landmark Commons heroes that should win over generic corridor card art. */
+const COMMONS_OVERRIDES_CORRIDOR = new Set(["AM", "GE", "GR", "IT", "PT", "NO", "PL", "TR", "GB", "ID"]);
 import { PEXELS_HERO, pexelsPhotoUrl } from "./country-photo-pexels-sources";
 import { UNSPLASH_HERO } from "./country-photo-unsplash-sources";
 
@@ -31,17 +37,6 @@ const manifest: CountryPhotoManifest = {
 };
 
 for (const iso of popularCountryCodes().sort()) {
-  const reuse = corridorForIso(iso);
-  if (reuse) {
-    manifest.entries[iso] = {
-      iso,
-      subject: `Emigro corridor hero (${iso})`,
-      sourceUrl: `https://www.emigro.info${reuse}`,
-      license: "Emigro corridor asset (in-repo)",
-      reuseWebPath: reuse,
-    };
-    continue;
-  }
   const pexels = PEXELS_HERO[iso];
   if (pexels) {
     manifest.entries[iso] = {
@@ -66,19 +61,41 @@ for (const iso of popularCountryCodes().sort()) {
     };
     continue;
   }
-  const commons = COMMONS_HERO[iso];
-  if (!commons) {
-    console.warn(`No source for popular ${iso}`);
+  const commons = ALL_COMMONS_HERO[iso];
+  const reuse = corridorForIso(iso);
+  if (commons && (!reuse || COMMONS_OVERRIDES_CORRIDOR.has(iso))) {
+    manifest.entries[iso] = {
+      iso,
+      subject: commons.subject,
+      sourceUrl: commons.sourceUrl,
+      license: commons.license,
+      author: commons.author,
+      commonsFile: commons.commonsFile,
+    };
     continue;
   }
-  manifest.entries[iso] = {
-    iso,
-    subject: commons.subject,
-    sourceUrl: commons.sourceUrl,
-    license: commons.license,
-    author: commons.author,
-    commonsFile: commons.commonsFile,
-  };
+  if (reuse) {
+    manifest.entries[iso] = {
+      iso,
+      subject: `Emigro corridor hero (${iso})`,
+      sourceUrl: `https://www.emigro.info${reuse}`,
+      license: "Emigro corridor asset (in-repo)",
+      reuseWebPath: reuse,
+    };
+    continue;
+  }
+  if (commons) {
+    manifest.entries[iso] = {
+      iso,
+      subject: commons.subject,
+      sourceUrl: commons.sourceUrl,
+      license: commons.license,
+      author: commons.author,
+      commonsFile: commons.commonsFile,
+    };
+    continue;
+  }
+  console.warn(`No source for popular ${iso}`);
 }
 
 const out = path.join(process.cwd(), "data/country-photos.manifest.json");

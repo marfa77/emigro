@@ -30,4 +30,16 @@ export const UNSPLASH_HERO: Record<
     subject: "Ha Long Bay",
     downloadUrl: "https://images.unsplash.com/photo-1528127269322-539801943592?w=2400&q=85",
   },
+  TH: {
+    unsplashId: "w6YsYN-JH0Y",
+    photographer: "Will Truettner",
+    subject: "Wat Arun temple, Bangkok",
+    downloadUrl: "https://images.unsplash.com/photo-1528181304800-259b08848526?w=2400&q=85",
+  },
+  AE: {
+    unsplashId: "kB6zmSsB5Jg",
+    photographer: "Zoltan Tasi",
+    subject: "Burj Khalifa skyline, Dubai",
+    downloadUrl: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=2400&q=85",
+  },
 };
