@@ -35,7 +35,14 @@ const en = {
   botLink: "https://t.me/emigro_ebot?start=map_en",
   shareButton: "Share map",
   shareCountry: "Share country card",
-  countryMarkTitle: "New on my map",
+  countryMarkTitle: "New country unlocked",
+  countryUnlockedTitle: "New country unlocked",
+  countryOrdinal: (n: number) => `Country #${n}`,
+  countryMarkTotals: (total: number, continents: number) =>
+    `${total} ${total === 1 ? "country" : "countries"} · ${continents} ${continents === 1 ? "continent" : "continents"}`,
+  countryMarkCta: "Track your countries free in Telegram",
+  saveImage: "Save image",
+  saveSquare: "Save square image",
   shareMap: "Share my map",
   shareMapWhat: "Anyone with the link sees the countries you’ve visited. Your wish list stays private.",
   yearTitle: (year: number) => `My ${year} in countries`,
@@ -93,7 +100,7 @@ const en = {
   // Words on the pictures and in the messages around them
   and: "and",
   more: (n: number) => `${n} more`,
-  makeYours: "Make yours: emigro.online/map/en",
+  makeYours: "Track yours: emigro.online/en/map",
   mapLead: (name: string | null) => (name ? `${name} has been to` : "I’ve been to"),
   mapText: (name: string | null, n: number) => `${name ? `${name} has` : "I’ve"} been to ${n} ${n === 1 ? "country" : "countries"}.`,
   lived: (places: string) => `Lived in ${places}`,
@@ -119,6 +126,7 @@ function plural(n: number, one: string, few: string, many: string): string {
 }
 
 const countriesRu = (n: number) => plural(n, "страна", "страны", "стран");
+const nContinentsRu = (n: number) => plural(n, "континент", "континента", "континентов");
 const yearsRu = (n: number) => plural(n, "год", "года", "лет");
 
 const ru: Copy = {
@@ -154,7 +162,14 @@ const ru: Copy = {
   botLink: "https://t.me/emigro_ebot?start=map",
   shareButton: "Поделиться",
   shareCountry: "Поделиться карточкой",
-  countryMarkTitle: "Новая страна на карте",
+  countryMarkTitle: "Новая страна",
+  countryUnlockedTitle: "Новая страна",
+  countryOrdinal: (n: number) => `Страна №${n}`,
+  countryMarkTotals: (total: number, continents: number) =>
+    `${total} ${countriesRu(total)} · ${continents} ${nContinentsRu(continents)}`,
+  countryMarkCta: "Отмечай страны бесплатно в Telegram",
+  saveImage: "Сохранить картинку",
+  saveSquare: "Сохранить квадрат",
   shareMap: "Поделиться картой",
   shareMapWhat: "По ссылке видны посещённые страны. Список желаний никто не увидит.",
   yearTitle: (year) => `Мой ${year} в странах`,
@@ -211,7 +226,7 @@ const ru: Copy = {
 
   and: "и",
   more: (n) => `ещё ${n}`,
-  makeYours: "Сделай свою: emigro.online/map",
+  makeYours: "Своя карта: emigro.online/ru/map",
   mapLead: (name) => (name ? `${name}. Посещено` : "Посещено"),
   mapText: (name, n) => `${name ? `${name}. ` : ""}Посещено: ${n} ${countriesRu(n)}.`,
   lived: (places) => `Где жил(а): ${places}`,

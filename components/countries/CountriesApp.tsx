@@ -15,6 +15,7 @@ import { telegramApp } from "@/components/countries/telegram";
 import { useMarks } from "@/components/countries/useMarks";
 import { COUNTRY_BY_CODE, countryFlag, countryName, REGIONS, searchCountries } from "@/lib/countries/list";
 import { nameList, type PublicCard, type ShareKind } from "@/lib/countries/card";
+import type { CountryMarkStats } from "@/lib/countries/country-mark-types";
 import { countContinents, countVisited, isCounted, tapMark, type Status } from "@/lib/countries/marks";
 
 // The map is large, so it loads after the count and the list are already usable.
@@ -43,7 +44,13 @@ export function CountriesApp() {
   const [choosing, setChoosing] = useState<string | null>(null);
   const [deleting, setDeleting] = useState(false);
   const [sharing, setSharing] = useState<ShareKind | null>(null);
-  const [countryShare, setCountryShare] = useState<string | null>(null);
+  const [countryShare, setCountryShare] = useState<{ code: string; stats: CountryMarkStats } | null>(null);
+
+  const markStats = (nextMarks: NonNullable<typeof marks>): CountryMarkStats => {
+    const total = countVisited(nextMarks);
+    const continents = countContinents(nextMarks);
+    return { ordinal: total, total, continents };
+  };
   const [pacing, setPacing] = useState(false);
   const [withPace, setWithPace] = useState(false);
   const [friend, setFriend] = useState<PublicCard | null>(null);
@@ -79,13 +86,15 @@ export function CountriesApp() {
     const next = result.marks[code] ?? null;
     setTapped({ code, before });
     edit(code, next);
-    if (next === "been" && !isCounted(before)) setCountryShare(code);
+    if (next === "been" && !isCounted(before)) setCountryShare({ code, stats: markStats(result.marks) });
   };
 
   const pickStatus = (status: Status | null, code: string) => {
     const before = shown[code];
     edit(code, status);
-    if (status && isCounted(status) && !isCounted(before)) setCountryShare(code);
+    if (status && isCounted(status) && !isCounted(before) && marks) {
+      setCountryShare({ code, stats: markStats({ ...marks, [code]: status }) });
+    }
     setChoosing(null);
   };
 
@@ -271,7 +280,9 @@ export function CountriesApp() {
         />
       )}
 
-      {countryShare && <CountryMarkSheet code={countryShare} onClose={() => setCountryShare(null)} />}
+      {countryShare && (
+        <CountryMarkSheet code={countryShare.code} stats={countryShare.stats} onClose={() => setCountryShare(null)} />
+      )}
 
       {deleting && <DeleteSheet onDelete={wipe} onClose={() => setDeleting(false)} />}
 
