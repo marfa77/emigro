@@ -14,6 +14,7 @@ import {
 } from "@/lib/countries/country-mark-types";
 import { countryMarkCardQrUrl, COUNTRIES_BOT_HANDLE } from "@/lib/countries/map-landing";
 import { qrMatrix } from "@/lib/countries/qr";
+import { publicSiteUrl } from "@/lib/site-url";
 
 const FONT = { en: "Schibsted Grotesk", ru: "Onest" } as const;
 const INK = "#0F2A57";
@@ -29,6 +30,25 @@ function qrPng(link: string, px: number) {
   const cells = grid.flatMap((row, r) => row.flatMap((dark, c) => (dark ? [`M${c + 4} ${r + 4}h1v1h-1z`] : []))).join("");
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}" viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges"><rect width="${n}" height="${n}" fill="#fff"/><path d="${cells}" fill="${INK}"/></svg>`;
   return import("sharp").then(({ default: sharp }) => sharp(Buffer.from(svg)).png().toBuffer());
+}
+
+async function photoPngFromWebPath(webPath: string): Promise<Buffer | null> {
+  const { default: sharp } = await import("sharp");
+  const abs = countryPhotoAbsPath(webPath);
+  try {
+    if (fs.existsSync(abs)) return sharp(fs.readFileSync(abs)).png().toBuffer();
+  } catch {
+    /* fallback to CDN */
+  }
+  const origin = process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : publicSiteUrl();
+  const url = `${origin}${webPath}`;
+  try {
+    const res = await fetch(url, { cache: "force-cache" });
+    if (!res.ok) return null;
+    return sharp(Buffer.from(await res.arrayBuffer())).png().toBuffer();
+  } catch {
+    return null;
+  }
 }
 
 async function mapPng(code: string, w: number, h: number, area: { x: number; y: number; w: number; h: number }) {
@@ -75,12 +95,7 @@ export async function renderCountryMarkCard(
 
   const [map, photoPng, qr] = await Promise.all([
     mapPng(code, w, h, mapArea),
-    photo
-      ? import("sharp").then(async ({ default: sharp }) => {
-          const raw = fs.readFileSync(countryPhotoAbsPath(photo));
-          return sharp(raw).png().toBuffer();
-        })
-      : Promise.resolve(null),
+    photo ? photoPngFromWebPath(photo) : Promise.resolve(null),
     qrPng(qrLink, story ? 220 : square ? 180 : 140),
   ]);
 
