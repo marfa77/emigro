@@ -13,9 +13,9 @@ export async function POST(request: Request) {
   } catch {
     return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
   }
-  const fromEntry = readBotEntry(typeof body.auth === "string" ? body.auth : null);
-  const session = fromEntry ? null : openWebAppSession(typeof body.initData === "string" ? body.initData : null);
-  if (!fromEntry && !session) return NextResponse.json({ error: "Open the calendar from the bot" }, { status: 401 });
+  const session = openWebAppSession(typeof body.initData === "string" ? body.initData : null);
+  const fromEntry = session ? null : readBotEntry(typeof body.auth === "string" ? body.auth : null);
+  if (!session && !fromEntry) return NextResponse.json({ error: "Open the calendar from the bot" }, { status: 401 });
 
   const user = fromEntry
     ? { id: fromEntry.id, first_name: fromEntry.first_name, username: fromEntry.username, photo_url: fromEntry.photo_url }

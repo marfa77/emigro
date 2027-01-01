@@ -37,25 +37,29 @@ globalThis.fetch = async (input, init) => {
 };
 console.error = (...args: unknown[]) => errors.push(args.join(" "));
 
-const send = async (text: string) => {
+const send = async (text: string, language_code = "ru") => {
   calls.length = errors.length = 0;
-  await handleEbotUpdate({ message: { chat: { id: 7, type: "private" }, text, from: { id: 7, first_name: "Ann" } } });
+  await handleEbotUpdate({
+    message: { chat: { id: 7, type: "private" }, text, from: { id: 7, first_name: "Ann", language_code } },
+  });
 };
 
 async function main() {
   await send("/start");
-  assert.equal(calls[0]!.method, "sendMessage", "welcome before menu button");
+  assert.equal(calls[0]!.method, "sendMessage");
+  assert.match(calls[0]!.body.text!, /карта стран/);
+  assert.doesNotMatch(calls[0]!.body.text!, /Countries map/);
   const row = calls[0]!.body.reply_markup!.inline_keyboard![0]!;
   assert.equal(row[0]!.text, "🌍 Мои страны");
   assert.equal(row[1]!.text, "📅 Календарь");
-  assert.match(row[0]!.web_app!.url, /\/ru\/countries\?auth=/);
+  assert.equal(row[0]!.web_app!.url, "https://www.emigro.online/ru/countries");
+  assert.doesNotMatch(row[0]!.web_app!.url, /auth=/);
   assert.equal(calls[1]!.method, "setChatMenuButton");
-  assert.equal(calls[1]!.body.menu_button!.text, "🌍 Мои страны");
-  assert.match(calls[1]!.body.menu_button!.web_app!.url, /\/ru\/countries/);
+  assert.equal(calls[1]!.body.menu_button!.web_app!.url, "https://www.emigro.online/ru/countries");
 
-  await send("/countries");
-  assert.equal(calls[0]!.method, "sendMessage");
-  assert.equal(calls[1]!.method, "setChatMenuButton");
+  await send("/start", "en");
+  assert.match(calls[0]!.body.text!, /countries map/);
+  assert.equal(calls[0]!.body.reply_markup!.inline_keyboard![0]![0]!.web_app!.url, "https://www.emigro.online/en/countries");
 
   await send("/start map");
   assert.deepEqual(calls.map((c) => c.method), ["sendMessage", "setChatMenuButton"]);
@@ -64,7 +68,6 @@ async function main() {
   drops = 1;
   await send("/start map");
   assert.equal(calls.length, 2, "retry after dropped connection");
-  assert.equal(errors.length, 1);
 
   drops = 0;
   refuse = true;

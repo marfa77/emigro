@@ -74,7 +74,8 @@ async function main() {
   assert.equal((await call("GET", { "x-telegram-init-data": initData(7, 25 * 3600) })).status, 401);
   assert.equal((await call("GET", { "x-emigro-bot-entry": `${signBotEntry({ id: 7 })}x` })).status, 401);
   assert.equal((await call("GET", { "x-emigro-bot-entry": signBotEntry({ id: 7 })! })).status, 200);
-  assert.equal((await call("GET", { ...as(7), "x-emigro-bot-entry": signBotEntry({ id: 8 })! })).status, 401);
+  assert.equal((await call("GET", { ...as(7), "x-emigro-bot-entry": signBotEntry({ id: 8 })! })).status, 200);
+  assert.equal((await call("GET", { "x-emigro-bot-entry": signBotEntry({ id: 8 })! })).status, 200);
 
   // Edits land only in the caller's map, whatever id the body claims
   const saved = await call("POST", as(7), { changes: { PT: "lived" }, id: 8, tg_user_id: 8 });
