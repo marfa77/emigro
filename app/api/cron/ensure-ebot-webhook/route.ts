@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { ensureEbotCommands } from "@/lib/telegram/ebot-commands";
 import { ensureEbotWebhook } from "@/lib/telegram/ebot-webhook";
 
 export const runtime = "nodejs";
@@ -12,9 +13,9 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const result = await ensureEbotWebhook();
+  const [result, commands] = await Promise.all([ensureEbotWebhook(), ensureEbotCommands()]);
   if (!result.ok) {
     return NextResponse.json(result, { status: result.error?.includes("missing") ? 503 : 500 });
   }
-  return NextResponse.json(result);
+  return NextResponse.json({ ...result, commands_ok: commands });
 }

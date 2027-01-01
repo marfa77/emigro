@@ -25,6 +25,7 @@ export async function handleShareMessage(request: Request, repo: ShareRepo): Pro
   if (!user) return reply(401, { error: "Open the app from Telegram" });
   const body = (await request.json().catch(() => null)) as { kind?: unknown } | null;
   if (!isShareKind(body?.kind)) return reply(400, { error: "Unknown card" });
+  if (body.kind !== "map") return reply(400, { error: "This card type is no longer available" });
   const botToken = user.botToken ?? ebotToken();
   if (!botToken) return reply(503, { error: "Bot is not configured" });
   try {

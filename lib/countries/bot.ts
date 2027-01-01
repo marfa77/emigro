@@ -19,6 +19,7 @@ export async function countriesStart(text: string, repo: ShareRepo): Promise<Rep
   if (!token) return { text: copy.botReady, photo: null, button: own };
   const card = await loadCard(token, repo).catch(() => null);
   if (!card) return { text: copy.botGone, photo: null, button: own };
+  if (card.kind !== "map") return { text: copy.botGone, photo: null, button: own };
   return {
     text: cardText(card, lang),
     photo: cardImage(card, token, "wide", lang),
