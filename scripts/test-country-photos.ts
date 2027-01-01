@@ -7,7 +7,9 @@ async function main() {
   const audit = auditCountryPhotos();
   assert.equal(audit.total, 197);
   assert.ok(audit.withPhoto >= 30, `expected corridor/hub photos, got ${audit.withPhoto}`);
-  assert.equal(countryPhotoPath("PT"), "/images/corridor-portugal.webp");
+  const pt = countryPhotoPath("PT", "story");
+  assert.ok(pt?.includes("PT") || pt?.includes("portugal"), `PT photo: ${pt}`);
+  assert.equal(audit.popularWithPhoto, audit.popularTotal, `popular gaps: ${audit.popularMissing.map((c) => c.code).join(",")}`);
   assert.equal(countryPhotoPath("ZZ"), null);
   assert.match(countryMarkShareText("JP", "en"), /Japan/);
   assert.match(countryMarkShareText("JP", "ru"), /Япония/);

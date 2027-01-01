@@ -30,7 +30,7 @@ export async function renderCountryMarkCard(code: string, lang: Lang, format: Ca
   const story = format === "story";
   const name = countryName(code, lang);
   const flag = countryFlag(code);
-  const photo = countryPhotoPath(code);
+  const photo = countryPhotoPath(code, format);
   const title = lang === "ru" ? "Новая страна на карте" : "New on my map";
   const question = copy.mapAsk;
 

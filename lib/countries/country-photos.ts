@@ -1,7 +1,8 @@
 import fs from "fs";
 import path from "path";
 import { COUNTRY_ACCENTS } from "@/lib/brand/country-accents";
-import { COUNTRIES, COUNTRY_BY_CODE, countryName, type Country } from "@/lib/countries/list";
+import { isPopularCountry, popularCountries } from "@/lib/countries/country-photo-popular";
+import { COUNTRIES, COUNTRY_BY_CODE, type Country } from "@/lib/countries/list";
 
 /** Emigro hub `url_segment` → ISO 3166-1 alpha-2 (tracker list uses the same codes). */
 export const HUB_SEGMENT_TO_ISO2: Record<string, string> = {
@@ -40,6 +41,8 @@ export const HUB_SEGMENT_TO_ISO2: Record<string, string> = {
   "south-africa": "ZA",
 };
 
+export type CountryPhotoVariant = "story" | "wide" | "square";
+
 const PUBLIC = path.join(process.cwd(), "public");
 
 function onDisk(webPath: string): boolean {
@@ -58,28 +61,52 @@ function buildCorridorPhotoMap(): Record<string, string> {
   return out;
 }
 
-function scanDedicatedFolder(): Record<string, string> {
-  const dir = path.join(PUBLIC, "images/countries");
-  const out: Record<string, string> = {};
-  if (!fs.existsSync(dir)) return out;
-  for (const file of fs.readdirSync(dir)) {
-    const match = file.match(/^([A-Za-z]{2})\.(webp|jpe?g|png)$/);
-    if (!match) continue;
-    const code = match[1].toUpperCase();
-    const webPath = `/images/countries/${file}`;
-    if (onDisk(webPath)) out[code] = webPath;
+function dedicatedPath(iso: string, variant: CountryPhotoVariant): string {
+  return `/images/countries/${iso}.${variant}.webp`;
+}
+
+let cached: Record<string, Partial<Record<CountryPhotoVariant, string>>> | null = null;
+
+function resolvePaths(): Record<string, Partial<Record<CountryPhotoVariant, string>>> {
+  if (cached) return cached;
+  const out: Record<string, Partial<Record<CountryPhotoVariant, string>>> = {};
+  const corridor = buildCorridorPhotoMap();
+  for (const c of COUNTRIES) {
+    const iso = c.code;
+    const slots: Partial<Record<CountryPhotoVariant, string>> = {};
+    for (const v of ["story", "wide", "square"] as const) {
+      const p = dedicatedPath(iso, v);
+      if (onDisk(p)) slots[v] = p;
+    }
+    const legacyFlat = `/images/countries/${iso}.webp`;
+    if (!slots.story && onDisk(legacyFlat)) slots.story = legacyFlat;
+    if (!slots.story && corridor[iso]) {
+      const legacy = corridor[iso];
+      slots.story = legacy;
+      slots.wide = legacy;
+    }
+    if (Object.keys(slots).length) out[iso] = slots;
   }
+  cached = out;
   return out;
 }
 
-let cached: Record<string, string> | null = null;
-
-/** ISO2 → public web path of a repo-owned hero photo, when one exists. */
-export function countryPhotoPath(code: string): string | null {
+/** ISO2 → public web path for a hero photo variant, when one exists. */
+export function countryPhotoPath(code: string, variant: CountryPhotoVariant = "story"): string | null {
   const iso = code.toUpperCase();
   if (!COUNTRY_BY_CODE.has(iso)) return null;
-  cached ??= { ...buildCorridorPhotoMap(), ...scanDedicatedFolder() };
-  return cached[iso] ?? null;
+  const slots = resolvePaths()[iso];
+  if (!slots) return null;
+  return slots[variant] ?? slots.story ?? null;
+}
+
+export function countryPhotoAbsPath(webPath: string): string {
+  return path.join(PUBLIC, webPath.replace(/^\//, ""));
+}
+
+/** Popular countries must have a real story asset; rare countries may use map+flag only. */
+export function countryMarkCardUsesPhotoFallback(code: string, variant: CountryPhotoVariant = "story"): boolean {
+  return !countryPhotoPath(code, variant) && !isPopularCountry(code);
 }
 
 export type CountryPhotoAudit = {
@@ -87,20 +114,28 @@ export type CountryPhotoAudit = {
   withPhoto: number;
   missing: Country[];
   byIso: Record<string, string | null>;
+  popularTotal: number;
+  popularWithPhoto: number;
+  popularMissing: Country[];
 };
 
 export function auditCountryPhotos(): CountryPhotoAudit {
   const byIso: Record<string, string | null> = {};
-  for (const c of COUNTRIES) byIso[c.code] = countryPhotoPath(c.code);
+  for (const c of COUNTRIES) byIso[c.code] = countryPhotoPath(c.code, "story");
   const missing = COUNTRIES.filter((c) => !byIso[c.code]);
-  return { total: COUNTRIES.length, withPhoto: COUNTRIES.length - missing.length, missing, byIso };
+  const popular = popularCountries();
+  const popularMissing = popular.filter((c) => !countryPhotoPath(c.code, "story"));
+  return {
+    total: COUNTRIES.length,
+    withPhoto: COUNTRIES.length - missing.length,
+    missing,
+    byIso,
+    popularTotal: popular.length,
+    popularWithPhoto: popular.length - popularMissing.length,
+    popularMissing,
+  };
 }
 
-/** Missing ISO codes, sorted, for gap-fill lists. */
 export function missingCountryPhotoCodes(): string[] {
   return auditCountryPhotos().missing.map((c) => c.code).sort();
-}
-
-export function countryPhotoAbsPath(webPath: string): string {
-  return path.join(PUBLIC, webPath.replace(/^\//, ""));
 }
