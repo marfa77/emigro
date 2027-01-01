@@ -56,6 +56,16 @@ function clearStoredAuth(): void {
   }
 }
 
+/** After a 401, drop cached initData so the next read can fall back to ?auth=. */
+export function clearWebAppInitCache(): void {
+  if (typeof window === "undefined") return;
+  try {
+    sessionStorage.removeItem(INIT_KEY);
+  } catch {
+    /* private mode */
+  }
+}
+
 /** Drop stale credentials when Telegram reports a different person than we cached. */
 function reconcileStoredIdentity(liveInitData: string, authFromUrl: string): void {
   const liveId = userIdFromInitData(liveInitData);

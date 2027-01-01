@@ -37,9 +37,11 @@ function tgLanguage(message?: { from?: Person; language_code?: string }): string
   return message?.from?.language_code || message?.language_code;
 }
 
-/** Telegram injects initData; no per-user token in the URL. */
-function countriesWebApp(ui: CountriesUi): string {
-  return `${publicSiteUrl()}/${ui}/countries`;
+/** Per-chat signed entry when initData is slow; initData wins on the API when present. */
+function countriesWebApp(ui: CountriesUi, user: SiteUser): string {
+  const auth = signBotEntry(user);
+  const base = `${publicSiteUrl()}/${ui}/countries`;
+  return auth ? `${base}?auth=${encodeURIComponent(auth)}` : base;
 }
 
 function calendarUrl(lang: CalendarLang, user: SiteUser): string {
@@ -49,10 +51,10 @@ function calendarUrl(lang: CalendarLang, user: SiteUser): string {
 }
 
 /** Mini-app menu button opens the countries map (locale only; initData identifies the user). */
-async function pinCountriesMenu(chatId: number, ui: CountriesUi): Promise<void> {
+async function pinCountriesMenu(chatId: number, ui: CountriesUi, user: SiteUser): Promise<void> {
   await call("setChatMenuButton", {
     chat_id: chatId,
-    menu_button: { type: "web_app", text: MENU_COUNTRIES[ui], web_app: { url: countriesWebApp(ui) } },
+    menu_button: { type: "web_app", text: MENU_COUNTRIES[ui], web_app: { url: countriesWebApp(ui, user) } },
   });
 }
 
@@ -60,7 +62,7 @@ function startInline(user: SiteUser, ui: CountriesUi, calLang: CalendarLang) {
   return {
     inline_keyboard: [
       [
-        { text: MENU_COUNTRIES[ui], web_app: { url: countriesWebApp(ui) } },
+        { text: MENU_COUNTRIES[ui], web_app: { url: countriesWebApp(ui, user) } },
         { text: BTN_CALENDAR[ui], web_app: { url: calendarUrl(calLang === "orig" ? "en" : calLang, user) } },
       ],
     ],
@@ -114,7 +116,7 @@ async function sendHome(
     text,
     reply_markup: startInline(user, ui, cal),
   });
-  await pinCountriesMenu(chatId, ui);
+  await pinCountriesMenu(chatId, ui, user);
 }
 
 function inviteSlug(text: string): string | null {
@@ -144,8 +146,9 @@ async function sendEventInvite(chatId: number, text: string, from?: Person): Pro
       inline_keyboard: [[{ text: "Открыть", web_app: { url: webAppUrl } }]],
     },
   });
+  const user = asUser(userId, from);
   const { ui } = await uiFor(userId, from);
-  await pinCountriesMenu(chatId, ui);
+  await pinCountriesMenu(chatId, ui, user);
   return true;
 }
 
@@ -155,13 +158,15 @@ async function sendCountries(chatId: number, text: string, from?: Person): Promi
   const userId = from?.id ?? chatId;
   const reply_markup = { inline_keyboard: [[answer.button]] };
   if (answer.photo && (await call("sendPhoto", { chat_id: chatId, photo: answer.photo, caption: answer.text, reply_markup }))) {
+    const user = asUser(userId, from);
     const { ui } = await uiFor(userId, from);
-    await pinCountriesMenu(chatId, ui);
+    await pinCountriesMenu(chatId, ui, user);
     return true;
   }
   await call("sendMessage", { chat_id: chatId, text: answer.text, reply_markup });
+  const user = asUser(userId, from);
   const { ui } = await uiFor(userId, from);
-  await pinCountriesMenu(chatId, ui);
+  await pinCountriesMenu(chatId, ui, user);
   return true;
 }
 
@@ -217,7 +222,7 @@ export async function handleEbotUpdate(update: Update): Promise<void> {
 
   if (languageCmd && !plainStart) {
     await call("sendMessage", { chat_id: chatId, text: ASK, reply_markup: PICKER });
-    await pinCountriesMenu(chatId, ui);
+    await pinCountriesMenu(chatId, ui, user);
     return;
   }
 
@@ -226,5 +231,5 @@ export async function handleEbotUpdate(update: Update): Promise<void> {
     return;
   }
 
-  await pinCountriesMenu(chatId, ui);
+  await pinCountriesMenu(chatId, ui, user);
 }

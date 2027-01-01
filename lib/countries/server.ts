@@ -3,7 +3,7 @@ import { parseMarks, type Marks } from "@/lib/countries/marks";
 import type { NewUser } from "@/lib/countries/new-user";
 import { parseChanges, type Changes } from "@/lib/countries/sync";
 import { readBotEntry } from "@/lib/telegram/site-session";
-import { openWebAppSession } from "@/lib/telegram/webapp-auth";
+import { diagnoseWebAppAuth, openWebAppSession, peekInitDataUserId } from "@/lib/telegram/webapp-auth";
 
 export type MarksRepo = {
   load(userId: number): Promise<Marks>;
@@ -14,12 +14,30 @@ export type MarksRepo = {
   wipe(userId: number): Promise<void>;
 };
 
-/** Valid initData wins over a stale bot-entry param; bot-entry is for keyboard launches with no initData. */
+/** Valid initData wins; if initData is missing or fails validation, use signed bot-entry. */
 export function trackerUser(request: Request): { id: number; first_name?: string; username?: string; botToken?: string } | null {
-  const session = openWebAppSession(request.headers.get("x-telegram-init-data"));
+  const initRaw = request.headers.get("x-telegram-init-data");
+  const session = openWebAppSession(initRaw);
   if (session) return { id: session.user.id, first_name: session.user.first_name, username: session.user.username, botToken: session.token };
   const entry = readBotEntry(request.headers.get("x-emigro-bot-entry"));
-  return entry && { id: entry.id, first_name: entry.first_name, username: entry.username };
+  if (entry) return { id: entry.id, first_name: entry.first_name, username: entry.username };
+  logTrackerAuthFailure(initRaw, request.headers.get("x-emigro-bot-entry"));
+  return null;
+}
+
+function logTrackerAuthFailure(initRaw: string | null, entryRaw: string | null): void {
+  const diag = diagnoseWebAppAuth(initRaw);
+  const entry = readBotEntry(entryRaw);
+  console.warn(
+    "[countries] auth failed",
+    JSON.stringify({
+      init: diag,
+      hasBotEntry: Boolean(entryRaw?.trim()),
+      botEntryOk: Boolean(entry),
+      botEntryUserId: entry?.id ?? null,
+      initPeekUserId: peekInitDataUserId(initRaw?.trim() ?? ""),
+    })
+  );
 }
 
 export const reply = (status: number, body: Record<string, unknown>) => Response.json(body, { status, headers: { "cache-control": "private, no-store" } });
