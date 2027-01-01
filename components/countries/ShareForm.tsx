@@ -75,7 +75,7 @@ export function ShareForm({ kind, marks, withPace, flush, onPace, onMade }: Prop
         ...(hasLived && { showLived }),
         ...(showPace && yearsLeft && { yearsLeft }),
       });
-      if (typeof answer === "number") return answer === 401 ? copy.expired : copy.shareFailed;
+      if (typeof answer === "number") return answer === 401 ? copy.pendingCloud : copy.shareFailed;
       onMade(answer.link, picked);
     });
 

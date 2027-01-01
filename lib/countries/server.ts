@@ -18,7 +18,20 @@ export type MarksRepo = {
 export function trackerUser(request: Request): { id: number; first_name?: string; username?: string; botToken?: string } | null {
   const initRaw = request.headers.get("x-telegram-init-data");
   const session = openWebAppSession(initRaw);
-  if (session) return { id: session.user.id, first_name: session.user.first_name, username: session.user.username, botToken: session.token };
+  if (session) {
+    if (session.botId && !session.token) {
+      console.warn(
+        "[countries] auth ok without matching bot token env",
+        JSON.stringify({ botId: session.botId, userId: session.user.id })
+      );
+    }
+    return {
+      id: session.user.id,
+      first_name: session.user.first_name,
+      username: session.user.username,
+      botToken: session.token || undefined,
+    };
+  }
   const entry = readBotEntry(request.headers.get("x-emigro-bot-entry"));
   if (entry) return { id: entry.id, first_name: entry.first_name, username: entry.username };
   logTrackerAuthFailure(initRaw, request.headers.get("x-emigro-bot-entry"));
@@ -32,6 +45,8 @@ function logTrackerAuthFailure(initRaw: string | null, entryRaw: string | null):
     "[countries] auth failed",
     JSON.stringify({
       init: diag,
+      signatureBotIds: diag.signatureAttempts,
+      matchedBotId: diag.matchedBotId,
       hasBotEntry: Boolean(entryRaw?.trim()),
       botEntryOk: Boolean(entry),
       botEntryUserId: entry?.id ?? null,

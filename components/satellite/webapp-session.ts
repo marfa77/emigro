@@ -101,13 +101,12 @@ function reconcileStoredIdentity(liveInitData: string, authFromUrl: string): voi
   }
 }
 
-/** Signed ?auth= for keyboard launches. Ignored when Telegram already sent initData. */
+/** Signed ?auth= from the bot URL — sent alongside initData so the API can fall back when HMAC tokens do not match. */
 export function botEntry(): string {
   if (typeof window === "undefined") return "";
   try {
     const w = window as Window & { Telegram?: { WebApp?: { initData?: string } } };
     const liveInit = w.Telegram?.WebApp?.initData || fromHash() || "";
-    if (liveInit && userIdFromInitData(liveInit)) return "";
     const query = new URLSearchParams(window.location.search).get("auth") || "";
     reconcileStoredIdentity(liveInit, query);
     if (query) sessionStorage.setItem(AUTH_KEY, query);
