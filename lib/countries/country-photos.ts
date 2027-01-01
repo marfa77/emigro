@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { COUNTRY_ACCENTS } from "@/lib/brand/country-accents";
+import { manifestEntry } from "@/lib/countries/country-photo-manifest";
 import { isPopularCountry, popularCountries } from "@/lib/countries/country-photo-popular";
 import { COUNTRIES, COUNTRY_BY_CODE, type Country } from "@/lib/countries/list";
 
@@ -95,8 +96,16 @@ function resolvePaths(): Record<string, Partial<Record<CountryPhotoVariant, stri
 export function countryPhotoPath(code: string, variant: CountryPhotoVariant = "story"): string | null {
   const iso = code.toUpperCase();
   if (!COUNTRY_BY_CODE.has(iso)) return null;
+  // Manifest-backed assets ship to public/ on deploy; lambdas may not have them on disk (tracing exclude).
+  if (manifestEntry(iso)) {
+    const dedicated = dedicatedPath(iso, variant);
+    if (onDisk(dedicated)) return dedicated;
+  }
   const slots = resolvePaths()[iso];
-  if (!slots) return null;
+  if (!slots) {
+    if (manifestEntry(iso)) return dedicatedPath(iso, variant);
+    return null;
+  }
   return slots[variant] ?? slots.story ?? null;
 }
 

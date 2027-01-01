@@ -142,8 +142,8 @@ const nextConfig = {
       "/api/telegram/news-webhook": ["./content/guides/**/*.md", "./docs/*.md"],
       "/api/v1/investment/pdf/[[...file]]": ["./private/assist/*.pdf"],
       // Unlock / share mark cards read WebPs from disk at runtime (sharp → JPEG).
-      "/api/og/countries/mark/[code]": ["./public/images/countries/**"],
-      "app/api/og/countries/mark/[code]/route": ["./public/images/countries/**"],
+      "/api/og/countries/mark/[code]": ["./public/images/countries/**", "./data/country-photos.manifest.json"],
+      "app/api/og/countries/mark/[code]/route": ["./public/images/countries/**", "./data/country-photos.manifest.json"],
     },
     // Large public/ banks are CDN-static; exclude from unrelated lambdas (250mb limit).
     outputFileTracingExcludes: {
