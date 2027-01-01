@@ -141,10 +141,12 @@ const nextConfig = {
       "/api/telegram/webhook": ["./content/guides/**/*.md", "./docs/*.md"],
       "/api/telegram/news-webhook": ["./content/guides/**/*.md", "./docs/*.md"],
       "/api/v1/investment/pdf/[[...file]]": ["./private/assist/*.pdf"],
+      // Unlock / share mark cards read WebPs from disk at runtime (sharp → JPEG).
+      "/api/og/countries/mark/[code]": ["./public/images/countries/**"],
     },
-    // Guest story photo banks live under public/; exclude from lambdas (CDN serves them).
+    // Large public/ banks are CDN-static; exclude from unrelated lambdas (250mb limit).
     outputFileTracingExcludes: {
-      "/**": ["./public/images/stories/**"],
+      "/**": ["./public/images/stories/**", "./public/images/countries/**"],
     },
   },
   env: {
