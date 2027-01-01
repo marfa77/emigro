@@ -32,11 +32,12 @@ function qrPng(link: string, px: number) {
   return import("sharp").then(({ default: sharp }) => sharp(Buffer.from(svg)).png().toBuffer());
 }
 
-async function photoPngFromWebPath(webPath: string): Promise<Buffer | null> {
+async function photoPngFromWebPath(webPath: string, maxW: number, maxH: number): Promise<Buffer | null> {
   const { default: sharp } = await import("sharp");
+  const resize = (input: Buffer) => sharp(input).resize(maxW, maxH, { fit: "cover" }).png().toBuffer();
   const abs = countryPhotoAbsPath(webPath);
   try {
-    if (fs.existsSync(abs)) return sharp(fs.readFileSync(abs)).png().toBuffer();
+    if (fs.existsSync(abs)) return resize(fs.readFileSync(abs));
   } catch {
     /* fallback to CDN */
   }
@@ -45,7 +46,7 @@ async function photoPngFromWebPath(webPath: string): Promise<Buffer | null> {
   try {
     const res = await fetch(url, { cache: "force-cache" });
     if (!res.ok) return null;
-    return sharp(Buffer.from(await res.arrayBuffer())).png().toBuffer();
+    return resize(Buffer.from(await res.arrayBuffer()));
   } catch {
     return null;
   }
@@ -95,7 +96,7 @@ export async function renderCountryMarkCard(
 
   const [map, photoPng, qr] = await Promise.all([
     mapPng(code, w, h, mapArea),
-    photo ? photoPngFromWebPath(photo) : Promise.resolve(null),
+    photo ? photoPngFromWebPath(photo, w, photoHeight || h) : Promise.resolve(null),
     qrPng(qrLink, story ? 220 : square ? 180 : 140),
   ]);
 

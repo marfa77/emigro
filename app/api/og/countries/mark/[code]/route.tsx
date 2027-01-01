@@ -6,6 +6,8 @@ import { requestLang } from "@/lib/countries/share";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+/** Story cards fetch WebP + fonts + 1080×1920 satori; allow headroom on Vercel. */
+export const maxDuration = 60;
 
 function parseFormat(raw: string | null): CountryMarkFormat {
   if (raw === "square") return "square";
