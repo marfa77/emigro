@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { openLang, rememberedLang, useCopy, useLang } from "@/components/countries/lang";
+import { useCopy, useLang } from "@/components/countries/lang";
 import type { MapRegion } from "@/components/countries/CountriesMap";
 import { CountryMarkSheet } from "@/components/countries/CountryMarkSheet";
 import { DeleteSheet } from "@/components/countries/DeleteSheet";
@@ -59,13 +59,11 @@ export function CountriesApp() {
   useEffect(() => {
     prepareTelegram();
     const token = friendToken();
-    const wanted = rememberedLang();
-    if (!token && lang === "ru" && wanted === "en") return openLang("en");
     if (token) void api<{ card: PublicCard }>(`card/${token}`).then((answer) => {
       if (typeof answer === "number") return;
       setFriend(answer.card);
     });
-  }, [lang]);
+  }, []);
 
   useEffect(() => {
     list.current?.scrollTo({ top: 0 });
@@ -122,14 +120,6 @@ export function CountriesApp() {
                 </span>
               ))}
           </div>
-          <button
-            type="button"
-            lang={lang === "ru" ? "en" : "ru"}
-            onClick={() => openLang(lang === "ru" ? "en" : "ru", true)}
-            className="-mr-2 min-h-11 shrink-0 px-2 text-base font-medium underline underline-offset-4"
-          >
-            {copy.otherLang}
-          </button>
         </div>
       </header>
 
@@ -166,14 +156,13 @@ export function CountriesApp() {
       </div>
 
       <section className="flex min-h-0 flex-1 flex-col bg-white text-azulejo-900">
-        {problem && (
+        {problem?.kind === "pending" && <p className="px-5 py-2 text-sm text-azulejo-600">{copy.pendingCloud}</p>}
+        {problem && problem.kind !== "pending" && (
           <div role="alert" className="flex items-center justify-between gap-3 bg-eletrico-300 px-5 py-2 text-base">
-            <span className="py-2">{{ device: copy.saveFailed, offline: copy.offline, expired: copy.expired }[problem.kind]}</span>
-            {problem.kind !== "expired" && (
-              <button type="button" onClick={retry} className="min-h-11 shrink-0 font-bold underline">
-                {copy.retry}
-              </button>
-            )}
+            <span className="py-2">{{ device: copy.saveFailed, offline: copy.offline }[problem.kind]}</span>
+            <button type="button" onClick={retry} className="min-h-11 shrink-0 font-bold underline">
+              {copy.retry}
+            </button>
           </div>
         )}
         {friend && (

@@ -10,10 +10,10 @@ import { applyChanges, dropSent } from "@/lib/countries/sync";
 const API = "/api/v1/countries/marks";
 const TIMEOUT_MS = 12_000;
 
-/** device: the phone refused to store the edit. offline: stored here, not in the account. expired: Telegram's signature is over a day old. */
-export type SaveProblem = { kind: "device"; code: string; status: Status | null } | { kind: "offline" } | { kind: "expired" };
+/** device: local storage failed. offline: no server. pending: saved here; cloud sync waits on Telegram auth. */
+export type SaveProblem = { kind: "device"; code: string; status: Status | null } | { kind: "offline" } | { kind: "pending" };
 
-async function request(account: Account, method: string, body?: unknown): Promise<Marks | "expired" | "offline"> {
+async function request(account: Account, method: string, body?: unknown): Promise<Marks | "pending" | "offline"> {
   const abort = new AbortController();
   const timer = setTimeout(() => abort.abort(), TIMEOUT_MS);
   const send = (who: Account) =>
@@ -30,7 +30,7 @@ async function request(account: Account, method: string, body?: unknown): Promis
       const fallback = readAccount();
       if (fallback) res = await send(fallback);
     }
-    if (res.status === 401) return "expired";
+    if (res.status === 401) return "pending";
     if (!res.ok) return "offline";
     return parseMarks(((await res.json()) as { marks?: unknown }).marks);
   } catch {
