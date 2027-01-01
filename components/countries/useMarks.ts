@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { readAccount, type Account } from "@/components/countries/account";
-import { insideTelegramApp, loadTelegramWebApp, webAppInitData } from "@/components/satellite/webapp-session";
+import { clearWebAppInitCache, insideTelegramApp, loadTelegramWebApp, webAppInitData } from "@/components/satellite/webapp-session";
 import { parseMarks, type Marks, type Status } from "@/lib/countries/marks";
 import { clearSaved, loadSaved, saveAge, saveSaved, type Saved } from "@/lib/countries/store";
 import { applyChanges, dropSent } from "@/lib/countries/sync";
@@ -16,13 +16,20 @@ export type SaveProblem = { kind: "device"; code: string; status: Status | null 
 async function request(account: Account, method: string, body?: unknown): Promise<Marks | "expired" | "offline"> {
   const abort = new AbortController();
   const timer = setTimeout(() => abort.abort(), TIMEOUT_MS);
-  try {
-    const res = await fetch(API, {
+  const send = (who: Account) =>
+    fetch(API, {
       method,
-      headers: { ...account.headers, ...(body ? { "content-type": "application/json" } : {}) },
+      headers: { ...who.headers, ...(body ? { "content-type": "application/json" } : {}) },
       body: body ? JSON.stringify(body) : undefined,
       signal: abort.signal,
     });
+  try {
+    let res = await send(account);
+    if (res.status === 401 && account.headers["x-telegram-init-data"]) {
+      clearWebAppInitCache();
+      const fallback = readAccount();
+      if (fallback) res = await send(fallback);
+    }
     if (res.status === 401) return "expired";
     if (!res.ok) return "offline";
     return parseMarks(((await res.json()) as { marks?: unknown }).marks);
@@ -43,6 +50,7 @@ export function useMarks() {
 
   const sync = useCallback(() => {
     const run = async () => {
+      account.current = readAccount();
       const who = account.current;
       if (!who) return;
       const before = loadSaved(null).marks;

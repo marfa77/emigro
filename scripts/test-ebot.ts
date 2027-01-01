@@ -52,14 +52,13 @@ async function main() {
   const row = calls[0]!.body.reply_markup!.inline_keyboard![0]!;
   assert.equal(row[0]!.text, "🌍 Мои страны");
   assert.equal(row[1]!.text, "📅 Календарь");
-  assert.equal(row[0]!.web_app!.url, "https://www.emigro.online/ru/countries");
-  assert.doesNotMatch(row[0]!.web_app!.url, /auth=/);
+  assert.match(row[0]!.web_app!.url, /^https:\/\/www\.emigro\.online\/ru\/countries\?auth=/);
   assert.equal(calls[1]!.method, "setChatMenuButton");
-  assert.equal(calls[1]!.body.menu_button!.web_app!.url, "https://www.emigro.online/ru/countries");
+  assert.match(calls[1]!.body.menu_button!.web_app!.url, /\/ru\/countries\?auth=/);
 
   await send("/start", "en");
   assert.match(calls[0]!.body.text!, /countries map/);
-  assert.equal(calls[0]!.body.reply_markup!.inline_keyboard![0]![0]!.web_app!.url, "https://www.emigro.online/en/countries");
+  assert.match(calls[0]!.body.reply_markup!.inline_keyboard![0]![0]!.web_app!.url, /\/en\/countries\?auth=/);
 
   await send("/start map");
   assert.deepEqual(calls.map((c) => c.method), ["sendMessage", "setChatMenuButton"]);
