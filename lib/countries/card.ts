@@ -24,18 +24,8 @@ export function planYear(now = new Date()): number {
   return now.getUTCFullYear() + (now.getUTCMonth() >= 10 ? 1 : 0);
 }
 
-/** The year people are summing up: this one from November, before that the last one. */
+/** The year people were summing up (legacy year-recap cards in the database). */
 export const recapYear = (now = new Date()): number => planYear(now) - 1;
-
-export function isRecapSeason(now = new Date()): boolean {
-  return now.getUTCMonth() === 11 || now.getUTCMonth() === 0;
-}
-
-/** The plan card is dressed for New Year from mid-December to 14 January. */
-export function isFestive(now = new Date()): boolean {
-  const [month, day] = [now.getUTCMonth(), now.getUTCDate()];
-  return (month === 11 && day >= 15) || (month === 0 && day <= 14);
-}
 
 const WITH_ARTICLE = new Set(["AE", "BS", "CF", "DO", "GB", "GM", "MH", "MV", "NL", "PH", "SB", "US"]);
 
@@ -66,8 +56,8 @@ export function countContinentsOf(codes: string[]): number {
   return new Set(codes.map((code) => COUNTRY_BY_CODE.get(code)?.region)).size;
 }
 
-/** The message around the picture. For New Year the plan is a letter to Santa. */
-export function cardText(card: PublicCard, lang: Lang, festive = isFestive()): string {
+/** The message around the picture. */
+export function cardText(card: PublicCard, lang: Lang): string {
   const copy = COPIES[lang];
   if (card.kind === "map") {
     const pace = card.yearsLeft ? ` ${copy.paceLine(card.yearsLeft)}.` : "";
@@ -78,10 +68,6 @@ export function cardText(card: PublicCard, lang: Lang, festive = isFestive()): s
     const head = `${copy.yearHead(card.name, card.year)} ${copy.yearTail}`;
     return `${head}: ${nameList(card.countries, 12, lang)}. ${copy.yearCount(card.countries.length)} ${copy.yearAsk(card.year + 1)}`;
   }
-  if (festive) {
-    const sign = card.name ? ` ${copy.letterSign(card.name)}.` : "";
-    return `${copy.letterText(card.year, nameList(card.countries, 8, lang, nameInSentence))}${sign} ${copy.letterAsk}`;
-  }
   return `${copy.planText(card.name, card.year, nameList(card.countries, 8, lang))} ${copy.planAsk}`;
 }
 
@@ -90,5 +76,5 @@ export function cardAction(card: PublicCard, lang: Lang): string {
   const copy = COPIES[lang];
   if (card.kind === "map") return copy.makeMap;
   if (card.kind === "year") return copy.makeYear(card.year);
-  return isFestive() ? copy.writeLetter : copy.makePlan;
+  return copy.makePlan;
 }

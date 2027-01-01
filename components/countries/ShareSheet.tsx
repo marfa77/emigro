@@ -7,7 +7,7 @@ import { useCopy } from "@/components/countries/lang";
 import { ShareForm } from "@/components/countries/ShareForm";
 import { ShareResult, type CardLink } from "@/components/countries/ShareResult";
 import { BUTTON } from "@/components/countries/ui";
-import { isFestive, planYear, recapYear, type ShareKind } from "@/lib/countries/card";
+import { planYear, recapYear, type ShareKind } from "@/lib/countries/card";
 import type { Copy } from "@/lib/countries/copy";
 import type { Marks } from "@/lib/countries/marks";
 
@@ -16,8 +16,6 @@ type Props = {
   marks: Marks;
   /** Countries picked for the year that may be missing on the map. */
   onVisited: (codes: string[]) => void;
-  /** After the year comes the plan. */
-  onNext: () => void;
   withPace: boolean;
   flush: () => Promise<boolean>;
   onPace: () => void;
@@ -27,10 +25,10 @@ type Props = {
 function heading(kind: ShareKind, copy: Copy): [title: string, what: string] {
   if (kind === "map") return [copy.shareMap, copy.shareMapWhat];
   if (kind === "year") return [copy.yearTitle(recapYear()), copy.yearWhat];
-  return isFestive() ? [copy.letterTitle(planYear()), copy.letterWhat] : [copy.planTitle(planYear()), copy.planWhat];
+  return [copy.planTitle(planYear()), copy.planWhat];
 }
 
-export function ShareSheet({ kind, onVisited, onNext, onClose, ...form }: Props) {
+export function ShareSheet({ kind, onVisited, onClose, ...form }: Props) {
   const copy = useCopy();
   const [signedIn] = useState(() => Boolean(readAccount()));
   const [link, setLink] = useState<CardLink | null>(null);
@@ -51,7 +49,7 @@ export function ShareSheet({ kind, onVisited, onNext, onClose, ...form }: Props)
           </a>
         </>
       ) : link ? (
-        <ShareResult kind={kind} link={link} onNext={onNext} />
+        <ShareResult kind={kind} link={link} />
       ) : (
         <>
           <p className="mt-2 text-base">{what}</p>

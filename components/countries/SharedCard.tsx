@@ -1,7 +1,7 @@
 import { cache } from "react";
 import type { Metadata } from "next";
 import { COUNTRIES_FONT } from "@/components/countries/font";
-import { cardAction, cardText, isFestive } from "@/lib/countries/card";
+import { cardAction, cardText } from "@/lib/countries/card";
 import { COPIES, type Lang } from "@/lib/countries/copy";
 import { countryName } from "@/lib/countries/list";
 import { cardImage, loadCard, shareLinks, supabaseShareRepo } from "@/lib/countries/share";
@@ -28,9 +28,7 @@ export async function SharedCardPage({ params, lang }: Props & { lang: Lang }) {
       ? [copy.linkMap, copy.linkMapHow]
       : card.kind === "year"
         ? [copy.linkYear(card.year), copy.linkYearHow]
-        : isFestive()
-          ? [copy.linkLetter, copy.linkLetterHow]
-          : [copy.linkPlan, copy.linkPlanHow];
+        : [copy.linkPlan, copy.linkPlanHow];
   const start = card ? `/${lang}/countries?from=${params.token}` : `/${lang}/countries`;
   const wide = card && new URL(cardImage(card, params.token, "wide", lang));
   const names = (card?.countries ?? []).map((code) => countryName(code, lang)).sort((a, b) => a.localeCompare(b, lang));

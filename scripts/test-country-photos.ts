@@ -1,0 +1,25 @@
+import assert from "node:assert/strict";
+import { auditCountryPhotos, countryPhotoPath, countryMarkShareText } from "../lib/countries/country-photos";
+import { renderCountryMarkCard } from "../lib/countries/country-mark-card";
+
+async function main() {
+  const audit = auditCountryPhotos();
+  assert.equal(audit.total, 197);
+  assert.ok(audit.withPhoto >= 30, `expected corridor/hub photos, got ${audit.withPhoto}`);
+  assert.equal(countryPhotoPath("PT"), "/images/corridor-portugal.webp");
+  assert.equal(countryPhotoPath("ZZ"), null);
+  assert.match(countryMarkShareText("JP", "en"), /Japan/);
+  assert.match(countryMarkShareText("JP", "ru"), /Япония/);
+
+  const withPhoto = await renderCountryMarkCard("PT", "en", "wide");
+  const fallback = await renderCountryMarkCard("JP", "en", "wide");
+  assert.ok(withPhoto.length > 10_000);
+  assert.ok(fallback.length > 10_000);
+
+  console.log("country photos: ok", `${audit.withPhoto}/${audit.total}`);
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

@@ -1,6 +1,6 @@
 import { createHash, randomBytes } from "crypto";
 import { trackerDb } from "@/lib/countries/db";
-import { cardText, isFestive, isShareKind, isToken, planYear, recapYear, type PublicCard, type ShareKind } from "@/lib/countries/card";
+import { cardText, isShareKind, isToken, planYear, recapYear, type PublicCard, type ShareKind } from "@/lib/countries/card";
 import { isLang, type Lang } from "@/lib/countries/copy";
 import { COUNTRY_BY_CODE } from "@/lib/countries/list";
 import { isRoundYears } from "@/lib/countries/pace";
@@ -51,7 +51,7 @@ export async function loadCard(token: string, repo: ShareRepo): Promise<PublicCa
 
 /** Changes with the content, so Telegram and browsers don't show an old picture. */
 export function cardVersion(card: PublicCard): string {
-  return createHash("sha256").update(JSON.stringify([card, card.kind === "plan" && isFestive()])).digest("hex").slice(0, 10);
+  return createHash("sha256").update(JSON.stringify([card])).digest("hex").slice(0, 10);
 }
 
 /** EMIGRO_COUNTRIES_APP_NAME is the mini app's short name in BotFather. Until it exists the link opens the bot chat. */
@@ -107,6 +107,8 @@ export async function handleShare(request: Request, repo: ShareRepo): Promise<Re
     const body = (await request.json().catch(() => null)) as { kind?: unknown; showName?: unknown; codes?: unknown; yearsLeft?: unknown; showLived?: unknown } | null;
     const kind = body?.kind;
     if (!isShareKind(kind)) return reply(400, { error: "Unknown card" });
+    if ((kind === "year" || kind === "plan") && request.method === "POST")
+      return reply(400, { error: "This card type is no longer available" });
     if (request.method === "DELETE") {
       await repo.disable(user.id, kind);
       return reply(200, { ok: true });
