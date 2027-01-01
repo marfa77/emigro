@@ -141,14 +141,27 @@ export async function renderCountryMarkCard(
             <div style={{ position: "absolute", top: 0, left: 0, width: 560, height: h, background: "rgba(29,78,158,0.45)" }} />
           </>
         )}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={dataUrl(map, "image/png")}
-          alt=""
-          width={w}
-          height={h}
-          style={{ position: "absolute", top: 0, left: 0, opacity: photo && !square ? 0.92 : square ? 0.88 : 1 }}
-        />
+        <div
+          style={{
+            position: "absolute",
+            left: mapArea.x,
+            top: mapArea.y,
+            width: mapArea.w,
+            height: mapArea.h,
+            display: "flex",
+            overflow: "hidden",
+            borderRadius: story || square ? 24 : 16,
+          }}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={dataUrl(map, "image/png")}
+            alt=""
+            width={w}
+            height={h}
+            style={{ position: "absolute", left: -mapArea.x, top: -mapArea.y }}
+          />
+        </div>
         <div
           style={{
             position: "absolute",
