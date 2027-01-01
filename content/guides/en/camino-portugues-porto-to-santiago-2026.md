@@ -5,11 +5,11 @@ title: |-
 seo_title: |-
   Camino Portugués from Porto April 2027: Coastal walk
 seo_description: |-
-  Camino Portugués from Porto, 15-27 April 2027: Coastal + Spiritual Variant, 12 days. Stage beds, boat bookings, 25L pack list and Compostela stamps.
-date_modified: 2026-12-30
+  Camino Portugués from Porto, 15-27 April 2027: Coastal + Spiritual Variant, 12 days. Stage beds, boat bookings, 38L pack list and Compostela stamps.
+date_modified: 2027-01-01
 review_tier: evergreen
 excerpt: |-
-  My first Camino from Porto in April 2027: the coast and the Spiritual Variant, twelve days, beds from Gronze, where to book the boats and albergues, what goes in a 25-litre pack, and what to see along the way. Want to walk with me? Message me on Telegram.
+  My first Camino from Porto in April 2027: the coast and the Spiritual Variant, twelve days, beds from Gronze, where to book the boats and albergues, what goes in a 38-litre pack, and what to see along the way. Want to walk with me? Message me on Telegram.
 quick_answer: |-
   First Camino: leaving Porto 15-27 April 2027 on the coast (Senda Litoral) and Variante Espiritual, about 265 km on foot and 28 km on the Traslatio boat over twelve days. I am booking the Minho crossing with Xacobeo Transfer or Taxi Mar Caminha, and Traslatio with La Barca del Peregrino or Barco Variante Espiritual. The Compostela is issued for the last 100 km on foot, with two stamps a day from Vigo. Walk the whole route or a stretch with me: message the Emigro Telegram bot at https://t.me/emigro_chat_bot?start=camino_apr2027, or see who is going on /en/camino.
 corridor_slugs: []
@@ -143,10 +143,10 @@ I am not a photographer. I just listed the spots worth stopping for and taking t
 ![Illustration: Virgen Peregrina church in Pontevedra and the stone boat, peppers and scallop of Padrón](/images/community-notes/inline/camino-portugues/pair-galicia.webp)
 *Galicia: Virgen Peregrina church, whose plan looks like a scallop, and Padrón with its famous peppers*
 
-## What I am taking on the Camino: a 25-litre pack
+## What I am taking on the Camino: a 38-litre pack
 
-![Quechua MH100 35L backpack, black](/images/community-notes/inline/camino-portugues/gear-mh100-backpack-35l.webp)
-*Quechua MH100 35L backpack*
+![Quechua MH500 38L backpack, blue](/images/community-notes/inline/camino-portugues/gear-mh500-backpack-38l.webp)
+*Quechua MH500 38L backpack*
 
 ![Adidas Adistar 5 trainers, white with beige and orange](/images/community-notes/inline/camino-portugues/gear-adistar-5.webp)
 *Adidas Adistar 5: road trainers for the coast and boardwalks*
@@ -159,7 +159,7 @@ I am not a photographer. I just listed the spots worth stopping for and taking t
 
 I decided not to send luggage ahead. I carry everything myself. So I ask one question of each item: can I buy it on the way? If yes, it stays at home. On a route through towns and villages you will find a pharmacy and a shop, and there is no point carrying gauze for twelve days. For what other pilgrims packed, see [real pilgrim stories](#real-pilgrim-stories).
 
-I started with the idea of a 35-litre pack. Then I listed the kit and saw there is simply not that much: no tent, no kitchen, no week of food. The target now is **25 litres** and no more than 6-7 kg without water. Before I buy, I will pack everything and walk with it: if I have to squash it in, I will take 30.
+I started with the idea of a 35-litre pack. Then I listed the kit and saw there is simply not that much: no tent, no kitchen, no week of food. I ended up with a **38-litre Quechua MH500**: mesh ventilated back and two hip-belt pockets. I am not planning to fill every litre: **6-7 kg** without water, with room to spare. Before I leave I will pack everything again and walk around Porto with it.
 
 ### Shoes and clothes
 
@@ -167,11 +167,12 @@ At first I planned to walk in my running New Balance 1080s. Then I went to Decat
 
 | Item | What I chose | Decathlon price, December 2026 |
 | --- | --- | --- |
+| Backpack | Quechua MH500, 38 L, 1.13 kg: ventilated back, two hip-belt pockets | €69 |
 | Trainers | Adidas Adistar 5: soft, about 265 g, 6 mm drop | €109 instead of €139 |
 | Trousers | Simond MT500, synthetic. Cotton Quechua NH500 are cheaper (€24.95) but dry slowly after rain | €39.95 |
 | Fleece | Quechua MH100, thin: mornings, breaks, evening | €15.95 |
 
-I chose all three at Decathlon; together they cost **€164.90**. The rest is already at home: a rain jacket, two or three running T-shirts, three pairs of sports socks, three changes of underwear, a cap and sunglasses. I will add sports shorts to the trousers: if it gets hot, I change and walk in those. For the shower and evening, flip-flops. I am not taking poles.
+I bought the backpack and the three items below at Decathlon; together they cost **€233.90**. The rest is already at home: a rain jacket, two or three running T-shirts, three pairs of sports socks, three changes of underwear, a cap and sunglasses. I will add sports shorts to the trousers: if it gets hot, I change and walk in those. For the shower and evening, flip-flops. I am not taking poles.
 
 New trainers need breaking in before April. Try them on with the socks you will walk in, with about a centimetre of spare room: after twenty kilometres the foot swells.
 
@@ -246,7 +247,7 @@ Yes, those services exist on the route. I decided to carry everything myself, bu
 
 ### What size backpack do I need for the Camino from Porto?
 
-Without a sleeping bag and tent, 25-30 litres is enough. I am walking with 25, without a sleeping bag, and keeping the weight to 6-7 kg without water. With a sleeping bag, 30-35 litres is more comfortable.
+Without a sleeping bag and tent, 30-38 litres is enough. I am walking with a **38-litre MH500**, without a sleeping bag, and keeping the weight to 6-7 kg without water. With a sleeping bag, a bit more volume is more comfortable.
 
 ### Do I need hiking boots on the Portuguese Camino?
 
