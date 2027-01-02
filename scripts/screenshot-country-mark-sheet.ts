@@ -1,5 +1,5 @@
 /**
- * Unlock sheet screenshots for PR review (360×740, 390×844, 1280×800; en + ru).
+ * Unlock sheet screenshots (360×740, 390×844, 1280×800; en + ru; square + story).
  * CARD_ARTIFACT_DIR=/opt/cursor/artifacts COUNTRIES_BASE=http://localhost:3000 npx tsx scripts/screenshot-country-mark-sheet.ts
  */
 import fs from "node:fs";
@@ -17,30 +17,38 @@ async function openMarkSheet(page: Page, lang: "en" | "ru") {
   const been = lang === "ru" ? "Был(а)" : "Been";
   await page.getByRole("button", { name: been }).click();
   await page.getByRole("dialog").waitFor({ state: "visible" });
-  await page.waitForTimeout(300);
+  await page.waitForTimeout(350);
 }
 
-async function shot(page: Page, name: string) {
-  await page.screenshot({ path: path.join(outDir, name), fullPage: false });
+async function setFormat(page: Page, lang: "en" | "ru", format: "square" | "story") {
+  const label = format === "square" ? (lang === "ru" ? "Квадрат" : "Square") : lang === "ru" ? "Stories" : "Story";
+  await page.getByRole("group").getByRole("button", { name: label }).click();
+  await page.waitForTimeout(200);
 }
 
 async function main() {
   fs.mkdirSync(outDir, { recursive: true });
   const browser = await chromium.launch();
-  const cases = [
-    { lang: "en" as const, vw: 360, vh: 740, file: "country-mark-sheet-en-360x740.png" },
-    { lang: "ru" as const, vw: 360, vh: 740, file: "country-mark-sheet-ru-360x740.png" },
-    { lang: "en" as const, vw: 390, vh: 844, file: "country-mark-sheet-en-390x844.png" },
-    { lang: "ru" as const, vw: 390, vh: 844, file: "country-mark-sheet-ru-390x844.png" },
-    { lang: "en" as const, vw: 1280, vh: 800, file: "country-mark-sheet-en-1280x800.png" },
-    { lang: "ru" as const, vw: 1280, vh: 800, file: "country-mark-sheet-ru-1280x800.png" },
-  ];
-  for (const c of cases) {
-    const page = await browser.newPage({ viewport: { width: c.vw, height: c.vh } });
-    await openMarkSheet(page, c.lang);
-    await shot(page, c.file);
-    console.log(path.join(outDir, c.file));
-    await page.close();
+  const viewports = [
+    { vw: 360, vh: 740 },
+    { vw: 390, vh: 844 },
+    { vw: 1280, vh: 800 },
+  ] as const;
+  const langs = ["en", "ru"] as const;
+  const formats = ["square", "story"] as const;
+
+  for (const lang of langs) {
+    for (const { vw, vh } of viewports) {
+      for (const format of formats) {
+        const page = await browser.newPage({ viewport: { width: vw, height: vh } });
+        await openMarkSheet(page, lang);
+        if (format === "story") await setFormat(page, lang, "story");
+        const file = `country-mark-sheet-${lang}-${vw}x${vh}-${format}.png`;
+        await page.screenshot({ path: path.join(outDir, file), fullPage: false });
+        console.log(path.join(outDir, file));
+        await page.close();
+      }
+    }
   }
   await browser.close();
 }

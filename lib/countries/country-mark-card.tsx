@@ -16,7 +16,13 @@ import {
 import { countryMarkCardQrUrl, COUNTRIES_BOT_HANDLE } from "@/lib/countries/map-landing";
 import { qrMatrix } from "@/lib/countries/qr";
 import { publicSiteUrl } from "@/lib/site-url";
-import type { CountryMarkCardProfile } from "@/lib/countries/country-mark-layout";
+import {
+  countryMarkNameSize,
+  markCanvas,
+  markCardTextShadow,
+  markPhotoBottomGradient,
+  type CountryMarkCardProfile,
+} from "@/lib/countries/country-mark-layout";
 
 const INK = "#0F2A57";
 const SEA = "#1D4E9E";
@@ -60,12 +66,12 @@ async function mapPng(code: string, w: number, h: number, area: { x: number; y: 
   return sharp(Buffer.from(svg)).png().toBuffer();
 }
 
-function nameFontSize(name: string, story: boolean, square: boolean): number {
+function wideNameFontSize(name: string): number {
   const len = name.length;
-  if (square) return len > 26 ? 40 : len > 18 ? 48 : 56;
-  if (!story) return len > 26 ? 32 : len > 18 ? 40 : 46;
-  return len > 32 ? 44 : len > 22 ? 56 : len > 16 ? 64 : 72;
+  return len > 26 ? 32 : len > 18 ? 40 : 46;
 }
+
+const TEXT_SHADOW = markCardTextShadow;
 
 export type CountryMarkRenderResult = {
   buffer: Buffer;
@@ -102,6 +108,7 @@ export async function renderCountryMarkCard(
   const statsLine = copy.countryMarkTotals(stats.total, stats.continents);
   const cta = copy.countryMarkCta;
   const qrLink = countryMarkCardQrUrl(lang);
+  const qrPx = story || square ? markCanvas(format).qrPx : 140;
 
   const hasPhoto = Boolean(photo);
   const mapArea = story
@@ -126,7 +133,7 @@ export async function renderCountryMarkCard(
           return r;
         })
       : Promise.resolve(null),
-    qrPng(qrLink, story ? 220 : square ? 180 : 140).then((buf) => {
+    qrPng(qrLink, qrPx).then((buf) => {
       qrMs = Math.round(performance.now() - qrStart);
       return buf;
     }),
@@ -141,11 +148,13 @@ export async function renderCountryMarkCard(
     bold && { name: "Card", data: bold, weight: 700 as const, style: "normal" as const },
   ].filter((f): f is Exclude<typeof f, null | false> => Boolean(f));
 
-  const nameSize = nameFontSize(name, story, square);
+  const photoCanvas = story || square ? markCanvas(format) : null;
+  const nameSize = story || square ? countryMarkNameSize(name, story) : wideNameFontSize(name);
   const textLeft = 70;
   const textWidth = story || square ? 940 : hasPhoto ? 560 : 480;
-  const bottomBand = story ? 620 : square ? 520 : 0;
-  const footerBottom = story ? 88 : square ? 52 : 40;
+  const bottomBand = photoCanvas?.bottomBand ?? 0;
+  const footerBottom = photoCanvas?.footerBottom ?? 40;
+  const textShadow = story || square ? TEXT_SHADOW : undefined;
 
   const satoriStart = performance.now();
   const image = new ImageResponse(
@@ -178,7 +187,7 @@ export async function renderCountryMarkCard(
                 bottom: 0,
                 width: w,
                 height: bottomBand,
-                background: "linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.18) 35%, rgba(0,0,0,0.72) 100%)",
+                background: markPhotoBottomGradient,
               }}
             />
           </>
@@ -217,35 +226,36 @@ export async function renderCountryMarkCard(
             <img src={dataUrl(map, "image/png")} alt="" width={w} height={h} style={{ position: "absolute", left: -mapArea.x, top: -mapArea.y }} />
           </div>
         )}
-        {(story || square) && hasPhoto && (
+        {(story || square) && hasPhoto && photoCanvas && (
           <div
             style={{
               position: "absolute",
               left: textLeft,
-              bottom: footerBottom + 168,
+              bottom: footerBottom + photoCanvas.textBlockOffset,
               width: textWidth,
               display: "flex",
               flexDirection: "column",
+              textShadow,
             }}
           >
-            <div style={{ display: "flex", fontWeight: 700, fontSize: story ? 38 : 30, opacity: 0.95 }}>{title}</div>
             <div
               style={{
                 display: "flex",
                 fontWeight: 800,
-                fontSize: story ? 112 : 80,
+                fontSize: photoCanvas.ordinalSize,
                 lineHeight: 0.95,
                 letterSpacing: "-0.04em",
-                marginTop: 6,
               }}
             >
               {ordinalLabel}
             </div>
-            <div style={{ display: "flex", alignItems: "center", marginTop: 10 }}>
-              <div style={{ display: "flex", fontSize: story ? 68 : square ? 48 : 48, marginRight: 14 }}>{flag}</div>
+            <div style={{ display: "flex", alignItems: "center", marginTop: 8 }}>
+              <div style={{ display: "flex", fontSize: photoCanvas.flagSize, marginRight: 12 }}>{flag}</div>
               <div style={{ display: "flex", fontWeight: 800, fontSize: nameSize, lineHeight: 1.02, letterSpacing: "-0.03em" }}>{name}</div>
             </div>
-            <div style={{ display: "flex", fontWeight: 700, fontSize: story ? 34 : 26, marginTop: 12, opacity: 0.98 }}>{statsLine}</div>
+            <div style={{ display: "flex", fontWeight: 700, fontSize: photoCanvas.statsSize, marginTop: 10, opacity: 0.98 }}>
+              {copy.countryMarkTotalsCard(stats.total, stats.continents)}
+            </div>
           </div>
         )}
         {!hasPhoto && (
@@ -299,14 +309,45 @@ export async function renderCountryMarkCard(
             display: "flex",
             justifyContent: "space-between",
             alignItems: "flex-end",
+            textShadow: story || square ? textShadow : undefined,
           }}
         >
-          <div style={{ display: "flex", flexDirection: "column", width: story ? 720 : square ? 760 : 720 }}>
-            <div style={{ display: "flex", fontWeight: 800, fontSize: story ? 40 : square ? 32 : 28, lineHeight: 1.08 }}>{cta}</div>
-            <div style={{ display: "flex", fontWeight: 700, fontSize: story ? 34 : square ? 28 : 24, marginTop: 10, opacity: 0.95 }}>{COUNTRIES_BOT_HANDLE}</div>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              width: photoCanvas?.footerTextWidth ?? (story ? 720 : square ? 760 : 720),
+            }}
+          >
+            <div
+              style={{
+                display: "flex",
+                fontWeight: 800,
+                fontSize: photoCanvas?.ctaSize ?? (story ? 40 : square ? 32 : 28),
+                lineHeight: 1.08,
+              }}
+            >
+              {story || square ? copy.countryMarkCtaShort : cta}
+            </div>
+            <div
+              style={{
+                display: "flex",
+                fontWeight: 700,
+                fontSize: photoCanvas?.handleSize ?? (story ? 34 : square ? 28 : 24),
+                marginTop: 8,
+                opacity: 0.95,
+              }}
+            >
+              {COUNTRIES_BOT_HANDLE}
+            </div>
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={dataUrl(qr, "image/png")} alt="" width={story ? 220 : square ? 180 : 140} height={story ? 220 : square ? 180 : 140} />
+          <img
+            src={dataUrl(qr, "image/png")}
+            alt=""
+            width={photoCanvas?.qrPx ?? (story ? 220 : square ? 180 : 140)}
+            height={photoCanvas?.qrPx ?? (story ? 220 : square ? 180 : 140)}
+          />
         </div>
       </div>
     ),

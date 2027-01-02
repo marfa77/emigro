@@ -9,12 +9,16 @@ import {
   countryMarkPhotoWebPath,
   countryMarkQrSvg,
   markCanvas,
+  markCardTextShadow,
   markCqh,
   markCqw,
+  markPhotoBottomGradient,
 } from "@/lib/countries/country-mark-layout";
 import { countryMarkCardQrUrl, COUNTRIES_BOT_HANDLE } from "@/lib/countries/map-landing";
 import { countryFlag, countryName } from "@/lib/countries/list";
 import { qrMatrix } from "@/lib/countries/qr";
+
+const textBase: CSSProperties = { textShadow: markCardTextShadow };
 
 /** In-app preview from CDN photo + overlay — no server render. */
 export function CountryMarkClientPreview({
@@ -45,9 +49,8 @@ export function CountryMarkClientPreview({
   const x = (px: number) => markCqw(px, S.w);
   const y = (px: number) => markCqh(px, S.h);
 
-  const title = copy.countryUnlockedTitle;
   const ordinalLabel = copy.countryOrdinal(stats.ordinal);
-  const statsLine = copy.countryMarkTotals(stats.total, stats.continents);
+  const statsLine = copy.countryMarkTotalsCard(stats.total, stats.continents);
   const font = COUNTRIES_FONT[lang];
 
   return (
@@ -69,11 +72,7 @@ export function CountryMarkClientPreview({
         />
         <div
           className="pointer-events-none absolute inset-x-0 bottom-0"
-          style={{
-            height: y(S.bottomBand),
-            background:
-              "linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.18) 35%, rgba(0,0,0,0.72) 100%)",
-          }}
+          style={{ height: y(S.bottomBand), background: markPhotoBottomGradient }}
         />
         <div
           className="absolute flex flex-col"
@@ -81,22 +80,21 @@ export function CountryMarkClientPreview({
             left: x(S.textLeft),
             bottom: y(S.footerBottom + S.textBlockOffset),
             width: x(S.textWidth),
+            ...textBase,
           }}
         >
-          <div style={{ fontWeight: 700, fontSize: x(S.titleSize), opacity: 0.95 }}>{title}</div>
           <div
             style={{
               fontWeight: 800,
               fontSize: x(S.ordinalSize),
               lineHeight: 0.95,
               letterSpacing: "-0.04em",
-              marginTop: y(6),
             }}
           >
             {ordinalLabel}
           </div>
-          <div className="flex items-center" style={{ marginTop: y(10) }}>
-            <span style={{ fontSize: x(S.flagSize), marginRight: x(14), lineHeight: 1 }}>{countryFlag(code)}</span>
+          <div className="flex items-center" style={{ marginTop: y(8) }}>
+            <span style={{ fontSize: x(S.flagSize), marginRight: x(12), lineHeight: 1 }}>{countryFlag(code)}</span>
             <span
               style={{
                 fontWeight: 800,
@@ -108,7 +106,7 @@ export function CountryMarkClientPreview({
               {name}
             </span>
           </div>
-          <div style={{ fontWeight: 700, fontSize: x(S.statsSize), marginTop: y(12), opacity: 0.98 }}>{statsLine}</div>
+          <div style={{ fontWeight: 700, fontSize: x(S.statsSize), marginTop: y(10), opacity: 0.98 }}>{statsLine}</div>
         </div>
         <div
           className="absolute flex items-end justify-between"
@@ -116,11 +114,12 @@ export function CountryMarkClientPreview({
             left: x(S.textLeft),
             right: x(S.padRight),
             bottom: y(S.footerBottom),
+            ...textBase,
           }}
         >
           <div className="flex flex-col" style={{ width: x(S.footerTextWidth) }}>
-            <div style={{ fontWeight: 800, fontSize: x(S.ctaSize), lineHeight: 1.08 }}>{copy.countryMarkCta}</div>
-            <div style={{ fontSize: x(S.handleSize), marginTop: y(10), opacity: 0.95, fontWeight: 700 }}>
+            <div style={{ fontWeight: 800, fontSize: x(S.ctaSize), lineHeight: 1.08 }}>{copy.countryMarkCtaShort}</div>
+            <div style={{ fontSize: x(S.handleSize), marginTop: y(8), opacity: 0.95, fontWeight: 700 }}>
               {COUNTRIES_BOT_HANDLE}
             </div>
           </div>

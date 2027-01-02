@@ -5,15 +5,11 @@ import { api } from "@/components/countries/account";
 import { BottomSheet } from "@/components/countries/BottomSheet";
 import { useCopy, useLang } from "@/components/countries/lang";
 import { telegramApp } from "@/components/countries/telegram";
-import { TaskNote } from "@/components/countries/ui";
 import { useTask } from "@/components/countries/useTask";
 import { countryMarkShareText } from "@/lib/countries/country-mark-copy";
-import type { CountryMarkStats } from "@/lib/countries/country-mark-types";
+import type { CountryMarkFormat, CountryMarkStats } from "@/lib/countries/country-mark-types";
 import { CountryMarkClientPreview } from "@/components/countries/CountryMarkClientPreview";
-import {
-  countryMarkSheetPreviewFormat,
-  countryMarkSheetPreviewSize,
-} from "@/lib/countries/country-mark-layout";
+import { countryMarkSheetPreviewSize } from "@/lib/countries/country-mark-layout";
 import { countryMarkImageUrl, countryMarkPreviewUrl } from "@/lib/countries/country-mark-url";
 import { countriesMapLandingUrl } from "@/lib/countries/map-landing";
 import { countryFlag } from "@/lib/countries/list";
@@ -45,9 +41,12 @@ export function CountryMarkSheet({
   const copy = useCopy();
   const lang = useLang();
   const { busy, note, setNote, run } = useTask();
-  const story = useMemo(() => countryMarkImageUrl(code, lang, "story", stats), [code, lang, stats]);
+  const [previewFormat, setPreviewFormat] = useState<"square" | "story">("square");
+  const cardUrl = useMemo(
+    () => countryMarkImageUrl(code, lang, previewFormat, stats),
+    [code, lang, previewFormat, stats]
+  );
   const wide = useMemo(() => countryMarkImageUrl(code, lang, "wide", stats), [code, lang, stats]);
-  const square = useMemo(() => countryMarkImageUrl(code, lang, "square", stats), [code, lang, stats]);
   const landing = useMemo(
     () => countriesMapLandingUrl(lang, { source: "country_card", medium: "share_text", campaign: "unlock", content: code }),
     [lang, code]
@@ -56,33 +55,49 @@ export function CountryMarkSheet({
   const [picture, setPicture] = useState<File | null>(null);
   const [serverPreview, setServerPreview] = useState(false);
   const cardAreaRef = useRef<HTMLDivElement>(null);
-  const [preview, setPreview] = useState<{ format: "story" | "square"; width: number; height: number } | null>(null);
+  const [preview, setPreview] = useState<{ width: number; height: number } | null>(null);
 
   useLayoutEffect(() => {
     const node = cardAreaRef.current;
     if (!node) return;
     const measure = () => {
       const { width: aw, height: ah } = node.getBoundingClientRect();
-      const format = countryMarkSheetPreviewFormat(aw, ah);
-      const { width, height } = countryMarkSheetPreviewSize(format, aw, ah);
-      setPreview({ format, width, height });
+      setPreview(countryMarkSheetPreviewSize(previewFormat, aw, ah));
     };
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(node);
     return () => ro.disconnect();
-  }, []);
+  }, [previewFormat]);
 
   useEffect(() => {
     let open = true;
-    fetch(local(story))
+    fetch(local(cardUrl))
       .then((res) => (res.ok ? res.blob() : null))
-      .then((blob) => open && blob && setPicture(new File([blob], `country-${code}.jpg`, { type: "image/jpeg" })))
+      .then((blob) => {
+        if (!open || !blob) return;
+        const ext = previewFormat === "square" ? "square" : "story";
+        setPicture(new File([blob], `country-${code}-${ext}.jpg`, { type: "image/jpeg" }));
+      })
       .catch(() => undefined);
     return () => {
       open = false;
     };
-  }, [story, code]);
+  }, [cardUrl, code, previewFormat]);
+
+  const download = () => {
+    const app = telegramApp("8.0");
+    const url = `${cardUrl}&download=1`;
+    const file =
+      previewFormat === "square" ? `country-${code}-square.jpg` : `country-${code}.jpg`;
+    if (app?.downloadFile) app.downloadFile({ url, file_name: file });
+    else {
+      const a = document.createElement("a");
+      a.href = local(url);
+      a.download = file;
+      a.click();
+    }
+  };
 
   const send = () =>
     run(async () => {
@@ -105,26 +120,12 @@ export function CountryMarkSheet({
       else window.open(url, "_blank", "noopener");
     });
 
-  const download = (variant: "story" | "square") => {
-    const base = variant === "square" ? square : story;
-    const app = telegramApp("8.0");
-    const url = `${base}&download=1`;
-    const file = variant === "square" ? `country-${code}-square.jpg` : `country-${code}.jpg`;
-    if (app?.downloadFile) app.downloadFile({ url, file_name: file });
-    else {
-      const a = document.createElement("a");
-      a.href = local(url);
-      a.download = file;
-      a.click();
-    }
-  };
-
   const postStory = () =>
     run(async () => {
       const copied = await copyUrl(landing);
       const app = telegramApp("7.8")!;
       const premium = app.initDataUnsafe?.user?.is_premium;
-      app.shareToStory?.(story, premium ? { widget_link: { url: landing, name: copy.countryMarkCta.slice(0, 48) } } : { text: landing });
+      app.shareToStory?.(cardUrl, premium ? { widget_link: { url: landing, name: copy.countryMarkCtaShort.slice(0, 48) } } : { text: landing });
       return copied ? copy.copied : undefined;
     });
 
@@ -139,11 +140,9 @@ export function CountryMarkSheet({
         );
         if (shared) return setNote((await copied) ? copy.copied : "");
       }
-      download("story");
+      download();
       setNote((await copied) ? copy.instagramHow : landing);
     });
-
-  const sheetFormat = preview?.format ?? "story";
 
   const actions = (
     <>
@@ -159,19 +158,18 @@ export function CountryMarkSheet({
         <button type="button" disabled={busy} onClick={() => void instagram()} className={`${ACTION} bg-azulejo-100 text-azulejo-900`}>
           {copy.instagram}
         </button>
-        <button type="button" disabled={busy} onClick={() => download("story")} className={`${ACTION} bg-azulejo-100 text-azulejo-900`}>
+        <button type="button" disabled={busy} onClick={() => download()} className={`${ACTION} bg-azulejo-100 text-azulejo-900`}>
           {copy.saveImage}
         </button>
-        <button type="button" disabled={busy} onClick={() => download("square")} className={`${ACTION} bg-azulejo-100 text-azulejo-900`}>
-          {copy.saveSquare}
-        </button>
-      </div>
-      <div className="mt-1.5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
-        {telegramApp("7.8") && (
-          <button type="button" disabled={busy} onClick={postStory} className="min-h-9 text-sm font-medium text-azulejo-600">
+        {telegramApp("7.8") ? (
+          <button type="button" disabled={busy} onClick={postStory} className={`${ACTION} bg-azulejo-100 text-azulejo-900`}>
             {copy.story}
           </button>
+        ) : (
+          <div />
         )}
+      </div>
+      <div className="mt-1.5 flex justify-center">
         <button
           type="button"
           onClick={() => run(async () => ((await copyUrl(landing)) ? copy.copied : landing))}
@@ -183,6 +181,8 @@ export function CountryMarkSheet({
     </>
   );
 
+  const sheetFormat: CountryMarkFormat = previewFormat;
+
   return (
     <BottomSheet
       title={`${countryFlag(code)} ${copy.countryMarkTitle}`}
@@ -191,14 +191,40 @@ export function CountryMarkSheet({
       compact
       fitViewport
     >
-      <div ref={cardAreaRef} className="flex min-h-0 flex-1 items-center justify-center py-1">
+      <div
+        role="group"
+        aria-label={copy.countryMarkFormatSquare}
+        className="mb-2 flex rounded-lg bg-azulejo-100 p-0.5"
+      >
+        <button
+          type="button"
+          aria-pressed={previewFormat === "square"}
+          onClick={() => setPreviewFormat("square")}
+          className={`min-h-9 flex-1 rounded-md text-sm font-bold ${
+            previewFormat === "square" ? "bg-white text-azulejo-900 shadow-sm" : "text-azulejo-700"
+          }`}
+        >
+          {copy.countryMarkFormatSquare}
+        </button>
+        <button
+          type="button"
+          aria-pressed={previewFormat === "story"}
+          onClick={() => setPreviewFormat("story")}
+          className={`min-h-9 flex-1 rounded-md text-sm font-bold ${
+            previewFormat === "story" ? "bg-white text-azulejo-900 shadow-sm" : "text-azulejo-700"
+          }`}
+        >
+          {copy.countryMarkFormatStory}
+        </button>
+      </div>
+      <div ref={cardAreaRef} className="flex min-h-0 flex-1 items-center justify-center">
         {preview &&
           (serverPreview ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={local(countryMarkPreviewUrl(code, lang, sheetFormat, stats))}
               alt={text}
-              width={sheetFormat === "square" ? 1080 : 1080}
+              width={1080}
               height={sheetFormat === "square" ? 1080 : 1920}
               className="max-h-full max-w-full shrink-0 bg-azulejo-100 object-contain"
               style={{ width: preview.width, height: preview.height }}

@@ -41,6 +41,10 @@ const en = {
   countryMarkTotals: (total: number, continents: number) =>
     `${total} ${total === 1 ? "country" : "countries"} · ${continents} ${continents === 1 ? "continent" : "continents"}`,
   countryMarkCta: "Track your countries free in Telegram",
+  countryMarkCtaShort: "Free in Telegram",
+  countryMarkTotalsCard: (total: number, continents: number) => `${total} · ${continents} cont.`,
+  countryMarkFormatSquare: "Square",
+  countryMarkFormatStory: "Story",
   saveImage: "Save image",
   saveSquare: "Save square image",
   shareMap: "Share my map",
@@ -168,6 +172,10 @@ const ru: Copy = {
   countryMarkTotals: (total: number, continents: number) =>
     `${total} ${countriesRu(total)} · ${continents} ${nContinentsRu(continents)}`,
   countryMarkCta: "Отмечай страны бесплатно в Telegram",
+  countryMarkCtaShort: "Бесплатно в Telegram",
+  countryMarkTotalsCard: (total: number, continents: number) => `${total} · ${continents} конт.`,
+  countryMarkFormatSquare: "Квадрат",
+  countryMarkFormatStory: "Stories",
   saveImage: "Сохранить картинку",
   saveSquare: "Сохранить квадрат",
   shareMap: "Поделиться картой",

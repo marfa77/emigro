@@ -3,21 +3,24 @@ import type { CountryMarkFormat } from "@/lib/countries/country-mark-types";
 export const MARK_INK = "#0F2A57";
 export const MARK_SEA = "#1D4E9E";
 
+/** Min font size on 1080px-wide card → ≥11px on narrow sheet previews (~300px wide). */
+export const MARK_MIN_TEXT_PX = 40;
+
 export const MARK_STORY = {
   w: 1080,
   h: 1920,
   textLeft: 70,
   textWidth: 940,
-  bottomBand: 620,
+  bottomBand: 660,
   footerBottom: 88,
-  textBlockOffset: 168,
-  titleSize: 38,
-  ordinalSize: 112,
-  flagSize: 68,
-  statsSize: 34,
-  ctaSize: 40,
-  handleSize: 34,
-  qrPx: 220,
+  textBlockOffset: 148,
+  titleSize: MARK_MIN_TEXT_PX,
+  ordinalSize: 108,
+  flagSize: 64,
+  statsSize: MARK_MIN_TEXT_PX,
+  ctaSize: MARK_MIN_TEXT_PX,
+  handleSize: MARK_MIN_TEXT_PX,
+  qrPx: 212,
   footerTextWidth: 720,
   padRight: 70,
 } as const;
@@ -27,17 +30,17 @@ export const MARK_SQUARE = {
   h: 1080,
   textLeft: 70,
   textWidth: 940,
-  bottomBand: 520,
-  footerBottom: 52,
-  textBlockOffset: 168,
-  titleSize: 30,
-  ordinalSize: 80,
-  flagSize: 48,
-  statsSize: 26,
-  ctaSize: 32,
-  handleSize: 28,
-  qrPx: 180,
-  footerTextWidth: 760,
+  bottomBand: 560,
+  footerBottom: 48,
+  textBlockOffset: 132,
+  titleSize: MARK_MIN_TEXT_PX,
+  ordinalSize: 76,
+  flagSize: 52,
+  statsSize: MARK_MIN_TEXT_PX,
+  ctaSize: MARK_MIN_TEXT_PX,
+  handleSize: MARK_MIN_TEXT_PX,
+  qrPx: 172,
+  footerTextWidth: 740,
   padRight: 70,
 } as const;
 
@@ -46,6 +49,12 @@ export type MarkCanvas = typeof MARK_STORY | typeof MARK_SQUARE;
 export function markCanvas(format: CountryMarkFormat): MarkCanvas {
   return format === "square" ? MARK_SQUARE : MARK_STORY;
 }
+
+/** Dark scrim under photo text (WCAG contrast on bright heroes). */
+export const markPhotoBottomGradient =
+  "linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.38) 28%, rgba(0,0,0,0.78) 55%, rgba(0,0,0,0.94) 100%)";
+
+export const markCardTextShadow = "0 2px 14px rgba(0,0,0,0.62), 0 0 3px rgba(0,0,0,0.85)";
 
 /** Font size / horizontal layout → % of card width (use with `cqw` inside a size container). */
 export function markCqw(px: number, canvasW: number): string {
@@ -57,35 +66,25 @@ export function markCqh(px: number, canvasH: number): string {
   return `${(px / canvasH) * 100}cqh`;
 }
 
-/** Fixed pixel layout for Node/HTML fixtures. */
 export function markPx(px: number): string {
   return `${px}px`;
 }
 
 export function countryMarkNameSize(name: string, story = true): number {
   const len = name.length;
-  if (!story) return len > 26 ? 32 : len > 18 ? 40 : 46;
-  return len > 32 ? 44 : len > 22 ? 56 : len > 16 ? 64 : 72;
+  if (!story) return len > 22 ? MARK_MIN_TEXT_PX : len > 14 ? 44 : 52;
+  return len > 32 ? MARK_MIN_TEXT_PX : len > 22 ? 52 : len > 16 ? 60 : 68;
 }
 
-const MIN_SHEET_LABEL_PX = 11;
-
-/** Story title (smallest story label) at rendered card width. */
-export function countryMarkStoryTitlePx(cardWidthPx: number): number {
-  return (MARK_STORY.titleSize / MARK_STORY.w) * cardWidthPx;
+/** Smallest text token on canvas (all formats). */
+export function countryMarkMinTextPx(format: "story" | "square"): number {
+  const S = markCanvas(format);
+  return Math.min(S.statsSize, S.handleSize, S.ctaSize, countryMarkNameSize("X", format === "story"));
 }
 
-/** Pick in-sheet preview format: story unless 11px label impossible in the box. */
-export function countryMarkSheetPreviewFormat(availableW: number, availableH: number): "story" | "square" {
-  if (availableW <= 0 || availableH <= 0) return "story";
-  let h = availableH;
-  let w = (h * MARK_STORY.w) / MARK_STORY.h;
-  if (w > availableW) {
-    w = availableW;
-    h = (w * MARK_STORY.h) / MARK_STORY.w;
-  }
-  if (countryMarkStoryTitlePx(w) >= MIN_SHEET_LABEL_PX) return "story";
-  return "square";
+export function countryMarkOnScreenMinPx(cardWidthPx: number, format: "story" | "square"): number {
+  const minCanvas = countryMarkMinTextPx(format);
+  return (minCanvas / 1080) * cardWidthPx;
 }
 
 /** Height-first card pixel size to fit `areaW`×`areaH` without cropping. */
@@ -104,7 +103,6 @@ export function countryMarkSheetPreviewSize(
   return { width: Math.floor(w), height: Math.floor(h) };
 }
 
-/** Static hero on CDN (`public/images/countries/<ISO>.<variant>.webp`). */
 export function countryMarkPhotoWebPath(code: string, variant: "story" | "square"): string {
   return `/images/countries/${code.toUpperCase()}.${variant}.webp`;
 }
