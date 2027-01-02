@@ -1,14 +1,14 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, type CSSProperties } from "react";
 import { COUNTRIES_FONT } from "@/components/countries/font";
 import { useCopy, useLang } from "@/components/countries/lang";
 import type { CountryMarkStats } from "@/lib/countries/country-mark-types";
 import {
-  MARK_STORY,
   countryMarkNameSize,
+  countryMarkPhotoWebPath,
   countryMarkQrSvg,
-  countryStoryPhotoWebPath,
+  markCanvas,
   markCqh,
   markCqw,
 } from "@/lib/countries/country-mark-layout";
@@ -16,28 +16,34 @@ import { countryMarkCardQrUrl, COUNTRIES_BOT_HANDLE } from "@/lib/countries/map-
 import { countryFlag, countryName } from "@/lib/countries/list";
 import { qrMatrix } from "@/lib/countries/qr";
 
-const S = MARK_STORY;
-
-/** In-app story preview from CDN photo + overlay — no server render. */
+/** In-app preview from CDN photo + overlay — no server render. */
 export function CountryMarkClientPreview({
   code,
   stats,
+  format = "story",
   className,
+  style,
   onPhotoMissing,
 }: {
   code: string;
   stats: CountryMarkStats;
+  format?: "story" | "square";
   className?: string;
+  style?: CSSProperties;
   onPhotoMissing?: () => void;
 }) {
   const copy = useCopy();
   const lang = useLang();
+  const S = markCanvas(format);
+  const story = format === "story";
   const name = countryName(code, lang);
-  const nameSize = countryMarkNameSize(name, true);
-  const photo = countryStoryPhotoWebPath(code);
+  const nameSize = countryMarkNameSize(name, story);
+  const photo = countryMarkPhotoWebPath(code, format);
   const qrLink = countryMarkCardQrUrl(lang);
-  const qrSvg = useMemo(() => countryMarkQrSvg(qrLink, S.qrPx, qrMatrix(qrLink)), [qrLink]);
+  const qrSvg = useMemo(() => countryMarkQrSvg(qrLink, S.qrPx, qrMatrix(qrLink)), [qrLink, S.qrPx]);
   const qrDataUrl = useMemo(() => `data:image/svg+xml,${encodeURIComponent(qrSvg)}`, [qrSvg]);
+  const x = (px: number) => markCqw(px, S.w);
+  const y = (px: number) => markCqh(px, S.h);
 
   const title = copy.countryUnlockedTitle;
   const ordinalLabel = copy.countryOrdinal(stats.ordinal);
@@ -45,7 +51,7 @@ export function CountryMarkClientPreview({
   const font = COUNTRIES_FONT[lang];
 
   return (
-    <div className={className} style={{ aspectRatio: `${S.w} / ${S.h}` }} aria-hidden>
+    <div className={className} style={{ aspectRatio: `${S.w} / ${S.h}`, ...style }} aria-hidden>
       <div
         className={`relative h-full w-full overflow-hidden text-white ${font}`}
         style={{ containerType: "size", background: "#0a1628" }}
@@ -64,7 +70,7 @@ export function CountryMarkClientPreview({
         <div
           className="pointer-events-none absolute inset-x-0 bottom-0"
           style={{
-            height: markCqh(S.bottomBand),
+            height: y(S.bottomBand),
             background:
               "linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.18) 35%, rgba(0,0,0,0.72) 100%)",
           }}
@@ -72,29 +78,29 @@ export function CountryMarkClientPreview({
         <div
           className="absolute flex flex-col"
           style={{
-            left: markCqw(S.textLeft),
-            bottom: markCqh(S.footerBottom + S.textBlockOffset),
-            width: markCqw(S.textWidth),
+            left: x(S.textLeft),
+            bottom: y(S.footerBottom + S.textBlockOffset),
+            width: x(S.textWidth),
           }}
         >
-          <div style={{ fontWeight: 700, fontSize: markCqw(S.titleSize), opacity: 0.95 }}>{title}</div>
+          <div style={{ fontWeight: 700, fontSize: x(S.titleSize), opacity: 0.95 }}>{title}</div>
           <div
             style={{
               fontWeight: 800,
-              fontSize: markCqw(S.ordinalSize),
+              fontSize: x(S.ordinalSize),
               lineHeight: 0.95,
               letterSpacing: "-0.04em",
-              marginTop: markCqh(6),
+              marginTop: y(6),
             }}
           >
             {ordinalLabel}
           </div>
-          <div className="flex items-center" style={{ marginTop: markCqh(10) }}>
-            <span style={{ fontSize: markCqw(S.flagSize), marginRight: markCqw(14), lineHeight: 1 }}>{countryFlag(code)}</span>
+          <div className="flex items-center" style={{ marginTop: y(10) }}>
+            <span style={{ fontSize: x(S.flagSize), marginRight: x(14), lineHeight: 1 }}>{countryFlag(code)}</span>
             <span
               style={{
                 fontWeight: 800,
-                fontSize: markCqw(nameSize),
+                fontSize: x(nameSize),
                 lineHeight: 1.02,
                 letterSpacing: "-0.03em",
               }}
@@ -102,19 +108,19 @@ export function CountryMarkClientPreview({
               {name}
             </span>
           </div>
-          <div style={{ fontWeight: 700, fontSize: markCqw(S.statsSize), marginTop: markCqh(12), opacity: 0.98 }}>{statsLine}</div>
+          <div style={{ fontWeight: 700, fontSize: x(S.statsSize), marginTop: y(12), opacity: 0.98 }}>{statsLine}</div>
         </div>
         <div
           className="absolute flex items-end justify-between"
           style={{
-            left: markCqw(S.textLeft),
-            right: markCqw(S.padRight),
-            bottom: markCqh(S.footerBottom),
+            left: x(S.textLeft),
+            right: x(S.padRight),
+            bottom: y(S.footerBottom),
           }}
         >
-          <div className="flex flex-col" style={{ width: markCqw(S.footerTextWidth) }}>
-            <div style={{ fontWeight: 800, fontSize: markCqw(S.ctaSize), lineHeight: 1.08 }}>{copy.countryMarkCta}</div>
-            <div style={{ fontSize: markCqw(S.handleSize), marginTop: markCqh(10), opacity: 0.95, fontWeight: 700 }}>
+          <div className="flex flex-col" style={{ width: x(S.footerTextWidth) }}>
+            <div style={{ fontWeight: 800, fontSize: x(S.ctaSize), lineHeight: 1.08 }}>{copy.countryMarkCta}</div>
+            <div style={{ fontSize: x(S.handleSize), marginTop: y(10), opacity: 0.95, fontWeight: 700 }}>
               {COUNTRIES_BOT_HANDLE}
             </div>
           </div>
@@ -124,7 +130,7 @@ export function CountryMarkClientPreview({
             alt=""
             width={S.qrPx}
             height={S.qrPx}
-            style={{ width: markCqw(S.qrPx), height: "auto", aspectRatio: "1" }}
+            style={{ width: x(S.qrPx), height: "auto", aspectRatio: "1" }}
           />
         </div>
       </div>

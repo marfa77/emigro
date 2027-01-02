@@ -1,22 +1,26 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { api } from "@/components/countries/account";
 import { BottomSheet } from "@/components/countries/BottomSheet";
 import { useCopy, useLang } from "@/components/countries/lang";
 import { telegramApp } from "@/components/countries/telegram";
-import { BUTTON, TaskNote } from "@/components/countries/ui";
+import { TaskNote } from "@/components/countries/ui";
 import { useTask } from "@/components/countries/useTask";
 import { countryMarkShareText } from "@/lib/countries/country-mark-copy";
 import type { CountryMarkStats } from "@/lib/countries/country-mark-types";
 import { CountryMarkClientPreview } from "@/components/countries/CountryMarkClientPreview";
-import { countryMarkSheetPreviewClassName } from "@/lib/countries/country-mark-layout";
+import {
+  countryMarkSheetPreviewFormat,
+  countryMarkSheetPreviewSize,
+} from "@/lib/countries/country-mark-layout";
 import { countryMarkImageUrl, countryMarkPreviewUrl } from "@/lib/countries/country-mark-url";
 import { countriesMapLandingUrl } from "@/lib/countries/map-landing";
-import { countryFlag, countryName } from "@/lib/countries/list";
+import { countryFlag } from "@/lib/countries/list";
 import { telegramShareUrl } from "@/lib/telegram/public-url";
 
-const QUIET = "min-h-11 text-base font-medium text-azulejo-600 disabled:opacity-60";
+const ACTION =
+  "min-h-10 rounded-lg px-2 text-[15px] font-bold leading-tight disabled:opacity-60";
 
 const local = (url: string) => {
   const { pathname, search } = new URL(url);
@@ -51,6 +55,23 @@ export function CountryMarkSheet({
   const text = countryMarkShareText(code, lang, stats);
   const [picture, setPicture] = useState<File | null>(null);
   const [serverPreview, setServerPreview] = useState(false);
+  const cardAreaRef = useRef<HTMLDivElement>(null);
+  const [preview, setPreview] = useState<{ format: "story" | "square"; width: number; height: number } | null>(null);
+
+  useLayoutEffect(() => {
+    const node = cardAreaRef.current;
+    if (!node) return;
+    const measure = () => {
+      const { width: aw, height: ah } = node.getBoundingClientRect();
+      const format = countryMarkSheetPreviewFormat(aw, ah);
+      const { width, height } = countryMarkSheetPreviewSize(format, aw, ah);
+      setPreview({ format, width, height });
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(node);
+    return () => ro.disconnect();
+  }, []);
 
   useEffect(() => {
     let open = true;
@@ -122,31 +143,40 @@ export function CountryMarkSheet({
       setNote((await copied) ? copy.instagramHow : landing);
     });
 
-  const subtitle = `${copy.countryOrdinal(stats.ordinal)} · ${copy.countryMarkTotals(stats.total, stats.continents)}`;
-  const previewClass = countryMarkSheetPreviewClassName;
+  const sheetFormat = preview?.format ?? "story";
 
   const actions = (
     <>
-      <TaskNote>{note}</TaskNote>
-      <button type="button" disabled={busy} onClick={send} className={`${BUTTON} mt-3 bg-azulejo-600 text-white`}>
-        {copy.send}
-      </button>
-      <button type="button" disabled={busy} onClick={() => void instagram()} className={`${BUTTON} mt-2 bg-azulejo-100`}>
-        {copy.instagram}
-      </button>
-      <button type="button" disabled={busy} onClick={() => download("story")} className={`${BUTTON} mt-2 bg-azulejo-100`}>
-        {copy.saveImage}
-      </button>
-      <button type="button" disabled={busy} onClick={() => download("square")} className={`${BUTTON} mt-2 bg-azulejo-100`}>
-        {copy.saveSquare}
-      </button>
-      <div className="mt-1 flex justify-center gap-8">
+      {note ? (
+        <p role="status" className="mb-2 text-center text-sm font-bold">
+          {note}
+        </p>
+      ) : null}
+      <div className="grid grid-cols-2 gap-2">
+        <button type="button" disabled={busy} onClick={send} className={`${ACTION} bg-azulejo-600 text-white`}>
+          {copy.send}
+        </button>
+        <button type="button" disabled={busy} onClick={() => void instagram()} className={`${ACTION} bg-azulejo-100 text-azulejo-900`}>
+          {copy.instagram}
+        </button>
+        <button type="button" disabled={busy} onClick={() => download("story")} className={`${ACTION} bg-azulejo-100 text-azulejo-900`}>
+          {copy.saveImage}
+        </button>
+        <button type="button" disabled={busy} onClick={() => download("square")} className={`${ACTION} bg-azulejo-100 text-azulejo-900`}>
+          {copy.saveSquare}
+        </button>
+      </div>
+      <div className="mt-1.5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
         {telegramApp("7.8") && (
-          <button type="button" disabled={busy} onClick={postStory} className={QUIET}>
+          <button type="button" disabled={busy} onClick={postStory} className="min-h-9 text-sm font-medium text-azulejo-600">
             {copy.story}
           </button>
         )}
-        <button type="button" onClick={() => run(async () => ((await copyUrl(landing)) ? copy.copied : landing))} className={QUIET}>
+        <button
+          type="button"
+          onClick={() => run(async () => ((await copyUrl(landing)) ? copy.copied : landing))}
+          className="min-h-9 text-sm font-medium text-azulejo-600"
+        >
           {copy.copyLink}
         </button>
       </div>
@@ -154,28 +184,36 @@ export function CountryMarkSheet({
   );
 
   return (
-    <BottomSheet title={`${countryFlag(code)} ${copy.countryMarkTitle}`} onClose={onClose} footer={actions}>
-      <p className="mt-2 text-base font-medium">{countryName(code, lang)}</p>
-      <p className="mt-1 text-sm text-azulejo-700">{subtitle}</p>
-      <div className="mt-2 flex justify-center">
-        {serverPreview ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={local(countryMarkPreviewUrl(code, lang, "story", stats))}
-            alt={text}
-            width={1080}
-            height={1920}
-            className={previewClass}
-            decoding="async"
-          />
-        ) : (
-          <CountryMarkClientPreview
-            code={code}
-            stats={stats}
-            className={previewClass}
-            onPhotoMissing={() => setServerPreview(true)}
-          />
-        )}
+    <BottomSheet
+      title={`${countryFlag(code)} ${copy.countryMarkTitle}`}
+      onClose={onClose}
+      footer={actions}
+      compact
+      fitViewport
+    >
+      <div ref={cardAreaRef} className="flex min-h-0 flex-1 items-center justify-center py-1">
+        {preview &&
+          (serverPreview ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={local(countryMarkPreviewUrl(code, lang, sheetFormat, stats))}
+              alt={text}
+              width={sheetFormat === "square" ? 1080 : 1080}
+              height={sheetFormat === "square" ? 1080 : 1920}
+              className="max-h-full max-w-full shrink-0 bg-azulejo-100 object-contain"
+              style={{ width: preview.width, height: preview.height }}
+              decoding="async"
+            />
+          ) : (
+            <CountryMarkClientPreview
+              code={code}
+              stats={stats}
+              format={sheetFormat}
+              className="max-h-full max-w-full shrink-0 bg-azulejo-100"
+              style={{ width: preview.width, height: preview.height }}
+              onPhotoMissing={() => setServerPreview(true)}
+            />
+          ))}
       </div>
     </BottomSheet>
   );

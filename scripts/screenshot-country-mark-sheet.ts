@@ -1,5 +1,5 @@
 /**
- * Unlock sheet screenshots for PR review (390×844 + 1280×800, en + ru).
+ * Unlock sheet screenshots for PR review (360×740, 390×844, 1280×800; en + ru).
  * CARD_ARTIFACT_DIR=/opt/cursor/artifacts COUNTRIES_BASE=http://localhost:3000 npx tsx scripts/screenshot-country-mark-sheet.ts
  */
 import fs from "node:fs";
@@ -17,17 +17,19 @@ async function openMarkSheet(page: Page, lang: "en" | "ru") {
   const been = lang === "ru" ? "Был(а)" : "Been";
   await page.getByRole("button", { name: been }).click();
   await page.getByRole("dialog").waitFor({ state: "visible" });
+  await page.waitForTimeout(300);
 }
 
 async function shot(page: Page, name: string) {
-  const dialog = page.getByRole("dialog");
-  await dialog.screenshot({ path: path.join(outDir, name) });
+  await page.screenshot({ path: path.join(outDir, name), fullPage: false });
 }
 
 async function main() {
   fs.mkdirSync(outDir, { recursive: true });
   const browser = await chromium.launch();
   const cases = [
+    { lang: "en" as const, vw: 360, vh: 740, file: "country-mark-sheet-en-360x740.png" },
+    { lang: "ru" as const, vw: 360, vh: 740, file: "country-mark-sheet-ru-360x740.png" },
     { lang: "en" as const, vw: 390, vh: 844, file: "country-mark-sheet-en-390x844.png" },
     { lang: "ru" as const, vw: 390, vh: 844, file: "country-mark-sheet-ru-390x844.png" },
     { lang: "en" as const, vw: 1280, vh: 800, file: "country-mark-sheet-en-1280x800.png" },

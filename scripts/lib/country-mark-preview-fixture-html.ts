@@ -38,8 +38,8 @@ export function countryMarkPreviewFixtureHtml(
   const ordinalLabel = copy.countryOrdinal(stats.ordinal);
   const statsLine = copy.countryMarkTotals(stats.total, stats.continents);
   const fam = lang === "ru" ? "Card-ru" : "Card-en";
-  const x = (px: number) => markCqw(px);
-  const y = (px: number) => markCqh(px);
+  const x = (px: number) => markCqw(px, S.w);
+  const y = (px: number) => markCqh(px, S.h);
 
   return `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
   ${fontFaces()}
