@@ -1,5 +1,3 @@
-import type { Lang } from "@/lib/countries/copy";
-
 export const MARK_INK = "#0F2A57";
 export const MARK_SEA = "#1D4E9E";
 
@@ -21,6 +19,21 @@ export const MARK_STORY = {
   footerTextWidth: 720,
   padRight: 70,
 } as const;
+
+/** Font size / horizontal layout → % of card width (use with `cqw` inside a size container). */
+export function markCqw(px: number): string {
+  return `${(px / MARK_STORY.w) * 100}cqw`;
+}
+
+/** Vertical offsets, heights → % of card height (`cqh`). */
+export function markCqh(px: number): string {
+  return `${(px / MARK_STORY.h) * 100}cqh`;
+}
+
+/** Fixed pixel layout for Node/HTML fixtures at 1080×1920. */
+export function markPx(px: number): string {
+  return `${px}px`;
+}
 
 export function countryMarkNameSize(name: string, story = true): number {
   const len = name.length;

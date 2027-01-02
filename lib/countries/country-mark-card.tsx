@@ -228,7 +228,7 @@ export async function renderCountryMarkCard(
               flexDirection: "column",
             }}
           >
-            <div style={{ display: "flex", fontSize: story ? 38 : 30, opacity: 0.95 }}>{title}</div>
+            <div style={{ display: "flex", fontWeight: 700, fontSize: story ? 38 : 30, opacity: 0.95 }}>{title}</div>
             <div
               style={{
                 display: "flex",
@@ -245,7 +245,7 @@ export async function renderCountryMarkCard(
               <div style={{ display: "flex", fontSize: story ? 68 : square ? 48 : 48, marginRight: 14 }}>{flag}</div>
               <div style={{ display: "flex", fontWeight: 800, fontSize: nameSize, lineHeight: 1.02, letterSpacing: "-0.03em" }}>{name}</div>
             </div>
-            <div style={{ display: "flex", fontSize: story ? 34 : 26, marginTop: 12, opacity: 0.98 }}>{statsLine}</div>
+            <div style={{ display: "flex", fontWeight: 700, fontSize: story ? 34 : 26, marginTop: 12, opacity: 0.98 }}>{statsLine}</div>
           </div>
         )}
         {!hasPhoto && (
@@ -303,7 +303,7 @@ export async function renderCountryMarkCard(
         >
           <div style={{ display: "flex", flexDirection: "column", width: story ? 720 : square ? 760 : 720 }}>
             <div style={{ display: "flex", fontWeight: 800, fontSize: story ? 40 : square ? 32 : 28, lineHeight: 1.08 }}>{cta}</div>
-            <div style={{ display: "flex", fontSize: story ? 34 : square ? 28 : 24, marginTop: 10, opacity: 0.95 }}>{COUNTRIES_BOT_HANDLE}</div>
+            <div style={{ display: "flex", fontWeight: 700, fontSize: story ? 34 : square ? 28 : 24, marginTop: 10, opacity: 0.95 }}>{COUNTRIES_BOT_HANDLE}</div>
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={dataUrl(qr, "image/png")} alt="" width={story ? 220 : square ? 180 : 140} height={story ? 220 : square ? 180 : 140} />
