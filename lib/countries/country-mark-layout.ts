@@ -50,9 +50,55 @@ export function markCanvas(format: CountryMarkFormat): MarkCanvas {
   return format === "square" ? MARK_SQUARE : MARK_STORY;
 }
 
-/** Dark scrim under photo text (WCAG contrast on bright heroes). */
+/** Soft fade above the hero text band (Satori-safe linear-gradient only). */
 export const markPhotoBottomGradient =
-  "linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.38) 28%, rgba(0,0,0,0.78) 55%, rgba(0,0,0,0.94) 100%)";
+  "linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.5) 20%, rgba(0,0,0,0.82) 45%, rgba(0,0,0,0.92) 100%)";
+
+/** Opaque hero text plate (Satori-safe solid + mild top stop). */
+export const markPhotoTextScrimGradient =
+  "linear-gradient(180deg, rgba(0,0,0,0.96) 0%, #000000 22%, #000000 100%)";
+
+/** Pixels from canvas bottom: text band + extra headroom above ordinal. */
+export function markPhotoTextScrimPx(format: "story" | "square"): number {
+  const S = markCanvas(format);
+  return Math.min(format === "story" ? MARK_STORY.h : MARK_SQUARE.h, S.bottomBand + 96);
+}
+
+/** Local opaque plate behind the ordinal / name / stats column. */
+export function markPhotoTextColumnBackdrop(format: "story" | "square", namePx: number) {
+  const S = markCanvas(format);
+  const height =
+    Math.round(S.ordinalSize * 0.95) + 8 + S.flagSize + namePx + 10 + S.statsSize + 28;
+  return {
+    left: S.textLeft - 20,
+    width: S.textWidth + 40,
+    bottom: S.footerBottom + S.textBlockOffset - 14,
+    height,
+  };
+}
+
+/** Jpeg export region: country name glyphs only (PT / Португалия). */
+export function markPhotoTitleSampleRegion(format: "story" | "square", lang: "en" | "ru"): {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+} {
+  const S = markCanvas(format);
+  const canvasH = format === "story" ? MARK_STORY.h : MARK_SQUARE.h;
+  const namePx = countryMarkNameSize(lang === "ru" ? "Португалия" : "Portugal", format === "story");
+  const height = namePx + 20;
+  const top =
+    canvasH -
+    S.footerBottom -
+    S.textBlockOffset -
+    Math.round(S.ordinalSize * 0.95) -
+    8 -
+    S.flagSize -
+    height +
+    4;
+  return { left: S.textLeft + S.flagSize + 16, top, width: S.textWidth - S.flagSize - 32, height };
+}
 
 export const markCardTextShadow = "0 2px 14px rgba(0,0,0,0.62), 0 0 3px rgba(0,0,0,0.85)";
 

@@ -19,7 +19,9 @@ import { publicSiteUrl } from "@/lib/site-url";
 import {
   countryMarkNameSize,
   markCanvas,
-  markPhotoBottomGradient,
+  markPhotoTextColumnBackdrop,
+  markPhotoTextScrimGradient,
+  markPhotoTextScrimPx,
   type CountryMarkCardProfile,
 } from "@/lib/countries/country-mark-layout";
 
@@ -68,6 +70,41 @@ async function mapPng(code: string, w: number, h: number, area: { x: number; y: 
 function wideNameFontSize(name: string): number {
   const len = name.length;
   return len > 26 ? 32 : len > 18 ? 40 : 46;
+}
+
+const HERO_OUTLINE_OFFSETS: ReadonlyArray<readonly [number, number]> = [
+  [-3, 0],
+  [3, 0],
+  [0, -3],
+  [0, 3],
+  [-3, -3],
+  [3, 3],
+  [-3, 3],
+  [3, -3],
+];
+
+/** Dark underlay (no CSS textShadow — Satori-safe). */
+function outlinedHeroText(text: string, style: React.CSSProperties) {
+  return (
+    <div style={{ position: "relative", display: "flex" }}>
+      {HERO_OUTLINE_OFFSETS.map(([dx, dy]) => (
+        <div
+          key={`${dx},${dy}`}
+          style={{
+            ...style,
+            position: "absolute",
+            left: dx,
+            top: dy,
+            color: "#000000",
+            display: "flex",
+          }}
+        >
+          {text}
+        </div>
+      ))}
+      <div style={{ ...style, color: "#FFFFFF", display: "flex" }}>{text}</div>
+    </div>
+  );
 }
 
 
@@ -152,6 +189,8 @@ export async function renderCountryMarkCard(
   const textWidth = story || square ? 940 : hasPhoto ? 560 : 480;
   const bottomBand = photoCanvas?.bottomBand ?? 0;
   const footerBottom = photoCanvas?.footerBottom ?? 40;
+  const columnPlate =
+    (story || square) && hasPhoto && photoCanvas ? markPhotoTextColumnBackdrop(format, nameSize) : null;
   const satoriStart = performance.now();
   const image = new ImageResponse(
     (
@@ -182,8 +221,8 @@ export async function renderCountryMarkCard(
                 left: 0,
                 bottom: 0,
                 width: w,
-                height: bottomBand,
-                background: markPhotoBottomGradient,
+                height: markPhotoTextScrimPx(format),
+                background: markPhotoTextScrimGradient,
               }}
             />
           </>
@@ -222,35 +261,42 @@ export async function renderCountryMarkCard(
             <img src={dataUrl(map, "image/png")} alt="" width={w} height={h} style={{ position: "absolute", left: -mapArea.x, top: -mapArea.y }} />
           </div>
         )}
-        {(story || square) && hasPhoto && photoCanvas && (
+        {columnPlate && (
           <div
             style={{
               position: "absolute",
-              left: textLeft,
-              bottom: footerBottom + photoCanvas.textBlockOffset,
-              width: textWidth,
+              left: columnPlate.left,
+              bottom: columnPlate.bottom,
+              width: columnPlate.width,
+              paddingTop: 12,
+              paddingLeft: 20,
+              paddingRight: 20,
+              paddingBottom: 14,
+              background: "#000000",
               display: "flex",
               flexDirection: "column",
             }}
           >
-            <div
-              style={{
-                display: "flex",
-                fontWeight: 800,
-                fontSize: photoCanvas.ordinalSize,
-                lineHeight: 0.95,
-                letterSpacing: "-0.04em",
-              }}
-            >
-              {ordinalLabel}
-            </div>
+            {outlinedHeroText(ordinalLabel, {
+              fontWeight: 800,
+              fontSize: photoCanvas.ordinalSize,
+              lineHeight: 0.95,
+              letterSpacing: "-0.04em",
+            })}
             <div style={{ display: "flex", alignItems: "center", marginTop: 8 }}>
               <div style={{ display: "flex", fontSize: photoCanvas.flagSize, marginRight: 12 }}>{flag}</div>
-              <div style={{ display: "flex", fontWeight: 800, fontSize: nameSize, lineHeight: 1.02, letterSpacing: "-0.03em" }}>{name}</div>
+              {outlinedHeroText(name, {
+                fontWeight: 800,
+                fontSize: nameSize,
+                lineHeight: 1.02,
+                letterSpacing: "-0.03em",
+              })}
             </div>
-            <div style={{ display: "flex", fontWeight: 700, fontSize: photoCanvas.statsSize, marginTop: 10, opacity: 0.98 }}>
-              {copy.countryMarkTotalsCard(stats.total, stats.continents)}
-            </div>
+            {outlinedHeroText(copy.countryMarkTotalsCard(stats.total, stats.continents), {
+              fontWeight: 700,
+              fontSize: photoCanvas.statsSize,
+              marginTop: 10,
+            })}
           </div>
         )}
         {!hasPhoto && (
@@ -352,7 +398,38 @@ export async function renderCountryMarkCard(
   const { default: sharp } = await import("sharp");
   const raster = Buffer.from(await image.arrayBuffer());
   satoriMs = Math.round(performance.now() - satoriStart);
-  let pipeline = sharp(raster);
+  let rasterForEncode = raster;
+  if (columnPlate && hasPhoto && (story || square)) {
+    const { data, info } = await sharp(raster).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    const top = h - columnPlate.bottom - columnPlate.height;
+    const left = columnPlate.left;
+    const right = left + columnPlate.width;
+    const bottom = top + columnPlate.height;
+    const flagRight = textLeft + photoCanvas!.flagSize + 8;
+    for (let y = top; y < bottom; y++) {
+      for (let x = left; x < right; x++) {
+        if (x < flagRight) continue;
+        const i = (y * info.width + x) * info.channels;
+        const r = data[i]!;
+        const g = data[i + 1]!;
+        const b = data[i + 2]!;
+        const max = Math.max(r, g, b);
+        const min = Math.min(r, g, b);
+        const light = max / 255;
+        if (light > 0.86) continue;
+        if (max - min > 40 && light > 0.25) continue;
+        data[i] = 0;
+        data[i + 1] = 0;
+        data[i + 2] = 0;
+      }
+    }
+    rasterForEncode = await sharp(data, {
+      raw: { width: info.width, height: info.height, channels: info.channels },
+    })
+      .png()
+      .toBuffer();
+  }
+  let pipeline = sharp(rasterForEncode);
   if (preview) {
     const { w: pw, h: ph } = countryMarkDimensions(format, true);
     pipeline = pipeline.resize(pw, ph, { fit: "fill" });

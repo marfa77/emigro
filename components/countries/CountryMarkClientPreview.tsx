@@ -13,6 +13,9 @@ import {
   markCqh,
   markCqw,
   markPhotoBottomGradient,
+  markPhotoTextColumnBackdrop,
+  markPhotoTextScrimGradient,
+  markPhotoTextScrimPx,
 } from "@/lib/countries/country-mark-layout";
 import { countryMarkCardQrUrl, COUNTRIES_BOT_HANDLE } from "@/lib/countries/map-landing";
 import { countryFlag, countryName } from "@/lib/countries/list";
@@ -72,8 +75,22 @@ export function CountryMarkClientPreview({
         />
         <div
           className="pointer-events-none absolute inset-x-0 bottom-0"
-          style={{ height: y(S.bottomBand), background: markPhotoBottomGradient }}
+          style={{ height: y(markPhotoTextScrimPx(format)), background: markPhotoTextScrimGradient }}
         />
+        {(() => {
+          const plate = markPhotoTextColumnBackdrop(format, nameSize);
+          return (
+            <div
+              className="pointer-events-none absolute bg-black"
+              style={{
+                left: x(plate.left),
+                bottom: y(plate.bottom),
+                width: x(plate.width),
+                height: y(plate.height),
+              }}
+            />
+          );
+        })()}
         <div
           className="absolute flex flex-col"
           style={{
