@@ -3,13 +3,19 @@
  * BASE=https://your-preview.vercel.app npx tsx scripts/bench-country-mark-card.ts
  */
 const BASE = (process.env.BASE ?? "http://localhost:3000").replace(/\/$/, "");
+const VERCEL_SHARE = process.env.VERCEL_SHARE?.trim();
 
 const COUNTRIES = ["MA", "PT", "GE", "TH", "JP"] as const;
 
 type Row = { url: string; ms: number; bytes: number; cache?: string | null };
 
+function withShare(path: string): string {
+  if (!VERCEL_SHARE) return path;
+  return `${path}${path.includes("?") ? "&" : "?"}_vercel_share=${encodeURIComponent(VERCEL_SHARE)}`;
+}
+
 async function timed(path: string): Promise<Row> {
-  const url = `${BASE}${path}`;
+  const url = `${BASE}${withShare(path)}`;
   const start = performance.now();
   const res = await fetch(url);
   const buf = Buffer.from(await res.arrayBuffer());
