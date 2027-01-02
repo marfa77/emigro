@@ -14,7 +14,7 @@ import {
 
 export type CountryMarkPhotoHeroSize = (px: number, axis: "w" | "h") => string;
 
-/** `browser` = CSS text-shadow only; `export` = low-alpha Satori shadow copies. */
+/** `browser` = CSS text-shadow; `export` = Satori soft shadow copies (Node only). */
 export type MarkPhotoHeroTextRender = "browser" | "export";
 
 export type CountryMarkPhotoHeroProps = {
@@ -36,14 +36,18 @@ export type CountryMarkPhotoHeroProps = {
   onPhotoError?: () => void;
 };
 
-/** Satori-only soft shadow (scaled via `size()`); keep layer count low for premium look. */
+/** Satori-only — few scaled offsets (no 48-copy ring). */
 const EXPORT_SOFT_SHADOW: ReadonlyArray<readonly [number, number, number]> = [
   [0, 1, 0.38],
   [0, 2, 0.35],
-  [0, 3, 0.32],
   [1, 2, 0.32],
   [-1, 2, 0.3],
 ];
+
+function useCssTextShadow(textRender: MarkPhotoHeroTextRender): boolean {
+  if (typeof window !== "undefined") return true;
+  return textRender !== "export";
+}
 
 function MarkHeroText({
   text,
@@ -56,16 +60,16 @@ function MarkHeroText({
   size: CountryMarkPhotoHeroSize;
   textRender: MarkPhotoHeroTextRender;
 }) {
-  if (textRender === "browser") {
+  if (useCssTextShadow(textRender)) {
     return (
       <div
         style={{
+          ...style,
           position: "relative",
           zIndex: 1,
           display: "flex",
           color: "#FFFFFF",
           textShadow: markHeroTextShadowBrowser,
-          ...style,
         }}
       >
         {text}
@@ -75,22 +79,33 @@ function MarkHeroText({
 
   return (
     <div style={{ position: "relative", display: "flex" }}>
-      {EXPORT_SOFT_SHADOW.map(([dx, dy, alpha]) => (
-        <div
-          key={`${dx},${dy},${alpha}`}
-          style={{
-            ...style,
-            position: "absolute",
-            left: size(dx, "w"),
-            top: size(dy, "h"),
-            color: `rgba(0,0,0,${alpha})`,
-            display: "flex",
-          }}
-        >
-          {text}
-        </div>
-      ))}
-      <div style={{ position: "relative", display: "flex", color: "#FFFFFF", ...style }}>{text}</div>
+      <div style={{ position: "absolute", inset: 0, display: "flex", pointerEvents: "none" }}>
+        {EXPORT_SOFT_SHADOW.map(([dx, dy, alpha]) => (
+          <div
+            key={`${dx},${dy},${alpha}`}
+            style={{
+              ...style,
+              position: "absolute",
+              left: size(dx, "w"),
+              top: size(dy, "h"),
+              color: `rgba(0,0,0,${alpha})`,
+              display: "flex",
+            }}
+          >
+            {text}
+          </div>
+        ))}
+      </div>
+      <div
+        style={{
+          ...style,
+          position: "relative",
+          display: "flex",
+          color: "#FFFFFF",
+        }}
+      >
+        {text}
+      </div>
     </div>
   );
 }
@@ -120,8 +135,9 @@ export function CountryMarkPhotoHeroCard({
   const nameSize = countryMarkNameSize(name, story);
   const bandH = size(markPhotoGradientPx(format), "h");
   const flag = countryFlag(code);
-
   const textProps = { size, textRender };
+  const cssOnly = useCssTextShadow(textRender);
+  const textLayerZ = cssOnly ? 2 : undefined;
 
   return (
     <div
@@ -166,7 +182,7 @@ export function CountryMarkPhotoHeroCard({
       <div
         style={{
           position: "absolute",
-          ...(textRender === "browser" ? { zIndex: 2 } : {}),
+          ...(textLayerZ != null ? { zIndex: textLayerZ } : {}),
           left: size(S.textLeft, "w"),
           bottom: size(S.footerBottom + S.textBlockOffset, "h"),
           width: size(S.textWidth, "w"),
@@ -211,7 +227,7 @@ export function CountryMarkPhotoHeroCard({
       <div
         style={{
           position: "absolute",
-          ...(textRender === "browser" ? { zIndex: 2 } : {}),
+          ...(textLayerZ != null ? { zIndex: textLayerZ } : {}),
           left: size(S.textLeft, "w"),
           right: size(S.padRight, "w"),
           bottom: size(S.footerBottom, "h"),

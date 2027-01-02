@@ -111,7 +111,7 @@ export function markPhotoTitleSampleRegion(format: "story" | "square", lang: "en
 
 /** In-app preview only (OG uses soft offset layers in {@link CountryMarkPhotoHeroCard}). */
 export const markHeroTextShadowBrowser =
-  "0 1px 2px rgba(0,0,0,0.45), 0 2px 12px rgba(0,0,0,0.35)";
+  "0 1px 2px rgba(0,0,0,0.55), 0 2px 12px rgba(0,0,0,0.35)";
 
 /** @deprecated Alias for fixtures — prefer {@link markHeroTextShadowBrowser}. */
 export const markCardTextShadow = markHeroTextShadowBrowser;
