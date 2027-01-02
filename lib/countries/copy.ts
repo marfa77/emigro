@@ -41,8 +41,13 @@ const en = {
   countryMarkTotals: (total: number, continents: number) =>
     `${total} ${total === 1 ? "country" : "countries"} · ${continents} ${continents === 1 ? "continent" : "continents"}`,
   countryMarkCta: "Track your countries free in Telegram",
-  saveImage: "Save image",
-  saveSquare: "Save square image",
+  countryMarkCtaShort: "Free in Telegram",
+  countryMarkTotalsCard: (total: number, continents: number) =>
+    `${total} ${total === 1 ? "country" : "countries"} · ${continents} ${continents === 1 ? "continent" : "continents"}`,
+  countryMarkFormatSquare: "Square",
+  countryMarkFormatStory: "Story",
+  saveImage: "Save for Stories",
+  saveSquare: "Save square",
   shareMap: "Share my map",
   shareMapWhat: "Anyone with the link sees the countries you’ve visited. Your wish list stays private.",
   yearTitle: (year: number) => `My ${year} in countries`,
@@ -168,7 +173,12 @@ const ru: Copy = {
   countryMarkTotals: (total: number, continents: number) =>
     `${total} ${countriesRu(total)} · ${continents} ${nContinentsRu(continents)}`,
   countryMarkCta: "Отмечай страны бесплатно в Telegram",
-  saveImage: "Сохранить картинку",
+  countryMarkCtaShort: "Бесплатно в Telegram",
+  countryMarkTotalsCard: (total: number, continents: number) =>
+    `${total} ${countriesRu(total)} · ${continents} ${nContinentsRu(continents)}`,
+  countryMarkFormatSquare: "Квадрат",
+  countryMarkFormatStory: "Stories",
+  saveImage: "Сохранить для Stories",
   saveSquare: "Сохранить квадрат",
   shareMap: "Поделиться картой",
   shareMapWhat: "По ссылке видны посещённые страны. Список желаний никто не увидит.",

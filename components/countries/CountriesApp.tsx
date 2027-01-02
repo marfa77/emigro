@@ -101,8 +101,8 @@ export function CountriesApp() {
   return (
     <main className="satellite-main mx-auto flex h-dvh max-w-[480px] flex-col overflow-hidden bg-azulejo-600 text-white">
       <header className="px-5 pt-[calc(1rem+var(--tg-safe-area-inset-top,0px)+var(--tg-content-safe-area-inset-top,0px))]">
-        <h1 className="sr-only">{copy.title}</h1>
-        <div className="flex items-start justify-between gap-3">
+        <h1 className="text-lg font-bold leading-tight">{copy.title}</h1>
+        <div className="mt-1 flex items-start justify-between gap-3">
           <div className="flex min-h-[68px] items-end gap-3" aria-live="polite">
             {marks &&
               (total ? (

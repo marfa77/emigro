@@ -5,17 +5,17 @@ import { api } from "@/components/countries/account";
 import { BottomSheet } from "@/components/countries/BottomSheet";
 import { useCopy, useLang } from "@/components/countries/lang";
 import { telegramApp } from "@/components/countries/telegram";
-import { BUTTON, TaskNote } from "@/components/countries/ui";
 import { useTask } from "@/components/countries/useTask";
 import { countryMarkShareText } from "@/lib/countries/country-mark-copy";
 import type { CountryMarkStats } from "@/lib/countries/country-mark-types";
 import { CountryMarkClientPreview } from "@/components/countries/CountryMarkClientPreview";
-import { countryMarkImageUrl, countryMarkPreviewUrl } from "@/lib/countries/country-mark-url";
+import { countryMarkImageUrl } from "@/lib/countries/country-mark-url";
 import { countriesMapLandingUrl } from "@/lib/countries/map-landing";
-import { countryFlag, countryName } from "@/lib/countries/list";
+import { countryFlag } from "@/lib/countries/list";
 import { telegramShareUrl } from "@/lib/telegram/public-url";
 
-const QUIET = "min-h-11 text-base font-medium text-azulejo-600 disabled:opacity-60";
+const ACTION =
+  "min-h-10 rounded-lg px-2 text-[15px] font-bold leading-tight disabled:opacity-60";
 
 const local = (url: string) => {
   const { pathname, search } = new URL(url);
@@ -40,27 +40,40 @@ export function CountryMarkSheet({
   const copy = useCopy();
   const lang = useLang();
   const { busy, note, setNote, run } = useTask();
-  const story = useMemo(() => countryMarkImageUrl(code, lang, "story", stats), [code, lang, stats]);
-  const wide = useMemo(() => countryMarkImageUrl(code, lang, "wide", stats), [code, lang, stats]);
   const square = useMemo(() => countryMarkImageUrl(code, lang, "square", stats), [code, lang, stats]);
+  const story = useMemo(() => countryMarkImageUrl(code, lang, "story", stats), [code, lang, stats]);
   const landing = useMemo(
     () => countriesMapLandingUrl(lang, { source: "country_card", medium: "share_text", campaign: "unlock", content: code }),
     [lang, code]
   );
   const text = countryMarkShareText(code, lang, stats);
-  const [picture, setPicture] = useState<File | null>(null);
+  const [squareFile, setSquareFile] = useState<File | null>(null);
   const [serverPreview, setServerPreview] = useState(false);
 
   useEffect(() => {
     let open = true;
-    fetch(local(story))
+    fetch(local(square))
       .then((res) => (res.ok ? res.blob() : null))
-      .then((blob) => open && blob && setPicture(new File([blob], `country-${code}.jpg`, { type: "image/jpeg" })))
+      .then((blob) => open && blob && setSquareFile(new File([blob], `country-${code}-square.jpg`, { type: "image/jpeg" })))
       .catch(() => undefined);
     return () => {
       open = false;
     };
-  }, [story, code]);
+  }, [square, code]);
+
+  const download = (variant: "story" | "square") => {
+    const base = variant === "square" ? square : story;
+    const app = telegramApp("8.0");
+    const url = `${base}&download=1`;
+    const file = variant === "square" ? `country-${code}-square.jpg` : `country-${code}.jpg`;
+    if (app?.downloadFile) app.downloadFile({ url, file_name: file });
+    else {
+      const a = document.createElement("a");
+      a.href = local(url);
+      a.download = file;
+      a.click();
+    }
+  };
 
   const send = () =>
     run(async () => {
@@ -77,96 +90,107 @@ export function CountryMarkSheet({
         app!.shareMessage!(ready.id);
         return;
       }
-      const url = telegramShareUrl({ url: wide, text });
+      const url = telegramShareUrl({ url: square, text });
       const any = telegramApp();
       if (any?.openTelegramLink) any.openTelegramLink(url);
       else window.open(url, "_blank", "noopener");
     });
-
-  const download = (variant: "story" | "square") => {
-    const base = variant === "square" ? square : story;
-    const app = telegramApp("8.0");
-    const url = `${base}&download=1`;
-    const file = variant === "square" ? `country-${code}-square.jpg` : `country-${code}.jpg`;
-    if (app?.downloadFile) app.downloadFile({ url, file_name: file });
-    else {
-      const a = document.createElement("a");
-      a.href = local(url);
-      a.download = file;
-      a.click();
-    }
-  };
 
   const postStory = () =>
     run(async () => {
       const copied = await copyUrl(landing);
       const app = telegramApp("7.8")!;
       const premium = app.initDataUnsafe?.user?.is_premium;
-      app.shareToStory?.(story, premium ? { widget_link: { url: landing, name: copy.countryMarkCta.slice(0, 48) } } : { text: landing });
+      app.shareToStory?.(story, premium ? { widget_link: { url: landing, name: copy.countryMarkCtaShort.slice(0, 48) } } : { text: landing });
       return copied ? copy.copied : undefined;
     });
 
   const instagram = () =>
     run(async () => {
       const copied = copyUrl(landing);
-      const files = picture ? [picture] : [];
-      if (picture && navigator.maxTouchPoints > 0 && navigator.canShare?.({ files })) {
+      const files = squareFile ? [squareFile] : [];
+      if (squareFile && navigator.maxTouchPoints > 0 && navigator.canShare?.({ files })) {
         const shared = await navigator.share({ files }).then(
           () => true,
           (err: unknown) => err instanceof DOMException && err.name === "AbortError"
         );
         if (shared) return setNote((await copied) ? copy.copied : "");
       }
-      download("story");
+      download("square");
       setNote((await copied) ? copy.instagramHow : landing);
     });
 
-  const subtitle = `${copy.countryOrdinal(stats.ordinal)} · ${copy.countryMarkTotals(stats.total, stats.continents)}`;
-
-  return (
-    <BottomSheet title={`${countryFlag(code)} ${copy.countryMarkTitle}`} onClose={onClose}>
-      <p className="mt-2 text-base font-medium">{countryName(code, lang)}</p>
-      <p className="mt-1 text-sm text-white/85">{subtitle}</p>
-      {serverPreview ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={local(countryMarkPreviewUrl(code, lang, "story", stats))}
-          alt={text}
-          width={640}
-          height={1138}
-          className="mx-auto mt-4 h-[38dvh] w-auto bg-azulejo-100"
-          decoding="async"
-        />
-      ) : (
-        <CountryMarkClientPreview
-          code={code}
-          stats={stats}
-          className="mx-auto mt-4 h-[38dvh] w-auto max-w-full bg-azulejo-100"
-          onPhotoMissing={() => setServerPreview(true)}
-        />
-      )}
-      <TaskNote>{note}</TaskNote>
-      <button type="button" disabled={busy} onClick={send} className={`${BUTTON} mt-4 bg-azulejo-600 text-white`}>
-        {copy.send}
-      </button>
-      <button type="button" disabled={busy} onClick={() => void instagram()} className={`${BUTTON} mt-2 bg-azulejo-100`}>
-        {copy.instagram}
-      </button>
-      <button type="button" disabled={busy} onClick={() => download("story")} className={`${BUTTON} mt-2 bg-azulejo-100`}>
-        {copy.saveImage}
-      </button>
-      <button type="button" disabled={busy} onClick={() => download("square")} className={`${BUTTON} mt-2 bg-azulejo-100`}>
-        {copy.saveSquare}
-      </button>
-      <div className="mt-1 flex justify-center gap-8">
+  const actions = (
+    <>
+      {note ? (
+        <p role="status" className="mb-1 text-center text-sm font-bold">
+          {note}
+        </p>
+      ) : null}
+      <div className="grid grid-cols-2 gap-1.5">
+        <button type="button" disabled={busy} onClick={send} className={`${ACTION} bg-azulejo-600 text-white`}>
+          {copy.send}
+        </button>
+        <button type="button" disabled={busy} onClick={() => void instagram()} className={`${ACTION} bg-azulejo-100 text-azulejo-900`}>
+          {copy.instagram}
+        </button>
+        <button type="button" disabled={busy} onClick={() => download("square")} className={`${ACTION} bg-azulejo-100 text-azulejo-900`}>
+          {copy.saveSquare}
+        </button>
+        <button type="button" disabled={busy} onClick={() => download("story")} className={`${ACTION} bg-azulejo-100 text-azulejo-900`}>
+          {copy.saveImage}
+        </button>
+      </div>
+      <div className="mt-1.5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
         {telegramApp("7.8") && (
-          <button type="button" disabled={busy} onClick={postStory} className={QUIET}>
+          <button type="button" disabled={busy} onClick={postStory} className="min-h-9 text-sm font-medium text-azulejo-600">
             {copy.story}
           </button>
         )}
-        <button type="button" onClick={() => run(async () => ((await copyUrl(landing)) ? copy.copied : landing))} className={QUIET}>
+        <button
+          type="button"
+          onClick={() => run(async () => ((await copyUrl(landing)) ? copy.copied : landing))}
+          className="min-h-9 text-sm font-medium text-azulejo-600"
+        >
           {copy.copyLink}
         </button>
+      </div>
+    </>
+  );
+
+  return (
+    <BottomSheet
+      title={`${countryFlag(code)} ${copy.countryMarkTitle}`}
+      onClose={onClose}
+      footer={actions}
+      compact
+      fitViewport
+    >
+      <div className="flex flex-col items-stretch gap-0 overflow-hidden pb-0 pt-0">
+        <div className="mx-auto w-full max-w-[min(100%,420px)] shrink-0">
+          <div
+            data-mark-preview
+            className="aspect-square w-full bg-azulejo-100"
+          >
+              {serverPreview ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={local(square)}
+                  alt={text}
+                  className="size-full object-contain"
+                  decoding="async"
+                />
+              ) : (
+                <CountryMarkClientPreview
+                  code={code}
+                  stats={stats}
+                  format="square"
+                  className="size-full"
+                  onPhotoMissing={() => setServerPreview(true)}
+                />
+              )}
+            </div>
+        </div>
       </div>
     </BottomSheet>
   );
