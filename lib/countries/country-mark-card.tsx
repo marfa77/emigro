@@ -16,6 +16,7 @@ import {
 import { countryMarkCardQrUrl, COUNTRIES_BOT_HANDLE } from "@/lib/countries/map-landing";
 import { qrMatrix } from "@/lib/countries/qr";
 import { publicSiteUrl } from "@/lib/site-url";
+import type { CountryMarkCardProfile } from "@/lib/countries/country-mark-layout";
 
 const INK = "#0F2A57";
 const SEA = "#1D4E9E";
@@ -32,12 +33,14 @@ function qrPng(link: string, px: number) {
   return import("sharp").then(({ default: sharp }) => sharp(Buffer.from(svg)).png().toBuffer());
 }
 
-async function photoPngFromWebPath(webPath: string, maxW: number, maxH: number): Promise<Buffer | null> {
+/** Resize hero for satori — JPEG embed is faster than PNG for large photos. */
+async function photoRasterFromWebPath(webPath: string, maxW: number, maxH: number): Promise<{ buf: Buffer; mime: "image/jpeg" } | null> {
   const { default: sharp } = await import("sharp");
-  const resize = (input: Buffer) => sharp(input).resize(maxW, maxH, { fit: "cover", position: "attention" }).png().toBuffer();
+  const resize = (input: Buffer) =>
+    sharp(input).resize(maxW, maxH, { fit: "cover", position: "attention" }).jpeg({ quality: 88, mozjpeg: true }).toBuffer();
   const abs = countryPhotoAbsPath(webPath);
   try {
-    if (fs.existsSync(abs)) return resize(fs.readFileSync(abs));
+    if (fs.existsSync(abs)) return { buf: await resize(fs.readFileSync(abs)), mime: "image/jpeg" };
   } catch {
     /* fallback to CDN */
   }
@@ -45,7 +48,7 @@ async function photoPngFromWebPath(webPath: string, maxW: number, maxH: number):
   try {
     const res = await fetch(url, { cache: "force-cache" });
     if (!res.ok) return null;
-    return resize(Buffer.from(await res.arrayBuffer()));
+    return { buf: await resize(Buffer.from(await res.arrayBuffer())), mime: "image/jpeg" };
   } catch {
     return null;
   }
@@ -64,7 +67,11 @@ function nameFontSize(name: string, story: boolean, square: boolean): number {
   return len > 32 ? 44 : len > 22 ? 56 : len > 16 ? 64 : 72;
 }
 
-export type CountryMarkRenderResult = { buffer: Buffer; contentType: "image/jpeg" | "image/webp" };
+export type CountryMarkRenderResult = {
+  buffer: Buffer;
+  contentType: "image/jpeg" | "image/webp";
+  profile?: CountryMarkCardProfile;
+};
 
 /** Unlock celebration card: iconic photo hero, optional map only without photo. */
 export async function renderCountryMarkCard(
@@ -72,8 +79,14 @@ export async function renderCountryMarkCard(
   lang: Lang,
   format: CountryMarkFormat,
   stats: CountryMarkStats = DEFAULT_MARK_STATS,
-  variant: CountryMarkVariant = "full"
+  variant: CountryMarkVariant = "full",
+  withProfile = false
 ): Promise<CountryMarkRenderResult> {
+  const t0 = performance.now();
+  let photoMs = 0;
+  let mapMs = 0;
+  let qrMs = 0;
+  let satoriMs = 0;
   const preview = variant === "preview";
   const { w, h } = countryMarkDimensions(format, false);
   const copy = COPIES[lang];
@@ -97,11 +110,29 @@ export async function renderCountryMarkCard(
       ? { x: 80, y: 320, w: 920, h: 640 }
       : { x: 520, y: 48, w: 640, h: 520 };
 
-  const [map, photoPng, qr] = await Promise.all([
-    hasPhoto ? Promise.resolve(null) : mapPng(code, w, h, mapArea),
-    photo ? photoPngFromWebPath(photo, w, h) : Promise.resolve(null),
-    qrPng(qrLink, story ? 220 : square ? 180 : 140),
+  const mapStart = performance.now();
+  const photoStart = performance.now();
+  const qrStart = performance.now();
+  const [map, photoRaster, qr] = await Promise.all([
+    hasPhoto
+      ? Promise.resolve(null)
+      : mapPng(code, w, h, mapArea).then((buf) => {
+          mapMs = Math.round(performance.now() - mapStart);
+          return buf;
+        }),
+    photo
+      ? photoRasterFromWebPath(photo, w, h).then((r) => {
+          photoMs = Math.round(performance.now() - photoStart);
+          return r;
+        })
+      : Promise.resolve(null),
+    qrPng(qrLink, story ? 220 : square ? 180 : 140).then((buf) => {
+      qrMs = Math.round(performance.now() - qrStart);
+      return buf;
+    }),
   ]);
+  const photoPng = photoRaster?.buf ?? null;
+  const photoMime = photoRaster?.mime ?? "image/png";
 
   const heavy = countryMarkFontData(lang, 800);
   const bold = countryMarkFontData(lang, 700);
@@ -116,6 +147,7 @@ export async function renderCountryMarkCard(
   const bottomBand = story ? 620 : square ? 520 : 0;
   const footerBottom = story ? 88 : square ? 52 : 40;
 
+  const satoriStart = performance.now();
   const image = new ImageResponse(
     (
       <div
@@ -133,7 +165,7 @@ export async function renderCountryMarkCard(
           <>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={dataUrl(photoPng, "image/png")}
+              src={dataUrl(photoPng, photoMime)}
               alt=""
               width={w}
               height={h}
@@ -154,7 +186,7 @@ export async function renderCountryMarkCard(
         {hasPhoto && photoPng && wide && (
           <>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={dataUrl(photoPng, "image/png")} alt="" width={620} height={h} style={{ position: "absolute", top: 0, left: 0 }} />
+            <img src={dataUrl(photoPng, photoMime)} alt="" width={620} height={h} style={{ position: "absolute", top: 0, left: 0 }} />
             <div
               style={{
                 position: "absolute",
@@ -196,7 +228,7 @@ export async function renderCountryMarkCard(
               flexDirection: "column",
             }}
           >
-            <div style={{ display: "flex", fontSize: story ? 38 : 30, opacity: 0.95 }}>{title}</div>
+            <div style={{ display: "flex", fontWeight: 700, fontSize: story ? 38 : 30, opacity: 0.95 }}>{title}</div>
             <div
               style={{
                 display: "flex",
@@ -213,7 +245,7 @@ export async function renderCountryMarkCard(
               <div style={{ display: "flex", fontSize: story ? 68 : square ? 48 : 48, marginRight: 14 }}>{flag}</div>
               <div style={{ display: "flex", fontWeight: 800, fontSize: nameSize, lineHeight: 1.02, letterSpacing: "-0.03em" }}>{name}</div>
             </div>
-            <div style={{ display: "flex", fontSize: story ? 34 : 26, marginTop: 12, opacity: 0.98 }}>{statsLine}</div>
+            <div style={{ display: "flex", fontWeight: 700, fontSize: story ? 34 : 26, marginTop: 12, opacity: 0.98 }}>{statsLine}</div>
           </div>
         )}
         {!hasPhoto && (
@@ -271,7 +303,7 @@ export async function renderCountryMarkCard(
         >
           <div style={{ display: "flex", flexDirection: "column", width: story ? 720 : square ? 760 : 720 }}>
             <div style={{ display: "flex", fontWeight: 800, fontSize: story ? 40 : square ? 32 : 28, lineHeight: 1.08 }}>{cta}</div>
-            <div style={{ display: "flex", fontSize: story ? 34 : square ? 28 : 24, marginTop: 10, opacity: 0.95 }}>{COUNTRIES_BOT_HANDLE}</div>
+            <div style={{ display: "flex", fontWeight: 700, fontSize: story ? 34 : square ? 28 : 24, marginTop: 10, opacity: 0.95 }}>{COUNTRIES_BOT_HANDLE}</div>
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={dataUrl(qr, "image/png")} alt="" width={story ? 220 : square ? 180 : 140} height={story ? 220 : square ? 180 : 140} />
@@ -281,20 +313,27 @@ export async function renderCountryMarkCard(
     { width: w, height: h, ...(fonts.length ? { fonts } : {}) }
   );
 
+  const encodeStart = performance.now();
   const { default: sharp } = await import("sharp");
-  let pipeline = sharp(Buffer.from(await image.arrayBuffer()));
+  const raster = Buffer.from(await image.arrayBuffer());
+  satoriMs = Math.round(performance.now() - satoriStart);
+  let pipeline = sharp(raster);
   if (preview) {
     const { w: pw, h: ph } = countryMarkDimensions(format, true);
     pipeline = pipeline.resize(pw, ph, { fit: "fill" });
-    return {
-      buffer: await pipeline.webp({ quality: 82, effort: 4 }).toBuffer(),
-      contentType: "image/webp",
-    };
+    const buffer = await pipeline.webp({ quality: 82, effort: 4 }).toBuffer();
+    const encodeMs = Math.round(performance.now() - encodeStart);
+    const totalMs = Math.round(performance.now() - t0);
+    const result: CountryMarkRenderResult = { buffer, contentType: "image/webp" };
+    if (withProfile) result.profile = { photoMs, qrMs, mapMs, satoriMs, encodeMs, totalMs };
+    return result;
   }
-  return {
-    buffer: await pipeline.jpeg({ quality: 84, mozjpeg: true }).toBuffer(),
-    contentType: "image/jpeg",
-  };
+  const buffer = await pipeline.jpeg({ quality: 84, mozjpeg: true }).toBuffer();
+  const encodeMs = Math.round(performance.now() - encodeStart);
+  const totalMs = Math.round(performance.now() - t0);
+  const result: CountryMarkRenderResult = { buffer, contentType: "image/jpeg" };
+  if (withProfile) result.profile = { photoMs, qrMs, mapMs, satoriMs, encodeMs, totalMs };
+  return result;
 }
 
 export { countryMarkImageUrl } from "@/lib/countries/country-mark-url";
