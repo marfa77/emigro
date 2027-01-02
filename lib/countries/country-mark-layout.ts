@@ -1,0 +1,49 @@
+import type { Lang } from "@/lib/countries/copy";
+
+export const MARK_INK = "#0F2A57";
+export const MARK_SEA = "#1D4E9E";
+
+export const MARK_STORY = {
+  w: 1080,
+  h: 1920,
+  textLeft: 70,
+  textWidth: 940,
+  bottomBand: 620,
+  footerBottom: 88,
+  textBlockOffset: 168,
+  titleSize: 38,
+  ordinalSize: 112,
+  flagSize: 68,
+  statsSize: 34,
+  ctaSize: 40,
+  handleSize: 34,
+  qrPx: 220,
+  footerTextWidth: 720,
+  padRight: 70,
+} as const;
+
+export function countryMarkNameSize(name: string, story = true): number {
+  const len = name.length;
+  if (!story) return len > 26 ? 32 : len > 18 ? 40 : 46;
+  return len > 32 ? 44 : len > 22 ? 56 : len > 16 ? 64 : 72;
+}
+
+/** Static story hero on CDN (`public/images/countries/<ISO>.story.webp`). */
+export function countryStoryPhotoWebPath(code: string): string {
+  return `/images/countries/${code.toUpperCase()}.story.webp`;
+}
+
+export function countryMarkQrSvg(link: string, px: number, modules: boolean[][]): string {
+  const n = modules.length + 8;
+  const cells = modules.flatMap((row, r) => row.flatMap((dark, c) => (dark ? [`M${c + 4} ${r + 4}h1v1h-1z`] : []))).join("");
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}" viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges"><rect width="${n}" height="${n}" fill="#fff"/><path d="${cells}" fill="${MARK_INK}"/></svg>`;
+}
+
+export type CountryMarkCardProfile = {
+  photoMs: number;
+  qrMs: number;
+  mapMs: number;
+  satoriMs: number;
+  encodeMs: number;
+  totalMs: number;
+};

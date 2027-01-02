@@ -5,8 +5,6 @@ import { isLang } from "@/lib/countries/copy";
 import { requestLang } from "@/lib/countries/share";
 
 export const runtime = "nodejs";
-/** Response is keyed by full URL (code, format, lang, stats, preview) — no tokens or names. */
-export const preferredRegion = ["cdg1", "fra1", "arn1", "iad1"];
 export const maxDuration = 60;
 
 const MARK_CACHE = "public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400";
@@ -32,15 +30,19 @@ export async function GET(request: Request, { params }: { params: { code: string
   const format = parseFormat(query.get("format"));
   const preview = wantsWebp || query.get("preview") === "1";
   const variant = preview ? "preview" : "full";
+  const wantProfile = query.get("profile") === "1";
 
   try {
-    const { buffer, contentType } = await renderCountryMarkCard(code, lang, format, stats, variant);
+    const { buffer, contentType, profile } = await renderCountryMarkCard(code, lang, format, stats, variant, wantProfile);
+    const vercelId = request.headers.get("x-vercel-id");
     return new Response(new Uint8Array(buffer), {
       headers: {
         "content-type": contentType,
-        "cache-control": MARK_CACHE,
+        "cache-control": wantProfile ? "no-store" : MARK_CACHE,
         "x-robots-tag": "noindex",
         "access-control-allow-origin": "https://web.telegram.org",
+        ...(profile ? { "x-mark-card-profile": JSON.stringify(profile) } : {}),
+        ...(vercelId ? { "x-mark-card-vercel-id": vercelId } : {}),
         ...(query.get("download") ? { "content-disposition": `attachment; filename="country-${code}.${preview ? "webp" : "jpg"}"` } : {}),
       },
     });

@@ -47,5 +47,11 @@
   "env": {
     "PORTUGAL_SATELLITE_USE_SUBDOMAIN": "true",
     "SPAIN_SATELLITE_USE_SUBDOMAIN": "true"
+  },
+  "functions": {
+    "app/api/og/countries/mark/[code]/route.tsx": {
+      "maxDuration": 60,
+      "regions": ["cdg1", "fra1"]
+    }
   }
 }
