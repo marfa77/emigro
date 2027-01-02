@@ -40,7 +40,7 @@ export function BottomSheet({
       onClick={(e) => e.target === e.currentTarget && dialog.current?.close()}
       aria-labelledby="sheet-title"
       className={`m-0 mt-auto flex w-full max-w-none flex-col overflow-hidden rounded-t-2xl bg-white p-0 text-azulejo-900 backdrop:bg-azulejo-900/60 sm:mx-auto sm:max-w-[480px] ${
-        fitViewport && footer ? "h-[92dvh] max-h-[92dvh]" : "max-h-[92dvh]"
+        fitViewport && footer ? "max-h-[92dvh]" : "max-h-[92dvh]"
       }`}
     >
       <div className={`flex min-h-0 flex-1 flex-col ${padX} ${padTop}`}>
@@ -59,7 +59,7 @@ export function BottomSheet({
         <div
           className={
             fitViewport && footer
-              ? "flex min-h-0 flex-1 flex-col overflow-hidden"
+              ? "flex flex-col overflow-hidden"
               : footer
                 ? "min-h-0 flex-1 overflow-y-auto overscroll-contain pb-3"
                 : "min-h-0 flex-1 overflow-y-auto overscroll-contain pb-[calc(1.25rem+var(--tg-safe-area-inset-bottom,env(safe-area-inset-bottom)))]"
@@ -69,7 +69,7 @@ export function BottomSheet({
         </div>
         {footer ? (
           <div
-            className={`shrink-0 border-t border-azulejo-100 pb-[calc(0.75rem+var(--tg-safe-area-inset-bottom,env(safe-area-inset-bottom)))] ${compact ? "pt-2" : "pt-3"}`}
+            className={`shrink-0 border-t border-azulejo-100 pb-[calc(0.5rem+var(--tg-safe-area-inset-bottom,env(safe-area-inset-bottom)))] ${compact ? "pt-1.5" : "pt-3"}`}
           >
             {footer}
           </div>

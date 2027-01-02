@@ -50,22 +50,53 @@ export function markCanvas(format: CountryMarkFormat): MarkCanvas {
   return format === "square" ? MARK_SQUARE : MARK_STORY;
 }
 
-/** Soft fade above the hero text band (Satori-safe linear-gradient only). */
-export const markPhotoBottomGradient =
-  "linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.5) 20%, rgba(0,0,0,0.82) 45%, rgba(0,0,0,0.92) 100%)";
+/** CSS mirror for in-app preview (browsers composite gradients correctly). */
+export const markPhotoHeroGradient =
+  "linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.34) 15%, rgba(0,0,0,0.72) 40%, rgba(0,0,0,0.86) 68%, rgba(0,0,0,0.9) 100%)";
 
-/** Opaque hero text plate (Satori-safe solid + mild top stop). */
-export const markPhotoTextScrimGradient =
-  "linear-gradient(180deg, rgba(0,0,0,0.96) 0%, #000000 22%, #000000 100%)";
+export type MarkPhotoGradientProfile = "default" | "strong" | "max";
 
-/** Pixels from canvas bottom: text band + extra headroom above ordinal. */
-export function markPhotoTextScrimPx(format: "story" | "square"): number {
-  const S = markCanvas(format);
-  return Math.min(format === "story" ? MARK_STORY.h : MARK_SQUARE.h, S.bottomBand + 96);
+/** Satori/OG: rasterized SVG linearGradient stops [offset 0–1, alpha 0–1]. */
+export const MARK_PHOTO_GRADIENT_STOPS: Record<MarkPhotoGradientProfile, readonly (readonly [number, number])[]> = {
+  default: [
+    [0, 0],
+    [0.15, 0.34],
+    [0.4, 0.72],
+    [0.68, 0.86],
+    [1, 0.9],
+  ],
+  strong: [
+    [0, 0],
+    [0.12, 0.42],
+    [0.36, 0.78],
+    [0.64, 0.9],
+    [1, 0.93],
+  ],
+  max: [
+    [0, 0],
+    [0.1, 0.5],
+    [0.32, 0.82],
+    [0.58, 0.92],
+    [1, 0.95],
+  ],
+};
+
+export function markPhotoGradientSvg(width: number, height: number, profile: MarkPhotoGradientProfile): string {
+  const stops = MARK_PHOTO_GRADIENT_STOPS[profile]
+    .map(([offset, alpha]) => `<stop offset="${Math.round(offset * 1000) / 10}%" stop-color="#000" stop-opacity="${alpha}"/>`)
+    .join("");
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><defs><linearGradient id="g" gradientUnits="objectBoundingBox" x1="0" y1="0" x2="0" y2="1">${stops}</linearGradient></defs><rect width="${width}" height="${height}" fill="url(#g)"/></svg>`;
 }
 
-/** Local opaque plate behind the ordinal / name / stats column. */
-export function markPhotoTextColumnBackdrop(format: "story" | "square", namePx: number) {
+/** Bottom band height — everything above stays full-photo (~56% / ~68% of canvas). */
+export function markPhotoGradientPx(format: "story" | "square"): number {
+  const canvasH = format === "story" ? MARK_STORY.h : MARK_SQUARE.h;
+  const ratio = format === "square" ? 0.44 : 0.32;
+  return Math.round(canvasH * ratio);
+}
+
+/** Text-column bbox for accessibility crush (not rendered as a solid plate). */
+export function markPhotoTextColumnRegion(format: "story" | "square", namePx: number) {
   const S = markCanvas(format);
   const height =
     Math.round(S.ordinalSize * 0.95) + 8 + S.flagSize + namePx + 10 + S.statsSize + 28;

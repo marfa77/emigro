@@ -11,9 +11,8 @@ import {
   markCanvas,
   markCqh,
   markCqw,
-  markPhotoTextColumnBackdrop,
-  markPhotoTextScrimGradient,
-  markPhotoTextScrimPx,
+  markPhotoGradientPx,
+  markPhotoHeroGradient,
 } from "@/lib/countries/country-mark-layout";
 import { countryMarkCardQrUrl, COUNTRIES_BOT_HANDLE } from "@/lib/countries/map-landing";
 import { countryFlag, countryName } from "@/lib/countries/list";
@@ -49,7 +48,7 @@ export function CountryMarkClientPreview({
   const y = (px: number) => markCqh(px, S.h);
 
   const ordinalLabel = copy.countryOrdinal(stats.ordinal);
-  const statsLine = copy.countryMarkTotalsCard(stats.total, stats.continents);
+  const statsLine = copy.countryMarkTotals(stats.total, stats.continents);
   const font = COUNTRIES_FONT[lang];
 
   return (
@@ -71,22 +70,8 @@ export function CountryMarkClientPreview({
         />
         <div
           className="pointer-events-none absolute inset-x-0 bottom-0"
-          style={{ height: y(markPhotoTextScrimPx(format)), background: markPhotoTextScrimGradient }}
+          style={{ height: y(markPhotoGradientPx(format)), background: markPhotoHeroGradient }}
         />
-        {(() => {
-          const plate = markPhotoTextColumnBackdrop(format, nameSize);
-          return (
-            <div
-              className="pointer-events-none absolute bg-black"
-              style={{
-                left: x(plate.left),
-                bottom: y(plate.bottom),
-                width: x(plate.width),
-                height: y(plate.height),
-              }}
-            />
-          );
-        })()}
         <div
           className="absolute flex flex-col"
           style={{

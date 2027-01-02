@@ -6,9 +6,8 @@ import {
   countryMarkQrSvg,
   markCqh,
   markCqw,
-  markPhotoTextColumnBackdrop,
-  markPhotoTextScrimGradient,
-  markPhotoTextScrimPx,
+  markPhotoGradientPx,
+  markPhotoHeroGradient,
 } from "../../lib/countries/country-mark-layout";
 import { countryMarkCardQrUrl, COUNTRIES_BOT_HANDLE } from "../../lib/countries/map-landing";
 import { countryFlag, countryName } from "../../lib/countries/list";
@@ -41,12 +40,11 @@ export function countryMarkPreviewFixtureHtml(
   const copy = COPIES[lang];
   const name = countryName(code, lang);
   const nameSize = countryMarkNameSize(name, true);
-  const plate = markPhotoTextColumnBackdrop(format, nameSize);
   const qrLink = countryMarkCardQrUrl(lang);
   const qrSvg = countryMarkQrSvg(qrLink, S.qrPx, qrMatrix(qrLink));
   const qr = `data:image/svg+xml,${encodeURIComponent(qrSvg)}`;
   const ordinalLabel = copy.countryOrdinal(stats.ordinal);
-  const statsLine = copy.countryMarkTotalsCard(stats.total, stats.continents);
+  const statsLine = copy.countryMarkTotals(stats.total, stats.continents);
   const fam = lang === "ru" ? "Card-ru" : "Card-en";
   const x = (px: number) => markCqw(px, S.w);
   const y = (px: number) => markCqh(px, S.h);
@@ -57,8 +55,8 @@ export function countryMarkPreviewFixtureHtml(
   body{background:#111}
   .card{width:${S.w}px;height:${S.h}px;position:relative;overflow:hidden;font-family:${fam},system-ui,sans-serif;color:#fff;background:#0a1628;container-type:size}
   .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .band{position:absolute;left:0;right:0;bottom:0;height:${y(markPhotoTextScrimPx(format))};background:${markPhotoTextScrimGradient}}
-  .plate{position:absolute;left:${x(plate.left)};bottom:${y(plate.bottom)};width:${x(plate.width)};padding:${y(12)} ${x(20)} ${y(14)};background:#000;display:flex;flex-direction:column}
+  .band{position:absolute;left:0;right:0;bottom:0;height:${y(markPhotoGradientPx(format))};background:${markPhotoHeroGradient}}
+  .text{position:absolute;left:${x(S.textLeft)};bottom:${y(S.footerBottom + S.textBlockOffset)};width:${x(S.textWidth)};display:flex;flex-direction:column}
   .ord{font-weight:800;font-size:${x(S.ordinalSize)};line-height:.95;letter-spacing:-.04em}
   .nameRow{display:flex;align-items:center;margin-top:${y(8)}}
   .flag{font-size:${x(S.flagSize)};margin-right:${x(12)}}
@@ -73,7 +71,7 @@ export function countryMarkPreviewFixtureHtml(
   <div class="card">
   <img class="photo" src="${photoFileUrl}" width="${S.w}" height="${S.h}" />
   <div class="band"></div>
-  <div class="plate">
+  <div class="text">
     <div class="ord">${ordinalLabel}</div>
     <div class="nameRow"><span class="flag">${countryFlag(code)}</span><span class="name">${name}</span></div>
     <div class="stats">${statsLine}</div>

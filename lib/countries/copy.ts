@@ -42,7 +42,8 @@ const en = {
     `${total} ${total === 1 ? "country" : "countries"} · ${continents} ${continents === 1 ? "continent" : "continents"}`,
   countryMarkCta: "Track your countries free in Telegram",
   countryMarkCtaShort: "Free in Telegram",
-  countryMarkTotalsCard: (total: number, continents: number) => `${total} · ${continents} cont.`,
+  countryMarkTotalsCard: (total: number, continents: number) =>
+    `${total} ${total === 1 ? "country" : "countries"} · ${continents} ${continents === 1 ? "continent" : "continents"}`,
   countryMarkFormatSquare: "Square",
   countryMarkFormatStory: "Story",
   saveImage: "Save for Stories",
@@ -173,7 +174,8 @@ const ru: Copy = {
     `${total} ${countriesRu(total)} · ${continents} ${nContinentsRu(continents)}`,
   countryMarkCta: "Отмечай страны бесплатно в Telegram",
   countryMarkCtaShort: "Бесплатно в Telegram",
-  countryMarkTotalsCard: (total: number, continents: number) => `${total} · ${continents} конт.`,
+  countryMarkTotalsCard: (total: number, continents: number) =>
+    `${total} ${countriesRu(total)} · ${continents} ${nContinentsRu(continents)}`,
   countryMarkFormatSquare: "Квадрат",
   countryMarkFormatStory: "Stories",
   saveImage: "Сохранить для Stories",

@@ -123,11 +123,11 @@ export function CountryMarkSheet({
   const actions = (
     <>
       {note ? (
-        <p role="status" className="mb-2 text-center text-sm font-bold">
+        <p role="status" className="mb-1 text-center text-sm font-bold">
           {note}
         </p>
       ) : null}
-      <div className="grid grid-cols-2 gap-2">
+      <div className="grid grid-cols-2 gap-1.5">
         <button type="button" disabled={busy} onClick={send} className={`${ACTION} bg-azulejo-600 text-white`}>
           {copy.send}
         </button>
@@ -166,14 +166,12 @@ export function CountryMarkSheet({
       compact
       fitViewport
     >
-      <div className="flex min-h-0 flex-1 flex-col overflow-hidden py-1">
-        <div className="relative min-h-0 w-full flex-1 [container-type:size]">
-          <div className="absolute inset-0 grid place-items-center">
-            <div
-              data-mark-preview
-              className="aspect-square max-h-full max-w-full bg-azulejo-100"
-              style={{ width: "min(100cqw, 100cqh)", height: "min(100cqw, 100cqh)" }}
-            >
+      <div className="flex flex-col items-stretch gap-0 overflow-hidden pb-0 pt-0">
+        <div className="mx-auto w-full max-w-[min(100%,420px)] shrink-0">
+          <div
+            data-mark-preview
+            className="aspect-square w-full bg-azulejo-100"
+          >
               {serverPreview ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -192,7 +190,6 @@ export function CountryMarkSheet({
                 />
               )}
             </div>
-          </div>
         </div>
       </div>
     </BottomSheet>
