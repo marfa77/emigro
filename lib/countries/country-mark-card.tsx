@@ -21,7 +21,6 @@ import {
   markCanvas,
   markPhotoGradientPx,
   markPhotoGradientSvg,
-  markPhotoTextColumnRegion,
   type MarkPhotoGradientProfile,
   type CountryMarkCardProfile,
 } from "@/lib/countries/country-mark-layout";
@@ -77,22 +76,33 @@ function wideNameFontSize(name: string): number {
   return len > 26 ? 32 : len > 18 ? 40 : 46;
 }
 
-const HERO_OUTLINE_OFFSETS: ReadonlyArray<readonly [number, number]> = [
-  [-3, 0],
-  [3, 0],
-  [0, -3],
-  [0, 3],
-  [-3, -3],
-  [3, 3],
-  [-3, 3],
-  [3, -3],
-];
-
 /** Dark underlay (no CSS textShadow — Satori-safe). */
 function outlinedHeroText(text: string, style: React.CSSProperties) {
+  const size = typeof style.fontSize === "number" ? style.fontSize : undefined;
+  const haloStyle: React.CSSProperties =
+    size != null ? { ...style, fontSize: Math.round(size * 1.06) } : style;
   return (
     <div style={{ position: "relative", display: "flex" }}>
-      {HERO_OUTLINE_OFFSETS.map(([dx, dy]) => (
+      <div style={{ ...haloStyle, position: "absolute", left: -2, top: -1, color: "#000000", display: "flex" }}>
+        {text}
+      </div>
+      <div style={{ ...haloStyle, position: "absolute", left: 2, top: 1, color: "#000000", display: "flex" }}>
+        {text}
+      </div>
+      {[
+        [-3, 0],
+        [3, 0],
+        [0, -3],
+        [0, 3],
+        [-3, -3],
+        [3, 3],
+        [-3, 3],
+        [3, -3],
+        [-2, 0],
+        [2, 0],
+        [0, -2],
+        [0, 2],
+      ].map(([dx, dy]) => (
         <div
           key={`${dx},${dy}`}
           style={{
@@ -107,7 +117,7 @@ function outlinedHeroText(text: string, style: React.CSSProperties) {
           {text}
         </div>
       ))}
-      <div style={{ ...style, color: "#FFFFFF", display: "flex" }}>{text}</div>
+      <div style={{ ...style, color: "#FFFFFF", display: "flex", position: "relative" }}>{text}</div>
     </div>
   );
 }
@@ -193,17 +203,30 @@ export async function renderCountryMarkCard(
   const textLeft = 70;
   const textWidth = story || square ? 940 : hasPhoto ? 560 : 480;
   const footerBottom = photoCanvas?.footerBottom ?? 40;
+  /** Export uses the same default gradient as in-app preview; stronger passes only if needed for contrast. */
   const gradientProfiles: MarkPhotoGradientProfile[] = ["default", "strong", "max"];
   const satoriStart = performance.now();
+  const { default: sharp } = await import("sharp");
 
-  async function gradientPng(profile: MarkPhotoGradientProfile): Promise<Buffer> {
+  async function gradientStripPng(profile: MarkPhotoGradientProfile): Promise<Buffer> {
     const gh = markPhotoGradientPx(format as "story" | "square");
     const svg = markPhotoGradientSvg(w, gh, profile);
-    const { default: sharpMod } = await import("sharp");
-    return sharpMod(Buffer.from(svg)).png().toBuffer();
+    return sharp(Buffer.from(svg)).png().toBuffer();
   }
 
-  const renderMarkup = (gradientStrip: Buffer | null) => (
+  /** Same stack as in-app preview: photo cover + smooth bottom gradient (no crush). */
+  async function heroPhotoWithGradient(profile: MarkPhotoGradientProfile): Promise<Buffer> {
+    if (!photoPng) throw new Error("heroPhotoWithGradient: missing photo");
+    const gh = markPhotoGradientPx(format as "story" | "square");
+    const strip = await gradientStripPng(profile);
+    return sharp(photoPng)
+      .resize(w, h, { fit: "cover", position: "attention" })
+      .composite([{ input: strip, top: h - gh, left: 0, blend: "over" }])
+      .jpeg({ quality: 88, mozjpeg: true })
+      .toBuffer();
+  }
+
+  const renderMarkup = (heroBg: Buffer | null) => (
       <div
         style={{
           width: w,
@@ -215,27 +238,15 @@ export async function renderCountryMarkCard(
           background: hasPhoto ? "#0a1628" : SEA,
         }}
       >
-        {hasPhoto && photoPng && (story || square) && (
-          <>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={dataUrl(photoPng, photoMime)}
-              alt=""
-              width={w}
-              height={h}
-              style={{ position: "absolute", top: 0, left: 0 }}
-            />
-            {gradientStrip && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={dataUrl(gradientStrip, "image/png")}
-                alt=""
-                width={w}
-                height={markPhotoGradientPx(format as "story" | "square")}
-                style={{ position: "absolute", left: 0, bottom: 0 }}
-              />
-            )}
-          </>
+        {hasPhoto && heroBg && (story || square) && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={dataUrl(heroBg, "image/jpeg")}
+            alt=""
+            width={w}
+            height={h}
+            style={{ position: "absolute", top: 0, left: 0 }}
+          />
         )}
         {hasPhoto && photoPng && wide && (
           <>
@@ -364,27 +375,43 @@ export async function renderCountryMarkCard(
               width: photoCanvas?.footerTextWidth ?? (story ? 720 : square ? 760 : 720),
             }}
           >
-            <div
-              style={{
-                display: "flex",
+            {(story || square) && hasPhoto ? (
+              outlinedHeroText(copy.countryMarkCtaShort, {
                 fontWeight: 800,
                 fontSize: photoCanvas?.ctaSize ?? (story ? 40 : square ? 32 : 28),
                 lineHeight: 1.08,
-              }}
-            >
-              {story || square ? copy.countryMarkCtaShort : cta}
-            </div>
-            <div
-              style={{
-                display: "flex",
+              })
+            ) : (
+              <div
+                style={{
+                  display: "flex",
+                  fontWeight: 800,
+                  fontSize: photoCanvas?.ctaSize ?? (story ? 40 : square ? 32 : 28),
+                  lineHeight: 1.08,
+                }}
+              >
+                {cta}
+              </div>
+            )}
+            {(story || square) && hasPhoto ? (
+              outlinedHeroText(COUNTRIES_BOT_HANDLE, {
                 fontWeight: 700,
                 fontSize: photoCanvas?.handleSize ?? (story ? 34 : square ? 28 : 24),
                 marginTop: 8,
-                opacity: 0.95,
-              }}
-            >
-              {COUNTRIES_BOT_HANDLE}
-            </div>
+              })
+            ) : (
+              <div
+                style={{
+                  display: "flex",
+                  fontWeight: 700,
+                  fontSize: photoCanvas?.handleSize ?? (story ? 34 : square ? 28 : 24),
+                  marginTop: 8,
+                  opacity: 0.95,
+                }}
+              >
+                {COUNTRIES_BOT_HANDLE}
+              </div>
+            )}
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -397,20 +424,14 @@ export async function renderCountryMarkCard(
       </div>
   );
 
-  const { default: sharp } = await import("sharp");
-
-  async function crushHeroColumn(src: Buffer): Promise<Buffer> {
-    if (!(hasPhoto && (story || square) && photoCanvas)) return src;
-    const column = markPhotoTextColumnRegion(format as "story" | "square", nameSize);
+  /** Neutral gray fringe cleanup in bottom band (full width; not a column plate). */
+  async function tidyBottomBandHalos(src: Buffer): Promise<Buffer> {
+    if (!(hasPhoto && (story || square))) return src;
+    const gh = markPhotoGradientPx(format as "story" | "square");
+    const top = h - gh;
     const { data, info } = await sharp(src).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-    const top = h - column.bottom - column.height;
-    const left = column.left;
-    const right = left + column.width;
-    const bottom = top + column.height;
-    const flagRight = textLeft + photoCanvas.flagSize + 8;
-    for (let y = top; y < bottom; y++) {
-      for (let x = left; x < right; x++) {
-        if (x < flagRight) continue;
+    for (let y = top; y < h; y++) {
+      for (let x = 0; x < w; x++) {
         const i = (y * info.width + x) * info.channels;
         const r = data[i]!;
         const g = data[i + 1]!;
@@ -420,9 +441,10 @@ export async function renderCountryMarkCard(
         const light = max / 255;
         if (light > 0.86) continue;
         if (max - min > 40 && light > 0.25) continue;
-        data[i] = 0;
-        data[i + 1] = 0;
-        data[i + 2] = 0;
+        const k = 0.12;
+        data[i] = Math.round(r * k);
+        data[i + 1] = Math.round(g * k);
+        data[i + 2] = Math.round(b * k);
       }
     }
     return sharp(data, {
@@ -434,15 +456,18 @@ export async function renderCountryMarkCard(
 
   let raster = Buffer.alloc(0);
   for (let passIdx = 0; passIdx < gradientProfiles.length; passIdx++) {
-    const strip = hasPhoto && (story || square) ? await gradientPng(gradientProfiles[passIdx]!) : null;
-    const image = new ImageResponse(renderMarkup(strip), {
+    const heroBg =
+      hasPhoto && (story || square) ? await heroPhotoWithGradient(gradientProfiles[passIdx]!) : null;
+    const image = new ImageResponse(renderMarkup(heroBg), {
       width: w,
       height: h,
       ...(fonts.length ? { fonts } : {}),
     });
-    raster = Buffer.from(await crushHeroColumn(Buffer.from(await image.arrayBuffer())));
+    let passRaster = Buffer.from(await image.arrayBuffer());
+    passRaster = Buffer.from(await tidyBottomBandHalos(passRaster));
+    raster = passRaster;
     if (!(hasPhoto && (story || square))) break;
-    const jpegProbe = await sharp(raster).jpeg({ quality: 84, mozjpeg: true }).toBuffer();
+    const jpegProbe = await sharp(passRaster).jpeg({ quality: 84, mozjpeg: true }).toBuffer();
     const probe = await measureCountryMarkTitleContrast(jpegProbe, format as "story" | "square", lang);
     if (probe.p5 >= MARK_TITLE_CONTRAST_MIN) break;
   }

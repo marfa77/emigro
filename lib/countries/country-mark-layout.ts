@@ -50,9 +50,9 @@ export function markCanvas(format: CountryMarkFormat): MarkCanvas {
   return format === "square" ? MARK_SQUARE : MARK_STORY;
 }
 
-/** CSS mirror for in-app preview (browsers composite gradients correctly). */
+/** CSS mirror for in-app preview — clear photo above the band; steep fade inside the band under text. */
 export const markPhotoHeroGradient =
-  "linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.34) 15%, rgba(0,0,0,0.72) 40%, rgba(0,0,0,0.86) 68%, rgba(0,0,0,0.9) 100%)";
+  "linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.14) 5%, rgba(0,0,0,0.52) 16%, rgba(0,0,0,0.82) 30%, rgba(0,0,0,0.92) 52%, rgba(0,0,0,1) 100%)";
 
 export type MarkPhotoGradientProfile = "default" | "strong" | "max";
 
@@ -60,24 +60,27 @@ export type MarkPhotoGradientProfile = "default" | "strong" | "max";
 export const MARK_PHOTO_GRADIENT_STOPS: Record<MarkPhotoGradientProfile, readonly (readonly [number, number])[]> = {
   default: [
     [0, 0],
-    [0.15, 0.34],
-    [0.4, 0.72],
-    [0.68, 0.86],
-    [1, 0.9],
+    [0.05, 0.14],
+    [0.16, 0.52],
+    [0.3, 0.82],
+    [0.52, 0.92],
+    [1, 1],
   ],
   strong: [
     [0, 0],
-    [0.12, 0.42],
-    [0.36, 0.78],
-    [0.64, 0.9],
-    [1, 0.93],
+    [0.04, 0.2],
+    [0.14, 0.58],
+    [0.26, 0.86],
+    [0.48, 0.94],
+    [1, 1],
   ],
   max: [
     [0, 0],
-    [0.1, 0.5],
-    [0.32, 0.82],
-    [0.58, 0.92],
-    [1, 0.95],
+    [0.03, 0.26],
+    [0.12, 0.64],
+    [0.22, 0.88],
+    [0.42, 0.96],
+    [1, 1],
   ],
 };
 
@@ -93,19 +96,6 @@ export function markPhotoGradientPx(format: "story" | "square"): number {
   const canvasH = format === "story" ? MARK_STORY.h : MARK_SQUARE.h;
   const ratio = format === "square" ? 0.44 : 0.32;
   return Math.round(canvasH * ratio);
-}
-
-/** Text-column bbox for accessibility crush (not rendered as a solid plate). */
-export function markPhotoTextColumnRegion(format: "story" | "square", namePx: number) {
-  const S = markCanvas(format);
-  const height =
-    Math.round(S.ordinalSize * 0.95) + 8 + S.flagSize + namePx + 10 + S.statsSize + 28;
-  return {
-    left: S.textLeft - 20,
-    width: S.textWidth + 40,
-    bottom: S.footerBottom + S.textBlockOffset - 14,
-    height,
-  };
 }
 
 /** Jpeg export region: country name glyphs only (PT / Португалия). */

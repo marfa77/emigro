@@ -12,7 +12,7 @@ import { renderCountryMarkCard } from "../lib/countries/country-mark-card";
 import { countryMarkPreviewFixtureHtml } from "./lib/country-mark-preview-fixture-html";
 import { countryStoryPhotoWebPath } from "../lib/countries/country-mark-layout";
 
-/** Server JPEG runs a contrast flatten pass; allow modest drift vs in-app preview. */
+/** Server JPEG may differ slightly (Satori text + band fringe pass); allow modest drift. */
 const MAX_MISMATCH_RATIO = 0.15;
 const STATS = { ordinal: 3, total: 3, continents: 2 };
 
