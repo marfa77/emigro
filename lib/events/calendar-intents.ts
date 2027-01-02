@@ -77,6 +77,7 @@ export type PlannerEvent = {
   free: boolean;
   kind: string;
   intents: Intent[];
+  sourceUrl: string | null;
 };
 
 export function toPlannerEvent(event: CalendarEvent, clock: string | null): PlannerEvent {
@@ -97,5 +98,6 @@ export function toPlannerEvent(event: CalendarEvent, clock: string | null): Plan
     free,
     kind: eventKind(event),
     intents: eventIntents(event),
+    sourceUrl: event.source_url?.trim() || null,
   };
 }

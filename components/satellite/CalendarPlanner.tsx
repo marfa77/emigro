@@ -1,11 +1,12 @@
 "use client";
 
-import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { CalendarEventCardLink } from "@/components/satellite/CalendarEventCardLink";
 import { useCalendarCopy, useCalendarLang } from "@/components/satellite/CalendarLocale";
 import { EventSaveButton, savedEventSlugs } from "@/components/satellite/EventSaveButton";
 import { INTENTS, type Intent, type PlannerEvent } from "@/lib/events/calendar-intents";
+import { resolveEventCardTarget } from "@/lib/events/calendar-card-link";
 import { intlLocale, spokenLang, type CalendarLang } from "@/lib/events/calendar-locale";
 
 /** "" = every date, or a preset, or one ISO day. */
@@ -433,50 +434,106 @@ function DayBlock({
       </h2>
       <ul className="mt-2 divide-y divide-granite-100 lg:mt-0">
         {items.map((event) => (
-          <Row key={event.slug} event={event} title={titles[event.slug] || event.title} href={`${basePath}/${event.slug}${query}`} words={words} />
+          <Row
+            key={event.slug}
+            event={event}
+            title={titles[event.slug] || event.title}
+            basePath={basePath}
+            query={query}
+            words={words}
+          />
         ))}
       </ul>
     </section>
   );
 }
 
-function Row({ event, title, href, words }: { event: PlannerEvent; title: string; href: string; words: Words }) {
+function Row({
+  event,
+  title,
+  basePath,
+  query,
+  words,
+}: {
+  event: PlannerEvent;
+  title: string;
+  basePath: string;
+  query: string;
+  words: Words;
+}) {
   const lang = useCalendarLang();
   const copy = useCalendarCopy();
   const [broken, setBroken] = useState(false);
   const photo = broken ? null : event.photo;
   const spoken = spokenLang(event.lang, lang);
-  return (
-    <li className="group relative flex items-start gap-4 py-4 lg:gap-6 lg:py-5 lg:first:pt-1">
-      <div className="min-w-0 flex-1">
-        <p className="text-[15px] font-semibold tabular-nums text-azulejo-600">
-          {event.start || (event.intents.includes("sport") ? words.timeLater : words.allDay)}
-          {event.end ? <span className="font-normal text-granite-500"> {words.until} {event.end}</span> : null}
+  const target = resolveEventCardTarget(event.slug, event.sourceUrl, basePath, query);
+
+  const meta = (
+    <>
+      <p className="text-[15px] font-semibold tabular-nums text-azulejo-600">
+        {event.start || (event.intents.includes("sport") ? words.timeLater : words.allDay)}
+        {event.end ? <span className="font-normal text-granite-500"> {words.until} {event.end}</span> : null}
+      </p>
+      <p className="mt-1 text-[18px] font-semibold leading-[1.3] tracking-[-0.01em] [overflow-wrap:anywhere] lg:text-[20px]">{title}</p>
+      {event.place ? <p className="mt-1 line-clamp-1 text-[15px] text-granite-500">{event.place}</p> : null}
+      {spoken || event.price ? (
+        <p className="mt-2 flex flex-wrap gap-1.5 text-[13px] font-medium">
+          {event.price ? <span className={`rounded-full px-2.5 py-0.5 ${event.free ? "bg-azulejo-50 text-azulejo-700" : "bg-granite-100 text-granite-900"}`}>{event.free ? copy.free : event.price}</span> : null}
+          {spoken ? <span className="rounded-full bg-granite-100 px-2.5 py-0.5 text-granite-700">{spoken}</span> : null}
         </p>
-        <Link
-          href={href}
-          className="mt-1 block text-[18px] font-semibold leading-[1.3] tracking-[-0.01em] text-granite-900 [overflow-wrap:anywhere] after:absolute after:inset-0 after:content-[''] group-hover:text-azulejo-700 focus-visible:outline-none focus-visible:after:rounded-xl focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-azulejo-600 lg:text-[20px]"
-        >
-          {title}
-        </Link>
-        {event.place ? <p className="mt-1 line-clamp-1 text-[15px] text-granite-500">{event.place}</p> : null}
-        {spoken || event.price ? (
-          <p className="mt-2 flex flex-wrap gap-1.5 text-[13px] font-medium">
-            {event.price ? <span className={`rounded-full px-2.5 py-0.5 ${event.free ? "bg-azulejo-50 text-azulejo-700" : "bg-granite-100 text-granite-900"}`}>{event.free ? copy.free : event.price}</span> : null}
-            {spoken ? <span className="rounded-full bg-granite-100 px-2.5 py-0.5 text-granite-700">{spoken}</span> : null}
-          </p>
-        ) : null}
-      </div>
-      <div className={`relative shrink-0 ${photo ? "h-[92px] w-[92px] sm:h-[104px] sm:w-[156px]" : ""}`}>
-        {photo ? (
-          // Organiser photos come from many hosts; they do not go through the image optimizer.
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={photo} alt="" loading="lazy" decoding="async" onError={() => setBroken(true)} className="h-full w-full rounded-xl bg-granite-100 object-cover" />
-        ) : null}
-        <div className={`z-10 rounded-full ${photo ? "absolute -bottom-2 -right-2 bg-white shadow-[0_1px_4px_rgba(15,42,87,0.18)]" : "relative"}`}>
-          <EventSaveButton slug={event.slug} variant="icon" />
+      ) : null}
+    </>
+  );
+
+  if (!target) {
+    return (
+      <li className="flex items-start gap-4 py-4 lg:gap-6 lg:py-5 lg:first:pt-1">
+        <div className="min-w-0 flex-1 text-granite-900">{meta}</div>
+        <div className={`relative shrink-0 ${photo ? "h-[92px] w-[92px] sm:h-[104px] sm:w-[156px]" : ""}`}>
+          {photo ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={photo} alt="" loading="lazy" decoding="async" onError={() => setBroken(true)} className="h-full w-full rounded-xl bg-granite-100 object-cover" />
+          ) : null}
+          <SaveButtonSlot slug={event.slug} photo={Boolean(photo)} />
         </div>
-      </div>
+      </li>
+    );
+  }
+
+  return (
+    <li className="relative py-4 lg:py-5 lg:first:pt-1">
+      <CalendarEventCardLink
+        target={target}
+        className="group flex items-start gap-4 text-granite-900 transition-colors hover:text-azulejo-700 lg:gap-6"
+      >
+        <div className="min-w-0 flex-1">{meta}</div>
+        <div className={`relative shrink-0 ${photo ? "h-[92px] w-[92px] sm:h-[104px] sm:w-[156px]" : "min-h-11"}`}>
+          {photo ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={photo}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              onError={() => setBroken(true)}
+              className="pointer-events-none h-full w-full rounded-xl bg-granite-100 object-cover"
+            />
+          ) : null}
+        </div>
+      </CalendarEventCardLink>
+      <SaveButtonSlot slug={event.slug} photo={Boolean(photo)} />
     </li>
+  );
+}
+
+function SaveButtonSlot({ slug, photo }: { slug: string; photo: boolean }) {
+  return (
+    <div
+      className={`pointer-events-auto absolute z-10 rounded-full ${
+        photo ? "bottom-3 right-0 bg-white shadow-[0_1px_4px_rgba(15,42,87,0.18)] sm:bottom-4" : "right-0 top-4"
+      }`}
+    >
+      <EventSaveButton slug={slug} variant="icon" />
+    </div>
   );
 }
