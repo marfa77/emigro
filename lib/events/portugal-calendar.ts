@@ -71,12 +71,13 @@ const COLUMNS =
 
 /** List / calendar board: skip heavy columns not rendered in the grid. */
 const LIST_COLUMNS =
-  "slug,title,theme,city,tags,start_at,end_at,location,address,lat,lng,maps_url,price_label,image_url,cover_url,lang,source_id,organizer";
+  "slug,title,theme,city,tags,start_at,end_at,location,address,lat,lng,maps_url,price_label,source_url,image_url,cover_url,lang,source_id,organizer";
 
 function asListEvent(row: Record<string, unknown>): CalendarEvent {
+  const event = row as CalendarEvent;
   return {
-    ...(row as CalendarEvent),
-    source_url: "",
+    ...event,
+    source_url: typeof event.source_url === "string" ? event.source_url : "",
     description: null,
     telegram_message_id: null,
   };

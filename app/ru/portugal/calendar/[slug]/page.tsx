@@ -9,6 +9,7 @@ import { eventMeta, formatClock, formatEventWhen, lisbonDay, venueName } from "@
 import { CAL_COOKIE, calendarCopy, calendarLangForRequest, intlLocale, languageName } from "@/lib/events/calendar-locale";
 import { eventTexts } from "@/lib/events/event-i18n";
 import { mainSiteUrl, portugalCalendarPath, portugalCalendarUrl } from "@/lib/satellite/paths";
+import { CalendarSameDayCard } from "@/components/satellite/CalendarSameDayCard";
 import { EventPicture, eventPhoto } from "@/components/satellite/EventPicture";
 import { EventInviteButton } from "@/components/satellite/EventInviteButton";
 import { GoingBlock } from "@/components/satellite/GoingBlock";
@@ -284,14 +285,7 @@ export default async function PortugalEventPage({ params, searchParams }: Params
               <h2 id="same-day" className="text-[26px] font-bold tracking-[-0.02em]">Ещё в этот день</h2>
               <ul className="mt-4 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
                 {sameDay.map((other) => (
-                  <li key={other.slug} className="group relative">
-                    <EventPicture src={other.photo} className="mb-3 aspect-[16/10] w-full rounded-2xl bg-granite-100" />
-                    <p className="text-[15px] font-semibold tabular-nums text-azulejo-600">{other.start || ui.allDay}</p>
-                    <Link href={portugalCalendarPath(other.slug)} className="mt-0.5 block text-[17px] font-semibold leading-snug after:absolute after:inset-0 after:content-[''] group-hover:text-azulejo-700">
-                      {other.title}
-                    </Link>
-                    {other.place ? <p className="mt-1 line-clamp-1 text-[15px] text-granite-500">{other.place}</p> : null}
-                  </li>
+                  <CalendarSameDayCard key={other.slug} event={other} allDayLabel={ui.allDay} />
                 ))}
               </ul>
             </section>
