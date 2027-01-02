@@ -13,6 +13,7 @@ import {
   markCqw,
   markPhotoGradientPx,
   markPhotoHeroGradient,
+  markPhotoTextBlockScrimBox,
 } from "@/lib/countries/country-mark-layout";
 import { countryMarkCardQrUrl, COUNTRIES_BOT_HANDLE } from "@/lib/countries/map-landing";
 import { countryFlag, countryName } from "@/lib/countries/list";
@@ -50,6 +51,7 @@ export function CountryMarkClientPreview({
   const ordinalLabel = copy.countryOrdinal(stats.ordinal);
   const statsLine = copy.countryMarkTotals(stats.total, stats.continents);
   const font = COUNTRIES_FONT[lang];
+  const textScrim = markPhotoTextBlockScrimBox(format, nameSize);
 
   return (
     <div className={className} style={{ aspectRatio: `${S.w} / ${S.h}`, ...style }} aria-hidden>
@@ -71,6 +73,15 @@ export function CountryMarkClientPreview({
         <div
           className="pointer-events-none absolute inset-x-0 bottom-0"
           style={{ height: y(markPhotoGradientPx(format)), background: markPhotoHeroGradient }}
+        />
+        <div
+          className="pointer-events-none absolute bottom-0"
+          style={{
+            left: x(textScrim.left),
+            width: x(textScrim.width),
+            height: y(textScrim.height),
+            background: markPhotoHeroGradient,
+          }}
         />
         <div
           className="absolute flex flex-col"

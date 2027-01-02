@@ -8,14 +8,15 @@ import {
   markCqw,
   markPhotoGradientPx,
   markPhotoHeroGradient,
+  markPhotoTextBlockScrimBox,
+  MARK_SQUARE,
 } from "../../lib/countries/country-mark-layout";
 import { countryMarkCardQrUrl, COUNTRIES_BOT_HANDLE } from "../../lib/countries/map-landing";
 import { countryFlag, countryName } from "../../lib/countries/list";
 import { qrMatrix } from "../../lib/countries/qr";
 import type { CountryMarkStats } from "../../lib/countries/country-mark-types";
 
-const S = MARK_STORY;
-const format = "story" as const;
+type PreviewFormat = "story" | "square";
 
 function fontFaces(): string {
   const dir = path.join(process.cwd(), "assets/countries-mark-fonts");
@@ -35,11 +36,15 @@ export function countryMarkPreviewFixtureHtml(
   code: string,
   lang: Lang,
   stats: CountryMarkStats,
-  photoFileUrl: string
+  photoFileUrl: string,
+  previewFormat: PreviewFormat = "story"
 ): string {
+  const S = previewFormat === "square" ? MARK_SQUARE : MARK_STORY;
+  const format = previewFormat;
   const copy = COPIES[lang];
   const name = countryName(code, lang);
-  const nameSize = countryMarkNameSize(name, true);
+  const nameSize = countryMarkNameSize(name, previewFormat === "story");
+  const textScrim = markPhotoTextBlockScrimBox(format, nameSize);
   const qrLink = countryMarkCardQrUrl(lang);
   const qrSvg = countryMarkQrSvg(qrLink, S.qrPx, qrMatrix(qrLink));
   const qr = `data:image/svg+xml,${encodeURIComponent(qrSvg)}`;
@@ -56,6 +61,7 @@ export function countryMarkPreviewFixtureHtml(
   .card{width:${S.w}px;height:${S.h}px;position:relative;overflow:hidden;font-family:${fam},system-ui,sans-serif;color:#fff;background:#0a1628;container-type:size}
   .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .band{position:absolute;left:0;right:0;bottom:0;height:${y(markPhotoGradientPx(format))};background:${markPhotoHeroGradient}}
+  .textScrim{position:absolute;bottom:0;left:${x(textScrim.left)};width:${x(textScrim.width)};height:${y(textScrim.height)};background:${markPhotoHeroGradient}}
   .text{position:absolute;left:${x(S.textLeft)};bottom:${y(S.footerBottom + S.textBlockOffset)};width:${x(S.textWidth)};display:flex;flex-direction:column}
   .ord{font-weight:800;font-size:${x(S.ordinalSize)};line-height:.95;letter-spacing:-.04em}
   .nameRow{display:flex;align-items:center;margin-top:${y(8)}}
@@ -71,6 +77,7 @@ export function countryMarkPreviewFixtureHtml(
   <div class="card">
   <img class="photo" src="${photoFileUrl}" width="${S.w}" height="${S.h}" />
   <div class="band"></div>
+  <div class="textScrim"></div>
   <div class="text">
     <div class="ord">${ordinalLabel}</div>
     <div class="nameRow"><span class="flag">${countryFlag(code)}</span><span class="name">${name}</span></div>
