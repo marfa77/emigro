@@ -261,7 +261,7 @@ export async function renderCountryMarkCard(
             <img src={dataUrl(map, "image/png")} alt="" width={w} height={h} style={{ position: "absolute", left: -mapArea.x, top: -mapArea.y }} />
           </div>
         )}
-        {columnPlate && (
+        {columnPlate && photoCanvas && (
           <div
             style={{
               position: "absolute",
