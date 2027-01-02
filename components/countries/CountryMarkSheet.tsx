@@ -10,6 +10,7 @@ import { useTask } from "@/components/countries/useTask";
 import { countryMarkShareText } from "@/lib/countries/country-mark-copy";
 import type { CountryMarkStats } from "@/lib/countries/country-mark-types";
 import { CountryMarkClientPreview } from "@/components/countries/CountryMarkClientPreview";
+import { countryMarkSheetPreviewClassName } from "@/lib/countries/country-mark-layout";
 import { countryMarkImageUrl, countryMarkPreviewUrl } from "@/lib/countries/country-mark-url";
 import { countriesMapLandingUrl } from "@/lib/countries/map-landing";
 import { countryFlag, countryName } from "@/lib/countries/list";
@@ -122,31 +123,12 @@ export function CountryMarkSheet({
     });
 
   const subtitle = `${copy.countryOrdinal(stats.ordinal)} · ${copy.countryMarkTotals(stats.total, stats.continents)}`;
+  const previewClass = countryMarkSheetPreviewClassName;
 
-  return (
-    <BottomSheet title={`${countryFlag(code)} ${copy.countryMarkTitle}`} onClose={onClose}>
-      <p className="mt-2 text-base font-medium">{countryName(code, lang)}</p>
-      <p className="mt-1 text-sm text-white/85">{subtitle}</p>
-      {serverPreview ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={local(countryMarkPreviewUrl(code, lang, "story", stats))}
-          alt={text}
-          width={640}
-          height={1138}
-          className="mx-auto mt-4 h-[38dvh] w-auto bg-azulejo-100"
-          decoding="async"
-        />
-      ) : (
-        <CountryMarkClientPreview
-          code={code}
-          stats={stats}
-          className="mx-auto mt-4 h-[38dvh] w-auto max-w-full bg-azulejo-100"
-          onPhotoMissing={() => setServerPreview(true)}
-        />
-      )}
+  const actions = (
+    <>
       <TaskNote>{note}</TaskNote>
-      <button type="button" disabled={busy} onClick={send} className={`${BUTTON} mt-4 bg-azulejo-600 text-white`}>
+      <button type="button" disabled={busy} onClick={send} className={`${BUTTON} mt-3 bg-azulejo-600 text-white`}>
         {copy.send}
       </button>
       <button type="button" disabled={busy} onClick={() => void instagram()} className={`${BUTTON} mt-2 bg-azulejo-100`}>
@@ -167,6 +149,33 @@ export function CountryMarkSheet({
         <button type="button" onClick={() => run(async () => ((await copyUrl(landing)) ? copy.copied : landing))} className={QUIET}>
           {copy.copyLink}
         </button>
+      </div>
+    </>
+  );
+
+  return (
+    <BottomSheet title={`${countryFlag(code)} ${copy.countryMarkTitle}`} onClose={onClose} footer={actions}>
+      <p className="mt-2 text-base font-medium">{countryName(code, lang)}</p>
+      <p className="mt-1 text-sm text-azulejo-700">{subtitle}</p>
+      <div className="mt-2 flex justify-center">
+        {serverPreview ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={local(countryMarkPreviewUrl(code, lang, "story", stats))}
+            alt={text}
+            width={1080}
+            height={1920}
+            className={previewClass}
+            decoding="async"
+          />
+        ) : (
+          <CountryMarkClientPreview
+            code={code}
+            stats={stats}
+            className={previewClass}
+            onPhotoMissing={() => setServerPreview(true)}
+          />
+        )}
       </div>
     </BottomSheet>
   );

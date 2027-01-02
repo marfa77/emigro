@@ -41,6 +41,13 @@ export function countryMarkNameSize(name: string, story = true): number {
   return len > 32 ? 44 : len > 22 ? 56 : len > 16 ? 64 : 72;
 }
 
+/** Width so story title (38cqw) is ≥11px on screen. */
+export const MARK_STORY_MIN_PREVIEW_WIDTH_PX = Math.ceil((11 * MARK_STORY.w) / MARK_STORY.titleSize);
+
+/** Unlock sheet: width-first story card (height follows 1080×1920 aspect). */
+export const countryMarkSheetPreviewClassName =
+  "mx-auto mt-3 w-full max-w-[min(100%,360px)] bg-azulejo-100 sm:max-w-[420px]";
+
 /** Static story hero on CDN (`public/images/countries/<ISO>.story.webp`). */
 export function countryStoryPhotoWebPath(code: string): string {
   return `/images/countries/${code.toUpperCase()}.story.webp`;

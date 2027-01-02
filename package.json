@@ -83,6 +83,7 @@
     "test:onboarding-agent": "tsx scripts/test-onboarding-agent-flow.ts",
     "countries:compress-story-webp": "tsx scripts/compress-country-story-webp.ts",
     "countries:mark-parity-shots": "tsx scripts/save-country-mark-parity-screenshots.ts",
+    "countries:mark-sheet-shots": "tsx scripts/screenshot-country-mark-sheet.ts",
     "test:countries": "tsx scripts/test-countries.ts && tsx scripts/test-countries-api.ts && tsx scripts/test-countries-share.ts && tsx scripts/test-country-mark-card.ts && tsx scripts/test-country-mark-cache.ts && tsx scripts/test-country-mark-client-parity.ts && tsx scripts/test-ebot.ts && tsx scripts/test-webapp-auth.ts",
     "test:tax-day-math": "tsx scripts/test-tax-day-math.ts",
     "test:tax-residency": "tsx scripts/test-tax-residency.ts",
