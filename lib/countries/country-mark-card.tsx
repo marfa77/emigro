@@ -440,7 +440,7 @@ export async function renderCountryMarkCard(
       height: h,
       ...(fonts.length ? { fonts } : {}),
     });
-    raster = await crushHeroColumn(Buffer.from(await image.arrayBuffer()));
+    raster = Buffer.from(await crushHeroColumn(Buffer.from(await image.arrayBuffer())));
     if (!(hasPhoto && (story || square))) break;
     const jpegProbe = await sharp(raster).jpeg({ quality: 84, mozjpeg: true }).toBuffer();
     const probe = await measureCountryMarkTitleContrast(jpegProbe, format as "story" | "square", lang);
