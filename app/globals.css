@@ -47,6 +47,12 @@ html.tg-calendar a[href*="tg-login"] {
   display: none !important;
 }
 
+/* #F2F2F7 canvas: granite-500 (~4.29:1) → granite-700 on event cards. */
+html.tg-calendar .cal-event-row .text-granite-500,
+html.tg-calendar .cal-event-row .cal-event-muted {
+  color: #3b424c;
+}
+
 /* Guide tables with 4+ columns: one card per row on phones. */
 @media (max-width: 639px) {
   .guide-cards,
