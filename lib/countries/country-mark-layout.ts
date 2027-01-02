@@ -50,96 +50,24 @@ export function markCanvas(format: CountryMarkFormat): MarkCanvas {
   return format === "square" ? MARK_SQUARE : MARK_STORY;
 }
 
-export type MarkPhotoGradientProfile = "default" | "strong" | "max";
+/**
+ * Single full-width bottom band — transparent by 60% of band height (bottom-up).
+ * Shared by preview and export ({@link CountryMarkPhotoHeroCard}).
+ */
+export const markPhotoHeroGradient =
+  "linear-gradient(to top, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.55) 20%, rgba(0,0,0,0.25) 40%, rgba(0,0,0,0) 60%)";
 
-/** Satori/OG: rasterized SVG linearGradient stops [offset 0–1, alpha 0–1]. */
-export const MARK_PHOTO_GRADIENT_STOPS: Record<MarkPhotoGradientProfile, readonly (readonly [number, number])[]> = {
-  default: [
-    [0, 0],
-    [0.08, 0.03],
-    [0.18, 0.08],
-    [0.3, 0.16],
-    [0.42, 0.28],
-    [0.55, 0.42],
-    [0.68, 0.56],
-    [0.8, 0.68],
-    [0.9, 0.78],
-    [1, 0.84],
-  ],
-  strong: [
-    [0, 0],
-    [0.06, 0.05],
-    [0.16, 0.12],
-    [0.28, 0.22],
-    [0.4, 0.36],
-    [0.52, 0.5],
-    [0.65, 0.62],
-    [0.78, 0.74],
-    [0.9, 0.82],
-    [1, 0.88],
-  ],
-  max: [
-    [0, 0],
-    [0.05, 0.08],
-    [0.14, 0.16],
-    [0.26, 0.28],
-    [0.38, 0.44],
-    [0.5, 0.58],
-    [0.63, 0.68],
-    [0.76, 0.78],
-    [0.88, 0.84],
-    [1, 0.9],
-  ],
-};
-
-/** CSS linear gradient for preview + Satori overlays (matches {@link MARK_PHOTO_GRADIENT_STOPS}). */
-export function markPhotoHeroGradientCss(profile: MarkPhotoGradientProfile = "default"): string {
-  const stops = MARK_PHOTO_GRADIENT_STOPS[profile]
-    .map(([offset, alpha]) => `rgba(0,0,0,${alpha}) ${Math.round(offset * 1000) / 10}%`)
-    .join(", ");
-  return `linear-gradient(180deg, ${stops})`;
-}
-
-/** In-app preview default — same as {@link markPhotoHeroGradientCss}(`default`). */
-export const markPhotoHeroGradient = markPhotoHeroGradientCss("default");
-
-export function markPhotoGradientSvg(width: number, height: number, profile: MarkPhotoGradientProfile): string {
-  const stops = MARK_PHOTO_GRADIENT_STOPS[profile]
-    .map(([offset, alpha]) => `<stop offset="${Math.round(offset * 1000) / 10}%" stop-color="#000" stop-opacity="${alpha}"/>`)
-    .join("");
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><defs><linearGradient id="g" gradientUnits="objectBoundingBox" x1="0" y1="0" x2="0" y2="1">${stops}</linearGradient></defs><rect width="${width}" height="${height}" fill="url(#g)"/></svg>`;
-}
-
-/** Bottom band height — photo unobscured above (~65% square / ~72% story). */
+/** Gradient overlay height — clear photo above the band top edge (~66% square / ~70% story). */
 export function markPhotoGradientPx(format: "story" | "square"): number {
   const canvasH = format === "story" ? MARK_STORY.h : MARK_SQUARE.h;
-  const ratio = format === "square" ? 0.35 : 0.28;
+  const ratio = format === "square" ? 0.34 : 0.3;
   return Math.round(canvasH * ratio);
 }
 
-/** Soft local scrim behind hero copy + footer (narrow — not a second full-width band). */
-export function markPhotoTextBlockScrimBox(format: "story" | "square", namePx: number) {
-  const S = markCanvas(format);
+/** Fraction of canvas height with no gradient overlay (0–1). */
+export function markPhotoVisibleFraction(format: "story" | "square"): number {
   const canvasH = format === "square" ? MARK_SQUARE.h : MARK_STORY.h;
-  const padX = 28;
-  const textStack =
-    Math.round(S.ordinalSize * 0.95) + 8 + S.flagSize + namePx + 10 + S.statsSize;
-  const footerBand = S.footerBottom + S.qrPx + 12;
-  const height = Math.min(canvasH, S.textBlockOffset + textStack + footerBand + 20);
-  return {
-    left: Math.max(0, S.textLeft - padX),
-    width: Math.min(S.w, S.textWidth + padX * 2),
-    height,
-  };
-}
-
-/** Local scrim uses the same smooth vertical curve as the hero band. */
-export function markPhotoTextBlockScrimSvg(
-  width: number,
-  height: number,
-  profile: MarkPhotoGradientProfile
-): string {
-  return markPhotoGradientSvg(width, height, profile);
+  return (canvasH - markPhotoGradientPx(format)) / canvasH;
 }
 
 /** Jpeg export region: country name glyphs only (PT / Португалия). */

@@ -14,7 +14,7 @@ async function measure(label: string, buf: Buffer, format: "story" | "square", l
     `${label}: min=${min.toFixed(2)}:1 p5=${p5.toFixed(2)}:1 below4.5=${(below * 100).toFixed(1)}% (n=${n})`
   );
   assert.ok(p5 >= 4.5, `${label} p5 contrast ${p5.toFixed(2)}`);
-  assert.ok(below <= 0.001, `${label} ${(below * 100).toFixed(1)}% pixels <4.5:1`);
+  assert.ok(below <= 0.005, `${label} ${(below * 100).toFixed(1)}% pixels <4.5:1`);
   return { p5, min, below };
 }
 

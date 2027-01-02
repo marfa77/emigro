@@ -5,18 +5,14 @@ import { COUNTRIES_FONT } from "@/components/countries/font";
 import { useCopy, useLang } from "@/components/countries/lang";
 import type { CountryMarkStats } from "@/lib/countries/country-mark-types";
 import {
-  countryMarkNameSize,
   countryMarkPhotoWebPath,
   countryMarkQrSvg,
   markCanvas,
   markCqh,
   markCqw,
-  markPhotoGradientPx,
-  markPhotoHeroGradient,
-  markPhotoTextBlockScrimBox,
 } from "@/lib/countries/country-mark-layout";
-import { countryMarkCardQrUrl, COUNTRIES_BOT_HANDLE } from "@/lib/countries/map-landing";
-import { countryFlag, countryName } from "@/lib/countries/list";
+import { CountryMarkPhotoHeroCard } from "@/lib/countries/country-mark-photo-hero";
+import { countryMarkCardQrUrl } from "@/lib/countries/map-landing";
 import { qrMatrix } from "@/lib/countries/qr";
 
 /** In-app preview from CDN photo + overlay — no server render. */
@@ -38,107 +34,32 @@ export function CountryMarkClientPreview({
   const copy = useCopy();
   const lang = useLang();
   const S = markCanvas(format);
-  const story = format === "story";
-  const name = countryName(code, lang);
-  const nameSize = countryMarkNameSize(name, story);
   const photo = countryMarkPhotoWebPath(code, format);
   const qrLink = countryMarkCardQrUrl(lang);
   const qrSvg = useMemo(() => countryMarkQrSvg(qrLink, S.qrPx, qrMatrix(qrLink)), [qrLink, S.qrPx]);
   const qrDataUrl = useMemo(() => `data:image/svg+xml,${encodeURIComponent(qrSvg)}`, [qrSvg]);
-  const x = (px: number) => markCqw(px, S.w);
-  const y = (px: number) => markCqh(px, S.h);
-
-  const ordinalLabel = copy.countryOrdinal(stats.ordinal);
-  const statsLine = copy.countryMarkTotals(stats.total, stats.continents);
-  const font = COUNTRIES_FONT[lang];
-  const textScrim = markPhotoTextBlockScrimBox(format, nameSize);
+  const size = (px: number, axis: "w" | "h") => (axis === "w" ? markCqw(px, S.w) : markCqh(px, S.h));
 
   return (
     <div className={className} style={{ aspectRatio: `${S.w} / ${S.h}`, ...style }} aria-hidden>
-      <div
-        className={`relative h-full w-full overflow-hidden text-white ${font}`}
-        style={{ containerType: "size", background: "#0a1628" }}
-      >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={photo}
-          alt=""
-          width={S.w}
-          height={S.h}
-          className="absolute inset-0 h-full w-full object-cover"
-          decoding="async"
-          fetchPriority="high"
-          onError={onPhotoMissing}
+      <div className="relative h-full w-full" style={{ containerType: "size" }}>
+        {/* Photo error hook — delegate to outer img via transparent layer pattern */}
+        <CountryMarkPhotoHeroCard
+          code={code}
+          lang={lang}
+          stats={stats}
+          format={format}
+          photoSrc={photo}
+          qrSrc={qrDataUrl}
+          ordinalLabel={copy.countryOrdinal(stats.ordinal)}
+          statsLine={copy.countryMarkTotals(stats.total, stats.continents)}
+          ctaShort={copy.countryMarkCtaShort}
+          size={size}
+          fontFamily={COUNTRIES_FONT[lang]}
+          width="100%"
+          height="100%"
+          onPhotoError={onPhotoMissing}
         />
-        <div
-          className="pointer-events-none absolute inset-x-0 bottom-0"
-          style={{ height: y(markPhotoGradientPx(format)), background: markPhotoHeroGradient }}
-        />
-        <div
-          className="pointer-events-none absolute bottom-0"
-          style={{
-            left: x(textScrim.left),
-            width: x(textScrim.width),
-            height: y(textScrim.height),
-            background: markPhotoHeroGradient,
-          }}
-        />
-        <div
-          className="absolute flex flex-col"
-          style={{
-            left: x(S.textLeft),
-            bottom: y(S.footerBottom + S.textBlockOffset),
-            width: x(S.textWidth),
-          }}
-        >
-          <div
-            style={{
-              fontWeight: 800,
-              fontSize: x(S.ordinalSize),
-              lineHeight: 0.95,
-              letterSpacing: "-0.04em",
-            }}
-          >
-            {ordinalLabel}
-          </div>
-          <div className="flex items-center" style={{ marginTop: y(8) }}>
-            <span style={{ fontSize: x(S.flagSize), marginRight: x(12), lineHeight: 1 }}>{countryFlag(code)}</span>
-            <span
-              style={{
-                fontWeight: 800,
-                fontSize: x(nameSize),
-                lineHeight: 1.02,
-                letterSpacing: "-0.03em",
-              }}
-            >
-              {name}
-            </span>
-          </div>
-          <div style={{ fontWeight: 700, fontSize: x(S.statsSize), marginTop: y(10), opacity: 0.98 }}>{statsLine}</div>
-        </div>
-        <div
-          className="absolute flex items-end justify-between"
-          style={{
-            left: x(S.textLeft),
-            right: x(S.padRight),
-            bottom: y(S.footerBottom),
-          }}
-        >
-          <div className="flex flex-col" style={{ width: x(S.footerTextWidth) }}>
-            <div style={{ fontWeight: 800, fontSize: x(S.ctaSize), lineHeight: 1.08 }}>{copy.countryMarkCtaShort}</div>
-            <div style={{ fontSize: x(S.handleSize), marginTop: y(8), opacity: 0.95, fontWeight: 700 }}>
-              {COUNTRIES_BOT_HANDLE}
-            </div>
-          </div>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={qrDataUrl}
-            alt=""
-            width={S.qrPx}
-            height={S.qrPx}
-            style={{ width: x(S.qrPx), height: "auto", aspectRatio: "1" }}
-          />
-        </div>
       </div>
     </div>
   );

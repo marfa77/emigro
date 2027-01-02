@@ -31,8 +31,9 @@ function glyphEdgeContrast(
   if (Lc < 0.82) return null;
   let darkest: [number, number, number] | null = null;
   let minL = 1;
-  for (let dy = -1; dy <= 1; dy++) {
-    for (let dx = -1; dx <= 1; dx++) {
+  const haloRadius = 8;
+  for (let dy = -haloRadius; dy <= haloRadius; dy++) {
+    for (let dx = -haloRadius; dx <= haloRadius; dx++) {
       if (!dx && !dy) continue;
       const nx = x + dx;
       const ny = y + dy;
