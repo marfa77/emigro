@@ -1,7 +1,7 @@
 import React from "react";
 import { ImageResponse } from "next/og";
 import fs from "fs";
-import { googleFontTtf } from "@/lib/brand/google-font";
+import { countryMarkFontData } from "@/lib/countries/country-mark-fonts";
 import { cardMapSvg } from "@/lib/countries/card-map";
 import { COPIES, type Lang } from "@/lib/countries/copy";
 import { countryFlag, countryName } from "@/lib/countries/list";
@@ -11,12 +11,12 @@ import {
   DEFAULT_MARK_STATS,
   type CountryMarkFormat,
   type CountryMarkStats,
+  type CountryMarkVariant,
 } from "@/lib/countries/country-mark-types";
 import { countryMarkCardQrUrl, COUNTRIES_BOT_HANDLE } from "@/lib/countries/map-landing";
 import { qrMatrix } from "@/lib/countries/qr";
 import { publicSiteUrl } from "@/lib/site-url";
 
-const FONT = { en: "Schibsted Grotesk", ru: "Onest" } as const;
 const INK = "#0F2A57";
 const SEA = "#1D4E9E";
 const PICKED = "#F5C542";
@@ -64,14 +64,18 @@ function nameFontSize(name: string, story: boolean, square: boolean): number {
   return len > 32 ? 44 : len > 22 ? 56 : len > 16 ? 64 : 72;
 }
 
+export type CountryMarkRenderResult = { buffer: Buffer; contentType: "image/jpeg" | "image/webp" };
+
 /** Unlock celebration card: iconic photo hero, optional map only without photo. */
 export async function renderCountryMarkCard(
   code: string,
   lang: Lang,
   format: CountryMarkFormat,
-  stats: CountryMarkStats = DEFAULT_MARK_STATS
-): Promise<Buffer> {
-  const { w, h } = countryMarkDimensions(format);
+  stats: CountryMarkStats = DEFAULT_MARK_STATS,
+  variant: CountryMarkVariant = "full"
+): Promise<CountryMarkRenderResult> {
+  const preview = variant === "preview";
+  const { w, h } = countryMarkDimensions(format, false);
   const copy = COPIES[lang];
   const story = format === "story";
   const square = format === "square";
@@ -99,11 +103,8 @@ export async function renderCountryMarkCard(
     qrPng(qrLink, story ? 220 : square ? 180 : 140),
   ]);
 
-  const glyphs = `${title}${ordinalLabel}${name}${flag}${statsLine}${cta}${COUNTRIES_BOT_HANDLE}`;
-  const [heavy, bold] = await Promise.all([
-    googleFontTtf(FONT[lang], 800, glyphs),
-    googleFontTtf(FONT[lang], 700, glyphs),
-  ]);
+  const heavy = countryMarkFontData(lang, 800);
+  const bold = countryMarkFontData(lang, 700);
   const fonts = [
     heavy && { name: "Card", data: heavy, weight: 800 as const, style: "normal" as const },
     bold && { name: "Card", data: bold, weight: 700 as const, style: "normal" as const },
@@ -281,7 +282,19 @@ export async function renderCountryMarkCard(
   );
 
   const { default: sharp } = await import("sharp");
-  return sharp(Buffer.from(await image.arrayBuffer())).jpeg({ quality: 90, chromaSubsampling: "4:4:4" }).toBuffer();
+  let pipeline = sharp(Buffer.from(await image.arrayBuffer()));
+  if (preview) {
+    const { w: pw, h: ph } = countryMarkDimensions(format, true);
+    pipeline = pipeline.resize(pw, ph, { fit: "fill" });
+    return {
+      buffer: await pipeline.webp({ quality: 82, effort: 4 }).toBuffer(),
+      contentType: "image/webp",
+    };
+  }
+  return {
+    buffer: await pipeline.jpeg({ quality: 84, mozjpeg: true }).toBuffer(),
+    contentType: "image/jpeg",
+  };
 }
 
 export { countryMarkImageUrl } from "@/lib/countries/country-mark-url";

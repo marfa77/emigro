@@ -14,9 +14,15 @@ const SIZE = {
   square: { w: 1080, h: 1080 },
 } as const;
 
-export function countryMarkDimensions(format: CountryMarkFormat) {
-  return SIZE[format];
+export function countryMarkDimensions(format: CountryMarkFormat, preview = false) {
+  const base = SIZE[format];
+  if (!preview) return base;
+  const maxW = format === "wide" ? 720 : 640;
+  const scale = maxW / base.w;
+  return { w: Math.round(base.w * scale), h: Math.round(base.h * scale) };
 }
+
+export type CountryMarkVariant = "full" | "preview";
 
 export function parseCountryMarkStats(searchParams: URLSearchParams): CountryMarkStats | null {
   const ordinal = Number(searchParams.get("n") ?? searchParams.get("ordinal"));

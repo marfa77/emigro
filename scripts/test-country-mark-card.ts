@@ -14,15 +14,15 @@ async function main() {
   ];
 
   for (const c of cases) {
-    const buf = await renderCountryMarkCard(c.code, c.lang, c.format, c.stats);
+    const { buffer: buf } = await renderCountryMarkCard(c.code, c.lang, c.format, c.stats);
     assert.ok(buf.length > 8_000, `${c.code}/${c.format}/${c.lang}`);
   }
 
   const outDir = process.env.CARD_ARTIFACT_DIR ?? "/opt/cursor/artifacts";
   fs.mkdirSync(outDir, { recursive: true });
-  const storyMa = await renderCountryMarkCard("MA", "en", "story", DEMO_MARK_STATS);
-  const squareMa = await renderCountryMarkCard("MA", "en", "square", DEMO_MARK_STATS);
-  const storyBa = await renderCountryMarkCard("BA", "en", "story", { ordinal: 12, total: 12, continents: 3 });
+  const storyMa = (await renderCountryMarkCard("MA", "en", "story", DEMO_MARK_STATS)).buffer;
+  const squareMa = (await renderCountryMarkCard("MA", "en", "square", DEMO_MARK_STATS)).buffer;
+  const storyBa = (await renderCountryMarkCard("BA", "en", "story", { ordinal: 12, total: 12, continents: 3 })).buffer;
   fs.writeFileSync(path.join(outDir, "country-unlock-ma-51-story.jpg"), storyMa);
   fs.writeFileSync(path.join(outDir, "country-unlock-ma-51-square.jpg"), squareMa);
   fs.writeFileSync(path.join(outDir, "country-unlock-ba-long-name-story.jpg"), storyBa);
