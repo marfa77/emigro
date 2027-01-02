@@ -10,6 +10,7 @@ import {
   markCanvas,
   markCqh,
   markCqw,
+  markPhotoHeroGradientStrong,
 } from "@/lib/countries/country-mark-layout";
 import { CountryMarkPhotoHeroCard } from "@/lib/countries/country-mark-photo-hero";
 import { countryMarkCardQrUrl } from "@/lib/countries/map-landing";
@@ -58,6 +59,8 @@ export function CountryMarkClientPreview({
           fontFamily={COUNTRIES_FONT[lang]}
           width="100%"
           height="100%"
+          textRender="browser"
+          heroGradient={markPhotoHeroGradientStrong}
           onPhotoError={onPhotoMissing}
         />
       </div>

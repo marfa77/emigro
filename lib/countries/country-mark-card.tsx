@@ -19,10 +19,20 @@ import { publicSiteUrl } from "@/lib/site-url";
 import {
   countryMarkNameSize,
   markCanvas,
+  markPhotoHeroGradient,
+  markPhotoHeroGradientStrong,
+  markPhotoHeroGradientMax,
+  markPhotoHeroGradientStoryMax,
+  markPhotoHeroGradientUltra,
   markPx,
   type CountryMarkCardProfile,
 } from "@/lib/countries/country-mark-layout";
 import { CountryMarkPhotoHeroCard } from "@/lib/countries/country-mark-photo-hero";
+import {
+  MARK_TITLE_BELOW_MAX,
+  MARK_TITLE_CONTRAST_MIN,
+  measureCountryMarkTitleContrast,
+} from "@/lib/countries/country-mark-contrast";
 
 const INK = "#0F2A57";
 const SEA = "#1D4E9E";
@@ -164,25 +174,6 @@ export async function renderCountryMarkCard(
           .toBuffer()
       : null;
 
-  const photoHeroMarkup =
-    hasPhoto && heroPhotoJpeg && (story || square) ? (
-      <CountryMarkPhotoHeroCard
-        code={code}
-        lang={lang}
-        stats={stats}
-        format={format as "story" | "square"}
-        photoSrc={dataUrl(heroPhotoJpeg, "image/jpeg")}
-        qrSrc={dataUrl(qr, "image/png")}
-        ordinalLabel={ordinalLabel}
-        statsLine={copy.countryMarkTotals(stats.total, stats.continents)}
-        ctaShort={copy.countryMarkCtaShort}
-        size={(px, axis) => markPx(px)}
-        fontFamily="Card"
-        width={w}
-        height={h}
-      />
-    ) : null;
-
   const renderMarkup = () => (
       <div
         style={{
@@ -195,7 +186,6 @@ export async function renderCountryMarkCard(
           background: hasPhoto ? "#0a1628" : SEA,
         }}
       >
-        {photoHeroMarkup}
         {hasPhoto && photoPng && wide && (
           <>
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -272,7 +262,7 @@ export async function renderCountryMarkCard(
             <div style={{ display: "flex", fontSize: 24, marginTop: 10 }}>{statsLine}</div>
           </div>
         )}
-        {!photoHeroMarkup && (
+        {!(hasPhoto && (story || square)) && (
           <div
             style={{
               position: "absolute",
@@ -325,13 +315,54 @@ export async function renderCountryMarkCard(
       </div>
   );
 
-  const markup = photoHeroMarkup ?? renderMarkup();
-  const image = new ImageResponse(markup, {
-    width: w,
-    height: h,
-    ...(fonts.length ? { fonts } : {}),
-  });
-  const raster = Buffer.from(await image.arrayBuffer());
+  const photoFmt = format as "story" | "square";
+  const gradientBands = [
+    markPhotoHeroGradientStrong,
+    markPhotoHeroGradientMax,
+    markPhotoHeroGradientStoryMax,
+    markPhotoHeroGradientUltra,
+  ];
+  let raster = Buffer.alloc(0);
+
+  if (hasPhoto && heroPhotoJpeg && (story || square)) {
+    for (const heroGradient of gradientBands) {
+      const markup = (
+        <CountryMarkPhotoHeroCard
+          code={code}
+          lang={lang}
+          stats={stats}
+          format={photoFmt}
+          photoSrc={dataUrl(heroPhotoJpeg, "image/jpeg")}
+          qrSrc={dataUrl(qr, "image/png")}
+          ordinalLabel={ordinalLabel}
+          statsLine={copy.countryMarkTotals(stats.total, stats.continents)}
+          ctaShort={copy.countryMarkCtaShort}
+          size={(px, axis) => markPx(px)}
+          fontFamily="Card"
+          width={w}
+          height={h}
+          textRender="export"
+          heroGradient={heroGradient}
+        />
+      );
+      const image = new ImageResponse(markup, {
+        width: w,
+        height: h,
+        ...(fonts.length ? { fonts } : {}),
+      });
+      raster = Buffer.from(await image.arrayBuffer());
+      const jpegProbe = await sharp(raster).jpeg({ quality: 84, mozjpeg: true }).toBuffer();
+      const probe = await measureCountryMarkTitleContrast(jpegProbe, photoFmt, lang);
+      if (probe.p5 >= MARK_TITLE_CONTRAST_MIN && probe.below <= MARK_TITLE_BELOW_MAX) break;
+    }
+  } else {
+    const image = new ImageResponse(renderMarkup(), {
+      width: w,
+      height: h,
+      ...(fonts.length ? { fonts } : {}),
+    });
+    raster = Buffer.from(await image.arrayBuffer());
+  }
   satoriMs = Math.round(performance.now() - satoriStart);
 
   const encodeStart = performance.now();

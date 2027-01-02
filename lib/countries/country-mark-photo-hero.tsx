@@ -8,11 +8,14 @@ import {
   markCanvas,
   markPhotoGradientPx,
   markPhotoHeroGradient,
-  markCardTextShadow,
+  markHeroTextShadowBrowser,
   type MarkCanvas,
 } from "@/lib/countries/country-mark-layout";
 
 export type CountryMarkPhotoHeroSize = (px: number, axis: "w" | "h") => string;
+
+/** `browser` = CSS text-shadow only; `export` = low-alpha Satori shadow copies. */
+export type MarkPhotoHeroTextRender = "browser" | "export";
 
 export type CountryMarkPhotoHeroProps = {
   code: string;
@@ -26,46 +29,73 @@ export type CountryMarkPhotoHeroProps = {
   ctaShort: string;
   size: CountryMarkPhotoHeroSize;
   fontFamily: string;
-  /** Canvas pixel size (Satori) or container fills parent (preview). */
   width: number | string;
   height: number | string;
+  textRender?: MarkPhotoHeroTextRender;
+  heroGradient?: string;
   onPhotoError?: () => void;
 };
 
-const heroTextShadow = markCardTextShadow;
+/** Satori-only soft shadow (scaled via `size()`); keep layer count low for premium look. */
+const EXPORT_SOFT_SHADOW: ReadonlyArray<readonly [number, number, number]> = [
+  [0, 1, 0.38],
+  [0, 2, 0.35],
+  [0, 3, 0.32],
+  [1, 2, 0.32],
+  [-1, 2, 0.3],
+];
 
-/** Satori-safe stacked shadow (CSS text-shadow alone is ignored by OG). */
-function MarkHeroText({ text, style }: { text: string; style: React.CSSProperties }) {
-  const offsets: Array<readonly [number, number]> = (() => {
-    const pts: Array<readonly [number, number]> = [];
-    for (const r of [1, 2, 3, 4, 5, 6] as const) {
-      pts.push([0, r], [0, -r], [r, 0], [-r, 0], [r, r], [r, -r], [-r, r], [-r, -r]);
-    }
-    return pts;
-  })();
+function MarkHeroText({
+  text,
+  style,
+  size,
+  textRender,
+}: {
+  text: string;
+  style: React.CSSProperties;
+  size: CountryMarkPhotoHeroSize;
+  textRender: MarkPhotoHeroTextRender;
+}) {
+  if (textRender === "browser") {
+    return (
+      <div
+        style={{
+          position: "relative",
+          zIndex: 1,
+          display: "flex",
+          color: "#FFFFFF",
+          textShadow: markHeroTextShadowBrowser,
+          ...style,
+        }}
+      >
+        {text}
+      </div>
+    );
+  }
+
   return (
     <div style={{ position: "relative", display: "flex" }}>
-      {offsets.map(([dx, dy]) => (
+      {EXPORT_SOFT_SHADOW.map(([dx, dy, alpha]) => (
         <div
-          key={`${dx},${dy}`}
+          key={`${dx},${dy},${alpha}`}
           style={{
             ...style,
             position: "absolute",
-            left: dx,
-            top: dy,
-            color: "#000000",
+            left: size(dx, "w"),
+            top: size(dy, "h"),
+            color: `rgba(0,0,0,${alpha})`,
             display: "flex",
           }}
         >
           {text}
         </div>
       ))}
-      <div style={{ ...style, color: "#FFFFFF", textShadow: heroTextShadow, display: "flex" }}>{text}</div>
+      <div style={{ position: "relative", display: "flex", color: "#FFFFFF", ...style }}>{text}</div>
     </div>
   );
 }
 
-/** Shared PT-style photo hero — same DOM/CSS for in-app preview and Satori export. */
+/** Shared photo hero — preview and Satori export (split text shadow path). */
 export function CountryMarkPhotoHeroCard({
   code,
   lang,
@@ -80,6 +110,8 @@ export function CountryMarkPhotoHeroCard({
   fontFamily,
   width,
   height,
+  textRender = "browser",
+  heroGradient = markPhotoHeroGradient,
   onPhotoError,
 }: CountryMarkPhotoHeroProps) {
   const S: MarkCanvas = markCanvas(format);
@@ -88,6 +120,8 @@ export function CountryMarkPhotoHeroCard({
   const nameSize = countryMarkNameSize(name, story);
   const bandH = size(markPhotoGradientPx(format), "h");
   const flag = countryFlag(code);
+
+  const textProps = { size, textRender };
 
   return (
     <div
@@ -126,12 +160,13 @@ export function CountryMarkPhotoHeroCard({
           right: 0,
           bottom: 0,
           height: bandH,
-          background: markPhotoHeroGradient,
+          background: heroGradient,
         }}
       />
       <div
         style={{
           position: "absolute",
+          ...(textRender === "browser" ? { zIndex: 2 } : {}),
           left: size(S.textLeft, "w"),
           bottom: size(S.footerBottom + S.textBlockOffset, "h"),
           width: size(S.textWidth, "w"),
@@ -141,6 +176,7 @@ export function CountryMarkPhotoHeroCard({
       >
         <MarkHeroText
           text={ordinalLabel}
+          {...textProps}
           style={{
             fontWeight: 800,
             fontSize: size(S.ordinalSize, "w"),
@@ -152,6 +188,7 @@ export function CountryMarkPhotoHeroCard({
           <div style={{ display: "flex", fontSize: size(S.flagSize, "w"), marginRight: size(12, "w") }}>{flag}</div>
           <MarkHeroText
             text={name}
+            {...textProps}
             style={{
               fontWeight: 800,
               fontSize: size(nameSize, "w"),
@@ -162,6 +199,7 @@ export function CountryMarkPhotoHeroCard({
         </div>
         <MarkHeroText
           text={statsLine}
+          {...textProps}
           style={{
             fontWeight: 700,
             fontSize: size(S.statsSize, "w"),
@@ -173,6 +211,7 @@ export function CountryMarkPhotoHeroCard({
       <div
         style={{
           position: "absolute",
+          ...(textRender === "browser" ? { zIndex: 2 } : {}),
           left: size(S.textLeft, "w"),
           right: size(S.padRight, "w"),
           bottom: size(S.footerBottom, "h"),
@@ -184,6 +223,7 @@ export function CountryMarkPhotoHeroCard({
         <div style={{ display: "flex", flexDirection: "column", width: size(S.footerTextWidth, "w") }}>
           <MarkHeroText
             text={ctaShort}
+            {...textProps}
             style={{
               fontWeight: 800,
               fontSize: size(S.ctaSize, "w"),
@@ -192,6 +232,7 @@ export function CountryMarkPhotoHeroCard({
           />
           <MarkHeroText
             text={COUNTRIES_BOT_HANDLE}
+            {...textProps}
             style={{
               fontWeight: 700,
               fontSize: size(S.handleSize, "w"),

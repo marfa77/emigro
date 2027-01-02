@@ -57,6 +57,22 @@ export function markCanvas(format: CountryMarkFormat): MarkCanvas {
 export const markPhotoHeroGradient =
   "linear-gradient(to top, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.55) 20%, rgba(0,0,0,0.25) 40%, rgba(0,0,0,0) 60%)";
 
+/** Stronger smooth band when soft shadow alone misses 4.5:1 on export. */
+export const markPhotoHeroGradientStrong =
+  "linear-gradient(to top, rgba(0,0,0,0.90) 0%, rgba(0,0,0,0.68) 20%, rgba(0,0,0,0.38) 40%, rgba(0,0,0,0) 60%)";
+
+/** Export fallback when story min contrast still < 4.5:1. */
+export const markPhotoHeroGradientMax =
+  "linear-gradient(to top, rgba(0,0,0,0.94) 0%, rgba(0,0,0,0.74) 20%, rgba(0,0,0,0.44) 40%, rgba(0,0,0,0) 60%)";
+
+/** Story export last resort — keeps band height, lifts floor under tall ordinal. */
+export const markPhotoHeroGradientStoryMax =
+  "linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,0.92) 12%, rgba(0,0,0,0.58) 34%, rgba(0,0,0,0) 58%)";
+
+/** Bright-photo export fallback (e.g. MU) — same band height, higher floor. */
+export const markPhotoHeroGradientUltra =
+  "linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,0.98) 8%, rgba(0,0,0,0.78) 28%, rgba(0,0,0,0.32) 48%, rgba(0,0,0,0) 58%)";
+
 /** Gradient overlay height — clear photo above the band top edge (~66% square / ~70% story). */
 export function markPhotoGradientPx(format: "story" | "square"): number {
   const canvasH = format === "story" ? MARK_STORY.h : MARK_SQUARE.h;
@@ -93,7 +109,12 @@ export function markPhotoTitleSampleRegion(format: "story" | "square", lang: "en
   return { left: S.textLeft + S.flagSize + 16, top, width: S.textWidth - S.flagSize - 32, height };
 }
 
-export const markCardTextShadow = "0 2px 14px rgba(0,0,0,0.62), 0 0 3px rgba(0,0,0,0.85)";
+/** In-app preview only (OG uses soft offset layers in {@link CountryMarkPhotoHeroCard}). */
+export const markHeroTextShadowBrowser =
+  "0 1px 2px rgba(0,0,0,0.45), 0 2px 12px rgba(0,0,0,0.35)";
+
+/** @deprecated Alias for fixtures — prefer {@link markHeroTextShadowBrowser}. */
+export const markCardTextShadow = markHeroTextShadowBrowser;
 
 /** Font size / horizontal layout → % of card width (use with `cqw` inside a size container). */
 export function markCqw(px: number, canvasW: number): string {
