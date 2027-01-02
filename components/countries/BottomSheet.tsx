@@ -39,7 +39,9 @@ export function BottomSheet({
       onClose={onClose}
       onClick={(e) => e.target === e.currentTarget && dialog.current?.close()}
       aria-labelledby="sheet-title"
-      className="m-0 mt-auto flex max-h-[92dvh] w-full max-w-none flex-col overflow-hidden rounded-t-2xl bg-white p-0 text-azulejo-900 backdrop:bg-azulejo-900/60 sm:mx-auto sm:max-w-[480px]"
+      className={`m-0 mt-auto flex w-full max-w-none flex-col overflow-hidden rounded-t-2xl bg-white p-0 text-azulejo-900 backdrop:bg-azulejo-900/60 sm:mx-auto sm:max-w-[480px] ${
+        fitViewport && footer ? "h-[92dvh] max-h-[92dvh]" : "max-h-[92dvh]"
+      }`}
     >
       <div className={`flex min-h-0 flex-1 flex-col ${padX} ${padTop}`}>
         <div className={`flex shrink-0 items-center justify-between gap-2 ${compact ? "" : "items-start gap-4"}`}>

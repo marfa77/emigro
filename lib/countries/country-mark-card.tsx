@@ -19,7 +19,6 @@ import { publicSiteUrl } from "@/lib/site-url";
 import {
   countryMarkNameSize,
   markCanvas,
-  markCardTextShadow,
   markPhotoBottomGradient,
   type CountryMarkCardProfile,
 } from "@/lib/countries/country-mark-layout";
@@ -71,7 +70,6 @@ function wideNameFontSize(name: string): number {
   return len > 26 ? 32 : len > 18 ? 40 : 46;
 }
 
-const TEXT_SHADOW = markCardTextShadow;
 
 export type CountryMarkRenderResult = {
   buffer: Buffer;
@@ -154,8 +152,6 @@ export async function renderCountryMarkCard(
   const textWidth = story || square ? 940 : hasPhoto ? 560 : 480;
   const bottomBand = photoCanvas?.bottomBand ?? 0;
   const footerBottom = photoCanvas?.footerBottom ?? 40;
-  const textShadow = story || square ? TEXT_SHADOW : undefined;
-
   const satoriStart = performance.now();
   const image = new ImageResponse(
     (
@@ -235,7 +231,6 @@ export async function renderCountryMarkCard(
               width: textWidth,
               display: "flex",
               flexDirection: "column",
-              textShadow,
             }}
           >
             <div
@@ -309,7 +304,6 @@ export async function renderCountryMarkCard(
             display: "flex",
             justifyContent: "space-between",
             alignItems: "flex-end",
-            textShadow: story || square ? textShadow : undefined,
           }}
         >
           <div
