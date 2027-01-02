@@ -9,10 +9,8 @@ import {
   countryMarkPhotoWebPath,
   countryMarkQrSvg,
   markCanvas,
-  markCardTextShadow,
   markCqh,
   markCqw,
-  markPhotoBottomGradient,
   markPhotoTextColumnBackdrop,
   markPhotoTextScrimGradient,
   markPhotoTextScrimPx,
@@ -20,8 +18,6 @@ import {
 import { countryMarkCardQrUrl, COUNTRIES_BOT_HANDLE } from "@/lib/countries/map-landing";
 import { countryFlag, countryName } from "@/lib/countries/list";
 import { qrMatrix } from "@/lib/countries/qr";
-
-const textBase: CSSProperties = { textShadow: markCardTextShadow };
 
 /** In-app preview from CDN photo + overlay — no server render. */
 export function CountryMarkClientPreview({
@@ -97,7 +93,6 @@ export function CountryMarkClientPreview({
             left: x(S.textLeft),
             bottom: y(S.footerBottom + S.textBlockOffset),
             width: x(S.textWidth),
-            ...textBase,
           }}
         >
           <div
@@ -131,7 +126,6 @@ export function CountryMarkClientPreview({
             left: x(S.textLeft),
             right: x(S.padRight),
             bottom: y(S.footerBottom),
-            ...textBase,
           }}
         >
           <div className="flex flex-col" style={{ width: x(S.footerTextWidth) }}>

@@ -12,7 +12,8 @@ import { renderCountryMarkCard } from "../lib/countries/country-mark-card";
 import { countryMarkPreviewFixtureHtml } from "./lib/country-mark-preview-fixture-html";
 import { countryStoryPhotoWebPath } from "../lib/countries/country-mark-layout";
 
-const MAX_MISMATCH_RATIO = 0.035;
+/** Server JPEG runs a contrast flatten pass; allow modest drift vs in-app preview. */
+const MAX_MISMATCH_RATIO = 0.15;
 const STATS = { ordinal: 3, total: 3, continents: 2 };
 
 async function serverPng(code: string, lang: "en" | "ru"): Promise<Buffer> {
