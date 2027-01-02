@@ -14,8 +14,8 @@ async function main() {
   assert.match(countryMarkShareText("JP", "en"), /Japan/);
   assert.match(countryMarkShareText("JP", "ru"), /Япония/);
 
-  const withPhoto = await renderCountryMarkCard("PT", "en", "wide", { ordinal: 10, total: 10, continents: 3 });
-  const fallback = await renderCountryMarkCard("JP", "en", "wide", { ordinal: 5, total: 5, continents: 2 });
+  const withPhoto = (await renderCountryMarkCard("PT", "en", "wide", { ordinal: 10, total: 10, continents: 3 })).buffer;
+  const fallback = (await renderCountryMarkCard("JP", "en", "wide", { ordinal: 5, total: 5, continents: 2 })).buffer;
   assert.ok(withPhoto.length > 10_000);
   assert.ok(fallback.length > 10_000);
 

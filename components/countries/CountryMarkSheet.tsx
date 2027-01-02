@@ -9,7 +9,7 @@ import { BUTTON, TaskNote } from "@/components/countries/ui";
 import { useTask } from "@/components/countries/useTask";
 import { countryMarkShareText } from "@/lib/countries/country-mark-copy";
 import type { CountryMarkStats } from "@/lib/countries/country-mark-types";
-import { countryMarkImageUrl } from "@/lib/countries/country-mark-url";
+import { countryMarkImageUrl, countryMarkPreviewUrl } from "@/lib/countries/country-mark-url";
 import { countriesMapLandingUrl } from "@/lib/countries/map-landing";
 import { countryFlag, countryName } from "@/lib/countries/list";
 import { telegramShareUrl } from "@/lib/telegram/public-url";
@@ -40,6 +40,7 @@ export function CountryMarkSheet({
   const lang = useLang();
   const { busy, note, setNote, run } = useTask();
   const story = useMemo(() => countryMarkImageUrl(code, lang, "story", stats), [code, lang, stats]);
+  const storyPreview = useMemo(() => countryMarkPreviewUrl(code, lang, "story", stats), [code, lang, stats]);
   const wide = useMemo(() => countryMarkImageUrl(code, lang, "wide", stats), [code, lang, stats]);
   const square = useMemo(() => countryMarkImageUrl(code, lang, "square", stats), [code, lang, stats]);
   const landing = useMemo(
@@ -48,6 +49,7 @@ export function CountryMarkSheet({
   );
   const text = countryMarkShareText(code, lang, stats);
   const [picture, setPicture] = useState<File | null>(null);
+  const previewSrc = local(storyPreview);
 
   useEffect(() => {
     let open = true;
@@ -126,7 +128,7 @@ export function CountryMarkSheet({
       <p className="mt-2 text-base font-medium">{countryName(code, lang)}</p>
       <p className="mt-1 text-sm text-white/85">{subtitle}</p>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={local(story)} alt={text} width={1080} height={1920} className="mx-auto mt-4 h-[38dvh] w-auto bg-azulejo-100" />
+      <img src={previewSrc} alt={text} width={640} height={1138} className="mx-auto mt-4 h-[38dvh] w-auto bg-azulejo-100" decoding="async" />
       <TaskNote>{note}</TaskNote>
       <button type="button" disabled={busy} onClick={send} className={`${BUTTON} mt-4 bg-azulejo-600 text-white`}>
         {copy.send}

@@ -24,7 +24,7 @@ const rows: Row[] = [
 async function main() {
   fs.mkdirSync(outDir, { recursive: true });
   for (const row of rows) {
-    const buf = await renderCountryMarkCard(row.code, row.lang, row.format, row.stats);
+    const { buffer: buf } = await renderCountryMarkCard(row.code, row.lang, row.format, row.stats);
     const dest = path.join(outDir, row.file);
     fs.writeFileSync(dest, buf);
     console.log(dest, buf.length);

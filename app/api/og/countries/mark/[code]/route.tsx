@@ -5,9 +5,11 @@ import { isLang } from "@/lib/countries/copy";
 import { requestLang } from "@/lib/countries/share";
 
 export const runtime = "nodejs";
-export const dynamic = "force-dynamic";
-/** Story cards fetch WebP + fonts + 1080×1920 satori; allow headroom on Vercel. */
+/** Response is keyed by full URL (code, format, lang, stats, preview) — no tokens or names. */
+export const preferredRegion = ["cdg1", "fra1", "arn1", "iad1"];
 export const maxDuration = 60;
+
+const MARK_CACHE = "public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400";
 
 function parseFormat(raw: string | null): CountryMarkFormat {
   if (raw === "square") return "square";
@@ -15,9 +17,10 @@ function parseFormat(raw: string | null): CountryMarkFormat {
   return "story";
 }
 
-/** /api/og/countries/mark/MA.jpg?format=story|wide|square&n=51&total=51&continents=4 */
+/** /api/og/countries/mark/MA.jpg?format=story|wide|square&n=51&total=51&continents=4 — or .webp with preview=1 */
 export async function GET(request: Request, { params }: { params: { code: string } }) {
-  const code = params.code.replace(/\.jpg$/i, "").toUpperCase();
+  const code = params.code.replace(/\.(jpe?g|webp)$/i, "").toUpperCase();
+  const wantsWebp = /\.webp$/i.test(params.code);
   const query = new URL(request.url).searchParams;
   const langParam = query.get("lang");
   const lang = isLang(langParam) ? langParam : requestLang(request);
@@ -27,16 +30,18 @@ export async function GET(request: Request, { params }: { params: { code: string
 
   const stats = parseCountryMarkStats(query) ?? DEFAULT_MARK_STATS;
   const format = parseFormat(query.get("format"));
+  const preview = wantsWebp || query.get("preview") === "1";
+  const variant = preview ? "preview" : "full";
 
   try {
-    const image = await renderCountryMarkCard(code, lang, format, stats);
-    return new Response(new Uint8Array(image), {
+    const { buffer, contentType } = await renderCountryMarkCard(code, lang, format, stats, variant);
+    return new Response(new Uint8Array(buffer), {
       headers: {
-        "content-type": "image/jpeg",
-        "cache-control": stats ? "private, max-age=300" : "public, max-age=86400, s-maxage=86400",
+        "content-type": contentType,
+        "cache-control": MARK_CACHE,
         "x-robots-tag": "noindex",
         "access-control-allow-origin": "https://web.telegram.org",
-        ...(query.get("download") ? { "content-disposition": `attachment; filename="country-${code}.jpg"` } : {}),
+        ...(query.get("download") ? { "content-disposition": `attachment; filename="country-${code}.${preview ? "webp" : "jpg"}"` } : {}),
       },
     });
   } catch (err) {
